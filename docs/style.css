@@ -1,0 +1,48 @@
+:root{--bg:#110e0c;--card:#1d1712;--card2:#271e17;--line:#3a2d22;--saf:#ff9933;--chai:#c48452;--green:#34d399;--cream:#f8f0e4;--muted:#968a7d;--blue:#60a5fa}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 100% -10%,#3a2410 0,transparent 60%),var(--bg);color:var(--cream);font:17px/1.65 Hind,system-ui,sans-serif;min-height:100vh}
+a{color:var(--saf)}
+.top{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:12px 22px;background:#110e0cdd;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.logo{font:800 24px Montserrat;color:var(--cream);text-decoration:none}.logo span{color:var(--saf)}
+.stats{display:flex;gap:16px;align-items:center;font-size:16px}.level{background:var(--saf);color:#1a120a;padding:2px 12px;border-radius:99px;font:700 14px Montserrat}
+main{max-width:1000px;margin:0 auto;padding:24px 18px 60px}
+h1,h2,h3{font-family:Montserrat;line-height:1.25}h1{font-size:34px;margin:.2em 0}h2{font-size:24px;margin-top:1.6em}h3{color:var(--saf)}
+.muted{color:var(--muted)}
+.hero{background:linear-gradient(135deg,#2b1c10,#1a130e);border:1px solid var(--line);border-radius:22px;padding:28px;margin-bottom:22px}
+.hero .big{font:800 40px Montserrat}.hero .big b{color:var(--saf)}
+.bar{height:12px;background:#2c241d;border-radius:9px;overflow:hidden;margin:14px 0 6px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--saf),var(--green));border-radius:9px}
+.btn{display:inline-block;background:var(--saf);color:#1a120a;font:700 16px Montserrat;padding:11px 20px;border-radius:12px;border:0;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--saf);border:2px solid var(--saf)}
+.btn:disabled{opacity:.5;cursor:default}
+.week{background:var(--card);border:1px solid var(--line);border-radius:18px;margin:12px 0;overflow:hidden}
+.week summary{cursor:pointer;padding:14px 18px;font:700 18px Montserrat;display:flex;justify-content:space-between;gap:10px;list-style:none}
+.week summary small{color:var(--muted);font:600 13px Montserrat}
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:8px;padding:0 14px 14px}
+.day{display:flex;gap:10px;align-items:center;background:var(--card2);border-radius:12px;padding:10px 12px;text-decoration:none;color:var(--cream);border:1px solid transparent}
+.day:hover{border-color:var(--saf)}.day.locked{opacity:.45;pointer-events:none}
+.day .n{min-width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font:800 15px Montserrat;background:#3a2b1f}
+.day.done .n{background:var(--green);color:#06281b}.day.project .n{background:var(--saf);color:#1a120a}.day.dsa .n{background:var(--blue);color:#0b1b30}
+.day .t{font-size:15px;line-height:1.3}
+.tag{font:700 12px Montserrat;padding:2px 9px;border-radius:99px;background:#3a2b1f;color:var(--chai);margin-right:6px}
+.video{position:relative;padding-top:56.25%;border-radius:16px;overflow:hidden;background:#000;margin:16px 0}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.soon{border:2px dashed var(--line);border-radius:16px;padding:22px;text-align:center;color:var(--muted);margin:16px 0}
+.notes{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:6px 24px 18px;margin:14px 0}
+.notes pre{background:#0d0b0a;border-radius:12px;padding:14px;overflow:auto;font:15px/1.5 'JetBrains Mono',monospace}
+.notes code{font-family:'JetBrains Mono',monospace;background:#0d0b0a;padding:1px 6px;border-radius:6px;font-size:.9em}
+.notes pre code{padding:0;background:none}
+.notes table{border-collapse:collapse;width:100%}.notes td,.notes th{border:1px solid var(--line);padding:6px 10px}
+.quiz .q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:12px 0}
+.quiz button.opt{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--cream);font:inherit;cursor:pointer}
+.quiz button.ok{background:#0f3a2a;border-color:var(--green)}.quiz button.bad{background:#3d1717;border-color:#f87171}
+.why{color:var(--green);font-size:15px;margin-top:6px}
+details.iq{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:8px 0}details.iq summary{cursor:pointer;font-weight:600}
+.doubt{background:linear-gradient(135deg,#1c2a22,#16130f);border:1px solid #2f5a45;border-radius:18px;padding:18px;margin-top:22px}
+.doubt textarea{width:100%;min-height:90px;border-radius:12px;border:1px solid var(--line);background:#0d0b0a;color:var(--cream);font:inherit;padding:12px}
+.answer{background:var(--card);border-radius:14px;padding:4px 18px;margin-top:12px;border-left:4px solid var(--green)}
+.nav{display:flex;justify-content:space-between;margin-top:28px;gap:10px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--saf);color:#1a120a;font:700 16px Montserrat;padding:12px 22px;border-radius:14px;box-shadow:0 8px 30px #0008;animation:pop .3s}
+@keyframes pop{from{transform:translate(-50%,30px);opacity:0}}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:20px}
+@media(max-width:600px){h1{font-size:26px}.hero .big{font-size:30px}.stats{gap:10px;font-size:14px}}
+.tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}.tabs a{padding:10px 18px;border-radius:12px;border:2px solid var(--line);color:var(--cream);text-decoration:none;font:700 15px Montserrat}.tabs a.on{background:var(--saf);border-color:var(--saf);color:#1a120a}

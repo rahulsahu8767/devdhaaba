@@ -1,0 +1,212 @@
+# DevDhaaba roadmap: 26 weeks. Each week = 5 topic lessons + 1 DSA lesson + 1 project build (day 7).
+# Format:  W | week title | phase
+#          L | lesson title | point; point; ... | practice task
+#          P | project title | what we build (features; ...) | stack used
+W | Java ki Neev: JVM se Arrays tak | Java Core
+L | Java kaise chalti hai: JDK, JRE, JVM | source code se bytecode tak ka safar; javac aur java command; JVM ke andar class loader, bytecode verifier, JIT; JDK vs JRE vs JVM table; "write once run anywhere" ka matlab; pehla program line-by-line | HelloWorld banao, javac/java se chalao, .class file ko javap -c se kholo
+L | Variables, data types aur memory | primitive types aur unki range; reference types; stack vs heap memory diagram; type casting (widening, narrowing); wrapper classes aur autoboxing; integer overflow ka bug | int overflow dikhane wala program likho aur long se fix karo
+L | Strings ki asli kahani | String immutable kyun; String pool aur new String() ka farak; == vs equals(); StringBuilder vs StringBuffer; common methods (substring, split, indexOf, chars); performance: loop mein + se string jodna | palindrome check + word counter StringBuilder ke saath
+L | Control flow aur methods | if/else, switch (naya arrow switch); loops: for, while, do-while, enhanced for; break/continue/labels; methods, parameters, return; pass-by-value (Java mein sab copy hota hai); method overloading | FizzBuzz, prime checker, aur ek menu-driven calculator
+L | Arrays gehraai se | array memory mein kaise baithta hai; 1D aur 2D arrays; Arrays class (sort, fill, copyOf, toString); varargs; ArrayIndexOutOfBounds se bachna; common patterns: max/min, reverse, rotate | matrix ka transpose aur spiral print
+L | DSA Day: Time & Space Complexity | Big-O kya hai aur kyun; O(1), O(log n), O(n), O(n log n), O(n^2) examples; loops se complexity nikalna; space complexity; best/avg/worst case; LeetCode jaise sawaal kaise padhein | 2 sawaal: Two Sum (brute force) aur Max Subarray (Kadane)
+P | Console Bank Account Manager | account banana; deposit/withdraw; balance check; transaction history array mein; menu loop; galat input handle karna | Java core, arrays, methods
+W | OOP: Objects ki Duniya | Java Core
+L | Class aur Object | class = blueprint, object = cheez; fields, methods, constructors; this keyword; object memory diagram (heap reference); constructor chaining; toString() | Car class banao: brand, speed, accelerate(), brake()
+L | Encapsulation aur access modifiers | private/default/protected/public table; getters/setters ka sahi use; immutable class kaise banaye (final fields); packages aur imports; data hiding ka real-world faayda | BankAccount ko encapsulate karo, balance negative na ho
+L | Inheritance aur method overriding | extends, super keyword; method overriding rules; @Override; constructor call order; Object class; is-a vs has-a (composition) | Employee -> Manager -> Director hierarchy
+L | Polymorphism | compile-time (overloading) vs runtime (overriding); upcasting/downcasting; dynamic method dispatch; instanceof aur pattern matching; real example: Payment -> Card/UPI/Wallet | Shape array: area() har shape ka alag
+L | Abstraction: abstract class vs interface | abstract methods; interface, default aur static methods; multiple inheritance interface se; kab abstract class, kab interface; static aur final keyword; equals() aur hashCode() contract | Notification interface: Email/SMS/Push implementations
+L | DSA Day: Arrays aur Hashing | HashMap se frequency counting; prefix sum; two pointer basics; sorted array par kaam; duplicate dhundhna | 3 sawaal: Contains Duplicate, Valid Anagram, Two Sum (HashMap)
+P | Library Management System (OOP) | Book, Member, Librarian classes; issue/return; late fee calculation; search by title/author; interfaces for notifications | OOP, encapsulation, inheritance, polymorphism
+W | Exceptions, Collections aur Generics | Java Core
+L | Exception handling | checked vs unchecked; try/catch/finally; try-with-resources; throw vs throws; custom exceptions; exception hierarchy diagram; best practices (catch karke chhupao mat) | InsufficientBalanceException banao bank app mein
+L | Collections Framework: List | Collection hierarchy diagram; ArrayList internals (resize); LinkedList; ArrayList vs LinkedList kab kya; Iterator aur ConcurrentModificationException; List.of immutables | to-do list ArrayList ke saath: add, remove, sort
+L | Set aur Map | HashSet, LinkedHashSet, TreeSet; HashMap internals: hashing, buckets, collision, treeify; LinkedHashMap, TreeMap; Map ke useful methods (getOrDefault, merge, computeIfAbsent) | word frequency counter HashMap se, phir TreeMap se sorted
+L | Generics | generics kyun (type safety); generic class aur method; bounded types (extends, super); wildcards ? ; type erasure; apni generic Box<T> class | generic Pair<K,V> class aur ek generic max() method
+L | Comparable, Comparator aur sorting | natural ordering Comparable se; custom Comparator; Comparator.comparing aur thenComparing; Collections.sort vs List.sort; PriorityQueue aur Deque | students ko marks phir naam se sort karo
+L | DSA Day: Two Pointers aur Sliding Window | two pointer pattern; fast/slow pointers; fixed sliding window; variable sliding window; pattern pehchanna | 3 sawaal: Valid Palindrome, Best Time to Buy Sell Stock, Longest Substring Without Repeating
+P | Student Result Management | students add/update/delete; subject-wise marks Map mein; topper list Comparator se; grade calculation; custom exceptions for galat data | Collections, generics, exceptions
+W | Modern Java: Lambdas, Streams aur Java 21 | Java Core
+L | Lambdas aur functional interfaces | anonymous class se lambda tak; Function, Predicate, Consumer, Supplier; method references; effectively final rule; apna functional interface | Predicate se list filter karo bina loop ke
+L | Streams API part 1 | stream kya hai (data pipeline); filter, map, sorted, distinct, limit; terminal ops: collect, forEach, count, reduce; lazy evaluation diagram | employees list se high salary walo ke naam
+L | Streams API part 2 | Collectors.groupingBy, partitioningBy, joining, toMap; flatMap; parallel streams kab (aur kab nahi); IntStream, ranges | department-wise average salary groupingBy se
+L | Optional aur Date/Time API | NullPointerException ki samasya; Optional ka sahi use (aur galat use); LocalDate, LocalDateTime, Duration, Period; formatting aur parsing; time zones | age calculator aur next birthday days counter
+L | Java 17/21 ki nayi cheezein | var; records; sealed classes; text blocks; switch pattern matching; virtual threads ka preview | DTO classes ko records mein badlo
+L | DSA Day: Recursion | recursion kaise kaam karta hai (call stack diagram); base case; factorial, fibonacci; recursion tree; recursion se backtracking ki taraf | 3 sawaal: Power of Two, Reverse String recursive, Subsets
+P | Expense Analyzer | CSV file se expenses padhna; category-wise total streams se; monthly report; sabse bada kharcha; Optional aur records use karna | Streams, lambdas, records, Date API
+W | Multithreading aur File I/O | Java Core
+L | Threads ki shuruaat | process vs thread; Thread class vs Runnable; thread lifecycle diagram; sleep, join; daemon threads; race condition dikhana | 2 threads se counter badhao aur race condition dekho
+L | Synchronization | synchronized method aur block; locks: ReentrantLock; volatile; deadlock kaise hota hai (diagram); wait/notify basics; atomic classes | race condition ko synchronized aur AtomicInteger se fix karo
+L | ExecutorService aur thread pools | thread pool kyun; Executors.newFixedThreadPool; Callable aur Future; shutdown sahi tarike se; scheduled executor | 10 URLs ka status ek pool se check karo
+L | CompletableFuture aur concurrent collections | async programming; thenApply, thenCombine, allOf; exception handling async mein; ConcurrentHashMap, CopyOnWriteArrayList; virtual threads (Java 21) | 3 APIs parallel call karke result jodo
+L | File I/O aur NIO | File, Files, Path; text file read/write; BufferedReader; serialization basics; directory traversal; resources band karna | ek folder ki saari .txt files ke words gino
+L | DSA Day: Sorting aur Binary Search | bubble/selection/insertion samajhna; merge sort aur quick sort; binary search template; answer par binary search; lower/upper bound | 3 sawaal: Binary Search, Search in Rotated Array, Merge Sorted Array
+P | Multithreaded Log Analyzer | bade log files ko parallel padhna; ERROR/WARN count; thread pool; ConcurrentHashMap mein result; report file likhna | Multithreading, File I/O, Collections
+W | SQL aur Database Design | Database
+L | Database aur SQL basics | DBMS vs file; tables, rows, keys; CREATE, INSERT, SELECT, UPDATE, DELETE; WHERE, ORDER BY, LIMIT; MySQL install aur Workbench | students table banao aur 10 queries chalao
+L | Joins gehraai se | INNER, LEFT, RIGHT, FULL join Venn diagram se; self join; multiple tables join; join ke common bugs (duplicate rows) | orders + customers + products join queries
+L | GROUP BY, subqueries aur window functions | aggregate functions; GROUP BY aur HAVING; subqueries (correlated bhi); window functions: ROW_NUMBER, RANK; nth highest salary sawaal | department-wise top 2 salary query
+L | Database design aur normalization | ER diagram; one-to-one, one-to-many, many-to-many; 1NF, 2NF, 3NF; primary/foreign key; kab denormalize karein | e-commerce ka schema design karo
+L | Indexes, transactions aur JDBC | index kaise kaam karta hai (B-tree); EXPLAIN; transactions aur ACID; isolation levels; JDBC: Connection, PreparedStatement, SQL injection se bachna | JDBC se students table ka CRUD
+L | DSA Day: Linked List | singly/doubly linked list; insert/delete; reverse karna; fast-slow pointer cycle detection; merge two lists | 3 sawaal: Reverse Linked List, Linked List Cycle, Merge Two Sorted Lists
+P | Employee Management (JDBC + MySQL) | normalized schema; JDBC CRUD; search aur filters; department report join se; transaction ke saath salary update | SQL, JDBC, Java
+W | Spring Boot ki Shuruaat | Spring Boot
+L | Spring Boot kyun aur kaise | Spring vs Spring Boot; start.spring.io; Maven aur pom.xml, dependencies; project structure; embedded Tomcat; pehli app chalana | ek Spring Boot app banao jo /hello par jawab de
+L | IoC aur Dependency Injection | IoC container; beans aur @Component/@Service/@Repository; constructor injection; @Autowired; bean scopes; ApplicationContext; DI kyun testing aasaan banata hai | NotificationService ko DI se inject karo
+L | REST APIs banana | REST kya hai; @RestController, @GetMapping/@PostMapping/@PutMapping/@DeleteMapping; @PathVariable, @RequestParam, @RequestBody; HTTP status codes; Postman se test | books ka in-memory CRUD API
+L | Validation aur exception handling | Bean Validation (@NotNull, @Size, @Email); @Valid; @ControllerAdvice global handler; sahi error response format; ResponseEntity | galat input par sundar error JSON
+L | Configuration aur profiles | application.properties vs yml; @Value aur @ConfigurationProperties; dev/prod profiles; environment variables; logging (SLF4J, levels) | dev aur prod ke liye alag DB config
+L | DSA Day: Stack aur Queue | stack LIFO, queue FIFO; Deque se dono; balanced brackets; monotonic stack; queue using stacks | 3 sawaal: Valid Parentheses, Min Stack, Daily Temperatures
+P | Todo REST API | todos ka CRUD; validation; global error handling; filter by status; profiles; Postman collection | Spring Boot, REST, validation
+W | Spring Data JPA aur Testing | Spring Boot
+L | JPA aur Hibernate basics | ORM kya hai; @Entity, @Id, @GeneratedValue; JpaRepository; derived query methods; MySQL se connect karna | Book entity ko MySQL mein save karo
+L | Relationships | @OneToMany, @ManyToOne, @ManyToMany; owning side; cascade; fetch LAZY vs EAGER; JSON infinite loop ka bug aur fix (DTO) | Author-Book relationship API
+L | Queries, pagination aur N+1 | @Query aur JPQL; native queries; Pageable aur Sort; N+1 problem dikhana aur fix (fetch join, EntityGraph); DTO projections | books list pagination ke saath
+L | Transactions aur migrations | @Transactional kaise kaam karta hai; propagation basics; rollback rules; Flyway se schema migrations; DB ko version control | money transfer service @Transactional ke saath
+L | Testing: JUnit 5 aur Mockito | unit vs integration test; JUnit 5 annotations; assertions; Mockito se mock; @WebMvcTest, @DataJpaTest; test coverage ka matlab | BookService ke 5 unit tests
+L | DSA Day: Trees basics | binary tree; traversals (inorder, preorder, postorder, level order); height; recursion se tree problems | 3 sawaal: Max Depth, Invert Tree, Level Order Traversal
+P | Blog API (with tests) | users, posts, comments relations; pagination; search by title; Flyway migrations; unit + integration tests | Spring Data JPA, MySQL, JUnit, Mockito
+W | Spring Security aur JWT | Spring Boot
+L | Authentication vs authorization | authN vs authZ; session vs token; Spring Security ka filter chain diagram; default login; password hashing BCrypt | Spring Security add karo aur ek protected endpoint
+L | JWT gehraai se | JWT ke 3 hisse; signing aur verify; JWT filter likhna; stateless auth flow diagram; token kahan rakhein | login API jo JWT de
+L | Refresh tokens aur logout | access vs refresh token; token expiry; refresh flow; logout/blacklist; security mistakes jo freshers karte hain | refresh token endpoint banao
+L | Roles, permissions aur CORS | ROLE_USER/ROLE_ADMIN; @PreAuthorize; method security; CORS kya hai aur kyun aata hai; CSRF basics | sirf admin delete kar sake
+L | URL shortener ka design | requirements; short code kaise banaye (base62); DB schema; redirect 301 vs 302; click analytics; edge cases | base62 encoder likho aur test karo
+L | DSA Day: Binary Search Tree | BST property; search/insert/delete; validate BST; kth smallest; inorder ka sorted hona | 3 sawaal: Validate BST, Kth Smallest, Lowest Common Ancestor
+P | URL Shortener (Project 1 - resume project) | signup/login JWT ke saath; short link banana; redirect; click count; custom alias; expiry; user ke links ki list | Spring Boot, Security, JWT, JPA, MySQL
+W | Git, Linux aur Docker | DevOps
+L | Git andar se | git ka model (commits, trees, HEAD); add/commit/log/diff; branches aur merge; merge conflicts solve karna; .gitignore | ek repo mein jaan-boojh ke conflict banao aur solve karo
+L | GitHub workflow | remote, push/pull/fetch; pull requests; code review; rebase vs merge; tags aur releases; GitHub Actions ka ek simple CI | URL shortener ko GitHub par PR flow se push karo
+L | Linux zaroori commands | file system; ls, cd, cp, mv, rm, find, grep; permissions chmod/chown; processes ps, top, kill; logs dekhna tail -f; ssh | ek server log mein errors grep se dhundo
+L | Shell scripting basics | bash script; variables, if, loops; arguments; cron jobs; backup script | roz DB backup karne wali script
+L | Docker basics | container vs VM; image, container, Dockerfile; build aur run; ports aur volumes; docker-compose; Spring Boot app ko dockerize karna | URL shortener ka Dockerfile
+L | DSA Day: Heaps aur Priority Queue | heap kya hai; min/max heap; PriorityQueue; top K pattern; merge K sorted | 3 sawaal: Kth Largest, Top K Frequent, Last Stone Weight
+P | Dockerized URL Shortener | Dockerfile multi-stage; docker-compose with MySQL; env variables; health check; GitHub Actions se build | Docker, Compose, GitHub Actions
+W | Redis aur Elasticsearch | Backend Scale
+L | Caching aur Redis | caching kyun (latency numbers); Redis data types; TTL; cache-aside pattern; Spring Cache @Cacheable; cache invalidation | product API par Redis cache lagao
+L | Redis ke aur use | rate limiting (token bucket); sessions; leaderboards sorted set se; distributed lock basics; pub/sub | API par 10 requests/minute rate limit
+L | Search ki samasya aur Elasticsearch | SQL LIKE kyun slow; inverted index diagram; Elasticsearch documents, index, mapping; full-text search | Elasticsearch docker mein chalao aur data index karo
+L | Spring Boot + Elasticsearch | Spring Data Elasticsearch; search query, filters; fuzzy search (spelling galti); highlighting; DB aur ES ko sync rakhna | blog posts par search API
+L | Performance basics | profiling; slow query dhundna; connection pooling (HikariCP); pagination ke pitfalls; load test (k6/JMeter basics) | Blog API ka load test aur sudhaar
+L | DSA Day: Graphs part 1 | graph representation; BFS aur DFS; visited set; connected components; grid par BFS | 3 sawaal: Number of Islands, Flood Fill, Clone Graph
+P | Blog API + Cache + Search | popular posts Redis cache; rate limiter; Elasticsearch full-text search; fuzzy search; load test report | Redis, Elasticsearch, Spring Boot
+W | Messaging: Kafka aur RabbitMQ | Backend Scale
+L | Synchronous vs asynchronous systems | request-response ki seemayein; message queue kyun; producer/consumer; event-driven architecture diagram | ek slow email kaam ko async banane ka design
+L | RabbitMQ | exchanges, queues, routing keys; Spring AMQP; acknowledgements; dead letter queue; retries | order placed hone par email queue
+L | Kafka basics | topics, partitions, offsets; producers aur consumers; consumer groups; Kafka vs RabbitMQ kab kya | Kafka docker mein chalao, message bhejo
+L | Spring Boot + Kafka | KafkaTemplate; @KafkaListener; JSON events; error handling aur retries; idempotent consumer | order events Kafka se notification service tak
+L | Event-driven patterns | event sourcing basics; outbox pattern; exactly-once ka sach; ordering guarantees | outbox table ka design
+L | DSA Day: Graphs part 2 | topological sort; cycle detection; Dijkstra shortest path; union-find basics | 3 sawaal: Course Schedule, Network Delay Time, Redundant Connection
+P | Order Notification Service | order service event bhejti hai; notification service Kafka se padhti hai; email/SMS mock; retry + dead letter; idempotency | Kafka, RabbitMQ, Spring Boot
+W | QuickCart: Zepto jaisa backend | Big Project
+L | QuickCart ka design | requirements; services: catalog, cart, order, inventory, delivery; ER diagram; API list; 10-minute delivery ke challenges | design doc likho
+L | Catalog aur search | products, categories; images ka URL; Elasticsearch search; Redis cache for home page | catalog APIs banao
+L | Cart aur inventory | cart Redis mein; stock reservation; race condition (2 log ek aakhri item); optimistic locking | stock reservation with locking
+L | Orders aur payments | order lifecycle state machine; payment gateway flow (Razorpay test mode); webhooks; idempotency keys | order state machine code
+L | Events aur notifications | order events Kafka par; delivery assignment; notifications; order tracking | events ke saath order flow
+L | DSA Day: Dynamic Programming part 1 | DP kya hai; memoization vs tabulation; 1D DP; climbing stairs, house robber | 3 sawaal: Climbing Stairs, House Robber, Coin Change
+P | QuickCart Backend (Project 2 - resume project) | catalog + search; cart + stock locking; order + payment mock; Kafka events; Redis cache; JWT auth | Spring Boot, MySQL, Redis, Kafka, Elasticsearch
+W | AWS aur Cloud Deployment | Cloud
+L | Cloud aur AWS basics | cloud kyun; regions, AZs; IAM users, roles, policies; free tier ka dhyan; billing alert lagana | AWS account + billing alert
+L | EC2 par deploy | EC2 instance; security groups; SSH; Java install; jar chalana; systemd service; Nginx reverse proxy | Spring Boot app EC2 par live karo
+L | S3 aur RDS | S3 buckets, objects, presigned URLs; Spring se upload; RDS MySQL; backups | product images S3 par upload
+L | Networking basics | DNS, domain; HTTP/HTTPS, SSL certificate (Let's Encrypt); load balancer; VPC basics | apne app par HTTPS lagao
+L | Monitoring aur cost | CloudWatch logs aur alarms; auto scaling ka idea; serverless (Lambda) intro; cost kam rakhna | CPU alarm lagao
+L | DSA Day: Dynamic Programming part 2 | 2D DP; strings par DP; LCS; knapsack pattern; grid paths | 3 sawaal: Unique Paths, Longest Common Subsequence, Partition Equal Subset Sum
+P | QuickCart Live on AWS | EC2 par backend; RDS MySQL; S3 images; Nginx + HTTPS; CloudWatch alarm | AWS EC2, S3, RDS, Nginx
+W | CI/CD aur Kubernetes | DevOps
+L | CI/CD pipeline | CI vs CD; GitHub Actions workflow: build, test, docker push; secrets; environments | QuickCart ke liye CI pipeline
+L | Jenkins basics | Jenkins kya hai; pipeline as code (Jenkinsfile); stages; agents; GitHub Actions se tulna | ek Jenkinsfile likho
+L | Kubernetes basics | K8s kyun; pod, deployment, service; minikube; kubectl commands; YAML samajhna | minikube par app chalao
+L | Kubernetes aage | ConfigMap, Secret; ingress; scaling (HPA); rolling update aur rollback; health probes | app ko 3 replicas par scale karo
+L | Helm aur deployment strategies | Helm charts basics; blue-green; canary; feature flags ka idea | rolling update karke dekho
+L | DSA Day: Greedy aur Intervals | greedy kab kaam karta hai; interval merge; activity selection; jump game | 3 sawaal: Merge Intervals, Jump Game, Non-overlapping Intervals
+P | QuickCart CI/CD + Kubernetes | GitHub Actions se image build; K8s deployment YAML; config + secrets; scaling; rollback demo | GitHub Actions, Docker, Kubernetes
+W | Microservices part 1 | Microservices
+L | Monolith vs microservices | dono ke faayde-nuksaan; kab microservices na banayein; service boundaries; database per service | QuickCart ko services mein baantne ka plan
+L | Services ke beech baat-cheet | REST (RestTemplate, WebClient, OpenFeign); async events; timeouts; API contracts | order service se inventory service call
+L | Service discovery: Eureka | service registry kyun; Eureka server aur client; load balancing | 3 services Eureka par register karo
+L | API Gateway | gateway kyun; Spring Cloud Gateway; routing; auth gateway par; request logging | gateway se saari services
+L | Config Server | central config; Spring Cloud Config; refresh; secrets ka dhyan | config server se properties lo
+L | DSA Day: Tries aur Strings | trie data structure; insert/search; prefix search; autocomplete | 3 sawaal: Implement Trie, Word Search, Longest Common Prefix
+P | QuickCart Microservices | catalog, cart, order, inventory alag services; Eureka; API gateway; config server; docker-compose se sab chalana | Spring Cloud, Docker Compose
+W | Microservices part 2: Resilience | Microservices
+L | Failures ka saamna | distributed systems mein kya-kya fail hota hai; timeouts aur retries; exponential backoff; idempotency | flaky service simulate karo
+L | Circuit breaker | Resilience4j; circuit breaker states diagram; fallback; bulkhead | inventory service par circuit breaker
+L | Rate limiting aur throttling | token bucket, sliding window; gateway par rate limit; Redis-based rate limiter | gateway par rate limit
+L | Distributed transactions | 2PC kyun mushkil; saga pattern (choreography vs orchestration); compensating actions | order saga ka design
+L | Distributed tracing | trace id; Micrometer Tracing + Zipkin; logs mein correlation id | ek request ko 3 services mein trace karo
+L | DSA Day: Backtracking | backtracking template; permutations; combinations; N-Queens ka idea | 3 sawaal: Permutations, Combination Sum, Letter Combinations
+P | Resilient Order Flow | saga se order; circuit breakers; retries + fallback; rate limiting; tracing | Resilience4j, Kafka, Zipkin
+W | Observability: ELK, Prometheus, Grafana | DevOps
+L | Logging sahi tarike se | log levels; structured JSON logs; MDC/correlation id; kya log karein kya nahi (passwords!) | JSON logging set karo
+L | ELK stack | Elasticsearch, Logstash, Kibana; logs bhejna (Filebeat); Kibana mein search aur dashboards | QuickCart logs Kibana mein dekho
+L | Metrics: Prometheus + Micrometer | metrics kya; counter, gauge, timer; Spring Actuator; Prometheus scrape | custom metric: orders per minute
+L | Grafana dashboards aur alerts | dashboard banana; RED metrics (rate, errors, duration); alerts; SLO ka idea | QuickCart ka dashboard
+L | Production debugging | incident aaye to kya karein; logs + metrics + traces milake; postmortem likhna | ek bug ko observability se dhundo
+L | DSA Day: Bit manipulation aur math | AND, OR, XOR tricks; single number; counting bits; GCD, prime sieve | 3 sawaal: Single Number, Counting Bits, Missing Number
+P | QuickCart Observability | ELK logging; Prometheus metrics; Grafana dashboard; alert rule; tracing | ELK, Prometheus, Grafana, Zipkin
+W | React gehraai se | Frontend
+L | Modern JavaScript recap | let/const, arrow functions; destructuring, spread; promises, async/await; modules; fetch API | ek public API se data laake list dikhao
+L | React basics | components; JSX; props; state useState; lists aur keys; Vite se project | counter + todo list React mein
+L | Hooks gehraai se | useEffect aur cleanup; useRef; useMemo, useCallback; custom hooks; rules of hooks | useFetch custom hook
+L | Routing aur state | React Router; protected routes; Context API; global state ka idea | login-protected dashboard page
+L | Data fetching aur styling | TanStack Query (caching, loading states); forms; Tailwind CSS; responsive design | Tailwind se sundar product card
+L | DSA Day: Mixed practice | pattern pehchanna; 45 minute mein sawaal solve karne ki strategy; dry run | 3 sawaal: Group Anagrams, Product of Array Except Self, Rotate Image
+P | URL Shortener Frontend | login/signup JWT ke saath; links dashboard; create link form; click stats chart; Vercel par deploy | React, Router, TanStack Query, Tailwind
+W | Full-Stack: QuickCart Frontend | Frontend
+L | Full-stack auth flow | JWT frontend mein kahan rakhein; refresh token flow; axios interceptors; logout | auto-refresh token interceptor
+L | Product listing aur search UI | infinite scroll; search with debounce; filters; image lazy loading | debounce search box
+L | Cart aur checkout UI | cart state; optimistic updates; checkout form; payment test mode | cart page
+L | Order tracking | polling vs WebSocket; order status timeline; notifications | order status timeline component
+L | Deploy aur performance | Vercel deploy; env variables; lighthouse score; code splitting | Lighthouse score 90+ karo
+L | DSA Day: Mock contest 1 | 4 sawaal 90 minute mein; time management; edge cases | LeetCode weekly-style 4 sawaal
+P | QuickCart Frontend | home, search, product, cart, checkout, orders pages; JWT auth; backend se connect; live deploy | React, Tailwind, TanStack Query
+W | AI part 1: LLMs ko apps mein lagana | AI
+L | LLM kaise kaam karte hain | tokens; next-token prediction; context window; temperature; hallucination kyun; cost kaise lagti hai | ek prompt ke tokens gino
+L | Prompt engineering | clear instructions; examples (few-shot); role; step-by-step; output format; prompt ki galtiyan | ek prompt ko 3 baar behtar karo
+L | Structured outputs | JSON output; schema; validation; retry on bad output | resume se JSON nikaalne wala prompt
+L | Java se LLM: Spring AI | Spring AI setup; ChatClient; free model (Cloudflare/Groq/Gemini) se connect; streaming | Spring Boot endpoint jo LLM se jawab de
+L | Chat memory aur cost | conversation memory; context limit; summarization; token cost track karna; caching | chatbot ko pichli baatein yaad rakhwao
+L | DSA Day: Mock contest 2 | 4 sawaal; galtiyon ka analysis; weak topics list | 4 sawaal timed
+P | AI Support Chatbot API | FAQ ke saath chatbot; chat memory; structured answers; token/cost log; rate limit | Spring AI, Spring Boot, Redis
+W | AI part 2: RAG, Tools aur Agents | AI
+L | Embeddings aur vector database | embedding kya hai; similarity search; vector DB (pgvector); chunking | 20 documents ko embed karke search karo
+L | RAG gehraai se | RAG pipeline diagram; retrieval + prompt; citations; RAG ki galtiyan aur evaluation | docs par sawaal-jawab bot
+L | Tool calling | LLM ko functions dena; Spring AI tools; safety (kaunse tools allow) | LLM jo weather/DB tool call kare
+L | MCP aur agents | MCP kya hai (server/client); agent loop; planning; multi-step tasks; agent kab na banayein | ek simple MCP server
+L | LLM observability aur safety | prompts/responses log; latency, cost dashboard; prompt injection; evals | LLM calls ka dashboard
+L | DSA Day: Revision 1 | arrays se graphs tak patterns recap; 1 sawaal har pattern ka | 6 mixed sawaal
+P | Code-Arena: LeetCode clone with AI (Project 3 - resume project) | problems list; code submit aur run (sandbox); test cases; AI hints RAG se; leaderboard Redis se | Spring Boot, Docker sandbox, Spring AI, Redis, React
+W | ReelHub: YouTube + Instagram jaisa project | Big Project
+L | ReelHub ka design | requirements; video upload flow; storage (S3); feed; scale ke challenges | design doc
+L | Video upload aur processing | presigned S3 upload; ffmpeg se thumbnail aur compression; async processing Kafka se | upload + thumbnail pipeline
+L | Feed aur likes | feed generation (fan-out on write vs read); likes counter Redis mein; comments | home feed API
+L | Search, follow aur notifications | Elasticsearch se search; follow graph; notifications Kafka se | follow + notification flow
+L | Scale aur CDN | CDN kyun; caching layers; hot videos; rate limits | CDN design note
+L | DSA Day: Revision 2 | DP aur graphs recap; hard sawaal todne ka tarika | 5 mixed sawaal
+P | ReelHub (Project 4 - resume project) | reel upload S3; thumbnail; feed; likes/comments; follow; search; notifications | Spring Boot, S3, Kafka, Redis, Elasticsearch, React
+W | System Design part 1 | System Design
+L | System design interview kaise hota hai | 4 steps: requirements, estimates, high-level, deep dive; back-of-envelope maths | ek app ka QPS aur storage nikalo
+L | Scalability basics | vertical vs horizontal scaling; load balancer; stateless services; caching layers | 3-tier design draw karo
+L | Databases at scale | replication; sharding; consistent hashing; SQL vs NoSQL; CAP theorem | shard key choose karne ka exercise
+L | Design: URL shortener aur rate limiter | poora design; trade-offs; bottlenecks | dono ka diagram banao
+L | Design: News feed aur chat app | fan-out; WebSockets; message ordering; presence | chat app ka design
+L | DSA Day: Mock interview 1 | sawaal ko bolkar solve karna; clarifying questions; optimal tak pahunchna | 2 sawaal bolkar record karo
+P | System Design Portfolio | URL shortener, rate limiter, news feed, chat app ke diagrams aur notes GitHub par | Excalidraw, Markdown
+W | AI-assisted Engineering + LLD | System Design
+L | Claude Code / AI agents se kaam | plan mode; context dena; sub-agents; skills; MCP connect; token bachana | ek feature AI ke saath plan karke banao
+L | AI debugging round | bug ko AI ke saath dhundna; AI ka galat jawab pakadna; tests se verify | buggy repo ko AI ke saath fix karo
+L | SOLID principles | S, O, L, I, D examples ke saath; bad code ko refactor karna | ek class ko SOLID mein todo
+L | Design patterns | Singleton, Factory, Builder, Strategy, Observer, Decorator; Spring mein ye kahan hain | Strategy pattern se payment
+L | LLD interview | parking lot, elevator, BookMyShow ka class design; UML basics | parking lot LLD
+L | DSA Day: Mock interview 2 | timed mock; feedback; final weak topics | 2 sawaal + LLD sawaal
+P | LLD Projects | parking lot aur BookMyShow ka working Java code, tests ke saath | Java, OOP, design patterns
+W | Interview aur Job Ready | Career
+L | Resume jo shortlist ho | ek page; projects ko numbers ke saath; GitHub README; LinkedIn profile | apna resume update karo
+L | Java + Spring interview sawaal | top 50 sawaal: OOP, collections, multithreading, Spring, JPA | 20 sawaal ka jawab khud bolo
+L | SQL + DBMS + OS + CN sawaal | top sawaal har subject se; short jawab kaise dein | 30 sawaal revision
+L | Project explain karna | STAR method; architecture bolna; trade-offs; "agar dobara banate to kya badalte" | apna URL shortener 5 minute mein samjhao
+L | HR round aur apply karne ki strategy | tell me about yourself; salary baat; kahan apply karein (careers pages, Wellfound, referral); cold email | 20 jobs ki list aur 5 applications
+L | DSA Day: Final revision | sabse important 30 sawaal ki list; revision plan | 5 sawaal
+P | Portfolio Website + Final Showcase | ek portfolio site jisme saare projects, demo videos, GitHub links; deploy | React, Vercel

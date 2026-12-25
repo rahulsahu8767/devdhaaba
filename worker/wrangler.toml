@@ -1,0 +1,12 @@
+name = "devdhaaba-doubt"
+main = "worker.js"
+compatibility_date = "2025-06-01"
+workers_dev = true
+
+[ai]
+binding = "AI"
+
+# daily call counter only (shared KV namespace, keys start with "devdhaaba-cap:")
+[[kv_namespaces]]
+binding = "KV"
+id = "bbf5ff74cb6a43cbb963b38784bfcb16"

@@ -1,0 +1,55 @@
+name: daily-lessons
+# Every day: for each track (java, ai) write the next lesson with free AI, voice + render the
+# 30-40 min video, update the website (docs/) and publish the video as a release
+# (java-day001, ai-day001...). The YouTube upload is a small job in the private repo.
+on:
+  schedule:
+    - cron: "0 21 * * *"   # 02:30 IST
+  workflow_dispatch:
+    inputs:
+      track:
+        description: "java, ai or both"
+        default: both
+      day:
+        description: "Day number to (re)make (empty = next)"
+        required: false
+permissions:
+  contents: write
+concurrency: daily
+jobs:
+  lessons:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "21" }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: pip install -q -r requirements.txt
+      - name: Make lessons
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          GH_TOKEN: ${{ github.token }}
+          TRACKS: ${{ (inputs.track == '' || inputs.track == 'both') && 'java ai' || inputs.track }}
+          DAY: ${{ inputs.day }}
+        run: |
+          git config user.name "devdhaaba-bot"
+          git config user.email "actions@users.noreply.github.com"
+          failed=0
+          for T in $TRACKS; do
+            echo "::group::$T"
+            if python -m dd.daily --track $T ${DAY:+--day $DAY}; then
+              git add docs && git commit -q -m "$T lesson" && (git pull --rebase -q; git push -q) || true
+              TAG=$(python -c "import json;print(json.load(open('out/$T/meta.json'))['tag'])")
+              gh release delete "$TAG" -y --cleanup-tag 2>/dev/null || true
+              gh release create "$TAG" out/$T/video.mp4 out/$T/thumb.jpg out/$T/meta.json --title "$TAG" --notes "DevDhaaba $TAG"
+            else
+              echo "::error::$T lesson failed"; failed=1
+            fi
+            echo "::endgroup::"
+          done
+          exit $failed

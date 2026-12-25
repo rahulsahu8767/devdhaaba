@@ -1,0 +1,138 @@
+# DevDhaaba AI Engineer roadmap: 18 weeks. Each week = 5 lessons + 1 DSA/Lab day + 1 project build (day 7).
+# Format same as roadmap.txt.  W | title | phase   L | lesson | points | practice   P | project | features | stack
+W | Python ki Neev | Python
+L | Python setup aur pehla program | Python kya hai aur AI mein kyun; Python install (python.org), PATH, python --version; VS Code + Python extension; virtual environment (python -m venv, activate); pip install; pehla script chalana aur REPL | venv banao, requests install karo, ek script se apna naam print karo
+L | Variables, data types aur strings | int, float, str, bool, None; dynamic typing; type() aur casting; f-strings; string methods (split, strip, replace, join); slicing; input() | ek bill calculator jo GST jode
+L | Lists, tuples, sets, dictionaries | list methods aur slicing; tuple kab; set se duplicate hatana; dict: keys, values, items, get; nested data (JSON jaisa); list/dict comprehension | student marks dict se topper aur average nikalo
+L | Control flow aur functions | if/elif/else; for, while, range, enumerate, zip; break/continue; functions, default args, *args, **kwargs; return multiple values; scope; lambda | prime numbers aur FizzBuzz functions ke saath
+L | Files, errors aur modules | open() aur with; text, CSV, JSON read/write; try/except/finally; custom exception; modules aur packages; __name__ == "__main__"; pathlib | CSV expense file padho aur JSON report likho
+L | DSA Day: Python mein Arrays aur Hashing | Big-O basics; list aur dict operations ki complexity; two sum hashmap se; frequency counting (Counter); sorting (sorted, key) | 3 sawaal: Two Sum, Valid Anagram, Contains Duplicate
+P | CLI Expense Tracker | expense add/list/delete; categories; JSON file mein save; monthly summary; galat input handling; argparse se commands | Python core, files, JSON, argparse
+W | Python Pro: OOP, Async aur Tooling | Python
+L | OOP in Python | class, __init__, self; instance vs class attributes; inheritance aur super(); dunder methods (__str__, __repr__, __eq__); dataclasses; @property | BankAccount class dataclass ke saath
+L | Type hints aur Pydantic | type hints kyun; list[str], dict[str, int], Optional, Union; mypy ka idea; Pydantic BaseModel; validation errors; model_dump aur JSON | user signup data ko Pydantic se validate karo
+L | Iterators, generators aur decorators | iterator protocol; yield aur generator; memory bachana bade data mein; decorator kaise banta hai; functools.wraps; timing aur retry decorator | retry decorator likho jo 3 baar try kare
+L | Async Python | sync vs async; asyncio, async/await; event loop; asyncio.gather; httpx async client; kab async faydemand (I/O) aur kab nahi (CPU) | 10 URLs async fetch karo aur time compare karo
+L | Professional tooling | git basics recap; project structure (src layout); requirements.txt vs pyproject.toml; uv/poetry ka idea; .env aur python-dotenv; logging module; ruff formatter/linter; pytest basics | ek project ko pyproject + ruff + pytest ke saath setup karo
+L | DSA Day: Two Pointers aur Sliding Window | two pointer pattern; sliding window (fixed, variable); string problems; dry run | 3 sawaal: Valid Palindrome, Best Time to Buy Sell Stock, Longest Substring Without Repeating
+P | Async Weather + News Fetcher | 2 public APIs se async data; Pydantic models; retry decorator; logging; pytest tests; .env config | asyncio, httpx, Pydantic, pytest
+W | Backend APIs with FastAPI | Backend
+L | HTTP aur REST samjho | client-server; HTTP methods, status codes, headers; JSON; REST design (resources, nouns); Postman/curl se API call; API keys aur auth ka idea | curl aur Postman se ek public API call karo
+L | FastAPI shuruaat | FastAPI kyun (fast, typed, auto docs); install fastapi + uvicorn; pehla endpoint; path aur query params; request body Pydantic se; /docs Swagger UI | todo GET/POST endpoints banao
+L | FastAPI gehraai se | response models; status codes aur HTTPException; dependency injection (Depends); routers (APIRouter) se project todna; middleware; CORS | todo API ko routers mein todo
+L | Auth: JWT aur API keys | password hashing (passlib/bcrypt); JWT banana aur verify; OAuth2PasswordBearer; protected routes; API key header; rate limiting ka idea | login + protected /me endpoint
+L | Testing aur background tasks | TestClient se API tests; pytest fixtures; BackgroundTasks; file upload endpoint; streaming response (AI ke liye zaroori) | upload + test likho
+L | DSA Day: Stack, Queue aur Binary Search | stack/queue Python mein (list, deque); balanced brackets; binary search template | 3 sawaal: Valid Parentheses, Binary Search, Search in Rotated Array
+P | Notes API (FastAPI) | signup/login JWT; notes CRUD; search; file attachment upload; tests; Swagger docs | FastAPI, Pydantic, JWT, pytest
+W | SQL aur Databases | Database
+L | SQL basics | database aur table; PostgreSQL install (ya Docker se); CREATE, INSERT, SELECT, UPDATE, DELETE; WHERE, ORDER BY, LIMIT; pgAdmin/psql | students table aur 10 queries
+L | Joins aur aggregations | INNER/LEFT join; GROUP BY, HAVING; COUNT/SUM/AVG; subquery; window functions (ROW_NUMBER, RANK) | orders + customers par report queries
+L | Database design | ER diagram; one-to-many, many-to-many; primary/foreign keys; normalization (1NF-3NF); indexes kyun; JSONB column (AI metadata ke liye) | chat app ka schema design
+L | Python se database: SQLAlchemy | SQLAlchemy ORM models; session; CRUD; relationships; Alembic migrations; SQL injection se bachna | notes API ko SQLite se Postgres + SQLAlchemy par le jao
+L | Transactions, performance aur Redis | ACID aur transactions; EXPLAIN aur slow queries; connection pooling; Redis basics: cache, TTL; FastAPI mein Redis cache | ek slow endpoint par Redis cache lagao
+L | DSA Day: Linked List aur Trees | linked list reverse; tree traversal (DFS, BFS); recursion | 3 sawaal: Reverse Linked List, Max Depth of Tree, Level Order Traversal
+P | Notes API v2: Postgres + Redis | Postgres + SQLAlchemy; Alembic migrations; pagination; search; Redis cache; docker-compose se Postgres aur Redis | FastAPI, PostgreSQL, SQLAlchemy, Redis
+W | LLM ki Duniya | LLM
+L | LLM kaise kaam karte hain | AI vs ML vs Deep Learning vs GenAI; transformer ka simple idea; tokens aur tokenizer; next-token prediction; context window; temperature, top_p; hallucination kyun hoti hai | tiktoken se ek paragraph ke tokens gino
+L | LLM APIs use karna | providers (OpenAI, Anthropic, Google Gemini, Groq, open models); free tiers; API key ko .env mein; pehla chat completion call Python se; messages: system/user/assistant; cost kaise lagti hai | Gemini/Groq free key se pehla call
+L | Streaming, retries aur cost | streaming responses; timeouts aur retries (tenacity); rate limits (429); token usage track karna; caching; model chunna (bada vs chhota) | ek CLI chatbot jo streaming mein jawab de
+L | Open-source models locally | Ollama install; Llama/Qwen/Mistral chalana; quantization ka idea; local vs API trade-off; Hugging Face hub basics | Ollama se ek model local chalao aur Python se call karo
+L | Embeddings | embedding kya hai (text ko numbers); cosine similarity; embedding models; semantic search ka demo; embeddings kahan use hote hain | 20 sentences ka semantic search banao
+L | Lab Day: LLM experiments | same prompt alag temperature par; alag models compare; tokens aur cost table banana; observations likhna | ek comparison report banao
+P | AI Chat API (FastAPI + LLM) | /chat endpoint streaming ke saath; chat history DB mein; model switch (Gemini/Groq/Ollama); token + cost logging; rate limit | FastAPI, LLM APIs, Postgres
+W | Prompt Engineering | LLM
+L | Prompting ke basics | clear instructions; role/system prompt; context dena; zero-shot vs few-shot; delimiters; output format batana | ek vague prompt ko 3 steps mein behtar karo
+L | Advanced prompting | chain-of-thought (step by step); self-consistency; decomposition; prompt templates; prompt chaining | ek multi-step prompt chain banao
+L | Structured outputs | JSON mode; schema dena; Pydantic se validate; retry on bad output; function/tool calling ka intro | resume text se JSON (naam, skills, experience) nikalo
+L | Prompt security aur safety | prompt injection kya hai; jailbreaks; untrusted input ko alag rakhna; output validation; PII ka dhyan; guardrails ka idea | apne chatbot par 5 injection test karo
+L | Prompt evaluation | prompts ko test kaise karein; test set banana; LLM-as-judge; regression; versioning prompts | 10 test cases ka eval script
+L | Lab Day: Prompt library | apni prompt library (summarize, extract, classify, rewrite); templates file mein; har ek ka eval | 4 prompts + eval
+P | Resume Analyzer AI | PDF resume upload; text extract (pypdf); structured JSON (skills, gaps); job description se match score; FastAPI + simple frontend | FastAPI, LLM, Pydantic, pypdf
+W | RAG part 1: Vector Databases | RAG
+L | RAG kyun aur kaise | LLM ki limits (purana data, private data); RAG pipeline diagram (load, chunk, embed, store, retrieve, generate); RAG vs fine-tuning | RAG pipeline ka diagram banao
+L | Document loading aur chunking | PDF, web page, markdown load karna; text cleaning; chunk size aur overlap; recursive splitter; metadata (source, page) | 3 PDFs ko chunks mein todo aur count dekho
+L | Vector databases | vector DB kya hai; ChromaDB local; pgvector (Postgres mein); Qdrant/Pinecone ka idea; index types (HNSW) ka simple idea; metadata filters | Chroma mein chunks store karke search karo
+L | Pehla RAG app | retrieve top-k; prompt mein context jodna; citations (source dikhana); "nahi pata" bolna sikhana; FastAPI endpoint | apne notes par Q&A bot
+L | pgvector ke saath production RAG | Postgres + pgvector setup (Docker); SQLAlchemy se vectors; hybrid search (keyword + vector) ka idea; incremental indexing | Chroma wala RAG pgvector par le jao
+L | DSA Day: Heaps aur Top-K | heapq; top-k pattern (RAG ke retrieval jaisa); merge k sorted | 3 sawaal: Kth Largest, Top K Frequent, K Closest Points
+P | PDF Chat App | PDF upload; chunk + embed + pgvector; chat with citations; chat history; FastAPI + simple frontend | FastAPI, pgvector, embeddings, LLM
+W | RAG part 2: Advanced aur Evaluation | RAG
+L | Retrieval behtar karna | query rewriting; multi-query; HyDE; re-ranking (cross-encoder); parent-child chunks | re-ranker lagao aur farak dekho
+L | Advanced RAG patterns | hybrid search (BM25 + vector); metadata filtering; multi-document; conversational RAG (follow-up questions) | follow-up sawaal handle karo
+L | RAG evaluation | retrieval metrics (recall@k); answer faithfulness; Ragas ka idea; golden test set banana; LLM-as-judge | 20 sawaal ka eval set
+L | Multimodal RAG | images aur tables; OCR ka idea; vision models; audio (speech-to-text) | ek image ka description nikal ke search karo
+L | RAG in production | caching; cost; latency; access control (kaun kya padh sakta); data update; monitoring | RAG app mein caching lagao
+L | Lab Day: RAG tuning | chunk size, top-k, model badal ke eval score compare karo | eval comparison table
+P | Company Knowledge Bot | multiple docs (PDF, web); hybrid search + re-rank; citations; eval set + score; admin upload page | FastAPI, pgvector, re-ranker, Ragas-style eval
+W | LangChain | Frameworks
+L | LangChain kyun aur basics | framework kab use karein, kab nahi; install; chat models; prompt templates; output parsers | LangChain se pehla chain
+L | LCEL aur chains | LCEL pipe syntax; runnables; parallel aur branching; streaming | summarize + translate chain
+L | LangChain mein RAG | document loaders; text splitters; vector store integration; retrievers; RAG chain | PDF chat ko LangChain se dobara banao
+L | Tools aur memory | tool definition; model ko tools dena; conversation memory; message history store | calculator + search tool wala bot
+L | LangSmith aur debugging | tracing; runs dekhna; datasets aur evals; cost/latency track | apni chain ko trace karo
+L | DSA Day: Graphs basics | graph representation; BFS/DFS (agents ke graphs samajhne mein madad); connected components | 3 sawaal: Number of Islands, Clone Graph, Course Schedule
+P | Customer Support Bot (LangChain) | FAQ RAG; order status tool (fake DB); memory; LangSmith tracing; FastAPI API | LangChain, pgvector, FastAPI
+W | LangGraph aur Agents | Agents
+L | AI agent kya hai | chatbot vs workflow vs agent; agent loop (think, act, observe); ReAct pattern; agents kab na banayein | ReAct loop ko bina framework ke 40 lines mein likho
+L | LangGraph basics | graph, nodes, edges; state; conditional edges; pehla graph | 3-node graph banao
+L | Tool-using agents | tools bind karna; tool calls handle karna; error handling; max steps; human-in-the-loop (approval) | web search + calculator agent
+L | Memory aur persistence | checkpointers; thread memory; long-term memory; state ko DB mein rakhna | agent jo pichli baat yaad rakhe
+L | Multi-agent systems | supervisor pattern; specialist agents; handoffs; kab multi-agent zaroori nahi | researcher + writer agents
+L | Lab Day: Agent debugging | agent loops kahan fail hote hain; tracing; tests for agents; cost control | ek failing agent ko fix karo
+P | Research Assistant Agent | topic do -> web search -> notes -> report; LangGraph; human approval step; memory; FastAPI + streaming | LangGraph, tools, FastAPI
+W | MCP aur Agent Engineering | Agents
+L | MCP kya hai | Model Context Protocol; host, client, server; tools, resources, prompts; MCP kyun standard ban raha hai | ek MCP server ko Claude/IDE se connect karke dekho
+L | Apna MCP server banana | Python MCP SDK; tools define karna; resources; local (stdio) vs remote (HTTP); testing with inspector | notes ke liye MCP server banao
+L | MCP client aur integrations | agent se MCP tools use karna; multiple servers; auth; security (kaunse tools allow) | apne agent ko MCP server se jodo
+L | Agent reliability | structured outputs; validation; retries; timeouts; guardrails; evals for agents | agent ke liye 10 test cases
+L | AI coding agents (Claude Code, Cursor) | AI se productive coding; context dena; plan mode; tests ke saath verify; AI ki galti pakadna | ek feature AI agent se banao aur review karo
+L | Lab Day: Tool design | achhe tool names/descriptions; input schemas; error messages jo model samjhe | 3 tools redesign karo
+P | Personal Dev Assistant (MCP) | MCP server: GitHub issues, notes, DB query tools; agent client; approval for risky actions; logs | MCP SDK, LangGraph, FastAPI
+W | Docker aur Deployment | Deployment
+L | Docker basics | container vs VM; image, container, Dockerfile; build, run, ports, volumes; Docker Desktop | FastAPI app ka Dockerfile
+L | Docker Compose | multi-container apps; FastAPI + Postgres + Redis; env files; healthchecks; volumes | poori AI app compose se chalao
+L | Linux aur server basics | Linux commands; ssh; permissions; processes; logs; nginx reverse proxy | ek free/sasta VM par ssh karo
+L | Cloud deploy | Render/Railway/Fly ka free tier; AWS EC2 basics; environment secrets; domain + HTTPS | Notes API ko cloud par deploy karo
+L | CI/CD with GitHub Actions | workflow file; tests on push; docker image build; auto deploy; secrets | tests + deploy pipeline
+L | DSA Day: Dynamic Programming basics | memoization; tabulation; 1D DP | 3 sawaal: Climbing Stairs, House Robber, Coin Change
+P | Deploy PDF Chat App | Docker + compose; cloud par live; HTTPS; CI/CD; health checks; env secrets | Docker, GitHub Actions, cloud
+W | LLMOps: Monitoring, Cost aur Safety | Production
+L | LLM observability | traces, spans; Langfuse/LangSmith; latency aur token dashboards; logs mein kya rakhein | apne app ko Langfuse se jodo
+L | Cost aur latency optimization | caching (exact + semantic); smaller models; batching; prompt compression; streaming UX | cost 50% kam karo
+L | Guardrails aur safety | input/output filters; PII masking; moderation; jailbreak tests; content policy | PII masking filter
+L | Fine-tuning ka sach | fine-tune kab (aur kab nahi); LoRA ka idea; dataset banana; RAG vs fine-tune decision | ek chhota dataset format karo
+L | Testing AI apps | unit tests with mocks; eval suites; regression on prompt change; CI mein evals | eval ko GitHub Actions mein chalao
+L | Lab Day: Production checklist | logging, alerts, rate limit, secrets, backups, evals: poori checklist | apne project par checklist lagao
+P | Production-ready AI API | auth; rate limit; caching; guardrails; tracing; eval in CI; cost dashboard | FastAPI, Langfuse, Redis, GitHub Actions
+W | AI System Design | System Design
+L | System design basics | requirements; estimates; load balancer; caching; queues; databases | ek chat app ka high-level design
+L | Designing a RAG system at scale | ingestion pipeline; indexing jobs; vector DB scaling; multi-tenant; freshness | 1M documents wala RAG design
+L | Designing an AI agent platform | tool registry; sandboxing; queues for long tasks; human approval; audit logs | agent platform diagram
+L | Scaling LLM apps | rate limits across providers; fallbacks; queue + workers (Celery/RQ); async; GPU serving ka idea (vLLM) | fallback router design
+L | AI system design interview | common sawaal (chatbot, search, recommendation); trade-offs bolna; diagrams | 2 designs bolkar record karo
+L | DSA Day: Mixed practice | patterns recap; timed practice | 4 sawaal 60 min mein
+P | System Design Portfolio | 3 AI system designs (RAG, agent platform, AI customer support) diagrams + notes GitHub par | Excalidraw, Markdown
+W | Production Project 1: AI SaaS | Projects
+L | Project planning | idea: AI Interview Coach SaaS; features; architecture; DB schema; API list | design doc
+L | Backend core | FastAPI + Postgres; auth; users; interview sessions | auth + sessions APIs
+L | AI features | question generation; answer evaluation with rubric (structured output); feedback | AI evaluation endpoint
+L | Voice aur frontend | speech-to-text; simple React/Next.js frontend ka intro; streaming UI | basic UI
+L | Billing aur deploy | usage limits; Stripe/Razorpay test mode ka idea; deploy; monitoring | live deploy
+L | Lab Day: Testing + evals | e2e tests; AI eval set; bugs fix | eval report
+P | AI Interview Coach (resume project) | login; mock interviews; AI scoring; feedback report; usage limits; live deploy | FastAPI, Postgres, LLM, React, Docker
+W | Production Project 2: Multi-agent App | Projects
+L | Project planning | idea: AI Job Hunter agent; features; agents; tools; data | design doc
+L | Data tools | job listings fetch (public APIs/RSS); parsing; DB store; dedupe | job fetch tool
+L | Matching aur RAG | resume embeddings; job matching; ranking with LLM | matching endpoint
+L | Agent workflow | LangGraph: search -> match -> cover letter draft -> human approve | agent graph
+L | MCP + UI | MCP server for jobs DB; dashboard; notifications | dashboard
+L | Lab Day: Reliability | evals; cost; failures; logs | reliability report
+P | AI Job Hunter Agent (resume project) | job fetch; resume match; cover letter drafts; human approval; dashboard; deploy | LangGraph, MCP, FastAPI, pgvector
+W | Job Ready: AI Engineer | Career
+L | AI engineer resume | projects with numbers; GitHub README; demo videos; LinkedIn | resume update
+L | Python + backend interview sawaal | top Python, FastAPI, SQL questions | 20 sawaal bolkar
+L | LLM, RAG, agents interview sawaal | top GenAI questions; RAG trade-offs; agent design | 20 sawaal
+L | Take-home assignments | common AI take-homes; kaise approach karein; README aur demo | ek mini take-home
+L | Apply strategy | kahan apply (startups, careers pages, Wellfound); cold email; referrals; portfolio | 20 companies ki list
+L | DSA Day: Final revision | 30 important sawaal ki list | 5 sawaal
+P | Portfolio + Final Showcase | portfolio site; sab projects ke demo; blog post; deploy | Next.js/HTML, Vercel

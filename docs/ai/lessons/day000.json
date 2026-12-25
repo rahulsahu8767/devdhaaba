@@ -1,0 +1,439 @@
+{
+ "title": "AI Engineer Roadmap (Python)",
+ "thumb_title": "AI Engineer Roadmap: Python se AI Agents tak",
+ "thumb_tag": "17 hafte • 17 projects • FREE",
+ "yt_title": "AI Engineer Roadmap 2027 (Hindi) | Python, LLM, RAG, LangChain, Agents, MCP | 17 Weeks FREE",
+ "yt_hook": "AI Engineer kaise bane? 17 hafte ka FREE roadmap Hindi mein: Python, FastAPI, SQL, LLM, Prompt Engineering, RAG + Vector DB, LangChain, LangGraph, AI Agents, MCP, Docker, LLMOps aur AI System Design. Roz 1 lesson, har hafte 1 project.",
+ "yt_learn": [
+  "AI Engineer asal mein kya karta hai",
+  "Poora roadmap: Python se AI System Design tak",
+  "2 bade production projects + har hafte 1 project",
+  "Roz 2 ghante kaise padhein",
+  "Website: notes, quiz, doubt box"
+ ],
+ "yt_tags": [
+  "ai engineer roadmap",
+  "ai engineer roadmap 2027",
+  "ai engineer roadmap hindi",
+  "generative ai course hindi",
+  "how to become ai engineer",
+  "langchain tutorial hindi",
+  "rag tutorial hindi",
+  "ai agents hindi",
+  "mcp tutorial hindi",
+  "python for ai hindi",
+  "llm course hindi",
+  "free ai course hindi"
+ ],
+ "summary": "17 hafte, roz ek lesson, har hafte ek project. Python se AI Agents, MCP aur AI System Design tak, bilkul free.",
+ "quiz": [],
+ "interview": [],
+ "practice": "Aaj ka kaam:\n1. **Python 3.12** install karo (python.org), install mein 'Add to PATH' tick karna.\n2. Terminal mein `python --version` chala ke check karo.\n3. **VS Code** + Python extension install karo.\n4. GitHub par repo banao `ai-engineer-journey`.\n5. Gemini ya Groq ki **free API key** bana ke rakho (week 5 mein lagegi). Key kabhi kisi ko mat bhejna, code mein bhi mat likhna.",
+ "sections": [
+  {
+   "point": "Shuruaat",
+   "notes": "### AI Engineer kya karta hai?\nAI Engineer models train nahi karta (wo ML researcher ka kaam hai). Wo **LLMs ko use karke real products banata hai**: chatbots, RAG apps (apne documents se jawab), AI agents jo tools chalate hain, aur unhe production mein reliable, sasta aur safe rakhta hai.\n\n### Kiske liye?\n- Fresher / student jo AI field mein job chahta hai\n- Python zero se padhayenge, pehle se aana zaroori nahi\n- Backend + AI dono skills milengi, kyunki AI Engineer ko APIs aur databases bhi aane chahiye",
+   "scenes": [
+    {
+     "type": "title",
+     "kicker": "DEVDHAABA • AI ENGINEER TRACK",
+     "title": "AI Engineer Roadmap: Python se AI Agents tak",
+     "bullets": [
+      "17 hafte",
+      "17 projects",
+      "Roz 1 lesson"
+     ],
+     "say": [
+      {
+       "hi": "DevDhaaba में आपका स्वागत है। ये है AI Engineer roadmap, 17 हफ्ते का free course।",
+       "en": "DevDhaaba mein aapka swagat hai. Ye hai AI Engineer roadmap, 17 hafte ka free course."
+      },
+      {
+       "hi": "Python से शुरू करके LLM, RAG, AI agents, MCP, और AI system design तक।",
+       "en": "Python se shuru karke LLM, RAG, AI agents, MCP, aur AI system design tak."
+      },
+      {
+       "hi": "हर दिन एक lesson, और हर हफ्ते एक असली project।",
+       "en": "Har din ek lesson, aur har hafte ek asli project."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "AI Engineer vs ML Researcher",
+     "left": {
+      "head": "ML Researcher",
+      "items": [
+       "Naye models train karna",
+       "Heavy maths + GPUs",
+       "PhD level research"
+      ]
+     },
+     "right": {
+      "head": "AI Engineer",
+      "items": [
+       "LLMs se products banana",
+       "APIs, RAG, Agents",
+       "Production + reliability"
+      ]
+     },
+     "say": [
+      {
+       "hi": "पहले ये clear करते हैं कि AI Engineer असल में क्या करता है।",
+       "en": "Pehle ye clear karte hain ki AI Engineer asal mein kya karta hai."
+      },
+      {
+       "hi": "ML researcher नए models train करता है, उसके लिए heavy maths और बड़े GPUs चाहिए।",
+       "en": "ML researcher naye models train karta hai, uske liye heavy maths aur bade GPUs chahiye."
+      },
+      {
+       "hi": "AI Engineer बने बनाए LLMs को use करके real products बनाता है।",
+       "en": "AI Engineer bane banaye LLMs ko use karke real products banata hai."
+      },
+      {
+       "hi": "जैसे company के documents से जवाब देने वाला chatbot, या एक agent जो खुद tools चलाकर काम पूरा करे।",
+       "en": "Jaise company ke documents se jawab dene wala chatbot, ya ek agent jo khud tools chalakar kaam poora kare."
+      },
+      {
+       "hi": "और उसे production में reliable, सस्ता, और safe रखना भी AI Engineer का काम है।",
+       "en": "Aur use production mein reliable, sasta, aur safe rakhna bhi AI Engineer ka kaam hai."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Ye course kiske liye hai?",
+     "bullets": [
+      "Fresher ya student",
+      "Python zero se",
+      "Backend + AI dono",
+      "Hinglish mein"
+     ],
+     "say": [
+      {
+       "hi": "ये course freshers और students के लिए है जो AI field में job चाहते हैं।",
+       "en": "Ye course freshers aur students ke liye hai jo AI field mein job chahte hain."
+      },
+      {
+       "hi": "Python पहले से आना ज़रूरी नहीं, हम zero से शुरू करेंगे।",
+       "en": "Python pehle se aana zaroori nahi, hum zero se shuru karenge."
+      },
+      {
+       "hi": "साथ में backend भी सीखेंगे, क्योंकि हर AI app के पीछे APIs और database होते हैं।",
+       "en": "Saath mein backend bhi seekhenge, kyunki har AI app ke peeche APIs aur database hote hain."
+      },
+      {
+       "hi": "पढ़ाई Hinglish में, technical words English में।",
+       "en": "Padhai Hinglish mein, technical words English mein."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "point": "Roadmap",
+   "notes": "### Poora roadmap\n| Hafte | Kya seekhenge |\n|---|---|\n| 1-2 | Python core + OOP, async, Pydantic, tooling |\n| 3 | FastAPI se backend APIs, JWT auth, testing |\n| 4 | SQL, PostgreSQL, SQLAlchemy, Redis |\n| 5-6 | LLM basics, APIs, Ollama, embeddings, Prompt Engineering |\n| 7-8 | RAG: chunking, vector DB (Chroma, pgvector), re-ranking, evaluation |\n| 9 | LangChain |\n| 10-11 | LangGraph, AI Agents, MCP |\n| 12 | Docker, cloud deploy, CI/CD |\n| 13 | LLMOps: monitoring, cost, guardrails, evals |\n| 14 | AI System Design |\n| 15-16 | 2 production projects |\n| 17 | Job ready: resume, interview, apply |",
+   "scenes": [
+    {
+     "type": "flow",
+     "title": "Pehla hissa: Neev",
+     "steps": [
+      "Python",
+      "Python Pro",
+      "FastAPI",
+      "SQL + Redis"
+     ],
+     "say": [
+      {
+       "hi": "अब पूरा roadmap देखते हैं।",
+       "en": "Ab poora roadmap dekhte hain."
+      },
+      {
+       "hi": "पहले दो हफ्ते Python: basics से लेकर OOP, async, Pydantic, और professional tooling।",
+       "en": "Pehle do hafte Python: basics se lekar OOP, async, Pydantic, aur professional tooling."
+      },
+      {
+       "hi": "तीसरा हफ्ता FastAPI: backend APIs, JWT authentication, और testing।",
+       "en": "Teesra hafta FastAPI: backend APIs, JWT authentication, aur testing."
+      },
+      {
+       "hi": "चौथा हफ्ता SQL, PostgreSQL, SQLAlchemy, और Redis cache।",
+       "en": "Chautha hafta SQL, PostgreSQL, SQLAlchemy, aur Redis cache."
+      }
+     ]
+    },
+    {
+     "type": "flow",
+     "title": "Doosra hissa: AI",
+     "steps": [
+      "LLM + APIs",
+      "Prompt Eng.",
+      "RAG + Vector DB",
+      "LangChain",
+      "LangGraph Agents",
+      "MCP"
+     ],
+     "say": [
+      {
+       "hi": "फिर असली AI वाला हिस्सा।",
+       "en": "Phir asli AI wala hissa."
+      },
+      {
+       "hi": "LLM कैसे काम करते हैं: tokens, context window, temperature, और APIs से call करना।",
+       "en": "LLM kaise kaam karte hain: tokens, context window, temperature, aur APIs se call karna."
+      },
+      {
+       "hi": "Prompt engineering: structured output, prompt security, और evaluation।",
+       "en": "Prompt engineering: structured output, prompt security, aur evaluation."
+      },
+      {
+       "hi": "RAG: documents को chunks में तोड़ना, embeddings, vector database, और re-ranking।",
+       "en": "RAG: documents ko chunks mein todna, embeddings, vector database, aur re-ranking."
+      },
+      {
+       "hi": "फिर LangChain, LangGraph से AI agents, और MCP से agents को tools से जोड़ना।",
+       "en": "Phir LangChain, LangGraph se AI agents, aur MCP se agents ko tools se jodna."
+      }
+     ]
+    },
+    {
+     "type": "flow",
+     "title": "Teesra hissa: Production",
+     "steps": [
+      "Docker + Cloud",
+      "LLMOps",
+      "AI System Design",
+      "2 Big Projects",
+      "Job Ready"
+     ],
+     "say": [
+      {
+       "hi": "आखिरी हिस्सा production का है।",
+       "en": "Aakhri hissa production ka hai."
+      },
+      {
+       "hi": "Docker, cloud deploy, और GitHub Actions से CI CD।",
+       "en": "Docker, cloud deploy, aur GitHub Actions se CI/CD."
+      },
+      {
+       "hi": "LLMOps: monitoring, cost कम करना, guardrails, और evals।",
+       "en": "LLMOps: monitoring, cost kam karna, guardrails, aur evals."
+      },
+      {
+       "hi": "AI system design, जो interviews में पूछा जाता है।",
+       "en": "AI system design, jo interviews mein poochha jaata hai."
+      },
+      {
+       "hi": "फिर दो बड़े production projects, और आखिरी हफ्ता job की तैयारी।",
+       "en": "Phir do bade production projects, aur aakhri hafta job ki taiyari."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "point": "Projects",
+   "notes": "### Projects\nHar hafte ek project: CLI Expense Tracker, Async Fetcher, Notes API, AI Chat API, Resume Analyzer, PDF Chat App, Company Knowledge Bot, Support Bot (LangChain), Research Agent (LangGraph), Dev Assistant (MCP), production deploy.\n\n### 2 bade resume projects\n1. **AI Interview Coach** (SaaS): mock interviews, AI scoring, feedback, usage limits, live deploy\n2. **AI Job Hunter Agent**: job fetch, resume matching, cover letter drafts with human approval, MCP, dashboard",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Har hafte ek project",
+     "bullets": [
+      "Notes API (FastAPI)",
+      "Resume Analyzer AI",
+      "PDF Chat App (RAG)",
+      "Research Agent (LangGraph)",
+      "Dev Assistant (MCP)"
+     ],
+     "say": [
+      {
+       "hi": "हर हफ्ते उस हफ्ते की skills से एक project बनेगा।",
+       "en": "Har hafte us hafte ki skills se ek project banega."
+      },
+      {
+       "hi": "जैसे FastAPI से Notes API, LLM से Resume Analyzer, और RAG से PDF Chat App।",
+       "en": "Jaise FastAPI se Notes API, LLM se Resume Analyzer, aur RAG se PDF Chat App."
+      },
+      {
+       "hi": "फिर LangGraph से Research Assistant agent, और MCP से अपना Dev Assistant।",
+       "en": "Phir LangGraph se Research Assistant agent, aur MCP se apna Dev Assistant."
+      },
+      {
+       "hi": "हर project GitHub पर जाएगा, README और demo के साथ।",
+       "en": "Har project GitHub par jayega, README aur demo ke saath."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Ek jhalak: RAG ka core",
+     "lang": "python",
+     "code": "def answer(question: str) -> str:\n    chunks = store.search(question, k=4)\n    context = \"\\n\\n\".join(c.text for c in chunks)\n    prompt = (\n        \"Sirf is context se jawab do.\\n\"\n        f\"Context:\\n{context}\\n\\n\"\n        f\"Sawaal: {question}\"\n    )\n    return llm.generate(prompt)",
+     "say": [
+      {
+       "hi": "सातवें हफ्ते तक तुम ऐसा code लिख रहे होगे। ये RAG का core है।",
+       "en": "Saatve hafte tak tum aisa code likh rahe hoge. Ye RAG ka core hai."
+      },
+      {
+       "hi": "पहले vector store से सवाल से मिलते जुलते चार chunks निकाले जाते हैं।",
+       "en": "Pehle vector store se sawaal se milte julte chaar chunks nikaale jaate hain."
+      },
+      {
+       "hi": "फिर उन chunks को जोड़कर context बनता है।",
+       "en": "Phir un chunks ko jodkar context banta hai."
+      },
+      {
+       "hi": "Prompt में LLM को बोला जाता है कि सिर्फ इसी context से जवाब दे, ताकि वो बातें न बनाए।",
+       "en": "Prompt mein LLM ko bola jaata hai ki sirf isi context se jawab de, taaki wo baatein na banaye."
+      },
+      {
+       "hi": "यही pattern company chatbots और document search में use होता है।",
+       "en": "Yahi pattern company chatbots aur document search mein use hota hai."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "2 bade resume projects",
+     "left": {
+      "head": "AI Interview Coach",
+      "items": [
+       "Mock interviews",
+       "AI scoring + feedback",
+       "Live SaaS deploy"
+      ]
+     },
+     "right": {
+      "head": "AI Job Hunter Agent",
+      "items": [
+       "Job fetch + matching",
+       "Cover letter drafts",
+       "MCP + human approval"
+      ]
+     },
+     "say": [
+      {
+       "hi": "आखिर में दो बड़े production projects।",
+       "en": "Aakhir mein do bade production projects."
+      },
+      {
+       "hi": "पहला, AI Interview Coach: mock interview, AI से scoring, और feedback report, live deploy के साथ।",
+       "en": "Pehla, AI Interview Coach: mock interview, AI se scoring, aur feedback report, live deploy ke saath."
+      },
+      {
+       "hi": "दूसरा, AI Job Hunter Agent: jobs ढूँढना, resume से match करना, और cover letter draft करना, human approval के साथ।",
+       "en": "Doosra, AI Job Hunter Agent: jobs dhoondhna, resume se match karna, aur cover letter draft karna, human approval ke saath."
+      },
+      {
+       "hi": "ये दोनों interview में दिखाने लायक projects हैं।",
+       "en": "Ye dono interview mein dikhane laayak projects hain."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "point": "Kaise padhna hai",
+   "notes": "### Roz ke 2 ghante\n- 40 min: video\n- 20 min: notes + quiz\n- 45 min: khud code (practice task)\n- 15 min: DSA ka ek sawaal (Python mein)\n- Weekend: hafte ka project khud banao\n\n### Free tools\nSab free rahega: Python, VS Code, PostgreSQL, Docker, Ollama (local models), Gemini/Groq ke free API tiers.\n\n### Sachchi baat\nKoi course job ki guarantee nahi deta. Practice aur projects hi asli cheez hain. AI teacher galti kar sakta hai: official docs se check karne ki aadat daalo.",
+   "scenes": [
+    {
+     "type": "flow",
+     "title": "Roz ke 2 ghante",
+     "steps": [
+      "40 min: Video",
+      "20 min: Notes + Quiz",
+      "45 min: Khud code",
+      "15 min: DSA"
+     ],
+     "say": [
+      {
+       "hi": "रोज़ दो घंटे ऐसे लगाओ।",
+       "en": "Roz do ghante aise lagao."
+      },
+      {
+       "hi": "चालीस मिनट video, बीस मिनट website पर notes और quiz।",
+       "en": "Chaalees minute video, bees minute website par notes aur quiz."
+      },
+      {
+       "hi": "पैंतालीस मिनट खुद code, ये सबसे ज़रूरी हिस्सा है।",
+       "en": "Paintaalees minute khud code, ye sabse zaroori hissa hai."
+      },
+      {
+       "hi": "और पंद्रह मिनट Python में एक DSA सवाल। Weekend पर project खुद बनाओ।",
+       "en": "Aur pandrah minute Python mein ek DSA sawaal. Weekend par project khud banao."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Sab kuch free",
+     "bullets": [
+      "Python + VS Code",
+      "PostgreSQL + Docker",
+      "Ollama: local models",
+      "Gemini / Groq free API"
+     ],
+     "say": [
+      {
+       "hi": "पूरे course में हर tool free रहेगा।",
+       "en": "Poore course mein har tool free rahega."
+      },
+      {
+       "hi": "Python, VS Code, PostgreSQL, और Docker, सब free हैं।",
+       "en": "Python, VS Code, PostgreSQL, aur Docker, sab free hain."
+      },
+      {
+       "hi": "LLM के लिए Ollama से local models, और Gemini या Groq के free API tiers use करेंगे।",
+       "en": "LLM ke liye Ollama se local models, aur Gemini ya Groq ke free API tiers use karenge."
+      },
+      {
+       "hi": "Website पर हर lesson के notes, quiz, और doubt box है।",
+       "en": "Website par har lesson ke notes, quiz, aur doubt box hai."
+      }
+     ]
+    },
+    {
+     "type": "title",
+     "kicker": "DAY 1",
+     "title": "Python setup aur pehla program",
+     "bullets": [
+      "Python install + PATH",
+      "VS Code + venv",
+      "Pehla script"
+     ],
+     "say": [
+      {
+       "hi": "कोई course job की guarantee नहीं देता, practice और projects ही असली चीज़ हैं।",
+       "en": "Koi course job ki guarantee nahi deta, practice aur projects hi asli cheez hain."
+      },
+      {
+       "hi": "Day 1 का topic: Python setup, virtual environment, और पहला program।",
+       "en": "Day 1 ka topic: Python setup, virtual environment, aur pehla program."
+      },
+      {
+       "hi": "Python install करके रखना, steps website पर हैं। Day 1 में मिलते हैं।",
+       "en": "Python install karke rakhna, steps website par hain. Day 1 mein milte hain."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "day": {
+  "day": 0,
+  "week": 0,
+  "slot": 0,
+  "kind": "intro",
+  "track": "ai",
+  "week_title": "Shuruaat",
+  "phase": "Intro",
+  "title": "AI Engineer Roadmap (Python)",
+  "points": [
+   "Shuruaat",
+   "Roadmap",
+   "Projects",
+   "Kaise padhna hai"
+  ]
+ },
+ "recap": []
+}

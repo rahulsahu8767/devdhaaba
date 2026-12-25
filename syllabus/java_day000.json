@@ -1,0 +1,492 @@
+{
+ "yt_title": "Java Full Stack + AI Developer Roadmap 2027 (Hindi) | 26 Weeks, 26 Projects | DevDhaaba",
+ "yt_tags": [
+  "java full stack developer roadmap",
+  "java full stack roadmap 2027",
+  "java roadmap hindi",
+  "java full stack course in hindi",
+  "spring boot roadmap",
+  "backend developer roadmap hindi",
+  "java developer kaise bane",
+  "fresher job roadmap",
+  "free java course hindi",
+  "java projects for resume",
+  "microservices hindi",
+  "system design hindi"
+ ],
+ "summary": "26 hafte, roz ek lesson, har hafte ek project. Core Java se AI agents aur System Design tak, bilkul free.",
+ "sections": [
+  {
+   "point": "Shuruaat",
+   "notes": "### DevDhaaba kya hai?\nEk free, roz chalne wala course: **Java Full-Stack + AI Developer** banne ke liye. 26 hafte (lagbhag 6 mahine), roz ek video (30-40 min) + website par detailed notes, quiz aur doubt box.\n\n### Kiske liye?\n- Fresher / final year student jisko thoda Java aata hai\n- Jo company mein **backend ya full-stack developer** ki job chahta hai\n- Jo English mein kamzor hai par seekhna chahta hai: sab kuch Hinglish mein\n\n### Roz ka plan (2 ghante)\n- 40 min: video dekho\n- 20 min: website par notes padho + quiz\n- 45 min: khud code likho (practice task)\n- 15 min: DSA ka ek sawaal\n- Weekend: hafte ka project khud banao",
+   "scenes": [
+    {
+     "type": "title",
+     "kicker": "DEVDHAABA • INTRO",
+     "title": "Java Full-Stack + AI Developer Roadmap",
+     "bullets": [
+      "26 hafte",
+      "26 projects",
+      "Roz 1 lesson"
+     ],
+     "say": [
+      {
+       "hi": "DevDhaaba में आपका स्वागत है। ये एक free, 26 हफ्ते का Java Full Stack और AI developer course है।",
+       "en": "DevDhaaba mein aapka swagat hai. Ye ek free, 26 hafte ka Java Full Stack aur AI developer course hai."
+      },
+      {
+       "hi": "हर दिन एक lesson, और हर हफ्ते एक असली project।",
+       "en": "Har din ek lesson, aur har hafte ek asli project."
+      },
+      {
+       "hi": "इस video में देखेंगे: क्या पढ़ेंगे, कैसे पढ़ेंगे, और end में तुम्हारे पास क्या होगा।",
+       "en": "Is video mein dekhenge: kya padhenge, kaise padhenge, aur end mein tumhare paas kya hoga."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Ye course kiske liye hai?",
+     "bullets": [
+      "Fresher ya final year student",
+      "Thoda Java aata hai",
+      "Backend / Full-Stack job chahiye",
+      "English kamzor? Koi tension nahi"
+     ],
+     "say": [
+      {
+       "hi": "ये course उनके लिए है जो fresher हैं या final year में हैं।",
+       "en": "Ye course unke liye hai jo fresher hain ya final year mein hain."
+      },
+      {
+       "hi": "थोड़ा Java आता है, if else और loops, तो काफी है।",
+       "en": "Thoda Java aata hai, if-else aur loops, to kaafi hai."
+      },
+      {
+       "hi": "Goal है backend या full stack developer की job।",
+       "en": "Goal hai backend ya full stack developer ki job."
+      },
+      {
+       "hi": "पढ़ाई Hinglish में होगी, लेकिन technical words English में रहेंगे, क्योंकि interview में वही पूछे जाते हैं।",
+       "en": "Padhai Hinglish mein hogi, lekin technical words English mein rahenge, kyunki interview mein wahi poochhe jaate hain."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Tutorial hell vs DevDhaaba",
+     "left": {
+      "head": "Tutorial hell",
+      "items": [
+       "Random videos dekhna",
+       "Copy-paste code",
+       "Koi project nahi",
+       "Interview mein blank"
+      ]
+     },
+     "right": {
+      "head": "DevDhaaba",
+      "items": [
+       "Ek fixed roadmap",
+       "Khud code likhna",
+       "26 real projects",
+       "Interview ki taiyari"
+      ]
+     },
+     "say": [
+      {
+       "hi": "ज़्यादातर लोग tutorial hell में फँसते हैं।",
+       "en": "Zyadatar log tutorial hell mein phanste hain."
+      },
+      {
+       "hi": "Random videos देखे, code copy paste किया, और लगा सब आ गया।",
+       "en": "Random videos dekhe, code copy-paste kiya, aur laga sab aa gaya."
+      },
+      {
+       "hi": "फिर interview में पूछा कि HashMap अंदर से कैसे काम करता है, और जवाब नहीं आया।",
+       "en": "Phir interview mein poocha ki HashMap andar se kaise kaam karta hai, aur jawab nahi aaya."
+      },
+      {
+       "hi": "यहाँ एक fixed roadmap है, हर दिन का topic पहले से तय है।",
+       "en": "Yahan ek fixed roadmap hai, har din ka topic pehle se tay hai."
+      },
+      {
+       "hi": "हर lesson के बाद तुम खुद code लिखोगे, और हर हफ्ते एक project बनाओगे।",
+       "en": "Har lesson ke baad tum khud code likhoge, aur har hafte ek project banaoge."
+      },
+      {
+       "hi": "और हर topic के end में बताया जाएगा कि interview में ये कैसे पूछा जाता है।",
+       "en": "Aur har topic ke end mein bataya jayega ki interview mein ye kaise poochha jaata hai."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "point": "Roadmap",
+   "notes": "### Poora roadmap (8 phases)\n| Phase | Hafte | Kya seekhenge |\n|---|---|---|\n| 1. Java Core | 1-5 | JVM, OOP, Collections, Streams, Multithreading |\n| 2. Database | 6 | SQL, Joins, Indexes, JDBC |\n| 3. Spring Boot | 7-9 | REST, JPA, Testing, Security, JWT |\n| 4. DevOps | 10, 15, 18 | Git, Linux, Docker, CI/CD, Kubernetes, ELK, Grafana |\n| 5. Backend Scale | 11-12 | Redis, Elasticsearch, Kafka, RabbitMQ |\n| 6. Cloud + Microservices | 14, 16-17 | AWS, Eureka, Gateway, Circuit breaker, Saga |\n| 7. Frontend | 19-20 | React, Tailwind, full-stack apps |\n| 8. AI + Design + Job | 21-26 | LLM apps, RAG, Agents, MCP, System Design, LLD, Interview |\n\nHar hafte: 5 lessons + 1 DSA day + 1 project day.",
+   "scenes": [
+    {
+     "type": "flow",
+     "title": "Poora safar: 8 padaav",
+     "steps": [
+      "Java Core",
+      "SQL",
+      "Spring Boot",
+      "DevOps + Cloud",
+      "Redis + Kafka",
+      "Microservices"
+     ],
+     "say": [
+      {
+       "hi": "अब पूरा roadmap देखते हैं।",
+       "en": "Ab poora roadmap dekhte hain."
+      },
+      {
+       "hi": "पहला, Java Core: JVM, OOP, Collections, Streams, और Multithreading।",
+       "en": "Pehla, Java Core: JVM, OOP, Collections, Streams, aur Multithreading."
+      },
+      {
+       "hi": "दूसरा, SQL और database design, क्योंकि हर backend का base database है।",
+       "en": "Doosra, SQL aur database design, kyunki har backend ka base database hai."
+      },
+      {
+       "hi": "तीसरा, Spring Boot: REST APIs, JPA, testing, और Spring Security with JWT।",
+       "en": "Teesra, Spring Boot: REST APIs, JPA, testing, aur Spring Security with JWT."
+      },
+      {
+       "hi": "फिर DevOps और Cloud: Git, Linux, Docker, AWS, CI CD, और Kubernetes।",
+       "en": "Phir DevOps aur Cloud: Git, Linux, Docker, AWS, CI/CD, aur Kubernetes."
+      },
+      {
+       "hi": "फिर scale: Redis cache, Elasticsearch, और Kafka messaging।",
+       "en": "Phir scale: Redis cache, Elasticsearch, aur Kafka messaging."
+      },
+      {
+       "hi": "फिर Microservices, जैसे बड़ी companies अपना system छोटी services में तोड़ती हैं।",
+       "en": "Phir Microservices, jaise badi companies apna system chhoti services mein todti hain."
+      }
+     ]
+    },
+    {
+     "type": "flow",
+     "title": "Aur aage...",
+     "steps": [
+      "Observability",
+      "React Frontend",
+      "AI: LLM + RAG",
+      "Agents + MCP",
+      "System Design",
+      "Job Ready"
+     ],
+     "say": [
+      {
+       "hi": "उसके बाद Observability: logs, metrics और traces से production bugs पकड़ना।",
+       "en": "Uske baad Observability: logs, metrics aur traces se production bugs pakadna."
+      },
+      {
+       "hi": "फिर React और Tailwind, ताकि अपने backend का frontend भी खुद बना सको।",
+       "en": "Phir React aur Tailwind, taaki apne backend ka frontend bhi khud bana sako."
+      },
+      {
+       "hi": "फिर AI: LLM apps, prompt engineering, RAG, tool calling, MCP, और AI agents, Java और Spring AI के साथ।",
+       "en": "Phir AI: LLM apps, prompt engineering, RAG, tool calling, MCP, aur AI agents, Java aur Spring AI ke saath."
+      },
+      {
+       "hi": "फिर System Design और Low Level Design, जो अच्छी companies के interview में आता है।",
+       "en": "Phir System Design aur Low Level Design, jo achhi companies ke interview mein aata hai."
+      },
+      {
+       "hi": "आखिरी हफ्ता job के लिए: resume, interview questions, और apply करने की strategy।",
+       "en": "Aakhri hafta job ke liye: resume, interview questions, aur apply karne ki strategy."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Har hafte ka format",
+     "bullets": [
+      "Day 1-5: Naya topic, gehraai se",
+      "Day 6: DSA ka din",
+      "Day 7: Project build video",
+      "Roz: Notes + Quiz + Doubt box"
+     ],
+     "say": [
+      {
+       "hi": "हर हफ्ता ऐसे चलेगा।",
+       "en": "Har hafta aise chalega."
+      },
+      {
+       "hi": "पहले पाँच दिन, हर दिन एक नया topic: theory, diagram, और code।",
+       "en": "Pehle paanch din, har din ek naya topic: theory, diagram, aur code."
+      },
+      {
+       "hi": "छठा दिन DSA: patterns और LeetCode जैसे सवाल, Java में।",
+       "en": "Chhatha din DSA: patterns aur LeetCode jaise sawaal, Java mein."
+      },
+      {
+       "hi": "सातवाँ दिन project day: उस हफ्ते की skills से एक project, step by step।",
+       "en": "Saatvan din project day: us hafte ki skills se ek project, step by step."
+      },
+      {
+       "hi": "हर video के साथ website पर notes, quiz, और doubt box है।",
+       "en": "Har video ke saath website par notes, quiz, aur doubt box hai."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "point": "Projects",
+   "notes": "### 4 bade resume projects\n1. **URL Shortener** (Week 9-10, 19): Spring Boot + JWT + MySQL + Docker + React dashboard\n2. **QuickCart** (Week 13-20): Zepto jaisa quick-commerce backend: catalog, cart, stock locking, orders, payments (test mode), Kafka events, Redis, Elasticsearch, AWS, Kubernetes, microservices, observability, React frontend\n3. **Code-Arena** (Week 22): LeetCode jaisa platform: code run in Docker sandbox, test cases, AI hints with RAG, leaderboard\n4. **ReelHub** (Week 23): YouTube + Instagram jaisa: reel upload to S3, thumbnails, feed, likes, follow, search, notifications\n\nIske alawa har hafte ek chhota project: Bank Manager, Library System, Expense Analyzer, Log Analyzer, Blog API, AI Chatbot, LLD (Parking lot, BookMyShow) aur ek Portfolio website.",
+   "scenes": [
+    {
+     "type": "compare",
+     "title": "4 bade resume projects",
+     "left": {
+      "head": "Backend heavy",
+      "items": [
+       "URL Shortener",
+       "QuickCart (Zepto jaisa)"
+      ]
+     },
+     "right": {
+      "head": "Next level",
+      "items": [
+       "Code-Arena + AI hints",
+       "ReelHub (YT + Insta)"
+      ]
+     },
+     "say": [
+      {
+       "hi": "अब projects, क्योंकि job projects से मिलती है, सिर्फ skills लिखने से नहीं।",
+       "en": "Ab projects, kyunki job projects se milti hai, sirf skills likhne se nahi."
+      },
+      {
+       "hi": "पहला, URL Shortener: login, JWT, short links, click analytics, Docker, और React dashboard।",
+       "en": "Pehla, URL Shortener: login, JWT, short links, click analytics, Docker, aur React dashboard."
+      },
+      {
+       "hi": "दूसरा, QuickCart, एक quick commerce backend: cart, stock locking, orders, payment, Kafka, Redis, और AWS deploy।",
+       "en": "Doosra, QuickCart, ek quick-commerce backend: cart, stock locking, orders, payment, Kafka, Redis, aur AWS deploy."
+      },
+      {
+       "hi": "तीसरा, Code Arena, एक coding platform जहाँ code Docker sandbox में चलता है और AI hints देता है।",
+       "en": "Teesra, Code Arena, ek coding platform jahan code Docker sandbox mein chalta hai aur AI hints deta hai."
+      },
+      {
+       "hi": "चौथा, ReelHub, एक short video app: upload, feed, likes, follow, और search।",
+       "en": "Chautha, ReelHub, ek short video app: upload, feed, likes, follow, aur search."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Ek jhalak: URL Shortener ka controller",
+     "lang": "java",
+     "code": "@RestController\n@RequestMapping(\"/api/links\")\npublic class LinkController {\n    private final LinkService service;\n\n    public LinkController(LinkService service) {\n        this.service = service;\n    }\n\n    @PostMapping\n    public LinkDto create(@Valid @RequestBody NewLink req) {\n        return service.shorten(req.url(), req.alias());\n    }\n\n    @GetMapping(\"/{code}\")\n    public ResponseEntity<Void> open(@PathVariable String code) {\n        return service.redirect(code);\n    }\n}",
+     "say": [
+      {
+       "hi": "नौवें हफ्ते तक तुम ऐसा code लिख रहे होगे। ये URL Shortener का controller है।",
+       "en": "Nauve hafte tak tum aisa code likh rahe hoge. Ye URL Shortener ka controller hai."
+      },
+      {
+       "hi": "RestController annotation बताता है कि ये class APIs serve करेगी।",
+       "en": "RestController annotation batata hai ki ye class APIs serve karegi."
+      },
+      {
+       "hi": "Constructor से service आ रही है, ये dependency injection है।",
+       "en": "Constructor se service aa rahi hai, ye dependency injection hai."
+      },
+      {
+       "hi": "PostMapping वाला method नया short link बनाता है, और Valid annotation input check करता है।",
+       "en": "PostMapping wala method naya short link banata hai, aur Valid annotation input check karta hai."
+      },
+      {
+       "hi": "GetMapping वाला method short code से असली URL पर redirect करता है।",
+       "en": "GetMapping wala method short code se asli URL par redirect karta hai."
+      },
+      {
+       "hi": "अभी ये नया लगेगा। नौ हफ्ते बाद यही code तुम खुद लिखोगे।",
+       "en": "Abhi ye naya lagega. Nau hafte baad yahi code tum khud likhoge."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Har hafte chhote projects bhi",
+     "bullets": [
+      "Bank Manager, Library System",
+      "Expense Analyzer, Log Analyzer",
+      "Blog API + Cache + Search",
+      "AI Chatbot, LLD, Portfolio"
+     ],
+     "say": [
+      {
+       "hi": "हर हफ्ते एक छोटा project भी है।",
+       "en": "Har hafte ek chhota project bhi hai."
+      },
+      {
+       "hi": "शुरुआत में Bank Account Manager और Library Management System, OOP के लिए।",
+       "en": "Shuruaat mein Bank Account Manager aur Library Management System, OOP ke liye."
+      },
+      {
+       "hi": "फिर Expense Analyzer streams के साथ, और multithreaded Log Analyzer।",
+       "en": "Phir Expense Analyzer streams ke saath, aur multithreaded Log Analyzer."
+      },
+      {
+       "hi": "फिर Blog API Redis cache और Elasticsearch के साथ, AI chatbot, LLD projects, और portfolio website।",
+       "en": "Phir Blog API Redis cache aur Elasticsearch ke saath, AI chatbot, LLD projects, aur portfolio website."
+      },
+      {
+       "hi": "छह महीने बाद GitHub पर छब्बीस projects होंगे, और हर एक interview में समझा पाओगे।",
+       "en": "Chhe mahine baad GitHub par chhabbees projects honge, aur har ek interview mein samjha paoge."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "point": "Kaise padhna hai",
+   "notes": "### Website kaise use karein\n- Har lesson ka **video + text notes** dono\n- **Quiz**: 5 sawaal, sahi jawab par XP (chai cups)\n- **Doubt box**: koi bhi sawaal poocho, AI teacher lesson ke context mein jawab deta hai\n- **Streak**: roz padho, streak badhao\n\n### Sachchi baat\n- Video dekhne se developer nahi bante, **code likhne** se bante ho\n- Har practice task khud karo, phir hi agle din jao\n- AI teacher bhi galti kar sakta hai: zaroori cheez official docs se check karo\n- 2 ghante roz x 6 mahine = ~360 ghante. Itni mehnat se fresher job ke liye strong profile banti hai, guarantee koi nahi deta",
+   "scenes": [
+    {
+     "type": "flow",
+     "title": "Roz ke 2 ghante",
+     "steps": [
+      "40 min: Video",
+      "20 min: Notes + Quiz",
+      "45 min: Khud code",
+      "15 min: DSA"
+     ],
+     "say": [
+      {
+       "hi": "रोज़ दो घंटे ऐसे लगाओ।",
+       "en": "Roz do ghante aise lagao."
+      },
+      {
+       "hi": "चालीस मिनट video।",
+       "en": "Chaalees minute video."
+      },
+      {
+       "hi": "बीस मिनट website पर notes और quiz।",
+       "en": "Bees minute website par notes aur quiz."
+      },
+      {
+       "hi": "पैंतालीस मिनट खुद code, practice task के साथ। ये सबसे ज़रूरी हिस्सा है।",
+       "en": "Paintaalees minute khud code, practice task ke saath. Ye sabse zaroori hissa hai."
+      },
+      {
+       "hi": "पंद्रह मिनट DSA का एक सवाल। Weekend पर हफ्ते का project खुद बनाओ।",
+       "en": "Pandrah minute DSA ka ek sawaal. Weekend par hafte ka project khud banao."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Website pe kya milega",
+     "bullets": [
+      "Video + detailed notes",
+      "Quiz aur XP (chai cups)",
+      "Doubt box: AI teacher",
+      "Streak aur progress"
+     ],
+     "say": [
+      {
+       "hi": "Website पर हर lesson का पूरा text version है, code के साथ।",
+       "en": "Website par har lesson ka poora text version hai, code ke saath."
+      },
+      {
+       "hi": "हर lesson के end में पाँच सवालों का quiz, और सही जवाब पर XP।",
+       "en": "Har lesson ke end mein paanch sawaalon ka quiz, aur sahi jawab par XP."
+      },
+      {
+       "hi": "कुछ समझ नहीं आया तो doubt box में पूछो, AI teacher उसी lesson के context में जवाब देगा।",
+       "en": "Kuch samajh nahi aaya to doubt box mein poocho, AI teacher usi lesson ke context mein jawab dega."
+      },
+      {
+       "hi": "रोज़ पढ़ोगे तो streak और level बढ़ेगा।",
+       "en": "Roz padhoge to streak aur level badhega."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Sachchi baat",
+     "left": {
+      "head": "Ye milega",
+      "items": [
+       "Poora roadmap free",
+       "Roz lesson + project",
+       "Strong GitHub profile"
+      ]
+     },
+     "right": {
+      "head": "Ye tumhe karna hai",
+      "items": [
+       "Roz 2 ghante",
+       "Khud code likhna",
+       "Apply karte rehna"
+      ]
+     },
+     "say": [
+      {
+       "hi": "एक सच्ची बात: कोई भी course job की guarantee नहीं दे सकता।",
+       "en": "Ek sachchi baat: koi bhi course job ki guarantee nahi de sakta."
+      },
+      {
+       "hi": "लेकिन रोज़ दो घंटे, छह महीने, मतलब लगभग तीन सौ साठ घंटे की practice।",
+       "en": "Lekin roz do ghante, chhe mahine, matlab lagbhag teen sau saath ghante ki practice."
+      },
+      {
+       "hi": "Video देखने से developer नहीं बनते, code लिखने से बनते हो। Practice task skip मत करना।",
+       "en": "Video dekhne se developer nahi bante, code likhne se bante ho. Practice task skip mat karna."
+      },
+      {
+       "hi": "AI teacher भी गलती कर सकता है, इसलिए ज़रूरी चीज़ official docs से check करना।",
+       "en": "AI teacher bhi galti kar sakta hai, isliye zaroori cheez official docs se check karna."
+      }
+     ]
+    },
+    {
+     "type": "title",
+     "kicker": "KAL SE SHURU",
+     "title": "Day 1: Java kaise chalti hai?",
+     "bullets": [
+      "JDK, JRE, JVM",
+      "Bytecode ka safar",
+      "Pehla program, line by line"
+     ],
+     "say": [
+      {
+       "hi": "Day 1 का topic: Java कैसे चलती है। JDK, JRE, JVM, और code machine तक कैसे पहुँचता है।",
+       "en": "Day 1 ka topic: Java kaise chalti hai. JDK, JRE, JVM, aur code machine tak kaise pahunchta hai."
+      },
+      {
+       "hi": "उससे पहले अपने laptop पर JDK 21 install कर लो, steps website पर हैं।",
+       "en": "Usse pehle apne laptop par JDK 21 install kar lo, steps website par hain."
+      },
+      {
+       "hi": "Day 1 में मिलते हैं।",
+       "en": "Day 1 mein milte hain."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "quiz": [],
+ "interview": [],
+ "practice": "Aaj ka kaam:\n1. Apne laptop par **JDK 21** install karo (Adoptium Temurin, free).\n2. Terminal mein `java -version` aur `javac -version` chala ke check karo.\n3. **VS Code** ya **IntelliJ IDEA Community** install karo.\n4. GitHub account banao (agar nahi hai) aur ek repo banao `devdhaaba-journey`.\n5. Comment mein likho: 'Main 6 mahine saath rahunga'.",
+ "title": "Java Full-Stack + AI Developer Roadmap",
+ "thumb_title": "Java Full-Stack + AI Roadmap",
+ "thumb_tag": "26 hafte • 26 projects • FREE",
+ "yt_hook": "Java Full Stack Developer kaise bane? 26 hafte ka FREE roadmap Hindi mein: Core Java, Spring Boot, SQL, Docker, AWS, Kafka, Microservices, React, AI (RAG, Agents) aur System Design. Roz 1 lesson, har hafte 1 project.",
+ "yt_learn": [
+  "Poora roadmap: 8 phases, 26 hafte",
+  "4 bade resume projects (URL Shortener, QuickCart, Code-Arena, ReelHub)",
+  "Har hafte ka format: lessons + DSA + project",
+  "Roz 2 ghante kaise padhein",
+  "Website: notes, quiz, doubt box"
+ ]
+}
