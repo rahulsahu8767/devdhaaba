@@ -1,10 +1,14 @@
 name: daily-lessons
-# Every day: for each track (java, ai) write the next lesson with free AI, voice + render the
-# 30-40 min video, update the website (docs/) and publish the video as a release
-# (java-day001, ai-day001...). The YouTube upload is a small job in the private repo.
+# Builds lessons ahead of time (up to BUFFER days, dd/daily.py): every run makes up to 2 new
+# lessons per track (java, ai): free AI writes it, edge-tts voice, slides, 30-40 min video,
+# website data in docs/, video as a release (java-day001...). A small job in the private repo
+# uploads one lesson per track per day to YouTube. Public repo = free Actions minutes.
 on:
   schedule:
     - cron: "0 21 * * *"   # 02:30 IST
+    - cron: "0 3 * * *"    # 08:30 IST
+    - cron: "0 9 * * *"    # 14:30 IST
+    - cron: "0 15 * * *"   # 20:30 IST
   workflow_dispatch:
     inputs:
       track:
@@ -19,7 +23,7 @@ concurrency: daily
 jobs:
   lessons:
     runs-on: ubuntu-latest
-    timeout-minutes: 240
+    timeout-minutes: 330
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -40,16 +44,32 @@ jobs:
           git config user.name "devdhaaba-bot"
           git config user.email "actions@users.noreply.github.com"
           failed=0
-          for T in $TRACKS; do
-            echo "::group::$T"
-            if python -m dd.daily --track $T ${DAY:+--day $DAY}; then
-              git add docs && git commit -q -m "$T lesson" && (git pull --rebase -q; git push -q) || true
-              TAG=$(python -c "import json;print(json.load(open('out/$T/meta.json'))['tag'])")
-              gh release delete "$TAG" -y --cleanup-tag 2>/dev/null || true
-              gh release create "$TAG" out/$T/video.mp4 out/$T/thumb.jpg out/$T/meta.json --title "$TAG" --notes "DevDhaaba $TAG"
-            else
-              echo "::error::$T lesson failed"; failed=1
-            fi
-            echo "::endgroup::"
+          for round in 1 2; do
+            for T in $TRACKS; do
+              echo "::group::$T round $round"
+              rc=0; python -m dd.daily --track $T ${DAY:+--day $DAY} || rc=$?
+              if [ $rc -eq 0 ]; then
+                git add docs && git commit -q -m "$T lesson" && (git pull --rebase -q; git push -q) || true
+                TAG=$(python -c "import json;print(json.load(open('out/$T/meta.json'))['tag'])")
+                gh release delete "$TAG" -y --cleanup-tag 2>/dev/null || true
+                gh release create "$TAG" out/$T/video.mp4 out/$T/thumb.jpg out/$T/meta.json --title "$TAG" --notes "DevDhaaba $TAG" || failed=1
+              elif [ $rc -ne 3 ]; then
+                echo "::error::$T lesson failed"; failed=1
+              fi
+              rm -rf out/$T/frames
+              echo "::endgroup::"
+            done
+            [ -n "$DAY" ] && break
           done
+          # releases already on YouTube (seen in the channel feed) are removed after 7 days to keep the repo light
+          python - <<'PY'
+          import json, subprocess, datetime as dt
+          vids = json.load(open("docs/videos.json")) if __import__("os").path.exists("docs/videos.json") else {}
+          rels = json.loads(subprocess.run(["gh", "release", "list", "--limit", "200", "--json", "tagName,createdAt"], capture_output=True, text=True).stdout or "[]")
+          old = dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=7)
+          for r in rels:
+              t, n = r["tagName"].split("-day") if "-day" in r["tagName"] else (None, None)
+              if t and f"{t}-{int(n)}" in vids and dt.datetime.fromisoformat(r["createdAt"].replace("Z", "+00:00")) < old:
+                  subprocess.run(["gh", "release", "delete", r["tagName"], "-y", "--cleanup-tag"])
+          PY
           exit $failed

@@ -146,6 +146,16 @@ def refresh_videos() -> None:
     vp.write_text(json.dumps(vids), encoding="utf-8")
 
 
+START = "2026-12-26"   # Day 1 goes live on this date (IST); one lesson per track per day after that
+BUFFER = 6             # build up to this many days ahead, so a failed build never stops the daily upload
+
+
+def target_day() -> int:
+    import datetime as dt
+    today = (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=5, minutes=30)).date()
+    return max(0, (today - dt.date.fromisoformat(START)).days + 1) + BUFFER
+
+
 def main() -> None:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s: %(message)s")
     ap = argparse.ArgumentParser()
@@ -157,7 +167,10 @@ def main() -> None:
     n = state[a.track] if a.day is None else a.day
     if n > len(plan.load(a.track)):
         log.info("track %s finished", a.track)
-        return
+        raise SystemExit(3)
+    if a.day is None and n > target_day():
+        log.info("track %s: %d days ready ahead, nothing to build", a.track, BUFFER)
+        raise SystemExit(3)
     out = ROOT / "out" / a.track
     out.mkdir(parents=True, exist_ok=True)
     refresh_videos()
