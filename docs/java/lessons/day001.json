@@ -1,0 +1,1827 @@
+{
+ "day": {
+  "day": 1,
+  "week": 1,
+  "week_title": "Java ki Neev: JVM se Arrays tak",
+  "phase": "Java Core",
+  "kind": "lesson",
+  "title": "Java kaise chalti hai: JDK, JRE, JVM",
+  "points": [
+   "source code se bytecode tak ka safar",
+   "javac aur java command",
+   "JVM ke andar class loader, bytecode verifier, JIT",
+   "JDK vs JRE vs JVM table",
+   "\"write once run anywhere\" ka matlab",
+   "pehla program line-by-line"
+  ],
+  "practice": "HelloWorld banao, javac/java se chalao, .class file ko javap -c se kholo",
+  "track": "java",
+  "slot": 1
+ },
+ "sections": [
+  {
+   "point": "source code se bytecode tak ka safar",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Platform Dependency Ki Asli Samasya",
+     "bullets": [
+      "C/C++ direct native code banate hain",
+      "Har CPU architecture alag instruction samajhta hai",
+      "Server badalne par poora code recompile hota",
+      "Java ne intermediate bytecode se hal nikala"
+     ],
+     "say": [
+      {
+       "hi": "अगर तुम C या C++ में code लिखते हो, तो compiler सीधे machine code यानी 0 और 1 बनाता है।",
+       "en": "Agar tum C ya C++ mein code likhte ho, to compiler seedhe machine code yaani 0 aur 1 banata hai."
+      },
+      {
+       "hi": "वह machine code Intel CPU के लिए अलग होता है और ARM CPU या M1 Mac के लिए बिल्कुल अलग होता है।",
+       "en": "Woh machine code Intel CPU ke liye alag hota hai aur ARM CPU ya M1 Mac ke liye bilkul alag hota hai."
+      },
+      {
+       "hi": "मान लो तुमने Windows पर UPI payment का binary build किया, तो वही binary Linux server पर crash हो जाएगी।",
+       "en": "Maan lo tumne Windows par UPI payment ka binary build kiya, to wahi binary Linux server par crash ho jayegi."
+      },
+      {
+       "hi": "Enterprise backend systems में हमारे servers Linux पर चलते हैं, जबकि developers Windows या Mac पर code लिखते हैं।",
+       "en": "Enterprise backend systems mein humare servers Linux par chalte hain, jabki developers Windows ya Mac par code likhte hain."
+      },
+      {
+       "hi": "Java ने इस problem को solve करने के लिए source code और machine code के बीच bytecode की layer बनाई।",
+       "en": "Java ne is problem ko solve karne ke liye source code aur machine code ke beech bytecode ki layer banai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Compiler Check: javac Environment",
+     "lang": "bash",
+     "code": "# Windows CMD / Linux Terminal\njavac -version\njava -version",
+     "output": "javac 21.0.2\nopenjdk version \"21.0.2\" 2024-01-16 LTS",
+     "say": [
+      {
+       "hi": "Source code को bytecode में बदलने का काम javac यानी Java Compiler करता है।",
+       "en": "Source code ko bytecode mein badalne ka kaam javac yaani Java Compiler karta hai."
+      },
+      {
+       "hi": "Terminal या CMD खोलकर सबसे पहले चेक करो कि javac तुम्हारे system के PATH में configure है या नहीं।",
+       "en": "Terminal ya CMD kholkar sabse pehle check karo ki javac tumhare system ke PATH mein configure hai ya nahi."
+      },
+      {
+       "hi": "अगर output में javac version 21 दिखता है, इसका मतलब तुम्हारा Java Development Kit यानी JDK ready है।",
+       "en": "Agar output mein javac version 21 dikhta hai, iska matlab tumhara Java Development Kit yaani JDK ready hai."
+      },
+      {
+       "hi": "अगर 'command not found' आए, तो JDK install करके JAVA_HOME environment variable set करना होगा।",
+       "en": "Agar 'command not found' aaye, to JDK install karke JAVA_HOME environment variable set karna hoga."
+      },
+      {
+       "hi": "याद रखो, plain JRE में javac tool नहीं होता, bytecode generate करने के लिए JDK mandatory है।",
+       "en": "Yaad rakho, plain JRE mein javac tool nahi hota, bytecode generate karne ke liye JDK mandatory hai."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Source Code: PaymentService.java",
+     "lang": "java",
+     "code": "public class PaymentService {\n    public static void main(String[] args) {\n        int amount = 500;\n        String upiId = \"user@okhdfc\";\n        System.out.println(\"Paid \" + amount + \" to \" + upiId);\n    }\n}",
+     "output": "",
+     "say": [
+      {
+       "hi": "यहाँ हमने PaymentService.java नाम की एक source file बनाई है, जो pure human readable English text है।",
+       "en": "Yahan humne PaymentService.java naam ki ek source file banai hai, jo pure human readable English text hai."
+      },
+      {
+       "hi": "Line number 1 में class name PaymentService है, इसलिए file का नाम भी exact PaymentService.java होना चाहिए।",
+       "en": "Line number 1 mein class name PaymentService hai, isliye file ka naam bhi exact PaymentService.java hona chahiye."
+      },
+      {
+       "hi": "Line number 2 में main method Java application का official entry point है, जहाँ से execution शुरू होता है।",
+       "en": "Line number 2 mein main method Java application ka official entry point hai, jahan se execution shuru hota hai."
+      },
+      {
+       "hi": "Line number 3 और 4 में हमने local variables बनाए हैं जो amount और UPI handle store करते हैं।",
+       "en": "Line number 3 aur 4 mein humne local variables banaye hain jo amount aur UPI handle store karte hain."
+      },
+      {
+       "hi": "Computer का processor इस text file को direct नहीं समझ सकता, इसे intermediate format में बदलना होगा।",
+       "en": "Computer ka processor is text file ko direct nahi samajh sakta, ise intermediate format mein badalna hoga."
+      }
+     ]
+    },
+    {
+     "type": "flow",
+     "title": "Compilation Pipeline: Source Se Bytecode",
+     "steps": [
+      "PaymentService.java",
+      "Lexical Analysis",
+      "Syntax & Semantic Check",
+      "PaymentService.class"
+     ],
+     "say": [
+      {
+       "hi": "Compilation का process direct magic नहीं है, इसके अंदर compiler strictly defined steps follow करता है।",
+       "en": "Compilation ka process direct magic nahi hai, iske andar compiler strictly defined steps follow karta hai."
+      },
+      {
+       "hi": "सबसे पहले lexical analysis में compiler source code के text को tokens यानी keywords, identifiers में तोड़ता है।",
+       "en": "Sabse pehle lexical analysis mein compiler source code ke text ko tokens yaani keywords, identifiers mein todta hai."
+      },
+      {
+       "hi": "फिर syntax analysis में Abstract Syntax Tree बनता है ताकि Java grammar rules verify हो सकें।",
+       "en": "Phir syntax analysis mein Abstract Syntax Tree banta hai taaki Java grammar rules verify ho sakein."
+      },
+      {
+       "hi": "Semantic analysis में data types चेक होते हैं, जैसे string variable में integer assign तो नहीं हो रहा।",
+       "en": "Semantic analysis mein data types check hote hain, jaise string variable mein integer assign to nahi ho raha."
+      },
+      {
+       "hi": "जब सारे checks pass हो जाते हैं, तब compiler output के तौर पर PaymentService.class bytecode file generate करता है।",
+       "en": "Jab saare checks pass ho jaate hain, tab compiler output ke taur par PaymentService.class bytecode file generate karta hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Compile Step: Generating .class File",
+     "lang": "bash",
+     "code": "# Source compile karo\njavac PaymentService.java\n\n# Directory contents check karo\nls -l PaymentService.*\n# Windows CMD: dir PaymentService.*",
+     "output": "-rw-r--r-- 1 dev user 186 May 10 10:00 PaymentService.java\n-rw-r--r-- 1 dev user 592 May 10 10:02 PaymentService.class",
+     "say": [
+      {
+       "hi": "Terminal में javac PaymentService.java type करके Enter दबाते ही compilation process trigger होता है।",
+       "en": "Terminal mein javac PaymentService.java type karke Enter dabate hi compilation process trigger hota hai."
+      },
+      {
+       "hi": "अगर code में कोई syntax error नहीं है, तो command silently succeed हो जाएगी बिना कोई message print किए।",
+       "en": "Agar code mein koi syntax error nahi hai, to command silently succeed ho jayegi bina koi message print kiye."
+      },
+      {
+       "hi": "जब तुम directory list करोगे, तो तुम्हें PaymentService.class file दिखाई देगी।",
+       "en": "Jab tum directory list karoge, to tumhein PaymentService.class file dikhai degi."
+      },
+      {
+       "hi": "Source file सिर्फ 186 bytes की थी, लेकिन generated class file लगभग 592 bytes की binary format file है।",
+       "en": "Source file sirf 186 bytes ki thi, lekin generated class file lagbhag 592 bytes ki binary format file hai."
+      },
+      {
+       "hi": "इस .class file को Notepad में खोलोगे तो garbage characters दिखेंगे क्योंकि यह binary bytecode है।",
+       "en": "Is .class file ko Notepad mein khologe to garbage characters dikhenge kyunki yeh binary bytecode hai."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Bytecode Inspection: javap Disassembler",
+     "lang": "bash",
+     "code": "# Bytecode ko human readable form mein dekho\njavap -c PaymentService",
+     "output": "Compiled from \"PaymentService.java\"\npublic class PaymentService {\n  public static void main(java.lang.String[]);\n    Code:\n       0: sipush        500\n       3: istore_1\n       4: ldc           #7 // String user@okhdfc\n       6: astore_2\n       7: return\n}",
+     "say": [
+      {
+       "hi": "Bytecode असल में कैसा दिखता है, इसे देखने के लिए JDK हमें javap नाम का disassembler tool देता है।",
+       "en": "Bytecode asal mein kaisa dikhta hai, ise dekhne ke liye JDK humein javap naam ka disassembler tool deta hai."
+      },
+      {
+       "hi": "javap flag -c के साथ चलाओगे तो JVM के specific instructions screen पर render हो जाएंगे।",
+       "en": "javap flag -c ke saath chalaoge to JVM ke specific instructions screen par render ho jayenge."
+      },
+      {
+       "hi": "Instruction 'sipush 500' operand stack पर 500 push करता है और 'istore_1' उसे slot 1 में store करता है।",
+       "en": "Instruction 'sipush 500' operand stack par 500 push karta hai aur 'istore_1' use slot 1 mein store karta hai."
+      },
+      {
+       "hi": "Instruction 'ldc' constant pool से UPI string load करता है और 'astore_2' reference variable में save करता है।",
+       "en": "Instruction 'ldc' constant pool se UPI string load karta hai aur 'astore_2' reference variable mein save karta hai."
+      },
+      {
+       "hi": "ये instructions CPU के register instructions नहीं हैं, ये JVM के stack-based virtual instructions हैं।",
+       "en": "Ye instructions CPU ke register instructions nahi hain, ye JVM ke stack-based virtual instructions hain."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Comparison: .java File vs .class File",
+     "left": {
+      "head": "Source Code (.java)",
+      "items": [
+       "Human-readable plain text",
+       "Developer likhta hai",
+       "Compile time errors check hote",
+       "CPU direct execute nahi kar sakta"
+      ]
+     },
+     "right": {
+      "head": "Bytecode (.class)",
+      "items": [
+       "JVM-readable binary format",
+       "javac compiler banata hai",
+       "Magic bytes 0xCAFEBABE se start",
+       "JVM runtime par execute karti hai"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Source code और bytecode के अंतर को clearly समझना backend engineering का core foundation है।",
+       "en": "Source code aur bytecode ke antar ko clearly samajhna backend engineering ka core foundation hai."
+      },
+      {
+       "hi": "Left side पर .java file developer का text है जो readable है लेकिन platform agnostic CPU के लिए useless है।",
+       "en": "Left side par .java file developer ka text hai jo readable hai lekin platform agnostic CPU ke liye useless hai."
+      },
+      {
+       "hi": "Right side पर .class file binary instructions हैं जिन्हें दुनिया की कोई भी JVM बिना change किए पढ़ सकती है।",
+       "en": "Right side par .class file binary instructions hain jinhein duniya ki koi bhi JVM bina change kiye padh sakti hai."
+      },
+      {
+       "hi": "Har standard .class file के पहले 4 bytes हमेशा hexadecimal में CAFE BABE होते हैं।",
+       "en": "Har standard .class file ke pehle 4 bytes hamesha hexadecimal mein CAFE BABE hote hain."
+      },
+      {
+       "hi": "इस bytecode की portability की वजह से ही Java का 'Write Once, Run Anywhere' promise sach hota hai.",
+       "en": "Is bytecode ki portability ki wajah se hi Java ka 'Write Once, Run Anywhere' promise sach hota hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "bullets",
+     "title": "Common Galti Aur Interview Reality",
+     "bullets": [
+      "Public class aur file name exact match",
+      "Bytecode CPU machine code nahi hota",
+      "Compiler OS-specific instructions nahi banata",
+      "Magic Number 0xCAFEBABE standard identifier"
+     ],
+     "say": [
+      {
+       "hi": "Freshers सबसे आम गलती यह करते हैं कि file का नाम payment.java रखते हैं और class का नाम PaymentService.",
+       "en": "Freshers sabse aam galti yeh karte hain ki file ka naam payment.java rakhte hain aur class ka naam PaymentService."
+      },
+      {
+       "hi": "अगर class public है, तो file name और class name case-sensitive exact match होना mandatory rule है।",
+       "en": "Agar class public hai, to file name aur class name case-sensitive exact match hona mandatory rule hai."
+      },
+      {
+       "hi": "Interviewers direct पूछते हैं: क्या javac compiler platform independent binary code produce करता है?",
+       "en": "Interviewers direct poochte hain: Kya javac compiler platform independent binary code produce karta hai?"
+      },
+      {
+       "hi": "जवाब है: हाँ, javac का output यानी bytecode 100% platform independent होता है, चाहे host OS कोई भी हो।",
+       "en": "Jawaab hai: Haan, javac ka output yaani bytecode 100% platform independent hota hai, chahe host OS koi bhi ho."
+      },
+      {
+       "hi": "अगले हिस्से में हम देखेंगे कि JVM इस bytecode को runtime पर machine instructions में कैसे convert करती है।",
+       "en": "Agle hisse mein hum dekhenge ki JVM is bytecode ko runtime par machine instructions mein kaise convert karti hai."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### Week 1 - Day 1 (Part 1): Source Code Se Bytecode Tak Ka Safar\n\n#### 1. Real Problem: Native Binaries vs Java Bytecode\n- Traditional languages jaise C aur C++ direct OS-specific machine instructions generate karti hain (x86_64, ARM, etc.).\n- Agar ek binary Ubuntu x86_64 par build hui hai, to wo macOS ARM chip ya Windows x86 par seedhe run nahi ho sakti bina recompilation ke.\n- Java ne is issue ko solve karne ke liye **Bytecode** ka concept introduce kiya.\n\n#### 2. Source Code (.java)\n- Plain text format jo developer likhta hai.\n- File ka naam aur `public class` ka naam exact match hona zaroori hai (case-sensitive).\n\n```java\n// PaymentService.java\npublic class PaymentService {\n    public static void main(String[] args) {\n        int amount = 500;\n        String upiId = \"user@okhdfc\";\n        System.out.println(\"Paid \" + amount + \" to \" + upiId);\n    }\n}\n```\n\n#### 3. Compilation Commands & Verification\n\n**Windows CMD / PowerShell:**\n```bash\n# Compiler check\njavac -version\n\n# Source code compile karna\njavac PaymentService.java\n\n# Output class file verify karna\ndir PaymentService.*\n```\n\n**Linux / macOS Terminal:**\n```bash\njavac PaymentService.java\nls -l PaymentService.*\n```\n\n#### 4. Disassembling Bytecode Using javap\nJVM bytecode ko human-readable opcodes mein dekhne ke liye JDK ke built-in `javap` disassembler ka use kiya jaata hai:\n\n```bash\njavap -c PaymentService\n```\n\n**Disassembled Output Example:**\n```text\nCompiled from \"PaymentService.java\"\npublic class PaymentService {\n  public static void main(java.lang.String[]);\n    Code:\n       0: sipush        500\n       3: istore_1\n       4: ldc           #7 // String user@okhdfc\n       6: astore_2\n       7: return\n}\n```\n- `sipush`: Short integer ko stack par push karta hai.\n- `istore_1`: Integer value ko local variable table ke slot 1 mein store karta hai.\n- `ldc`: Constant pool se reference load karta hai.\n- `astore_2`: Reference value ko slot 2 mein store karta hai.\n\n#### 5. Magic Number Identification\nHar valid compiled `.class` file ke starting 4 bytes hexadecimal format mein `0xCAFEBABE` hote hain. JVM ClassLoader isi header se verify karta hai ki file valid Java bytecode hai ya corrupted file.\n\n#### Common Galti\n- **Case mismatch error**: Class name `PaymentService` likha lekin file ka naam `paymentservice.java` save kar diya. Windows par shayad compile ho jaye, lekin Linux production CI/CD pipeline mein `error: class PaymentService is public, should be declared in a file named PaymentService.java` dekar build fail karega.\n\n#### Interview Mein\n- **Q: Kya bytecode platform independent hota hai?**\n- **A:** Haan, bytecode (`.class` file) completely platform-independent hota hai. Windows par run hua `javac` wahi bytecode banata hai jo Linux ya macOS par run hua `javac` banata hai. Platform-dependent sirf JVM hoti hai, bytecode nahi."
+  },
+  {
+   "point": "javac aur java command",
+   "scenes": [
+    {
+     "type": "flow",
+     "title": "Java Execution Pipeline: javac se java Tak",
+     "steps": [
+      "Source Code (.java)",
+      "javac Compiler",
+      "Bytecode (.class)",
+      "java Launcher / JVM"
+     ],
+     "say": [
+      {
+       "hi": "कंप्यूटर hardware तुम्हारी Java language को सीधे नहीं समझ सकता, उसे सिर्फ machine language आती है।",
+       "en": "Computer hardware tumhari Java language ko seedhe nahi samajh sakta, use sirf machine language aati hai."
+      },
+      {
+       "hi": "इसीलिए Java two-step execution model का इस्तेमाल करती है, जिसमें compile और run अलग-अलग होते हैं।",
+       "en": "Isiliye Java two-step execution model ka istemaal karti hai, jisme compile aur run alag-alag hote hain."
+      },
+      {
+       "hi": "पहले step में javac tool तुम्हारे human-readable code को bytecode में बदल देता है।",
+       "en": "Pehle step mein javac tool tumhare human-readable code ko bytecode mein badal deta hai."
+      },
+      {
+       "hi": "दूसरे step में java launcher उस bytecode को load करके JVM के ज़रिए machine instructions में बदलता है।",
+       "en": "Doosre step mein java launcher us bytecode ko load karke JVM ke zariye machine instructions mein badalta hai."
+      },
+      {
+       "hi": "अगर ये दो steps समझ आ गए, तो Java का execution model समझना तुम्हारे लिए बहुत आसान हो जाएगा।",
+       "en": "Agar ye do steps samajh aa gaye, to Java ka execution model samajhna tumhare liye bahut aasan ho jaayega."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "UpiPayment.java: Ek Real Source File",
+     "lang": "java",
+     "code": "public class UpiPayment {\n    public static void main(String[] args) {\n        String upiId = \"merchant@hdfcbank\";\n        double amount = 499.00;\n        System.out.println(\"Initiating UPI Transaction...\");\n        System.out.println(\"Paid Rs.\" + amount + \" to \" + upiId);\n    }\n}",
+     "say": [
+      {
+       "hi": "स्क्रीन पर देखो, हमने एक simple UPI payment processing की class लिखी है, जिसका नाम UpiPayment है।",
+       "en": "Screen par dekho, humne ek simple UPI payment processing ki class likhi hai, jiska naam UpiPayment hai."
+      },
+      {
+       "hi": "Java का strict rule है: public class का नाम और file का नाम बिल्कुल same होना चाहिए।",
+       "en": "Java ka strict rule hai: public class ka naam aur file ka naam bilkul same hona chahiye."
+      },
+      {
+       "hi": "इसलिए इस file को हम disk पर UpiPayment.java नाम से save करेंगे।",
+       "en": "Isliye is file ko hum disk par UpiPayment.java naam se save karenge."
+      },
+      {
+       "hi": "इस code के अंदर main method है, जो program का entry point माना जाता है।",
+       "en": "Is code ke andar main method hai, jo program ka entry point maana jaata hai."
+      },
+      {
+       "hi": "जब तक हम इसे compile नहीं करेंगे, तब तक OS इसे execute नहीं कर सकता।",
+       "en": "Jab tak hum ise compile nahi karenge, tab tak OS ise execute nahi kar sakta."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "javac Command Se Compile Karna",
+     "lang": "bash",
+     "code": "# Terminal par compile command chalayein\njavac UpiPayment.java\n\n# Check karein nayi file bani ya nahi\nls -l UpiPayment.*\n# Windows PowerShell ke liye: dir UpiPayment.*",
+     "output": "-rw-r--r-- 1 dev dev 532 May 10 10:00 UpiPayment.class\n-rw-r--r-- 1 dev dev 280 May 10 09:58 UpiPayment.java",
+     "say": [
+      {
+       "hi": "अब अपने terminal या command prompt को open करो और directory में जाकर javac command चलाओ।",
+       "en": "Ab apne terminal ya command prompt ko open karo aur directory mein jaakar javac command chalao."
+      },
+      {
+       "hi": "यहाँ हमने command दी: javac UpiPayment.java, जहाँ javac Java compiler executable का नाम है।",
+       "en": "Yahan humne command di: javac UpiPayment.java, jahan javac Java compiler executable ka naam hai."
+      },
+      {
+       "hi": "javac ने code का syntax check किया, data types verify किए, और सब सही होने पर bytecode generate किया।",
+       "en": "javac ne code ka syntax check kiya, data types verify kiye, aur sab sahi hone par bytecode generate kiya."
+      },
+      {
+       "hi": "output में देखो, UpiPayment.java के ठीक बगल में UpiPayment.class file बन चुकी है।",
+       "en": "Output mein dekho, UpiPayment.java ke theek bagal mein UpiPayment.class file ban chuki hai."
+      },
+      {
+       "hi": "ये class file ही bytecode है, जिसे JVM के अलावा कोई इंसान सीधे नहीं पढ़ सकता।",
+       "en": "Ye class file hi bytecode hai, jise JVM ke alawa koi insaan seedhe nahi padh sakta."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "javac Compiler vs java Launcher",
+     "left": {
+      "head": "javac (Compiler)",
+      "items": [
+       "Source code to bytecode",
+       "Input: UpiPayment.java",
+       "Output: UpiPayment.class file",
+       "Catches syntax & type errors"
+      ]
+     },
+     "right": {
+      "head": "java (Launcher/JVM)",
+      "items": [
+       "Bytecode to native machine code",
+       "Input: UpiPayment (class name)",
+       "Output: Program runtime execution",
+       "Throws runtime exceptions"
+      ]
+     },
+     "say": [
+      {
+       "hi": "बहुत सारे freshers javac और java command के फर्क में हमेशा confuse रहते हैं।",
+       "en": "Bahut saare freshers javac aur java command ke fark mein hamesha confuse rehte hain."
+      },
+      {
+       "hi": "javac compiler है, इसका काम source file को check करके disk पर .class bytecode file बनाना है।",
+       "en": "javac compiler hai, iska kaam source file ko check karke disk par .class bytecode file banana hai."
+      },
+      {
+       "hi": "javac को file extension के साथ pass किया जाता है, जैसे UpiPayment.java।",
+       "en": "javac ko file extension ke saath pass kiya jaata hai, jaise UpiPayment.java."
+      },
+      {
+       "hi": "जबकि java launcher JVM को boot up करता है और memory में class को execute करता है।",
+       "en": "Jabki java launcher JVM ko boot up karta hai aur memory mein class ko execute karta hai."
+      },
+      {
+       "hi": "java command को कभी file name नहीं, बल्कि सिर्फ class name दिया जाता है बिना extension के।",
+       "en": "java command ko kabhi file name nahi, balki sirf class name diya jaata hai bina extension ke."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "java Command Se Execute Karna",
+     "lang": "bash",
+     "code": "# Bytecode ko execute karein (JVM run karega)\njava UpiPayment\n\n# Dhyan dein: .class ya .java nahi lagana",
+     "output": "Initiating UPI Transaction...\nPaid Rs.499.0 to merchant@hdfcbank",
+     "say": [
+      {
+       "hi": "अब हम application को run करेंगे: command लिखें java UpiPayment और enter press करें।",
+       "en": "Ab hum application ko run karenge: command likhein java UpiPayment aur enter press karein."
+      },
+      {
+       "hi": "screen पर output देखो: Initiating UPI Transaction, Paid Rs.499.0 to merchant@hdfcbank।",
+       "en": "Screen par output dekho: Initiating UPI Transaction, Paid Rs.499.0 to merchant@hdfcbank."
+      },
+      {
+       "hi": "यहाँ JVM ने UpiPayment.class को load किया, main method ढूँढा और byte by byte code execute किया।",
+       "en": "Yahan JVM ne UpiPayment.class ko load kiya, main method dhoondha aur byte by byte code execute kiya."
+      },
+      {
+       "hi": "अगर तुमने java UpiPayment.class लिखा, तो JVM class ढूँढ नहीं पाएगा और error throw कर देगा।",
+       "en": "Agar tumne java UpiPayment.class likha, to JVM class dhoondh nahi paayega aur error throw kar dega."
+      },
+      {
+       "hi": "क्योंकि JVM dot ko package separator मान लेता है, इसलिए extension कभी मत लगाना।",
+       "en": "Kyunki JVM dot ko package separator maan leta hai, isliye extension kabhi mat lagana."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Java 11+ Single-File Execution Feature",
+     "lang": "bash",
+     "code": "# Java 11 ya naye version mein direct execution\njava UpiPayment.java\n\n# Verification: check karein disk par .class bani?\nls *.class 2>/dev/null || echo \"No class file on disk\"",
+     "output": "Initiating UPI Transaction...\nPaid Rs.499.0 to merchant@hdfcbank\nNo class file on disk",
+     "say": [
+      {
+       "hi": "Java 11 में एक feature आया था JEP 330: Single-File Source-Code Programs।",
+       "en": "Java 11 mein ek feature aaya tha JEP 330: Single-File Source-Code Programs."
+      },
+      {
+       "hi": "अगर तुम्हारे पास सिर्फ एक standalone Java file है, तो तुम्हें अलग से javac चलाने की ज़रूरत नहीं है।",
+       "en": "Agar tumhare paas sirf ek standalone Java file hai, to tumhe alag se javac chalane ki zaroorat nahi hai."
+      },
+      {
+       "hi": "तुम सीधे terminal पर java UpiPayment.java लिख सकते हो, और Java background में in-memory compile कर देगा।",
+       "en": "Tum seedhe terminal par java UpiPayment.java likh sakte ho, aur Java background mein in-memory compile kar dega."
+      },
+      {
+       "hi": "output में देखो, program run भी हुआ और disk पर कोई .class file भी नहीं बनी।",
+       "en": "Output mein dekho, program run bhi hua aur disk par koi .class file bhi nahi bani."
+      },
+      {
+       "hi": "लेकिन large production applications और multiple classes के लिए standard compile-and-run approach ही इस्तेमाल होती है।",
+       "en": "Lekin large production applications aur multiple classes ke liye standard compile-and-run approach hi istemaal hoti hai."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Common Galtiyan jo Fresher Karte Hain",
+     "bullets": [
+      "Passing .class to java launcher",
+      "Filename and class name mismatch",
+      "Wrong public static void signature",
+      "Running outside correct package directory"
+     ],
+     "say": [
+      {
+       "hi": "पहली सबसे बड़ी ग़लती: student लिख देते हैं java UpiPayment.class, जिससे error आता है ClassNotFoundException।",
+       "en": "Pehli sabse badi galti: student likh dete hain java UpiPayment.class, jisse error aata hai ClassNotFoundException."
+      },
+      {
+       "hi": "दूसरी ग़लती: class का नाम capital U से है, लेकिन file का नाम small u से save कर दिया।",
+       "en": "Doosri galti: class ka naam capital U se hai, lekin file ka naam small u se save kar diya."
+      },
+      {
+       "hi": "Linux production servers case-sensitive होते हैं, वहाँ compilation तुरंत fail हो जाएगा।",
+       "en": "Linux production servers case-sensitive hote hain, wahan compilation turant fail ho jaayega."
+      },
+      {
+       "hi": "तीसरी ग़लती: main method का signature गलत लिखना, जैसे static भूल जाना या String array छोड़ देना।",
+       "en": "Teesri galti: main method ka signature galat likhna, jaise static bhool jaana ya String array chhod dena."
+      },
+      {
+       "hi": "अगर main method का exact signature नहीं होगा, तो launcher class load तो करेगा पर run नहीं कर पाएगा।",
+       "en": "Agar main method ka exact signature nahi hoga, to launcher class load to karega par run nahi kar paayega."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "bullets",
+     "title": "Interview Perspective: javac aur java Deep Dive",
+     "bullets": [
+      "javap tool inspects compiled bytecode",
+      "javac -d flag manages packages",
+      "Class-Path tells JVM where classes live",
+      "javac performs compile-time optimizations"
+     ],
+     "say": [
+      {
+       "hi": "Interview में तुमसे सीधा definition नहीं पूछेंगे, वो practical command-line scenarios पर सवाल करेंगे।",
+       "en": "Interview mein tumse seedha definition nahi poochenge, wo practical command-line scenarios par sawaal karenge."
+      },
+      {
+       "hi": "Interviewer पूछेगा: 'bytecode को human readable format में कैसे inspect करोगे?' इसका जवाब है javap -c command।",
+       "en": "Interviewer poochega: 'bytecode ko human readable format mein kaise inspect karoge?' Iska jawab hai javap -c command."
+      },
+      {
+       "hi": "दूसरा सवाल: 'अगर class किसी package में है, तो compile कैसे करोगे?' वहाँ javac -d . flag बताना होगा।",
+       "en": "Doosra sawaal: 'Agar class kisi package mein hai, to compile kaise karoge?' Wahan javac -d . flag batana hoga."
+      },
+      {
+       "hi": "तीसरा सवाल: 'Classpath का role क्या है?' JVM को external libraries और dependencies ढूंढने में Classpath की ज़रूरत पड़ती है।",
+       "en": "Teesra sawaal: 'Classpath ka role kya hai?' JVM ko external libraries aur dependencies dhoondhne mein Classpath ki zaroorat padti hai."
+      },
+      {
+       "hi": "इन core command-line tools पर grip होना backend developer के लिए mandatory है।",
+       "en": "In core command-line tools par grip hona backend developer ke liye mandatory hai."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### javac aur java Command: Step-by-Step Guide\n\nJava application direct machine code mein compile nahi hoti. Java ka execution model 2 steps mein divided hai:\n1. **Compilation Phase (javac)**: Human readable `.java` source code ko platform-independent `.class` (Bytecode) file mein translate karta hai.\n2. **Execution Phase (java launcher)**: JVM ko start karta hai, bytecode ko load karta hai, aur underlying OS ke native hardware instructions mein execute karta hai.\n\n---\n\n### Practical Code: UpiPayment.java\n\n```java\npublic class UpiPayment {\n    public static void main(String[] args) {\n        String upiId = \"merchant@hdfcbank\";\n        double amount = 499.00;\n        System.out.println(\"Initiating UPI Transaction...\");\n        System.out.println(\"Paid Rs.\" + amount + \" to \" + upiId);\n    }\n}\n```\n\n---\n\n### Compilation & Run Commands\n\n#### 1. Compile with `javac`\n```bash\n# Windows (CMD / PowerShell) & Linux / macOS\njavac UpiPayment.java\n```\n* Result: Agar code mein koi syntax error nahi hai, to command line silently exit karegi aur disk par `UpiPayment.class` create ho jayegi.\n\n#### 2. Run with `java`\n```bash\n# Class name specify karein, file extension NAHI\njava UpiPayment\n```\n* Expected Output:\n```text\nInitiating UPI Transaction...\nPaid Rs.499.0 to merchant@hdfcbank\n```\n\n#### 3. Single-File Source Code Execution (Java 11+)\n```bash\n# Java 11 se lekar latest version (Java 17, 21)\njava UpiPayment.java\n```\n* Note: Is command se disk par `.class` file generate nahi hoti. Bytecode seedhe memory mein create hokar execute ho jata hai.\n\n---\n\n### Inspecting Bytecode: javap Disassembler\nBytecode dekhne ke liye JDK ke built-in disassembler tool ka use karein:\n```bash\njavap -c UpiPayment\n```\n* Output mein JVM assembly instructions dikhte hain jaise `aload_0`, `invokevirtual`, `getstatic`.\n\n---\n\n### Common Galti\n* **Error: `Could not find or load main class UpiPayment.class`**\n  * **Kyun hota hai**: Fresher command line par `java UpiPayment.class` likhte hain. JVM `.class` ko package notation samajh leta hai (jaise `com.demo`).\n  * **Solution**: `java` launcher ko hamesha sirf class ka Fully Qualified Name (FQN) diya jata hai, `.class` extension kabhi nahi lagaya jata (`java UpiPayment`).\n\n---\n\n### Interview Mein\n* **Question**: \"javac aur java launcher ke beech mein architecture level par kya difference hai?\"\n* **Answer**: `javac` static analysis compiler hai jo source code (`.java`) ka syntax aur type checking karke intermediary bytecode (`.class`) create karta hai. `java` ek OS-specific launcher executable hai jo JVM process instantiate karta hai, class loader ke through bytecode memory mein lata hai, aur execution engine (Interpreter + JIT compiler) se native CPU instructions generate karta hai."
+  },
+  {
+   "point": "JVM ke andar class loader, bytecode verifier, JIT",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "JVM Architecture: Zaroorat aur Uddeshya",
+     "bullets": [
+      "Bytecode direct machine run nahi karta",
+      "Platform agnostic bytecode execution zaroori",
+      "Runtime security aur memory boundary",
+      "Dynamic loading disk se memory mein",
+      "Performance optimization via JIT compiler"
+     ],
+     "say": [
+      {
+       "hi": "जब तुम javac से code compile करते हो, तो Java direct machine code create नहीं करता बल्कि bytecode बनाता है।",
+       "en": "Jab tum javac se code compile karte ho, to Java direct machine code create nahi karta balki bytecode banata hai."
+      },
+      {
+       "hi": "इस bytecode को directly host operating system का CPU execute नहीं कर सकता क्योंकि वह platform agnostic होता है।",
+       "en": "Is bytecode ko directly host operating system ka CPU execute nahi kar sakta kyunki vah platform agnostic hota hai."
+      },
+      {
+       "hi": "मान लो तुम PhonePe या GPay से UPI payment transfer कर रहे हो, उस समय backend JVM initialize होता है।",
+       "en": "Maan lo tum PhonePe ya GPay se UPI payment transfer kar rahe ho, us samay backend JVM initialize hota hai."
+      },
+      {
+       "hi": "JVM की ज़िम्मेदारी होती है कि वह तुम्हारी class files को hard disk से RAM के अंदर dynamically load करे।",
+       "en": "JVM ki zimmedari hoti hai ki vah tumhari class files ko hard disk se RAM ke andar dynamically load kare."
+      },
+      {
+       "hi": "Load करने के बाद JVM यह ensure करता है कि code secure हो और system memory corrupt न हो सके।",
+       "en": "Load karne ke baad JVM yeh ensure karta hai ki code secure ho aur system memory corrupt na ho sake."
+      },
+      {
+       "hi": "आज हम JVM के तीन सबसे core internal components: ClassLoader, Bytecode Verifier, और JIT compiler को deep dive करेंगे।",
+       "en": "Aaj hum JVM ke teen sabse core internal components: ClassLoader, Bytecode Verifier, aur JIT compiler ko deep dive karenge."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "flow",
+     "title": "JVM ke Teen Mukhya Subsystems",
+     "steps": [
+      "ClassLoader Subsystem",
+      "Runtime Data Areas",
+      "Execution Engine",
+      "Native Interface (JNI)"
+     ],
+     "say": [
+      {
+       "hi": "JVM architecture को मुख्य रूप से तीन बड़े subsystems में classify किया जाता है जो line by line काम करते हैं।",
+       "en": "JVM architecture ko mukhya roop se teen bade subsystems mein classify kiya jaata hai jo line by line kaam karte hain."
+      },
+      {
+       "hi": "पहला subsystem ClassLoader है, जिसका काम dot class files को read करके memory में bring करना होता है।",
+       "en": "Pehla subsystem ClassLoader hai, jiska kaam dot class files ko read karke memory mein bring karna hota hai."
+      },
+      {
+       "hi": "दूसरा component Runtime Data Areas है, जहाँ Heap, Stack, Metaspace और PC Registers memory hold करते हैं।",
+       "en": "Doosra component Runtime Data Areas hai, jahan Heap, Stack, Metaspace aur PC Registers memory hold karte hain."
+      },
+      {
+       "hi": "तीसरा सबसे critical component Execution Engine है, जो bytecode को actual native machine instructions में execute करता है।",
+       "en": "Teesra sabse critical component Execution Engine hai, jo bytecode ko actual native machine instructions mein execute karta hai."
+      },
+      {
+       "hi": "Execution Engine के अंदर ही Interpreter, JIT compiler और Garbage Collector continuous background operations संभालते हैं।",
+       "en": "Execution Engine ke andar hi Interpreter, JIT compiler aur Garbage Collector continuous background operations sambhalte hain."
+      },
+      {
+       "hi": "अगर Java code को C या C++ की native libraries call करनी हों, तो JNI bridge invoke होता है।",
+       "en": "Agar Java code ko C ya C++ ki native libraries call karni hon, to JNI bridge invoke hota hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "flow",
+     "title": "ClassLoader Subsystem ke Teen Phases",
+     "steps": [
+      "Loading: Binary Stream",
+      "Linking: Verify Prepare Resolve",
+      "Initialization: Static Execute"
+     ],
+     "say": [
+      {
+       "hi": "ClassLoader subsystem सिर्फ file load नहीं करता, बल्कि इसके तीन distinct sequential phases होते हैं।",
+       "en": "ClassLoader subsystem sirf file load nahi karta, balki iske teen distinct sequential phases hote hain."
+      },
+      {
+       "hi": "सबसे पहला phase Loading होता है, जहाँ dot class binary stream read करके JVM Metaspace में Class instance बनता है।",
+       "en": "Sabse pehla phase Loading hota hai, jahan dot class binary stream read karke JVM Metaspace mein Class instance banta hai."
+      },
+      {
+       "hi": "दूसरा phase Linking कहलाता है, जिसके खुद तीन parts होते हैं: Verification, Preparation, और symbolic Resolution.",
+       "en": "Doosra phase Linking kehlata hai, jiske khud teen parts hote hain: Verification, Preparation, aur symbolic Resolution."
+      },
+      {
+       "hi": "Preparation step में JVM static fields के लिए memory allocate करके उन्हें binary zero या default values assign करता है।",
+       "en": "Preparation step mein JVM static fields ke liye memory allocate karke unhe binary zero ya default values assign karta hai."
+      },
+      {
+       "hi": "Resolution phase में symbolic references को direct memory addresses में resolve किया जाता है ताकि execution fast हो सके।",
+       "en": "Resolution phase mein symbolic references ko direct memory addresses mein resolve kiya jaata hai taaki execution fast ho sake."
+      },
+      {
+       "hi": "आख़िरी phase Initialization है, जहाँ static blocks execute होते हैं और static variables को actual programmer values मिलती हैं।",
+       "en": "Aakhiri phase Initialization hai, jahan static blocks execute hote hain aur static variables ko actual programmer values milti hain."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "ClassLoader Hierarchy Inspect Karna",
+     "lang": "java",
+     "code": "public class LoaderDemo {\n    public static void main(String[] args) {\n        ClassLoader cl = LoaderDemo.class.getClassLoader();\n        System.out.println(\"App Loader: \" + cl);\n        ClassLoader plat = cl.getParent();\n        System.out.println(\"Platform Loader: \" + plat);\n        ClassLoader boot = plat.getParent();\n        System.out.println(\"Bootstrap Loader: \" + boot);\n    }\n}",
+     "output": "App Loader: jdk.internal.loader.ClassLoaders$AppClassLoader@...\nPlatform Loader: jdk.internal.loader.ClassLoaders$PlatformClassLoader@...\nBootstrap Loader: null",
+     "say": [
+      {
+       "hi": "Java में built-in ClassLoader hierarchy होती है जो Parent Delegation Mechanism principle पर strictly काम करती है।",
+       "en": "Java mein built-in ClassLoader hierarchy hoti hai jo Parent Delegation Mechanism principle par strictly kaam karti hai."
+      },
+      {
+       "hi": "हमारे code में हमने LoaderDemo class का classloader fetch किया, जिसने AppClassLoader return किया।",
+       "en": "Hamare code mein humne LoaderDemo class ka classloader fetch kiya, jisne AppClassLoader return kiya."
+      },
+      {
+       "hi": "AppClassLoader तुम्हारी application classpath और current project directory की compiled classes load करने का काम संभालता है।",
+       "en": "AppClassLoader tumhari application classpath aur current project directory ki compiled classes load karne ka kaam sambhalta hai."
+      },
+      {
+       "hi": "जब हमने AppClassLoader के parent को print किया, तो हमें PlatformClassLoader मिला जो standard extensions load करता है।",
+       "en": "Jab humne AppClassLoader ke parent ko print kiya, to humein PlatformClassLoader mila jo standard extensions load karta hai."
+      },
+      {
+       "hi": "PlatformClassLoader के parent को inspect करने पर output में null आता है क्योंकि वह Bootstrap ClassLoader है।",
+       "en": "PlatformClassLoader ke parent ko inspect karne par output mein null aata hai kyunki vah Bootstrap ClassLoader hai."
+      },
+      {
+       "hi": "Bootstrap ClassLoader core Java classes जैसे java.lang.String को load करता है और यह C++ native code में built-in है।",
+       "en": "Bootstrap ClassLoader core Java classes jaise java.lang.String ko load karta hai aur yeh C++ native code mein built-in hai."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Bytecode Verifier: Security Guard",
+     "bullets": [
+      "Stack overflow prevention check",
+      "Strict type conversion enforcement",
+      "Memory pointer arithmetic completely blocked",
+      "Private data boundary access check",
+      "Fails fast with VerifyError"
+     ],
+     "say": [
+      {
+       "hi": "Linking phase के अंदर सबसे पहला और critical security check Bytecode Verifier execute करता है।",
+       "en": "Linking phase ke andar sabse pehla aur critical security check Bytecode Verifier execute karta hai."
+      },
+      {
+       "hi": "सोचो अगर किसी user ने hex editor से Zomato order class file modify करके bill zero कर दिया।",
+       "en": "Socho agar kisi user ne hex editor se Zomato order class file modify karke bill zero kar diya."
+      },
+      {
+       "hi": "अगर modified bytecode JVM में गया, तो Bytecode Verifier structurally invalid instructions को instant catch कर लेगा।",
+       "en": "Agar modified bytecode JVM mein gaya, to Bytecode Verifier structurally invalid instructions ko instant catch kar lega."
+      },
+      {
+       "hi": "यह ensure करता है कि stack overflow या underflow जैसी physical hardware memory attacks execute न हो सकें।",
+       "en": "Yeh ensure karta hai ki stack overflow ya underflow jaise physical hardware memory attacks execute na ho sakein."
+      },
+      {
+       "hi": "Verifier data types के strict rules enforce करता है ताकि pointer arithmetic या illegal memory access न हो सके।",
+       "en": "Verifier data types ke strict rules enforce karta hai taaki pointer arithmetic ya illegal memory access na ho sake."
+      },
+      {
+       "hi": "अगर bytecode format violate मिलता है, तो JVM runtime पर java.lang.VerifyError throw करके program shutdown कर देता है।",
+       "en": "Agar bytecode format violate milta hai, to JVM runtime par java.lang.VerifyError throw karke program shutdown kar deta hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "compare",
+     "title": "Interpreter vs JIT Compiler",
+     "left": {
+      "head": "Interpreter",
+      "items": [
+       "Line-by-line reading",
+       "Zero startup delay",
+       "Loop repeat execution slow",
+       "Har baar translation overhead"
+      ]
+     },
+     "right": {
+      "head": "JIT Compiler",
+      "items": [
+       "Hotspot detection based",
+       "Native machine code generation",
+       "Code cache fast reuse",
+       "Aggressive inlining optimization"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Bytecode verify होने के बाद Execution Engine के पास जाता है, जहाँ Interpreter और JIT compiler काम करते हैं।",
+       "en": "Bytecode verify hone ke baad Execution Engine ke paas jaata hai, jahan Interpreter aur JIT compiler kaam karte hain."
+      },
+      {
+       "hi": "Interpreter bytecode के एक-एक instruction को line by line read करता है और machine language में translate करता है।",
+       "en": "Interpreter bytecode ke ek-ek instruction ko line by line read karta hai aur machine language mein translate karta hai."
+      },
+      {
+       "hi": "Interpreter का advantage यह है कि program बिना compilation delay के instantly start होकर responsive बन जाता है।",
+       "en": "Interpreter ka advantage yeh hai ki program bina compilation delay ke instantly start hokar responsive ban jaata hai."
+      },
+      {
+       "hi": "लेकिन disadvantage यह है कि loop के अंदर दस हज़ार बार repeat होने वाला method हर बार re-interpret होगा।",
+       "en": "Lekin disadvantage yeh hai ki loop ke andar das hazar baar repeat hone wala method har baar re-interpret hoga."
+      },
+      {
+       "hi": "JIT Compiler HotSpot profiler की help से intensively used code blocks यानी hot methods को actively identify करता है।",
+       "en": "JIT Compiler HotSpot profiler ki help se intensively used code blocks yaani hot methods ko actively identify karta hai."
+      },
+      {
+       "hi": "JIT उस hot code को direct optimized native machine code में compile करके native code cache में store करता है।",
+       "en": "JIT us hot code ko direct optimized native machine code mein compile karke native code cache mein store karta hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "JIT Compilation Log Dekhna",
+     "lang": "bash",
+     "code": "# FastLoop class compile karein\njavac FastLoop.java\n\n# JIT compilation logging enable karke run karein\njava -XX:+PrintCompilation FastLoop",
+     "output": "     68    1       3       java.lang.StringLatin1::hashCode (42 bytes)\n     71    2       4       FastLoop::computeTotal (22 bytes)",
+     "say": [
+      {
+       "hi": "JIT compilation कैसे trigger होती है, इसे हम live command line flags की मदद से verify कर सकते हैं।",
+       "en": "JIT compilation kaise trigger hoti hai, ise hum live command line flags ki madad se verify kar sakte hain."
+      },
+      {
+       "hi": "Java execution command में flag dash XX colon plus PrintCompilation pass करने पर logs terminal पर stream होते हैं।",
+       "en": "Java execution command mein flag dash XX colon plus PrintCompilation pass karne par logs terminal par stream hote hain."
+      },
+      {
+       "hi": "Output का पहला column JVM initialization के बाद elapsed milliseconds दिखाता है जब यह optimization trigger हुआ था।",
+       "en": "Output ka pehla column JVM initialization ke baad elapsed milliseconds dikhata hai jab yeh optimization trigger hua tha."
+      },
+      {
+       "hi": "चौथे column में level 4 दिखता है, जिसका मतलब C2 Server Compiler ने aggressive optimization execute कर दी है।",
+       "en": "Chauthe column mein level 4 dikhta hai, jiska matlab C2 Server Compiler ne aggressive optimization execute kar di hai."
+      },
+      {
+       "hi": "एक बार method JIT compile हो जाए, तो repetitive method invocation पर CPU speed में massive boost मिलता है।",
+       "en": "Ek baar method JIT compile ho jaye, to repetitive method invocation par CPU speed mein massive boost milta hai."
+      },
+      {
+       "hi": "Tiered compilation feature modern Java में default enabled रहता है जो C1 client और C2 server compiler balance करता है।",
+       "en": "Tiered compilation feature modern Java mein default enabled rehta hai jo C1 client aur C2 server compiler balance karta hai."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Common Galti aur Interview Points",
+     "bullets": [
+      "ClassNotFoundException dynamic load runtime failure",
+      "NoClassDefFoundError linking linking phase failure",
+      "Parent delegation prevents core hacking",
+      "Tiered compilation mixes C1 and C2",
+      "Metaspace stores loaded class metadata"
+     ],
+     "say": [
+      {
+       "hi": "ClassLoader subsystem से जुड़ा सबसे common production issue ClassNotFoundException बनाम NoClassDefFoundError का confusion है।",
+       "en": "ClassLoader subsystem se juda sabse common production issue ClassNotFoundException banam NoClassDefFoundError ka confusion hai."
+      },
+      {
+       "hi": "ClassNotFoundException तब आता है जब dynamic string reflection जैसे Class.forName call करने पर file classpath पर नहीं मिलती।",
+       "en": "ClassNotFoundException tab aata hai jab dynamic string reflection jaise Class.forName call karne par file classpath par nahi milti."
+      },
+      {
+       "hi": "NoClassDefFoundError tab encounter होता है जब class compile time पर मौजूद थी, लेकिन runtime classpath से accidentally missing हो गई।",
+       "en": "NoClassDefFoundError tab encounter hota hai jab class compile time par maujood thi, lekin runtime classpath se accidentally missing ho gayi."
+      },
+      {
+       "hi": "Interviewer पूछता है कि ClassLoader Delegation Model क्या है, तो जवाब है कि class request हमेशा parent को delegate होती है।",
+       "en": "Interviewer poochta hai ki ClassLoader Delegation Model kya hai, to jawab hai ki class request hamesha parent ko delegate hoti hai."
+      },
+      {
+       "hi": "अगर Bootstrap और Platform Loader class नहीं ढूँढ पाते, तब जाकर AppClassLoader disk पर class file search करता है।",
+       "en": "Agar Bootstrap aur Platform Loader class nahi dhoondh paate, tab jaakar AppClassLoader disk par class file search karta hai."
+      },
+      {
+       "hi": "यह parent-first approach malicious code को core Java classes जैसे String या Object को override करने से protect करती है।",
+       "en": "Yeh parent-first approach malicious code ko core Java classes jaise String ya Object ko override karne se protect karti hai."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### JVM Internals: ClassLoader, Bytecode Verifier, aur JIT Compiler\n\nJVM ke architecture ko samjhe bina production issues jaise `OutOfMemoryError: Metaspace`, `NoClassDefFoundError`, aur high CPU latency ko debug karna namumkin hai. Java ka code direct hardware par nahi chalta, balki ek well-orchestrated runtime engine ke through execute hota hai.\n\n---\n\n### 1. ClassLoader Subsystem (Teen Mukhya Phases)\n\nClassLoader Subsystem disk se `.class` files ko read karke memory (Metaspace) mein load karta hai. Ye 3 sequential phases mein execute hota hai:\n\n1. **Loading**:\n   - `.class` binary stream ko read karta hai.\n   - Class ka binary representation create karke `java.lang.Class` object banata hai.\n\n2. **Linking** (3 Sub-steps):\n   - **Verification**: Bytecode Verifier check karta hai ki instructions JVM specification comply karte hain ya nahi (stack limits, type safety).\n   - **Preparation**: Static variables ko memory allocate hoti hai aur default initial value assign hoti hai (e.g., `int` ko `0`, reference ko `null`). Custom initialized value yahan assign *nahi* hoti.\n   - **Resolution**: Symbolic references (class names, method descriptors) ko direct physical memory pointers mein convert kiya jata hai.\n\n3. **Initialization**:\n   - Yahan actual values assign hoti hain (`static int x = 10;`).\n   - Static initializer blocks (`static { ... }`) execute hote hain top-to-bottom order mein.\n\n---\n\n### 2. ClassLoader Hierarchy (Parent Delegation Model)\n\nJava runtime 3 layered hierarchy use karta hai:\n1. **Bootstrap ClassLoader**: Native C++ mein likha hota hai. Core runtime classes load karta hai (`java.base` module, e.g., `java.lang.String`). Iska reference Java code mein `null` dikhta hai.\n2. **Platform ClassLoader** (Java 9 se pehle *Extension ClassLoader*): Standard Java extension modules load karta hai.\n3. **Application (System) ClassLoader**: Tumhari application code, JAR files aur current classpath (`-cp`) se classes load karta hai.\n\n**Delegation Rule**: Jab koi class load hone aati hai, child loader pehle parent ko request bhejta hai. Agar parent load na kar paye, tab child khud disk par search karta hai. Isse koi developer duplicate malicious `java.lang.String` inject nahi kar sakta.\n\n```java\n// ClassLoader hierarchy check karne ka code\npublic class LoaderDemo {\n    public static void main(String[] args) {\n        ClassLoader appLoader = LoaderDemo.class.getClassLoader();\n        System.out.println(\"App Loader: \" + appLoader);\n        System.out.println(\"Platform Loader: \" + appLoader.getParent());\n        System.out.println(\"Bootstrap Loader: \" + appLoader.getParent().getParent()); // null\n    }\n}\n```\n\n---\n\n### 3. Bytecode Verifier\n\nSecurity gatekeeper jo class loading ke Linking phase mein trigger hota hai:\n- Type safety enforce karta hai (int ko float ki tarah illegally cast nahi karne deta).\n- Stack overflow ya stack underflow detection.\n- Local variable register corruption rokta hai.\n- Agar kisi byte manipulation tool (jaise ASM ya ByteBuddy) se invalid `.class` banayi gayi ho, to runtime par `java.lang.VerifyError` throw hota hai.\n\n---\n\n### 4. Execution Engine: Interpreter vs JIT Compiler\n\n- **Interpreter**: Fast startup time. Bytecode ko line-by-line read karke execute karta hai. Lekin repeated loops mein har iteration par interpretation overhead deta hai.\n- **JIT Compiler (Just-In-Time)**: Execution ke dauran HotSpot profiler detect karta hai ki kaun sa code \"hot\" hai (frequently called methods ya loops). Us code ko direct native machine code (x86/ARM instructions) mein compile karke **Code Cache** memory area mein rakh deta hai.\n- **Tiered Compilation (Java 8+)**:\n  - **Level 0**: Interpreted Code\n  - **Level 1-3 (C1 Client Compiler)**: Fast native compilation with basic optimizations.\n  - **Level 4 (C2 Server Compiler)**: Deep aggressive optimizations (Method Inlining, Loop Unrolling, Escape Analysis).\n\n```bash\n# Terminal commands to observe JIT Compilation:\njavac FastLoop.java\njava -XX:+PrintCompilation FastLoop\n```\n\n---\n\n### Common Galti\nFreshers `ClassNotFoundException` aur `NoClassDefFoundError` ko ek hi samajhte hain:\n- **ClassNotFoundException** (Checked Exception): Explicit dynamic loading fail hone par aati hai (jaise `Class.forName(\"com.mysql.cj.jdbc.Driver\")`).\n- **NoClassDefFoundError** (Fatal Error): Compilation time par class present thi, lekin runtime par disk ya dependency JAR missing ho gayi ya class initialization static block mein fail ho gayi.\n\n### Interview Mein\n**Question**: *\"Java mein class initialize kab hoti hai aur static block kab chalta hai?\"*\n**Answer**: Class sirf reference declare karne se load nahi hoti (`MyClass obj;`). Class tab initialize hoti hai jab uska active use ho—yaani pehla static method call ho, static variable access ho, ya `new MyClass()` construct ho. Us moment par ClassLoader initialization phase trigger karke static block chalata hai."
+  },
+  {
+   "point": "JDK vs JRE vs JVM table",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Teeno me Antar Samajhna Kyun Zaroori Hai?",
+     "bullets": [
+      "Production server cost control",
+      "Developer machine setup clarity",
+      "CI/CD pipeline image sizing",
+      "Interview me direct trap question"
+     ],
+     "say": [
+      {
+       "hi": "अब हम JDK, JRE और JVM के बीच का तुलनात्मक अंतर एकदम गहराई से समझेंगे।",
+       "en": "Ab hum JDK, JRE aur JVM ke beech ka tulnatmak antar ekdum gehrai se samjhenge."
+      },
+      {
+       "hi": "अक्सर freshers को लगता है कि यह सिर्फ एक रटने वाला theory question है, लेकिन यह गलत है।",
+       "en": "Aksar freshers ko lagta hai ki yeh sirf ek ratne wala theory question hai, lekin yeh galat hai."
+      },
+      {
+       "hi": "कंपनी में जब तुम code deploy करोगे, तो गलत package चुनने से server की cost और container का size बढ़ जाता है।",
+       "en": "Company mein jab tum code deploy karoge, to galat package chunne se server ki cost aur container ka size badh jata hai."
+      },
+      {
+       "hi": "Production server पर compiler की कोई जरूरत नहीं होती, वहां सिर्फ code को execute करना होता है।",
+       "en": "Production server par compiler ki koi zaroorat nahi hoti, wahan sirf code ko execute karna hota hai."
+      },
+      {
+       "hi": "इसलिए किस machine पर क्या install होगा, यह decision लेने के लिए इन तीनों का सटीक अंतर जानना जरूरी है।",
+       "en": "Isliye kis machine par kya install hoga, yeh decision lene ke liye in teeno ka sateek antar jaanna zaroori hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "flow",
+     "title": "JDK, JRE aur JVM ka Sambandh",
+     "steps": [
+      "JDK: Complete Development Kit",
+      "JRE: Runtime Execution Layer",
+      "JVM: Core Virtual Engine",
+      "OS: Underlying Hardware"
+     ],
+     "say": [
+      {
+       "hi": "इस containment model को ध्यान से देखो, इससे तुम्हारा concept हमेशा के लिए clear हो जाएगा।",
+       "en": "Is containment model ko dhyan se dekho, isse tumhara concept hamesha ke liye clear ho jayega."
+      },
+      {
+       "hi": "सबसे बाहर JDK है, जो सबसे बड़ा box है जिसके अंदर development tools और JRE दोनों होते हैं।",
+       "en": "Sabse bahar JDK hai, jo sabse bada box hai jiske andar development tools aur JRE dono hote hain."
+      },
+      {
+       "hi": "JRE के अंदर Java standard class libraries और core JVM engine मौजूद होता है।",
+       "en": "JRE ke andar Java standard class libraries aur core JVM engine maujood hota hai."
+      },
+      {
+       "hi": "और JVM सबसे अंदर बैठकर underlying operating system के hardware के साथ direct तालमेल बिठाता है।",
+       "en": "Aur JVM sabse andar baithkar underlying operating system ke hardware ke saath direct taalmel bithata hai."
+      },
+      {
+       "hi": "सीधे शब्दों में कहें तो JVM एक engine है, JRE एक गाड़ी है, और JDK पूरा car manufacturing plant है।",
+       "en": "Seedhe shabdon mein kahein to JVM ek engine hai, JRE ek gaadi hai, aur JDK poora car manufacturing plant hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "compare",
+     "title": "JDK vs JRE Comparison",
+     "left": {
+      "head": "JDK (Java Development Kit)",
+      "items": [
+       "Target: Software Developers",
+       "Includes: javac, jdb, jshell + JRE",
+       "Purpose: Code likhna aur compile karna",
+       "Size: 250MB se 400MB tak"
+      ]
+     },
+     "right": {
+      "head": "JRE (Java Runtime Environment)",
+      "items": [
+       "Target: End Users / Deployments",
+       "Includes: JVM + Core Libraries (rt.jar)",
+       "Purpose: Sirf bytecode run karna",
+       "Size: 80MB se 150MB tak"
+      ]
+     },
+     "say": [
+      {
+       "hi": "अब JDK और JRE का आमने-सामने comparison देखो ताकि दोनों का role दिमाग में बैठ जाए।",
+       "en": "Ab JDK aur JRE ka aamne-saamne comparison dekho taaki dono ka role dimaag mein baith jaye."
+      },
+      {
+       "hi": "JDK का primary user developer होता है क्योंकि उसे code लिखना, compile करना और debug करना पड़ता है।",
+       "en": "JDK ka primary user developer hota hai kyunki use code likhna, compile karna aur debug karna padta hai."
+      },
+      {
+       "hi": "इसके package में javac compiler, javadoc, और debugger जैसे essential command-line tools मिलते हैं।",
+       "en": "Iske package mein javac compiler, javadoc, aur debugger jaise essential command-line tools milte hain."
+      },
+      {
+       "hi": "दूसरी तरफ JRE का use end user या client server करता है, जिसे सिर्फ बने बनाए software को चलाना होता है।",
+       "en": "Doosri taraf JRE ka use end user ya client server karta hai, jise sirf bane banaye software ko chalana hota hai."
+      },
+      {
+       "hi": "JRE में compiler नहीं होता, इसलिए तुम JRE की मदद से java file को class file में convert नहीं कर सकते।",
+       "en": "JRE mein compiler nahi hota, isliye tum JRE ki madad se java file ko class file mein convert nahi kar sakte."
+      },
+      {
+       "hi": "Size के मामले में भी JDK भारी होता है जबकि standalone JRE काफी हल्का और lean होता है।",
+       "en": "Size ke maamle mein bhi JDK bhaari hota hai jabki standalone JRE kaafi halka aur lean hota hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "compare",
+     "title": "JRE vs JVM Comparison",
+     "left": {
+      "head": "JRE (Environment)",
+      "items": [
+       "Physical existence on disk",
+       "Libraries: java.lang, java.util",
+       "Package: JVM + runtime files",
+       "Role: Program ko mahaul dena"
+      ]
+     },
+     "right": {
+      "head": "JVM (Execution Engine)",
+      "items": [
+       "Abstract spec + process in RAM",
+       "Components: ClassLoader, JIT, GC",
+       "Package: OS-specific binary executable",
+       "Role: Bytecode ko machine code banana"
+      ]
+     },
+     "say": [
+      {
+       "hi": "अब JRE और JVM के बारीक फर्क को समझो, जहां सबसे ज्यादा candidates interview में stumble करते हैं।",
+       "en": "Ab JRE aur JVM ke bareek fark ko samjho, jahan sabse zyada candidates interview mein stumble karte hain."
+      },
+      {
+       "hi": "JRE असल में disk पर files और libraries का एक physical folder setup होता है।",
+       "en": "JRE asal mein disk par files aur libraries ka ek physical folder setup hota hai."
+      },
+      {
+       "hi": "जब तुम program चलाते हो, तो JRE ज़रूरी standard classes जैसे String, System और List load करने के लिए provide करता है।",
+       "en": "Jab tum program chalate ho, to JRE zaroori standard classes jaise String, System aur List load karne ke liye provide karta hai."
+      },
+      {
+       "hi": "लेकिन JVM वह active worker है जो program run होने पर RAM में process बनकर load होता है।",
+       "en": "Lekin JVM woh active worker hai jo program run hone par RAM mein process bankar load hota hai."
+      },
+      {
+       "hi": "JVM का ClassLoader byte code उठाता है, JIT compiler उसे machine language में बदलता है, और Garbage Collector memory साफ़ करता है।",
+       "en": "JVM ka ClassLoader byte code uthata hai, JIT compiler use machine language mein badalta hai, aur Garbage Collector memory saaf karta hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "compare",
+     "title": "Java 8 vs Modern Java 11+",
+     "left": {
+      "head": "Legacy Java (Java 8 Tak)",
+      "items": [
+       "Alag se JRE installer milta tha",
+       "rt.jar file 60MB single monolith",
+       "Server par manually JRE setup",
+       "Heavy base footprint"
+      ]
+     },
+     "right": {
+      "head": "Modern Java (Java 11 se Java 21)",
+      "items": [
+       "Standalone JRE download band",
+       "Java Modules (JPMS) introduced",
+       "jlink tool se custom runtime banta hai",
+       "Docker ke liye ultra lightweight"
+      ]
+     },
+     "say": [
+      {
+       "hi": "यहाँ एक बहुत जरूरी architectural update है जो 90 percent freshers को पता नहीं होता।",
+       "en": "Yahan ek bahut zaroori architectural update hai jo 90 percent freshers ko pata nahi hota."
+      },
+      {
+       "hi": "Java 8 के जमाने में Oracle की website से अलग से JRE install करने का option मिलता था।",
+       "en": "Java 8 ke zamane mein Oracle ki website se alag se JRE install karne ka option milta tha."
+      },
+      {
+       "hi": "लेकिन Java 9 में Java Platform Module System आया और Java 11 से Oracle ने separate JRE installer देना बंद कर दिया।",
+       "en": "Lekin Java 9 mein Java Platform Module System aaya aur Java 11 se Oracle ne separate JRE installer dena band kar diya."
+      },
+      {
+       "hi": "अब modern production architectures में developer सिर्फ JDK download करता है और jlink tool का use करता है।",
+       "en": "Ab modern production architectures mein developer sirf JDK download karta hai aur jlink tool ka use karta hai."
+      },
+      {
+       "hi": "jlink की मदद से तुम सिर्फ वही libraries pack करते हो जिनकी तुम्हारे application को जरूरत है, जिससे docker image का size 50MB रह जाता है।",
+       "en": "jlink ki madad se tum sirf wahi libraries pack karte ho jinki tumhare application ko zaroorat hai, jisse docker image ka size 50MB reh jata hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "bullets",
+     "title": "Production Deployment aur CI/CD Rules",
+     "bullets": [
+      "CI Server: JDK zaroori (Build stage)",
+      "Docker Run: Minimal JRE / Custom runtime",
+      "Never ship compiler to production",
+      "Security: Kam tools, kam vulnerability"
+     ],
+     "say": [
+      {
+       "hi": "अब practical software industry का production deployment rule अच्छी तरह गांठ बांध लो।",
+       "en": "Ab practical software industry ka production deployment rule achhi tarah gaanth baandh lo."
+      },
+      {
+       "hi": "तुम्हारी Jenkins या GitHub Actions जैसी CI/CD pipeline में build stage पर हमेशा JDK install किया जाता है।",
+       "en": "Tumhari Jenkins ya GitHub Actions jaisi CI/CD pipeline mein build stage par hamesha JDK install kiya jata hai."
+      },
+      {
+       "hi": "वहां javac तुम्हारे code को compile करता है, unit tests run करता है, और एक jar file बनाता है।",
+       "en": "Wahan javac tumhare code ko compile karta hai, unit tests run karta hai, aur ek jar file banata hai."
+      },
+      {
+       "hi": "लेकिन जब final Docker image बनती है जिसे Kubernetes या cloud server पर run करना है, तो base image में JDK नहीं डालते।",
+       "en": "Lekin jab final Docker image banti hai jise Kubernetes ya cloud server par run karna hai, to base image mein JDK nahi daalte."
+      },
+      {
+       "hi": "Production container में सिर्फ runtime environment रखा जाता है ताकि image का footprint छोटा रहे और security attacks का risk न्यूनतम हो।",
+       "en": "Production container mein sirf runtime environment rakha jata hai taaki image ka footprint chhota rahe aur security attacks ka risk nyoonatam ho."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### Week 1, Day 1 - Part 4: JDK vs JRE vs JVM Detailed Comparison\n\nEk professional software engineer ke roop mein kaam karte waqt aapko pata hona chahiye ki development environment aur production environment mein kya fark hota hai. Yahi difference JDK, JRE aur JVM ke core design ko dictate karta hai.\n\n---\n\n### 1. Hierarchy & Containment Formula\n\n```text\n+-------------------------------------------------------------+\n| JDK (Java Development Kit)                                  |\n|  +-------------------------------------------------------+  |\n|  | JRE (Java Runtime Environment)                         |  |\n|  |  +-------------------------------------------------+  |  |\n|  |  | JVM (Java Virtual Machine)                      |  |  |\n|  |  |  - ClassLoader, Execution Engine (JIT), GC     |  |  |\n|  |  +-------------------------------------------------+  |  |\n|  |  - Standard Class Libraries (java.base, etc.)         |  |\n|  +-------------------------------------------------------+  |\n|  - Development Tools (javac, jlink, javadoc, jdb, jshell)  |\n+-------------------------------------------------------------+\n```\n\n- **Formula:**\n  - `JDK = JRE + Development Tools (javac, jdb, jshell, javadoc)`\n  - `JRE = JVM + Core Class Libraries + Supporting Files`\n  - `JVM = ClassLoader + Memory Areas + Execution Engine (Interpreter + JIT + GC)`\n\n---\n\n### 2. Comprehensive Comparison Matrix\n\n| Feature | JDK | JRE | JVM |\n|---|---|---|---||\n| **Full Form** | Java Development Kit | Java Runtime Environment | Java Virtual Machine |\n| **Primary Role** | Code development, compilation, debugging | Code execution environment | Actual bytecode execution on OS |\n| **Target User** | Java Developers | End users, Deployment environments | Abstract engine managed by OS |\n| **Key Tools Included** | `javac`, `jlink`, `jdb`, `javap`, `jar` | Core libraries, `java` binary launcher | ClassLoader, JIT Compiler, GC |\n| **Compiler Present?** | **Haan** (`bin/javac`) | **Nahi** (Sirf launcher `bin/java`) | **Nahi** (Sirf execution engine) |\n| **Platform Dependency** | Platform Dependent (OS specific binaries) | Platform Dependent (OS specific libraries) | Platform Dependent (Machine specific) |\n| **Disk / Memory State** | Disk par installed software suite | Disk par runtime files | RAM mein chal raha active process |\n\n---\n\n### 3. Verification Commands (Terminal Hands-on)\n\n#### Check whether JDK or only JRE is present:\n```bash\n# Check compiler (Only available if JDK is installed and configured in PATH)\njavac -version\n# Output: javac 21.0.2\n\n# Check runtime runner (Available in both JDK and JRE)\njava -version\n# Output:\n# openjdk version \"21.0.2\" 2024-01-16\n# OpenJDK Runtime Environment (build 21.0.2+13-58)\n# OpenJDK 64-Bit Server VM (build 21.0.2+13-58, mixed mode, sharing)\n```\n\nAgar terminal par `javac: command not found` aata hai lekin `java -version` chalta hai, iska matlab aapke system par sirf JRE ya incomplete path configuration hai.\n\n---\n\n### 4. Real-world UPI Code Example: Kis Component ka Kya Kaam Hai?\n\n```java\npublic class UpiPayment {\n    public static void main(String[] args) {\n        // JRE provides these built-in classes (String, System)\n        String txnId = \"TXN\" + System.currentTimeMillis();\n        long amountInPaise = 50000L; // 500 INR\n        \n        // JVM executes this logic via JIT compiler and bytecode evaluation\n        boolean isSuccess = processBankApi(txnId, amountInPaise);\n        System.out.println(\"Payment: \" + isSuccess + \", ID: \" + txnId);\n    }\n\n    private static boolean processBankApi(String id, long amt) {\n        return amt > 0 && id.startsWith(\"TXN\");\n    }\n}\n```\n\n1. **JDK ka kaam:** `javac UpiPayment.java` command run karke code ko `UpiPayment.class` (bytecode) mein convert karna.\n2. **JRE ka kaam:** `String`, `System` jaise classes ko runtime classpath par available karwana.\n3. **JVM ka kaam:** RAM mein memory allocate karna, `main()` method ko invoke karna, aur calculation ko CPU hardware instructions mein convert karna.\n\n---\n\n### 5. Modern Shift: Java 11+ aur Module System (`jlink`)\n\n- **Java 8 tak:** Oracle alag se JRE installer deta tha jo lagbhag 80MB ka hota tha.\n- **Java 11 se:** Standalone JRE installer band kar diya gaya. Ab sirf JDK aata hai.\n- **Custom JRE creation (`jlink`):** Agar aapko lightweight container run karna hai to modern JDK me se specific modules nikaal kar custom slim JRE banaya jata hai:\n```bash\n# Example jlink command to create minimal runtime\njlink --add-modules java.base,java.logging --output custom-slim-jre\n```\nIs technique se Docker image size 400MB se ghata kar 40-50MB tak laya ja sakta hai.\n\n---\n\n### 6. Common Galti\n\n> **Common Galti:** Production Docker container ke andar poora 400MB ka JDK ship kar dena. Ye security risk hai (kyunki container mein build tools aur compiler expose ho jate hain) aur server RAM/disk waste karta hai. Production image mein hamesha multi-stage build use karke sirf JRE ya custom slim runtime deploy karo.\n\n---\n\n### 7. Interview Mein Kaise Poocha Jaata Hai\n\n> **Interview Question:** *\"Can we run a Java program without JRE, and can we compile without JDK?\"*\n>\n> **Ideal Answer:** *\"Nahi, compile karne ke liye hume Java compiler (`javac`) chahiye jo sirf JDK mein hota hai. Program run karne ke liye hume ClassLoader, core libraries, aur JVM engine chahiye jo JRE ke through milta hai. Java 11+ mein bhale hi standalone JRE distribution band ho gayi ho, runtime environment (`jlink` dwara create kiya gaya custom runtime ya JDK ka embedded runtime) hamesha zaroori hota hai.\"*"
+  },
+  {
+   "point": "\"write once run anywhere\" ka matlab",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "WORA: Purani Problem vs Java Solution",
+     "bullets": [
+      "C/C++: Platform dependent native binary",
+      "Recompile needed for every OS",
+      "CPU architecture creates compatibility issues",
+      "Java introduces universal intermediate bytecode",
+      "Write Once, Run Anywhere reality"
+     ],
+     "say": [
+      {
+       "hi": "Java से पहले C और C++ जैसी languages में सबसे बड़ी समस्या portability की थी।",
+       "en": "Java se pehle C aur C++ jaisi languages mein sabse badi samasya portability ki thi."
+      },
+      {
+       "hi": "अगर आपने Windows x86 machine पर code compile किया, तो generated binary सिर्फ वहीं चलेगी।",
+       "en": "Agar aapne Windows x86 machine par code compile kiya, to generated binary sirf wahin chalegi."
+      },
+      {
+       "hi": "उसी code को Linux server या macOS पर चलाने के लिए पूरा code recompile करना पड़ता था।",
+       "en": "Usi code ko Linux server ya macOS par chalane ke liye poora code recompile karna padta tha."
+      },
+      {
+       "hi": "कई बार OS specific system calls और headers की वजह से code break हो जाता था।",
+       "en": "Kayi baar OS specific system calls aur headers ki wajah se code break ho jaata tha."
+      },
+      {
+       "hi": "Java ने 1995 में इस pain point को solve करने के लिए WORA concept introduce किया।",
+       "en": "Java ne 1995 mein is pain point ko solve karne ke liye WORA concept introduce kiya."
+      },
+      {
+       "hi": "WORA का सीधा मतलब है: code एक बार लिखो, compile करो, और किसी भी OS पर बिना बदलाव चलाओ।",
+       "en": "WORA ka seedha matlab hai: code ek baar likho, compile karo, aur kisi bhi OS par bina badlav chalao."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "compare",
+     "title": "Compilation Model: C++ vs Java",
+     "left": {
+      "head": "C / C++ Native Model",
+      "items": [
+       "Direct machine code generation",
+       "Tied to target OS/CPU",
+       "Different binary for Linux/Windows",
+       "Manual recompilation per platform"
+      ]
+     },
+     "right": {
+      "head": "Java WORA Model",
+      "items": [
+       "Intermediate Bytecode generation",
+       "Completely platform neutral",
+       "Same .class file everywhere",
+       "JVM handles platform translation"
+      ]
+     },
+     "say": [
+      {
+       "hi": "इस difference को समझना backend architecture के लिए बेहद जरूरी है।",
+       "en": "Is difference ko samajhna backend architecture ke liye behad zaroori hai."
+      },
+      {
+       "hi": "C++ compiler source code को सीधे native machine instructions यानी 0s और 1s में बदलता है।",
+       "en": "C++ compiler source code ko seedhe native machine instructions yaani 0s aur 1s mein badalta hai."
+      },
+      {
+       "hi": "Intel processor और ARM processor के instructions अलग होते हैं, इसलिए C++ binary generic नहीं होती।",
+       "en": "Intel processor aur ARM processor ke instructions alag hote hain, isliye C++ binary generic nahi hoti."
+      },
+      {
+       "hi": "लेकिन Java compiler source code को direct hardware binary में convert बिल्कुल नहीं करता।",
+       "en": "Lekin Java compiler source code ko direct hardware binary mein convert bilkul nahi karta."
+      },
+      {
+       "hi": "Java compiler code को Bytecode में बदलता है, जो एक virtual processor का instruction set है।",
+       "en": "Java compiler code ko Bytecode mein badalta hai, jo ek virtual processor ka instruction set hai."
+      },
+      {
+       "hi": "यह Bytecode दुनिया के किसी भी hardware architecture पर directly depend नहीं करता।",
+       "en": "Yeh Bytecode duniya ke kisi bhi hardware architecture par directly depend nahi karta."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "flow",
+     "title": "Bytecode Bridge Architecture",
+     "steps": [
+      "PaymentApp.java Source Code",
+      "javac Compiler",
+      "Universal PaymentApp.class",
+      "Target JVM Translation",
+      "Native CPU Execution"
+     ],
+     "say": [
+      {
+       "hi": "अब pipeline को trace करते हैं कि production environment में code execute कैसे होता है।",
+       "en": "Ab pipeline ko trace karte hain ki production environment mein code execute kaise hota hai."
+      },
+      {
+       "hi": "Developer अपने laptop पर PaymentApp.java source file तैयार करता है।",
+       "en": "Developer apne laptop par PaymentApp.java source file taiyaar karta hai."
+      },
+      {
+       "hi": "जब हम javac command चलाते हैं, तो compiler PaymentApp.class file generate करता है।",
+       "en": "Jab hum javac command chalate hain, to compiler PaymentApp.class file generate karta hai."
+      },
+      {
+       "hi": "यह .class file ही Bytecode है, जो universal package की तरह काम करती है।",
+       "en": "Yeh .class file hi Bytecode hai, jo universal package ki tarah kaam karti hai."
+      },
+      {
+       "hi": "इस file को चाहे AWS Linux instance पर ले जाओ या Windows server पर, Bytecode identical रहेगा।",
+       "en": "Is file ko chahe AWS Linux instance par le jao ya Windows server par, Bytecode identical rahega."
+      },
+      {
+       "hi": "Target system का JVM इस Bytecode को पढ़ता है और local CPU के हिसाब से execute करता है।",
+       "en": "Target system ka JVM is Bytecode ko padhta hai aur local CPU ke hisaab se execute karta hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "WORA Verifier: Platform Independence Demo",
+     "lang": "java",
+     "code": "public class PlatformCheck {\n    public static void main(String[] args) {\n        String os = System.getProperty(\"os.name\");\n        String arch = System.getProperty(\"os.arch\");\n        String javaVer = System.getProperty(\"java.version\");\n\n        System.out.println(\"Order Service Running!\");\n        System.out.println(\"OS: \" + os);\n        System.out.println(\"Architecture: \" + arch);\n        System.out.println(\"Java Version: \" + javaVer);\n    }\n}",
+     "output": "Order Service Running!\nOS: Windows 11\nArchitecture: amd64\nJava Version: 21.0.2",
+     "say": [
+      {
+       "hi": "इस practical Java code को देखिए जो system properties inspect करता है।",
+       "en": "Is practical Java code ko dekhiye jo system properties inspect karta hai."
+      },
+      {
+       "hi": "System.getProperty method से हम current OS, architecture और Java runtime version read कर रहे हैं।",
+       "en": "System.getProperty method se hum current OS, architecture aur Java runtime version read kar rahe hain."
+      },
+      {
+       "hi": "जब इस code को Windows machine पर compile किया, तो PlatformCheck.class file तैयार हुई।",
+       "en": "Jab is code ko Windows machine par compile kiya, to PlatformCheck.class file taiyaar hui."
+      },
+      {
+       "hi": "Windows पर run करने पर इसने OS Windows 11 और Architecture amd64 print किया।",
+       "en": "Windows par run karne par isne OS Windows 11 aur Architecture amd64 print kiya."
+      },
+      {
+       "hi": "अब बिना recompile किए, हम इसी identical .class file को Linux production server पर चलाएंगे।",
+       "en": "Ab bina recompile kiye, hum isi identical .class file ko Linux production server par chalayenge."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Cross-Platform Execution (Terminal Commands)",
+     "lang": "bash",
+     "code": "# 1. Windows: Compile source code\njavac PlatformCheck.java\n\n# 2. Transfer .class file to Ubuntu Server\nscp PlatformCheck.class user@192.168.1.50:/home/user/\n\n# 3. SSH into Linux and Run without recompilation\nssh user@192.168.1.50 \"java PlatformCheck\"",
+     "output": "Order Service Running!\nOS: Linux\nArchitecture: aarch64\nJava Version: 21.0.2",
+     "say": [
+      {
+       "hi": "Terminal screen पर live workflow देखिए कि enterprise environments में deployment कैसे होती है।",
+       "en": "Terminal screen par live workflow dekhiye ki enterprise environments mein deployment kaise hoti hai."
+      },
+      {
+       "hi": "Windows machine पर हमने javac PlatformCheck.java चलाकर bytecode generate किया।",
+       "en": "Windows machine par humne javac PlatformCheck.java chalakar bytecode generate kiya."
+      },
+      {
+       "hi": "फिर scp command से PlatformCheck.class file को Ubuntu cloud server पर copy किया।",
+       "en": "Phir scp command se PlatformCheck.class file ko Ubuntu cloud server par copy kiya."
+      },
+      {
+       "hi": "ध्यान दीजिए, Linux server पर हमने javac बिल्कुल नहीं चलाया, source code server पर भेजा ही नहीं।",
+       "en": "Dhyan dijiye, Linux server par humne javac bilkul nahi chalaya, source code server par bheja hi nahi."
+      },
+      {
+       "hi": "Ubuntu terminal पर सीधे java PlatformCheck run किया और output सफलतापूर्वक print हुआ।",
+       "en": "Ubuntu terminal par seedhe java PlatformCheck run kiya aur output safaltapoorvak print hua."
+      },
+      {
+       "hi": "Server का OS Linux था और CPU ARM architecture था, फिर भी program flawlessly execute हुआ।",
+       "en": "Server ka OS Linux tha aur CPU ARM architecture tha, phir bhi program flawlessly execute hua."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "The Golden Rule: Java vs JVM",
+     "bullets": [
+      "Java Language: Platform Independent",
+      "Bytecode (.class): Platform Independent",
+      "JVM Software: STRICTLY Platform Dependent",
+      "Windows needs Windows JVM build",
+      "Linux needs Linux JVM build"
+     ],
+     "say": [
+      {
+       "hi": "यहाँ freshers सबसे बड़ी theoretical गलती करते हैं, जिसे interviewers तुरंत पकड़ लेते हैं।",
+       "en": "Yahan freshers sabse badi theoretical galti karte hain, jise interviewers turant pakad lete hain."
+      },
+      {
+       "hi": "Java language platform independent है, और compiled Bytecode भी platform independent है।",
+       "en": "Java language platform independent hai, aur compiled Bytecode bhi platform independent hai."
+      },
+      {
+       "hi": "लेकिन JVM खुद strictly platform dependent software होता है।",
+       "en": "Lekin JVM khud strictly platform dependent software hota hai."
+      },
+      {
+       "hi": "Windows OS के लिए Oracle या Eclipse Temurin अलग JVM binary provide करते हैं।",
+       "en": "Windows OS ke liye Oracle ya Eclipse Temurin alag JVM binary provide karte hain."
+      },
+      {
+       "hi": "Linux OS के लिए अलग JVM installer download करना पड़ता है जिसमें Linux native calls होते हैं।",
+       "en": "Linux OS ke liye alag JVM installer download karna padta hai jismein Linux native calls hote hain."
+      },
+      {
+       "hi": "JVM platform dependent होने की वजह से ही Java code platform independent बन पाता है।",
+       "en": "JVM platform dependent hone ki wajah se hi Java code platform independent ban pata hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "bullets",
+     "title": "Interview Corner: WORA Pitfalls",
+     "bullets": [
+      "Is Java 100% platform independent?",
+      "JNI breaks platform independence",
+      "Hardcoded file paths break WORA",
+      "Line separator differences (CRLF vs LF)",
+      "System.getProperty avoids file path bugs"
+     ],
+     "say": [
+      {
+       "hi": "Interview में senior architect आपसे पूछेगा: क्या Java 100 percent platform independent है?",
+       "en": "Interview mein senior architect aapse poochhega: Kya Java 100 percent platform independent hai?"
+      },
+      {
+       "hi": "आपका जवाब होना चाहिए: Java platform independent है, लेकिन production code लिखते समय सावधानी जरूरी है।",
+       "en": "Aapka jawab hona chahiye: Java platform independent hai, lekin production code likhte samay savdhani zaroori hai."
+      },
+      {
+       "hi": "अगर आपने JNI यानी Java Native Interface यूज़ करके C library integrate कर दी, तो WORA टूट जाएगा।",
+       "en": "Agar aapne JNI yaani Java Native Interface use karke C library integrate kar di, to WORA toot jaayega."
+      },
+      {
+       "hi": "अगर आपने code में hardcoded Windows paths जैसे C colon backslash लिख दिए, तो वो Linux server पर crash होगा।",
+       "en": "Agar aapne code mein hardcoded Windows paths jaise C colon backslash likh diye, to wo Linux server par crash hoga."
+      },
+      {
+       "hi": "Paths के लिए हमेशा File.separator या Path.of API का इस्तेमाल करें ताकि cross-platform consistency बनी रहे।",
+       "en": "Paths ke liye hamesha File.separator ya Path.of API ka istemaal karein taaki cross-platform consistency bani rahe."
+      },
+      {
+       "hi": "इन standard best practices को follow करने पर आपका enterprise Java application true WORA maintain रखता है।",
+       "en": "In standard best practices ko follow karne par aapka enterprise Java application true WORA maintain rakhta hai."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### Week 1 - Day 1 (Part 5): \"Write Once, Run Anywhere\" (WORA) Explained\n\n#### 1. Real-World Problem: The C/C++ Binary Trap\nPurani compiled languages (C, C++) me compiler source code ko direct machine instructions (OS + CPU specific binary, jaise `.exe` on Windows ya ELF binary on Linux) me compile karta tha.\n* Agar aapne program Windows (x86_64) par build kiya, toh wo Linux ya macOS (ARM64) par directly run nahi ho sakta tha.\n* Har platform ke liye code ko dobara compile karna padta tha, aur OS-specific system libraries (Win32 vs POSIX) handle karni padti thin.\n\n#### 2. Java's Architectural Solution: Intermediate Bytecode\nJava ne compilation ko do stages me divide kar diya:\n1. **Compile Time (`javac`):** Java Source Code (`.java`) compile hokar intermediate representation banta hai jise **Bytecode** (`.class`) kehte hain. Bytecode kisi specific hardware CPU ke liye nahi, balki ek standardized virtual CPU ke liye hota hai.\n2. **Runtime (`java`):** Platform-specific **JVM** is bytecode ko target machine ke native machine code me execute karta hai.\n\n```\n[ Developer Code: PaymentService.java ]\n                  |\n                  v  (javac Compiler)\n[ Universal Bytecode: PaymentService.class ]\n         /        |        \\\n        v         v         v\n   [ JVM Win ] [ JVM Lin ] [ JVM Mac ]\n        |         |         |\n        v         v         v\n   [ Win CPU ] [ Lin CPU ] [ Mac CPU ]\n```\n\n#### 3. Hands-on Verification\n##### Code: `PlatformCheck.java`\n```java\npublic class PlatformCheck {\n    public static void main(String[] args) {\n        System.out.println(\"OS Name: \" + System.getProperty(\"os.name\"));\n        System.out.println(\"OS Arch: \" + System.getProperty(\"os.arch\"));\n        System.out.println(\"Java Home: \" + System.getProperty(\"java.home\"));\n    }\n}\n```\n\n##### Execution Across OS:\n1. **Compile on Windows:**\n```bash\njavac PlatformCheck.java\n```\n2. **Run on Windows:**\n```bash\njava PlatformCheck\n# Output: OS Name: Windows 11 | OS Arch: amd64\n```\n3. **Copy `.class` to Linux without recompiling:**\n```bash\nscp PlatformCheck.class user@ubuntu-server:/home/user/\nssh user@ubuntu-server \"java PlatformCheck\"\n# Output: OS Name: Linux | OS Arch: aarch64\n```\nResult: Source code ko dobara compile kiye bina same binary execution mila.\n\n#### 4. The Critical Paradox: Is JVM Platform Independent?\n* **Java Code:** Platform Independent (Language + Bytecode).\n* **JVM:** **Platform Dependent**. Windows ka JVM alag build hota hai (`jvm.dll`), Linux ka JVM alag (`libjvm.so`). Har OS ke architecture ke hisaab se separate JDK/JRE download karna padta hai.\n\n#### 5. Common Galti\n* **Hardcoding File Paths & Line Breaks:** Code me direct `C:\\orders\\data.txt` ya newline me `\\r\\n` hardcode kar dena. Linux par forward slash `/` aur `\\n` use hota hai. Solution: Hamesha `File.separator` aur `System.lineSeparator()` use karein.\n* **Assuming JNI is portable:** Java Native Interface (JNI) ke through agar C/C++ `.dll` load kar li, toh program sirf usi OS par chalega, WORA break ho jayega.\n\n#### 6. Interview Mein\n* **Question:** *\"Is Java completely platform independent? Explain why or why not.\"*\n* **Answer:** *\"Java programs and Bytecode are platform-independent because they run on a virtual machine abstracting the underlying hardware. However, the JVM itself is strictly platform-dependent. Furthermore, if an application relies on JNI (native C/C++ libraries) or OS-specific hardcoded paths, platform independence is compromised.\"*"
+  },
+  {
+   "point": "pehla program line-by-line",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Pehla Program: Line-by-Line",
+     "bullets": [
+      "Har keyword ka technical purpose",
+      "JVM entry point contract",
+      "Strict syntax rules in Java",
+      "Production grade mental model"
+     ],
+     "say": [
+      {
+       "hi": "अब हम Java का अपना पहला program लिखेंगे और उसकी हर एक line का technical post-mortem करेंगे।",
+       "en": "Ab hum Java ka apna pehla program likhenge aur uski har ek line ka technical post-mortem karenge."
+      },
+      {
+       "hi": "Fresher interviews में अक्सर पूछा जाता है कि main method static क्यों होता है या void क्यों लिखा जाता है।",
+       "en": "Fresher interviews mein aksar poocha jaata hai ki main method static kyun hota hai ya void kyun likha jaata hai."
+      },
+      {
+       "hi": "ज्यादातर developers code रट लेते हैं, लेकिन backend engineering में रटी हुई चीजें production bugs पैदा करती हैं।",
+       "en": "Zyadatar developers code rat lete hain, lekin backend engineering mein rati hui cheezein production bugs paida karti hain."
+      },
+      {
+       "hi": "हम एक realistic UPI payment confirmation program बनाएंगे और समझेंगे कि JVM इसे step by step कैसे execute करता है।",
+       "en": "Hum ek realistic UPI payment confirmation program banayenge aur samjhenge ki JVM ise step by step kaise execute karta hai."
+      },
+      {
+       "hi": "हर keyword jaise public, static, void, aur String args ka apna ek solid architectural reason hai.",
+       "en": "Har keyword jaise public, static, void, aur String args ka apna ek solid architectural reason hai."
+      },
+      {
+       "hi": "इस section के बाद तुम Java ke execution flow ko deeply aur confidently explain kar sakoge.",
+       "en": "Is section ke baad tum Java ke execution flow ko deeply aur confidently explain kar sakoge."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Source Code: UpiApp.java",
+     "lang": "java",
+     "code": "public class UpiApp {\n    public static void main(String[] args) {\n        System.out.println(\"UPI Txn Success: INR 500\");\n    }\n}",
+     "output": "UPI Txn Success: INR 500",
+     "say": [
+      {
+       "hi": "Screen पर देखो, यह एक complete और perfectly runnable Java program है जिसका नाम UpiApp है।",
+       "en": "Screen par dekho, yeh ek complete aur perfectly runnable Java program hai jiska naam UpiApp hai."
+      },
+      {
+       "hi": "Line number ek par humne likha hai public class UpiApp, jismein hamara saara executable logic bandha hota hai.",
+       "en": "Line number ek par humne likha hai public class UpiApp, jismein hamara saara executable logic bandha hota hai."
+      },
+      {
+       "hi": "Line number do par standard method signature hai: public static void main String square brackets args.",
+       "en": "Line number do par standard method signature hai: public static void main String square brackets args."
+      },
+      {
+       "hi": "Line number teen par System dot out dot println statement terminal console par output print karta hai.",
+       "en": "Line number teen par System dot out dot println statement terminal console par output print karta hai."
+      },
+      {
+       "hi": "Kisi bhi standalone Java program ko boot hone ke liye theek isi format ki strict zaroorat hoti hai.",
+       "en": "Kisi bhi standalone Java program ko boot hone ke liye theek isi format ki strict zaroorat hoti hai."
+      },
+      {
+       "hi": "Chaliye ab is program ke har ek keyword ko individually break down karke detail mein samajhte hain.",
+       "en": "Chaliye ab is program ke har ek keyword ko individually break down karke detail mein samajhte hain."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Class Declaration Breakdown",
+     "left": {
+      "head": "Keywords & Meaning",
+      "items": [
+       "public: Accessible to JVM",
+       "class: OOP blueprint keyword",
+       "UpiApp: PascalCase identifier"
+      ]
+     },
+     "right": {
+      "head": "Compiler Enforcement",
+      "items": [
+       "File name: UpiApp.java only",
+       "Case sensitive matching",
+       "Max 1 public class per file"
+      ]
+     },
+     "say": [
+      {
+       "hi": "पहला word public ek access modifier hai, jiska matlab hai ye class kisi bhi doosre package se accessible hai.",
+       "en": "Pehla word public ek access modifier hai, jiska matlab hai ye class kisi bhi doosre package se accessible hai."
+      },
+      {
+       "hi": "Class keyword compiler ko batata hai ki hum ek naya blueprint ya data structure define kar rahe hain.",
+       "en": "Class keyword compiler ko batata hai ki hum ek naya blueprint ya data structure define kar rahe hain."
+      },
+      {
+       "hi": "Java mein standalone functions nahi hote; har executable logic kisi na kisi class ke andar hi exist karega.",
+       "en": "Java mein standalone functions nahi hote; har executable logic kisi na kisi class ke andar hi exist karega."
+      },
+      {
+       "hi": "Agar class public declare ki gayi hai, to source file ka naam exactly class name ke barabar hona padega.",
+       "en": "Agar class public declare ki gayi hai, to source file ka naam exactly class name ke barabar hona padega."
+      },
+      {
+       "hi": "Isliye hamari file ka naam UpiApp dot java hona chahiye, na ki small letters mein upiapp dot java.",
+       "en": "Isliye hamari file ka naam UpiApp dot java hona chahiye, na ki small letters mein upiapp dot java."
+      },
+      {
+       "hi": "Ek single Java source file ke andar sirf aur sirf ek hi public class banayi ja sakti hai.",
+       "en": "Ek single Java source file ke andar sirf aur sirf ek hi public class banayi ja sakti hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "flow",
+     "title": "JVM Boot & Invocation Flow",
+     "steps": [
+      "CLI: java UpiApp",
+      "JVM Boots ClassLoader",
+      "Locates exact main()",
+      "Executes on Main Thread"
+     ],
+     "say": [
+      {
+       "hi": "Jab tum terminal par java UpiApp run karte ho, to background mein ek strict sequence trigger hota hai.",
+       "en": "Jab tum terminal par java UpiApp run karte ho, to background mein ek strict sequence trigger hota hai."
+      },
+      {
+       "hi": "Sabse pehle operating system JVM launch karta hai aur JVM ClassLoader ki madad se class memory mein load karti hai.",
+       "en": "Sabse pehle operating system JVM launch karta hai aur JVM ClassLoader ki madad se class memory mein load karti hai."
+      },
+      {
+       "hi": "Class load hone ke turant baad, JVM us class ke andar predefined main method signature ko search karti hai.",
+       "en": "Class load hone ke turant baad, JVM us class ke andar predefined main method signature ko search karti hai."
+      },
+      {
+       "hi": "Agar exact signature match hota hai, to JVM ek dedicated OS thread assign karti hai jise main thread kehte hain.",
+       "en": "Agar exact signature match hota hai, to JVM ek dedicated OS thread assign karti hai jise main thread kehte hain."
+      },
+      {
+       "hi": "Main thread par execution start hoti hai aur line by line bytecode instructions CPU par execute hote hain.",
+       "en": "Main thread par execution start hoti hai aur line by line bytecode instructions CPU par execute hote hain."
+      },
+      {
+       "hi": "Agar method signature thoda sa bhi galat hua, to JVM class run kiye bina runtime error phek degi.",
+       "en": "Agar method signature thoda sa bhi galat hua, to JVM class run kiye bina runtime error phek degi."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "bullets",
+     "title": "public static void main",
+     "bullets": [
+      "public: Callable outside class",
+      "static: Runs without object instance",
+      "void: No exit status returned",
+      "main: Fixed entry point name"
+     ],
+     "say": [
+      {
+       "hi": "Ab dekhte hain public static void main ke chaaron shabdon ka backend architecture mein kya purpose hai.",
+       "en": "Ab dekhte hain public static void main ke chaaron shabdon ka backend architecture mein kya purpose hai."
+      },
+      {
+       "hi": "Main method public isliye hai taaki JVM class ke bahar se is entry point ko bina kisi restriction ke invoke kar sake.",
+       "en": "Main method public isliye hai taaki JVM class ke bahar se is entry point ko bina kisi restriction ke invoke kar sake."
+      },
+      {
+       "hi": "Static isliye banaya gaya taaki JVM ko class ka object create kiye bina hi method call karne ki permission mile.",
+       "en": "Static isliye banaya gaya taaki JVM ko class ka object create kiye bina hi method call karne ki permission mile."
+      },
+      {
+       "hi": "Agar static na hota, to JVM ko pehle constructor run karna padta jiske arguments JVM ko pata nahi hote.",
+       "en": "Agar static na hota, to JVM ko pehle constructor run karna padta jiske arguments JVM ko pata nahi hote."
+      },
+      {
+       "hi": "Void ka matlab hai method completion ke baad calling process yaani JVM ko koi value return nahi karta.",
+       "en": "Void ka matlab hai method completion ke baad calling process yaani JVM ko koi value return nahi karta."
+      },
+      {
+       "hi": "Main wo reserved identifier name hai jise Java runtime environment by contract entry point maanta hai.",
+       "en": "Main wo reserved identifier name hai jise Java runtime environment by contract entry point maanta hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "bullets",
+     "title": "String[] args & System.out.println",
+     "bullets": [
+      "String[] args: Command line inputs",
+      "System: java.lang core class",
+      "out: Static PrintStream field",
+      "println: Prints data with newline"
+     ],
+     "say": [
+      {
+       "hi": "Parameter mein String square brackets args likha hai, jo terminal se aane wale arguments ko accept karta hai.",
+       "en": "Parameter mein String square brackets args likha hai, jo terminal se aane wale arguments ko accept karta hai."
+      },
+      {
+       "hi": "CLI se pass kiya gaya har parameter JVM ke dwara String array mein collect hoke code ko provide kiya jaata hai.",
+       "en": "CLI se pass kiya gaya har parameter JVM ke dwara String array mein collect hoke code ko provide kiya jaata hai."
+      },
+      {
+       "hi": "System ek final class hai jo automatically import hone wale java dot lang package ka hissa hoti hai.",
+       "en": "System ek final class hai jo automatically import hone wale java dot lang package ka hissa hoti hai."
+      },
+      {
+       "hi": "Out dar-asal System class ka ek public static field hai, jiska actual type PrintStream class hota hai.",
+       "en": "Out dar-asal System class ka ek public static field hai, jiska actual type PrintStream class hota hai."
+      },
+      {
+       "hi": "Println isi PrintStream class ka ek method hai jo text ko output screen par print karke cursor new line par le jaata hai.",
+       "en": "Println isi PrintStream class ka ek method hai jo text ko output screen par print karke cursor new line par le jaata hai."
+      },
+      {
+       "hi": "Production backend apps mein loggers use hote hain, lekin core foundation ke liye System dot out standard tool hai.",
+       "en": "Production backend apps mein loggers use hote hain, lekin core foundation ke liye System dot out standard tool hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Compile & Run Hands-on",
+     "lang": "bash",
+     "code": "# Compile source code to bytecode\njavac UpiApp.java\n\n# Execute compiled class via JVM\njava UpiApp",
+     "output": "UPI Txn Success: INR 500",
+     "say": [
+      {
+       "hi": "Chaliye terminal par is program ko compile aur run karke real development workflow ko dekh lete hain.",
+       "en": "Chaliye terminal par is program ko compile aur run karke real development workflow ko dekh lete hain."
+      },
+      {
+       "hi": "Pehle hum terminal par type karte hain javac space UpiApp dot java, jo ki hamara Java compiler command hai.",
+       "en": "Pehle hum terminal par type karte hain javac space UpiApp dot java, jo ki hamara Java compiler command hai."
+      },
+      {
+       "hi": "Javac command source code ko compile karke folder mein ek nayi UpiApp dot class bytecode file produce karta hai.",
+       "en": "Javac command source code ko compile karke folder mein ek nayi UpiApp dot class bytecode file produce karta hai."
+      },
+      {
+       "hi": "Bytecode generate hone ke baad hum JVM launch karte hain command dekar: java space UpiApp.",
+       "en": "Bytecode generate hone ke baad hum JVM launch karte hain command dekar: java space UpiApp."
+      },
+      {
+       "hi": "Sabse important rule yaad rakho: java command chalate waqt dot class extension kabhi nahi likha jaata.",
+       "en": "Sabse important rule yaad rakho: java command chalate waqt dot class extension kabhi nahi likha jaata."
+      },
+      {
+       "hi": "Screen par hamara expected result aa chuka hai: UPI Txn Success INR 500.",
+       "en": "Screen par hamara expected result aa chuka hai: UPI Txn Success INR 500."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Valid vs Invalid main() Signatures",
+     "left": {
+      "head": "JVM Acceptable",
+      "items": [
+       "public static void main(String[] args)",
+       "static public void main(String[] args)",
+       "public static void main(String... args)"
+      ]
+     },
+     "right": {
+      "head": "Runtime Failures",
+      "items": [
+       "void main(String[] args) -> No static",
+       "public void main(String[] args)",
+       "public static int main(String[] args)"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Java syntax mein main method ke declaration ke saath kuch minor variations bilkul valid maane jaate hain.",
+       "en": "Java syntax mein main method ke declaration ke saath kuch minor variations bilkul valid maane jaate hain."
+      },
+      {
+       "hi": "Tum public aur static ke order ko aage peeche kar sakte ho; static public void main bhi equally valid hai.",
+       "en": "Tum public aur static ke order ko aage peeche kar sakte ho; static public void main bhi equally valid hai."
+      },
+      {
+       "hi": "String square brackets args ki jagah tum modern varargs syntax yaani String dot dot dot args bhi likh sakte ho.",
+       "en": "String square brackets args ki jagah tum modern varargs syntax yaani String dot dot dot args bhi likh sakte ho."
+      },
+      {
+       "hi": "Lekin agar tumne static keyword hata diya, to code compile to hoga par run karne par MainMethodNotFoundException aayega.",
+       "en": "Lekin agar tumne static keyword hata diya, to code compile to hoga par run karne par MainMethodNotFoundException aayega."
+      },
+      {
+       "hi": "Agar return type void ki jagah int kar diya, tab bhi JVM ise entry point ki tarah recognise karne se mana kar dega.",
+       "en": "Agar return type void ki jagah int kar diya, tab bhi JVM ise entry point ki tarah recognise karne se mana kar dega."
+      },
+      {
+       "hi": "Industry standards ke mutabiq hamesha canonical signature public static void main String square brackets args hi likhna chahiye.",
+       "en": "Industry standards ke mutabiq hamesha canonical signature public static void main String square brackets args hi likhna chahiye."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "bullets",
+     "title": "Interview Corner: main() Deep Dive",
+     "bullets": [
+      "main() can be overloaded",
+      "main() cannot be overridden",
+      "Static blocks run before main()",
+      "System.exit(0) terminates VM"
+     ],
+     "say": [
+      {
+       "hi": "Interviewers main method par freshers ki deep language understanding test karne ke liye tricky questions poochte hain.",
+       "en": "Interviewers main method par freshers ki deep language understanding test karne ke liye tricky questions poochte hain."
+      },
+      {
+       "hi": "Pehla question: Kya hum main method ko overload kar sakte hain? Bilkul haan, different parameters dekar overload kar sakte hain.",
+       "en": "Pehla question: Kya hum main method ko overload kar sakte hain? Bilkul haan, different parameters dekar overload kar sakte hain."
+      },
+      {
+       "hi": "Lekin JVM sirf usi main method ko run karega jiska parameter type String array args hoga, baaki ignored rahenge.",
+       "en": "Lekin JVM sirf usi main method ko run karega jiska parameter type String array args hoga, baaki ignored rahenge."
+      },
+      {
+       "hi": "Doosra question: Kya main method se pehle koi code execute ho sakta hai? Haan, class ke static initialization blocks pehle chalte hain.",
+       "en": "Doosra question: Kya main method se pehle koi code execute ho sakta hai? Haan, class ke static initialization blocks pehle chalte hain."
+      },
+      {
+       "hi": "Static block class loading phase ke time execute hota hai, jabki main method linking aur initialization ke baad execute hota hai.",
+       "en": "Static block class loading phase ke time execute hota hai, jabki main method linking aur initialization ke baad execute hota hai."
+      },
+      {
+       "hi": "In fundamentals ko crystal clear rakhna hi ek serious backend engineer banne ki pehli mazboot seedhi hai.",
+       "en": "In fundamentals ko crystal clear rakhna hi ek serious backend engineer banne ki pehli mazboot seedhi hai."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### Week 1 - Day 1: Pehla Program Line-by-Line\n\nEk standalone executable Java program likhne ke liye JVM ke execution contract ko samajhna padta hai. JVM kisi bhi arbitrary code ko direct run nahi kar sakti; use ek standard signature aur class hierarchy chahiye hoti hai.\n\n### 1. Minimal Working Java Code\n\n```java\npublic class UpiApp {\n    public static void main(String[] args) {\n        System.out.println(\"UPI Txn Success: INR 500\");\n    }\n}\n```\n\n### 2. Line-by-Line Breakdown\n\n- **`public class UpiApp`**:\n  - `public`: Access modifier. Ye class JVM aur kisi bhi outer package ke liye accessible banata hai.\n  - `class`: OOP blueprint define karta hai. Java mein har executable function class ke scope ke andar hona zaroori hai.\n  - `UpiApp`: Class identifier. Agar class `public` hai, to file ka naam exact `UpiApp.java` hona mandatory hai.\n\n- **`public static void main(String[] args)`**:\n  - `public`: JVM bahar ke package/system space se is method ko call kar sake bina encapsulation error ke.\n  - `static`: JVM ko class ka object (`new UpiApp()`) banaye bina is method ko directly call karne ki suvidha deta hai. Execution start hone se pehle heap memory mein object create karna possible nahi hota.\n  - `void`: Entry method execution complete hone ke baad caller (JVM) ko koi value return nahi karta. Program exit status OS ko alag process signaling se milta hai.\n  - `main`: JVM specification ke mutabiq entry point identifier ka standard hardcoded naam.\n  - `String[] args`: CLI arguments ko handle karne wala array. User terminal se jo arguments bhejta hai wo yahan collect hote hain. Java 5+ mein `String... args` (varargs) bhi valid syntax hai.\n\n- **`System.out.println(...)`**:\n  - `System`: `java.lang` package ki core final class jo standard system-level utilities provide karti hai.\n  - `out`: `System` class ke andar public static field jo `java.io.PrintStream` ka ek initialized instance hota hai (Standard Output Stream).\n  - `println()`: `PrintStream` class ka overloaded method jo argument ko terminal screen par print karke end-of-line separator append karta hai.\n\n### 3. Compilation aur Execution Workflow\n\nWindows Command Prompt / Linux Bash terminal:\n```bash\n# 1. Java source code ko bytecode (.class) mein compile karo\njavac UpiApp.java\n\n# 2. JVM launch karke bytecode execute karo\njava UpiApp\n```\n\nOutput:\n```text\nUPI Txn Success: INR 500\n```\n\n### 4. Common Galti\n- File ka naam `upiapp.java` aur class ka naam `public class UpiApp` rakhna. Case-sensitive systems (jaise Linux production servers) par compile time error throw hota hai: `class UpiApp is public, should be declared in a file named UpiApp.java`.\n- Execution command mein `.class` likhna: `java UpiApp.class` chalane par JVM error aayega: `Could not find or load main class UpiApp.class` (JVM package format samajh leti hai).\n\n### 5. Interview Corner\n- **Question**: Kya hum `main()` method ko overload kar sakte hain?\n- **Answer**: Haan, multiple `main()` methods overload ho sakte hain (e.g., `main(int x)`, `main(String[] args, int y)`), lekin JVM entry point ke roop mein sirf standard `main(String[] args)` ko hi search aur call karegi. Baaki overloaded methods ko normal functions ki tarah explicitly call karna padega."
+  }
+ ],
+ "recap": [],
+ "quiz": [
+  {
+   "q": "javac compiler command run karne ke baad terminal par output file ka extension kya hota hai?",
+   "options": [
+    ".exe",
+    ".class",
+    ".obj",
+    ".jvm"
+   ],
+   "answer": 1,
+   "why": "javac compiler Java source code (.java) ko intermediate bytecode (.class) file mein compile karta hai."
+  },
+  {
+   "q": "JVM ke andar JIT (Just-In-Time) compiler ka primary role kya hai?",
+   "options": [
+    "Source code syntax check karna",
+    "Memory leak detect karna",
+    "Frequently used bytecode ko native machine code mein convert karna",
+    ".class file ko verify karna"
+   ],
+   "answer": 2,
+   "why": "JIT compiler performance optimize karne ke liye repeatedly executed bytecode ('hot spots') ko directly CPU machine code mein compile kar deta hai."
+  },
+  {
+   "q": "Inme se kaunsa component platform-dependent hai?",
+   "options": [
+    "Java Source Code",
+    "Java Bytecode",
+    "JVM (Java Virtual Machine)",
+    "Standard Library Specifications"
+   ],
+   "answer": 2,
+   "why": "Bytecode universal hota hai, par har operating system (Windows, Linux, macOS) ke liye specific architecture-dependent JVM install karna padta hai."
+  },
+  {
+   "q": "Bytecode Verifier JVM architecture ke kis phase mein execute hota hai?",
+   "options": [
+    "Compilation time par javac ke sath",
+    "Class load hone ke baad aur execution start hone se pehle",
+    "Garbage collection ke dauran",
+    "JIT compilation ke baad"
+   ],
+   "answer": 1,
+   "why": "ClassLoader jab class ko memory me load karta hai, tab Bytecode Verifier verify karta hai ki code stack overflow ya unauthorized memory access na kare."
+  },
+  {
+   "q": "Generated .class file ke internal instructions dekhne ke liye kaunsa JDK tool use hota hai?",
+   "options": [
+    "jconsole",
+    "javadoc",
+    "jdb",
+    "javap -c"
+   ],
+   "answer": 3,
+   "why": "javap Java class file disassembler hai, aur -c flag bytecode instructions ko human-readable assembly format mein print karta hai."
+  }
+ ],
+ "interview": [
+  {
+   "q": "Why is Java called platform-independent, while JVM is platform-dependent?",
+   "a": "Java source code universal intermediate bytecode (.class) mein compile hota hai jo kisi OS architecture par depend nahi karta. Lekin us bytecode ko execute karne wala JVM OS-specific machine instructions call karta hai, isliye har OS ka alag JVM hota hai."
+  },
+  {
+   "q": "What is the difference between Interpreter and JIT Compiler inside JVM?",
+   "a": "Interpreter bytecode ko line-by-line read karke execute karta hai, jisse startup fast hota hai par execution slow. JIT compiler runtime pe identify karta hai ki kaunsa code repeatedly call ho raha hai ('hot spots') aur use direct native machine code mein convert karke cache kar leta hai."
+  },
+  {
+   "q": "What happens under the hood when you execute 'java HelloWorld'?",
+   "a": "JVM initialize hota hai, ClassLoader system classpath se HelloWorld.class ko memory mein load karta hai, Bytecode Verifier code security ensure karta hai, aur Execution Engine main() method ko execute karna start karta hai."
+  }
+ ],
+ "practice": "### Practice Task: Compilation se Disassembly tak\n\n1. **Code Likho**: Kisi bhi text editor mein `HelloWorld.java` create karo aur usme basic class structure ke sath `public static void main(String[] args)` method likho jo console par output print kare.\n2. **Compile Karo**: Terminal kholo aur folder path par jaakar `javac HelloWorld.java` command run karo. Verify karo ki folder mein `HelloWorld.class` file ban gayi hai.\n3. **Execute Karo**: Terminal mein `java HelloWorld` run karo (bina `.class` extension lagaye) aur terminal par output verify karo.\n4. **Bytecode Inspect Karo**: Terminal par `javap -c HelloWorld` command chalao aur screen par print huye JVM instructions (jaise `getstatic`, `ldc`, `invokevirtual`) ko read karke dekho ki Java lines bytecode instructions mein kaise map hui hain.",
+ "summary": "Java code javac dwara platform-independent bytecode (.class) mein compile hota hai jise platform-dependent JVM execute karta hai. JDK development tools provide karta hai, JRE runtime libraries deta hai, aur JVM JIT compiler ke sath execution perform karta hai.",
+ "yt_title": "JDK vs JRE vs JVM: Java Kaise Chalti Hai? (Hindi)",
+ "yt_hook": "Java architecture execution flow: javac compiler se bytecode tak, JVM internals (ClassLoader, JIT) aur JDK vs JRE ka exact difference real-world backend perspective se samjhein.",
+ "yt_learn": [
+  "Source code se Bytecode conversion workflow",
+  "javac aur java terminal commands execution",
+  "JDK, JRE aur JVM ka architectural comparison",
+  "JVM internals: ClassLoader, Bytecode Verifier aur JIT Compiler",
+  "Java ki 'Write Once Run Anywhere' (WORA) reality",
+  "javap tool se .class file ka bytecode disassemble karna"
+ ],
+ "yt_tags": [
+  "jdk vs jre vs jvm",
+  "java architecture in hindi",
+  "how java works",
+  "jvm internal architecture",
+  "javac command",
+  "java bytecode explained",
+  "jit compiler in java",
+  "write once run anywhere java",
+  "java execution engine",
+  "java backend development in hindi",
+  "first java program",
+  "javap disassemble bytecode",
+  "java for beginners in hindi",
+  "jvm classloader working",
+  "core java interview questions"
+ ]
+}
