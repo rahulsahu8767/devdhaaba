@@ -1,0 +1,146 @@
+"""Uploads built lessons (releases java-dayNNN / ai-dayNNN of this repo) to the DevDhaaba YouTube channel.
+Per track per IST day: the intro plus at most one lesson. data/uploaded.json remembers what is on YouTube;
+docs/videos.json gets the video id so the website embeds it right away.
+Secrets: YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN (made once with tools/yt_login.py)."""
+import json
+import os
+import sys
+from pathlib import Path
+
+import requests
+
+REPO = "rahulsahu8767/devdhaaba"
+ROOT = Path(__file__).resolve().parent.parent
+STATE = ROOT / "data" / "uploaded.json"
+WORK = ROOT / "out" / "upload"
+GH = {"Authorization": f"Bearer {os.environ['GITHUB_TOKEN']}"} if os.environ.get("GITHUB_TOKEN") else {}
+VIDEOS = ROOT / "docs" / "videos.json"
+
+
+def yt_client():
+    from google.oauth2.credentials import Credentials
+    from googleapiclient.discovery import build
+    env = os.environ.get
+    creds = Credentials(None, refresh_token=env("YT_REFRESH_TOKEN"), client_id=env("YT_CLIENT_ID"),
+                        client_secret=env("YT_CLIENT_SECRET"), token_uri="https://oauth2.googleapis.com/token")
+    return build("youtube", "v3", credentials=creds, cache_discovery=False)
+
+
+def playlist_id(yt, meta: dict, state: dict) -> str | None:
+    """One playlist per track, created on first use. Needs the youtube/force-ssl scope; skipped if missing."""
+    name = meta.get("playlist")
+    if not name:
+        return None
+    if name in state["playlists"]:
+        return state["playlists"][name]
+    try:
+        for pl in yt.playlists().list(part="snippet", mine=True, maxResults=50).execute().get("items", []):
+            if pl["snippet"]["title"] == name:
+                state["playlists"][name] = pl["id"]
+                return pl["id"]
+        pl = yt.playlists().insert(part="snippet,status", body={
+            "snippet": {"title": name, "description": meta.get("playlist_desc", ""), "defaultLanguage": "hi"},
+            "status": {"privacyStatus": "public"}}).execute()
+        state["playlists"][name] = pl["id"]
+        return pl["id"]
+    except Exception as exc:  # noqa: BLE001
+        print("playlist skipped:", type(exc).__name__, str(exc)[:200])
+        return None
+
+
+def upload_one(yt, rel: dict, state: dict) -> None:
+    from googleapiclient.http import MediaFileUpload
+    WORK.mkdir(parents=True, exist_ok=True)
+    files = {}
+    for a in rel["assets"]:
+        p = WORK / a["name"]
+        with requests.get(a["browser_download_url"], stream=True, timeout=120, headers=GH) as r:
+            r.raise_for_status()
+            with p.open("wb") as fh:
+                for chunk in r.iter_content(1 << 20):
+                    fh.write(chunk)
+        files[a["name"]] = p
+    if "video.mp4" not in files or "meta.json" not in files:
+        print(rel["tag_name"], "assets missing")
+        return
+    meta = json.loads(files["meta.json"].read_text(encoding="utf-8"))
+    clean = lambda s: s.replace("<", "(").replace(">", ")")  # YouTube rejects angle brackets
+    body = {"snippet": {"title": clean(meta["title"])[:100], "description": clean(meta.get("description", "")),
+                        "tags": meta.get("tags", []), "categoryId": "27", "defaultLanguage": "hi", "defaultAudioLanguage": "hi"},
+            "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True}}
+    req = yt.videos().insert(part="snippet,status", body=body,
+                             media_body=MediaFileUpload(str(files["video.mp4"]), mimetype="video/mp4", resumable=True, chunksize=16 << 20))
+    resp = None
+    while resp is None:
+        _, resp = req.next_chunk(num_retries=5)
+    vid = resp["id"]
+    if "thumb.jpg" in files:
+        try:
+            yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload(str(files["thumb.jpg"]), mimetype="image/jpeg")).execute()
+        except Exception as exc:  # noqa: BLE001 - custom thumbnails need a phone-verified channel
+            print("thumbnail skipped:", type(exc).__name__)
+    pid = playlist_id(yt, meta, state)
+    if pid:
+        try:
+            yt.playlistItems().insert(part="snippet", body={"snippet": {"playlistId": pid,
+                                      "resourceId": {"kind": "youtube#video", "videoId": vid}}}).execute()
+        except Exception as exc:  # noqa: BLE001
+            print("playlist add skipped:", type(exc).__name__)
+    state["done"].append(rel["tag_name"])
+    track, day = rel["tag_name"].split("-day")
+    vids = json.loads(VIDEOS.read_text()) if VIDEOS.exists() else {}
+    vids[f"{track}-{int(day)}"] = vid
+    VIDEOS.write_text(json.dumps(vids))
+    if int(day) > 0:
+        import datetime as dt
+        state["last"][track] = (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=5, minutes=30)).date().isoformat()
+    print("uploaded", rel["tag_name"], f"https://youtu.be/{vid}")
+
+
+def main() -> None:
+    raw = json.loads(STATE.read_text()) if STATE.exists() else {}
+    state = {"done": raw if isinstance(raw, list) else raw.get("done", []),
+             "playlists": {} if isinstance(raw, list) else raw.get("playlists", {}),
+             "last": {} if isinstance(raw, list) else raw.get("last", {})}
+    rels = requests.get(f"https://api.github.com/repos/{REPO}/releases?per_page=100", timeout=30, headers=GH).json()
+    if not isinstance(rels, list):
+        print("no releases yet:", str(rels)[:120])
+        return
+    todo = [r for r in rels if "-day" in r["tag_name"] and r["tag_name"] not in state["done"]]
+    # oldest day first, one per track per run (quota: shared with other channels on this Google project)
+    # Per track per IST day: the intro (day 0) plus at most one lesson. Several runs a day retry until it is up.
+    import datetime as dt
+    today = (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=5, minutes=30)).date().isoformat()
+    picks = []
+    for track in sorted({r["tag_name"].split("-day")[0] for r in todo}):
+        mine = sorted((r for r in todo if r["tag_name"].startswith(track + "-day")), key=lambda r: int(r["tag_name"].split("-day")[1]))
+        for r in mine:
+            day = int(r["tag_name"].split("-day")[1])
+            if day == 0:
+                picks.append(r)
+            elif state["last"].get(track) != today:
+                picks.append(r)
+                break
+    if not picks:
+        print("nothing new")
+        return
+    if "--dry" in sys.argv:
+        print("would upload", [r["tag_name"] for r in picks])
+        return
+    yt = yt_client()
+    failed = False
+    try:
+        for rel in picks:
+            try:
+                upload_one(yt, rel, state)
+            except Exception as exc:  # noqa: BLE001 - try the next one; the next run retries this one
+                print("upload failed", rel["tag_name"], type(exc).__name__, str(exc)[:300])
+                failed = True
+    finally:
+        STATE.write_text(json.dumps(state, indent=1))
+    if failed:
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()

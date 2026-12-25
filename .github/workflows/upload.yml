@@ -1,0 +1,34 @@
+name: youtube-upload
+# Uploads today's lessons to the DevDhaaba channel: per track the intro + one lesson a day.
+# Three runs before evening; a run with nothing to do ends in ~20 s. Public repo = free minutes.
+on:
+  schedule:
+    - cron: "45 0 * * *"   # 06:15 IST
+    - cron: "45 4 * * *"   # 10:15 IST retry
+    - cron: "45 8 * * *"   # 14:15 IST retry
+    - cron: "45 11 * * *"  # 17:15 IST last retry
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: upload
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q requests google-api-python-client google-auth
+      - env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python -m dd.upload
+      - if: always()
+        run: |
+          git config user.name "devdhaaba-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/uploaded.json docs/videos.json 2>/dev/null
+          git commit -q -m "uploaded" && for i in 1 2 3; do git pull --rebase -q -X theirs && git push -q && break; sleep 5; done || true
