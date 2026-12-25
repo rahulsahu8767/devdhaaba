@@ -284,8 +284,8 @@ def render(scenes: list[dict], timings: list[list[float]], wav: Path, out: Path,
     lst = work / "list.txt"
     with lst.open("w", encoding="utf-8") as fh:
         for path, dur in entries:
-            fh.write(f"file '{path.as_posix()}'\nduration {dur:.3f}\n")
-        fh.write(f"file '{entries[-1][0].as_posix()}'\n")
+            fh.write(f"file '{path.resolve().as_posix()}'\nduration {dur:.3f}\n")
+        fh.write(f"file '{entries[-1][0].resolve().as_posix()}'\n")
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-i", str(wav),
                     "-vf", "fps=24,format=yuv420p", "-c:v", "libx264", "-preset", "veryfast", "-tune", "stillimage",
                     "-crf", "20", "-c:a", "aac", "-b:a", "128k", "-shortest", "-movflags", "+faststart", str(out)], check=True)

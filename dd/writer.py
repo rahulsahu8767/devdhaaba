@@ -198,20 +198,24 @@ def write_day(day: dict, tomorrow: str) -> dict:
         prompt = SCENES.format(style=style, course=COURSE[track], lang=lang, week=day["week"], week_title=day["week_title"], day=day["day"],
                                title=day["title"], mode=mode[day["kind"]], i=i, n=n, point=point, prev=prev,
                                scenes_n="7-9", words=words)
+        best = None  # (word count, section): the longest valid try is kept if none reaches the target
         for attempt in range(3):
             try:
                 out = ask(prompt)
                 scenes = check(out.get("scenes", []), prompt)
-                if sum(len(str(x.get("hi", x) if isinstance(x, dict) else x).split()) for s in scenes for x in s["say"]) >= words * 0.5:
-                    sections.append({"point": point, "scenes": scenes, "notes": out.get("notes", "")})
-                    prev = scenes[-1]["title"]
+                count = sum(len(str(x.get("hi", x) if isinstance(x, dict) else x).split()) for s in scenes for x in s["say"])
+                if scenes and (best is None or count > best[0]):
+                    best = (count, {"point": point, "scenes": scenes, "notes": out.get("notes", "")})
+                if count >= words * 0.5:
                     break
-                log.warning("section %d too short, retry", i)
+                log.warning("section %d short (%d words), retry", i, count)
             except Exception as exc:  # noqa: BLE001
                 log.warning("section %d failed: %s", i, exc)
                 time.sleep(10)
-        else:
+        if best is None:
             raise RuntimeError(f"section {i} could not be written")
+        sections.append(best[1])
+        prev = best[1]["scenes"][-1]["title"]
     wrap = ask(WRAP.format(style=style, week=day["week"], day=day["day"], title=day["title"],
                            points="; ".join(day["points"]), practice=day.get("practice", day.get("stack", "")),
                            tomorrow=tomorrow), 5000)
