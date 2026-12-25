@@ -1,0 +1,1831 @@
+{
+ "day": {
+  "day": 1,
+  "week": 1,
+  "week_title": "Python ki Neev",
+  "phase": "Python",
+  "kind": "lesson",
+  "title": "Python setup aur pehla program",
+  "points": [
+   "Python kya hai aur AI mein kyun",
+   "Python install (python.org), PATH, python --version",
+   "VS Code + Python extension",
+   "virtual environment (python -m venv, activate)",
+   "pip install",
+   "pehla script chalana aur REPL"
+  ],
+  "practice": "venv banao, requests install karo, ek script se apna naam print karo",
+  "track": "ai",
+  "slot": 1
+ },
+ "sections": [
+  {
+   "point": "Python kya hai aur AI mein kyun",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "AI Engineering Ka Asli Challenge",
+     "bullets": [
+      "AI models require fast experimentation",
+      "Writing complex algorithms in C takes time",
+      "Hardware acceleration needs clean abstraction",
+      "Developer velocity matters most in production"
+     ],
+     "say": [
+      {
+       "hi": "AI engineering में सबसे बड़ी चुनौती यह नहीं है कि code कितनी fast execute होता है, बल्कि यह है कि idea से production तक model कितनी जल्दी पहुंचता है।",
+       "en": "AI engineering mein sabse badi chunauti yeh nahi hai ki code kitni fast execute hota hai, balki yeh hai ki idea se production tak model kitni jaldi pahunchta hai."
+      },
+      {
+       "hi": "अगर तुम Zomato का delivery prediction model C++ या C में लिखोगे, तो memory management और pointers संभालने में ही हफ़्तों निकल जाएंगे।",
+       "en": "Agar tum Zomato ka delivery prediction model C++ ya C mein likhoge, to memory management aur pointers sambhalne mein hi hafte nikal jayenge."
+      },
+      {
+       "hi": "Research teams हर दिन नए data formats, neural network architectures और loss functions test करती हैं।",
+       "en": "Research teams har din naye data formats, neural network architectures aur loss functions test karti hain."
+      },
+      {
+       "hi": "हमें एक ऐसी language चाहिए जो human-readable हो, minimum boilerplate code मांगे, और complex math को direct express कर सके।",
+       "en": "Humein ek aisi language chahiye jo human-readable ho, minimum boilerplate code mange, aur complex math ko direct express kar sake."
+      },
+      {
+       "hi": "यही कारण है कि Python दुनिया की default AI language बन चुकी है, hardware level पर नहीं, बल्कि developer level पर।",
+       "en": "Yahi kaaran hai ki Python duniya ki default AI language ban chuki hai, hardware level par nahi, balki developer level par."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "bullets",
+     "title": "Python Kya Hai?",
+     "bullets": [
+      "High-level interpreted programming language",
+      "Dynamically typed with automatic memory",
+      "Extensible via C and C++ wrappers",
+      "Batteries-included standard ecosystem"
+     ],
+     "say": [
+      {
+       "hi": "Python एक high-level, interpreted और dynamically typed programming language है, जिसे 1991 में Guido van Rossum ने बनाया था।",
+       "en": "Python ek high-level, interpreted aur dynamically typed programming language hai, jise 1991 mein Guido van Rossum ne banaya tha."
+      },
+      {
+       "hi": "High-level का मतलब है कि तुम्हें hardware registers या low-level RAM allocation की manual चिंता नहीं करनी पड़ती।",
+       "en": "High-level ka matlab hai ki tumhe hardware registers ya low-level RAM allocation ki manual chinta nahi karni padti."
+      },
+      {
+       "hi": "Dynamically typed का मतलब है कि variable create करते समय explicit type जैसे int, float या string declare नहीं करना पड़ता।",
+       "en": "Dynamically typed ka matlab hai ki variable create karte samay explicit type jaise int, float ya string declare nahi karna padta."
+      },
+      {
+       "hi": "Python का garbage collector automatically unreferenced memory को free करता रहता है, जिससे memory leaks का risk बहुत कम हो जाता है।",
+       "en": "Python ka garbage collector automatically unreferenced memory ko free karta rehta hai, jisse memory leaks ka risk bahut kam ho jata hai."
+      },
+      {
+       "hi": "सबसे महत्वपूर्ण बात यह है कि Python extensible है, यानी इसके अंदर natively C और C++ code run किया जा सकता है।",
+       "en": "Sabse mahatvapurna baat yeh hai ki Python extensible hai, yaani iske andar natively C aur C++ code run kiya ja sakta hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "flow",
+     "title": "Python Execution Architecture",
+     "steps": [
+      "Source Code (.py)",
+      "CPython Bytecode (.pyc)",
+      "Python Virtual Machine",
+      "CPU / GPU Execution"
+     ],
+     "say": [
+      {
+       "hi": "जब तुम terminal में `python main.py` command run करते हो, तो execution direct binary level पर शुरू नहीं होता।",
+       "en": "Jab tum terminal mein `python main.py` command run karte ho, to execution direct binary level par shuru nahi hota."
+      },
+      {
+       "hi": "पहला step है source code को platform-independent bytecode में compile करना, जो intermediate instructions का sequence होता है।",
+       "en": "Pehla step hai source code ko platform-independent bytecode mein compile karna, jo intermediate instructions ka sequence hota hai."
+      },
+      {
+       "hi": "यह bytecode `.pyc` files के रूप में disk पर cache होता है या directly memory के अंदर store रहता है।",
+       "en": "Yeh bytecode `.pyc` files ke roop mein disk par cache hota hai ya directly memory ke andar store rehta hai."
+      },
+      {
+       "hi": "दूसरा step है PVM यानी Python Virtual Machine, जो इस bytecode को instruction-by-instruction पढ़कर machine instructions में translate करती है।",
+       "en": "Doosra step hai PVM yaani Python Virtual Machine, jo is bytecode ko instruction-by-instruction padhkar machine instructions mein translate karti hai."
+      },
+      {
+       "hi": "इस interpretation step की वजह से pure Python code C++ की तुलना में धीमा execute होता है।",
+       "en": "Is interpretation step ki wajah se pure Python code C++ ki tulna mein dheema execute hota hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "compare",
+     "title": "Compiled Languages vs Python in AI",
+     "left": {
+      "head": "C++ / Rust",
+      "items": [
+       "Direct machine code execution",
+       "Manual memory allocation",
+       "Slow development cycles",
+       "Best for low-level kernels"
+      ]
+     },
+     "right": {
+      "head": "Python",
+      "items": [
+       "Bytecode running on VM",
+       "Automatic garbage collection",
+       "Rapid prototyping speed",
+       "Best for high-level orchestration"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Production AI infrastructure में C++ और Python एक दूसरे के competitors नहीं हैं, बल्कि partners की तरह काम करते हैं।",
+       "en": "Production AI infrastructure mein C++ aur Python ek doosre ke competitors nahi hain, balki partners ki tarah kaam karte hain."
+      },
+      {
+       "hi": "C++ सीधे machine level code produce करता है, इसलिए heavy math calculations और loop executions में यह unmatched speed देता है।",
+       "en": "C++ seedhe machine level code produce karta hai, isliye heavy math calculations aur loop executions mein yeh unmatched speed deta hai."
+      },
+      {
+       "hi": "लेकिन neural network experiment करते समय C++ में model code लिखना बहुत slow development cycle पैदा करता है।",
+       "en": "Lekin neural network experiment karte samay C++ mein model code likhna bahut slow development cycle paida karta hai."
+      },
+      {
+       "hi": "Python engineering level पर dynamic interface provide करता है, जिससे data scientists complex ideas 10 lines में test कर लेते हैं।",
+       "en": "Python engineering level par dynamic interface provide karta hai, jisse data scientists complex ideas 10 lines mein test kar lete hain."
+      },
+      {
+       "hi": "इस architecture को Two-Language Problem solve करने का industrial pattern कहा जाता है।",
+       "en": "Is architecture ko Two-Language Problem solve karne ka industrial pattern kaha jata hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "flow",
+     "title": "AI Two-Layer Engine",
+     "steps": [
+      "Python API Layer",
+      "C++ / C Engine",
+      "CUDA / Tensor Cores",
+      "Raw Hardware Compute"
+     ],
+     "say": [
+      {
+       "hi": "यह समझना बहुत जरूरी है कि NumPy, PyTorch और TensorFlow जैसी AI libraries internally pure Python में execute नहीं होतीं।",
+       "en": "Yeh samajhna bahut zaroori hai ki NumPy, PyTorch aur TensorFlow jaisi AI libraries internally pure Python mein execute nahi hoti."
+      },
+      {
+       "hi": "Python सिर्फ ऊपर का clean controlling layer होता है, जिसे हम orchestrator या glue code कहते हैं।",
+       "en": "Python sirf ooper ka clean controlling layer hota hai, jise hum orchestrator ya glue code kehte hain."
+      },
+      {
+       "hi": "जब तुम model.forward() call करते हो, तो Python process immediately C++ backend और CUDA kernels को execute trigger भेज देती है।",
+       "en": "Jab tum model.forward() call karte ho, to Python process immediately C++ backend aur CUDA kernels ko execute trigger bhej deti hai."
+      },
+      {
+       "hi": "NVIDIA GPU के tens of thousands cores पर calculations pure C++ और CUDA machine instructions के through execute होती हैं।",
+       "en": "NVIDIA GPU ke tens of thousands cores par calculations pure C++ aur CUDA machine instructions ke through execute hoti hain."
+      },
+      {
+       "hi": "इसलिए production inference और training दोनों जगह तुम्हें high developer velocity के साथ raw C++ execution speed मिलती है।",
+       "en": "Isliye production inference aur training dono jagah tumhe high developer velocity ke saath raw C++ execution speed milti hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Vector Similarity: Pure Python Logic",
+     "lang": "python",
+     "code": "# Pure Python vector dot product\n# Example: Matching Zomato delivery queries\n\nuser_query = [0.25, 0.88, 0.12]\nrestaurant_tag = [0.21, 0.95, 0.08]\n\ndef calculate_score(vec1, vec2):\n    total = 0.0\n    for a, b in zip(vec1, vec2):\n        total += a * b\n    return total\n\nscore = calculate_score(user_query, restaurant_tag)\nprint(f\"Similarity Score: {score:.4f}\")",
+     "output": "Similarity Score: 0.8981",
+     "say": [
+      {
+       "hi": "Screen पर code देखो, यह AI vector search यानी RAG applications का core mathematical building block है, जिसे dot product कहते हैं।",
+       "en": "Screen par code dekho, yeh AI vector search yaani RAG applications ka core mathematical building block hai, jise dot product kehte hain."
+      },
+      {
+       "hi": "Line number 4 और 5 पर हमने दो vectors बनाए हैं, जो user की query और Zomato restaurant tag के numeric embeddings हैं।",
+       "en": "Line number 4 aur 5 par humne do vectors banaye hain, jo user ki query aur Zomato restaurant tag ke numeric embeddings hain."
+      },
+      {
+       "hi": "Line number 7 पर `calculate_score` function define किया है, जो `zip` function use करके dono lists के elements को pairwise iterate करता है।",
+       "en": "Line number 7 par `calculate_score` function define kiya hai, jo `zip` function use karke dono lists ke elements ko pairwise iterate karta hai."
+      },
+      {
+       "hi": "Line number 9 पर `total += a * b` scalar multiplication compute कर रहा है, और line 12 पर exact float score print हो रहा है।",
+       "en": "Line number 9 par `total += a * b` scalar multiplication compute kar raha hai, aur line 12 par exact float score print ho raha hai."
+      },
+      {
+       "hi": "Python की readable syntax की वजह से AI operations बिना pointer syntax या manual memory offsets के direct execute हो जाते हैं।",
+       "en": "Python ki readable syntax ki wajah se AI operations bina pointer syntax ya manual memory offsets ke direct execute ho jaate hain."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Environment Check Commands",
+     "lang": "bash",
+     "code": "# Windows PowerShell verification\npython --version\n\n# Linux / macOS verification\npython3 --version\n\n# Check exact binary path\nwhich python3  # Linux/Mac\nwhere.exe python  # Windows",
+     "output": "Python 3.11.8\n/usr/bin/python3",
+     "say": [
+      {
+       "hi": "AI development शुरू करने से पहले system पर Python version verify करना mandatory industry practice है।",
+       "en": "AI development shuru karne se pehle system par Python version verify karna mandatory industry practice hai."
+      },
+      {
+       "hi": "Windows users PowerShell खोलकर `python --version` run करेंगे, और Linux या macOS users `python3 --version` type करेंगे।",
+       "en": "Windows users PowerShell kholkar `python --version` run karenge, aur Linux ya macOS users `python3 --version` type karenge."
+      },
+      {
+       "hi": "Modern AI frameworks जैसे PyTorch, LangChain और LlamaIndex के लिए Python 3.10 या 3.11 highly recommended stable versions हैं।",
+       "en": "Modern AI frameworks jaise PyTorch, LangChain aur LlamaIndex ke liye Python 3.10 ya 3.11 highly recommended stable versions hain."
+      },
+      {
+       "hi": "Line number 7 और 8 पर दिए commands `which` और `where.exe` check करते हैं कि terminal किस specific folder से executable उठा रहा है।",
+       "en": "Line number 7 aur 8 par diye commands `which` aur `where.exe` check karte hain ki terminal kis specific folder se executable utha raha hai."
+      },
+      {
+       "hi": "अगर terminal version show नहीं कर रहा है, तो environment PATH variables configure न होने का issue होता है, जिसे हम अगले step में fix करेंगे।",
+       "en": "Agar terminal version show nahi kar raha hai, to environment PATH variables configure na hone ka issue hota hai, jise hum agle step mein fix karenge."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Industry Reality: The GIL & AI Performance",
+     "left": {
+      "head": "Common Myth",
+      "items": [
+       "Python is too slow for production AI",
+       "GIL blocks multi-threaded AI processing",
+       "Production requires pure C++ rewrite"
+      ]
+     },
+     "right": {
+      "head": "Industrial Fact",
+      "items": [
+       "C-extensions bypass GIL entirely",
+       "Tensors run directly on GPU VRAM",
+       "Python controls, C++/CUDA computes"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Fresher engineers अक्सर interview में यह ग़लती करते हैं कि वे Python को pure single-threaded slow language मान लेते हैं।",
+       "en": "Fresher engineers aksar interview mein yeh galti karte hain ki ve Python ko pure single-threaded slow language maan lete hain."
+      },
+      {
+       "hi": "Python में Global Interpreter Lock यानी GIL जरूर होता है, जो multi-threading में CPU bound pure-Python loops को lock करता है।",
+       "en": "Python mein Global Interpreter Lock yaani GIL zaroor hota hai, jo multi-threading mein CPU bound pure-Python loops ko lock karta hai."
+      },
+      {
+       "hi": "लेकिन जब NumPy या PyTorch matrix calculations run करते हैं, तो C-extensions GIL को completely release कर देती हैं।",
+       "en": "Lekin jab NumPy ya PyTorch matrix calculations run karte hain, to C-extensions GIL ko completely release kar deti hain."
+      },
+      {
+       "hi": "Calculation GPU के thousands of tensor cores पर parallel चलती है, इसलिए Python का GIL bottleneck नहीं बनता।",
+       "en": "Calculation GPU ke thousands of tensor cores par parallel chalti hai, isliye Python ka GIL bottleneck nahi banta."
+      },
+      {
+       "hi": "Interview में स्पष्ट बोलो: Python is the orchestration plane, while C++ and CUDA form the execution plane.",
+       "en": "Interview mein spasht bolo: Python is the orchestration plane, while C++ and CUDA form the execution plane."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### 1. Introduction: Python kya hai aur AI mein kyun use hota hai?\n\nAI engineering ecosystem mein Python standard programming language ban chuka hai. Yeh koi accident nahi hai, balki software design aur developer velocity ke requirements ki wajah se hai.\n\n#### Real Problem: Developer Velocity vs Raw Compute\n- Complex models (jaise LLMs, recommendation engines) train aur test karne mein iterations ki zaroorat hoti hai.\n- Agar C++ ya Rust mein pure logic likha jaye, to memory allocation, compile cycles, aur complex typing speed ko slow kar dete hain.\n- Production AI systems ko do cheezein chahiye hoti hain:\n  1. Quick experimentation framework (Python)\n  2. Extreme mathematical performance (C/C++/CUDA)\n\n---\n\n### 2. Python Architecture: Bytecode aur PVM\nPython ek interpreted language kehlati hai, lekin internally isme compile step hota hai:\n\n1. **Source Code (.py)**: Human-readable code jo hum likhte hain.\n2. **CPython Compiler**: Source code ko parse karke bytecode instructions generate karta hai.\n3. **Bytecode (.pyc)**: Intermediate representation jo platform-agnostic hoti hai.\n4. **PVM (Python Virtual Machine)**: Bytecode instructions ko read karke operating system aur CPU architecture ke native instructions mein badalta hai.\n\n---\n\n### 3. The Two-Language Problem aur Python ka Solution\nAI engineering *Two-Language Pattern* par rely karti hai:\n- **Control Plane (Python)**: High-level APIs, model architecture definition, data loading, pipelines, aur logging.\n- **Data/Compute Plane (C++/CUDA)**: Tensors ke operations, matrix multiplication, backpropagation, aur GPU memory transfer.\n\nFrameworks jaise PyTorch aur TensorFlow core math operations C++ aur CUDA mein execute karte hain aur Python ko wrapper ki tarah provide karte hain.\n\n---\n\n### 4. Hands-on Code: Vector Dot Product\n\n```python\n# Dot product: Vector similarity calculation foundation\nuser_query_vector = [0.25, 0.88, 0.12]\nrestaurant_tag_vector = [0.21, 0.95, 0.08]\n\ndef calculate_score(vec1, vec2):\n    assert len(vec1) == len(vec2), \"Vectors must be of equal dimension\"\n    score = 0.0\n    for val1, val2 in zip(vec1, vec2):\n        score += val1 * val2\n    return score\n\nsimilarity = calculate_score(user_query_vector, restaurant_tag_vector)\nprint(f\"Similarity Score: {similarity:.4f}\")\n```\n\n**Output:**\n```text\nSimilarity Score: 0.8981\n```\n\n---\n\n### 5. Setup & Verification Commands\n\n#### Windows (PowerShell):\n```bash\n# Check Python Version\npython --version\n\n# Check Binary Location\nwhere.exe python\n```\n\n#### Linux / macOS (Terminal):\n```bash\n# Check Python Version\npython3 --version\n\n# Check Binary Location\nwhich python3\n```\n\n> Recommended Python version for AI stack (PyTorch 2.x, LangChain, Transformers): **Python 3.10.x** ya **Python 3.11.x**.\n\n---\n\n### 6. Common Galti\n- **Galti:** Freshers sochte hain ki pure Python loops mein lakho numbers multiply karna standard AI development hai.\n- **Correct Practice:** Pure Python loops (`for i in range(...)`) high-compute tasks ke liye production mein slow hote hain. Production data pipelines aur tensor operations ke liye C-backed vectorized libraries (NumPy, PyTorch tensors) use kiye jaate hain.\n\n---\n\n### 7. Interview Mein Kaise Poocha Jaata Hai?\n- **Question:** *\"If Python is slow and single-threaded due to the GIL, why is it the dominant language for high-performance AI and LLM training?\"*\n- **Model Answer:** *\"Python functions strictly as an orchestration plane. Heavy tensor operations in frameworks like PyTorch and TensorFlow release the GIL and execute in native multi-threaded C++ and CUDA environments directly on the GPU. We get maximum developer velocity in Python without losing raw C++/CUDA hardware compute performance.\"*"
+  },
+  {
+   "point": "Python install (python.org), PATH, python --version",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Terminal Aur Python Binary Ka Problem",
+     "bullets": [
+      "Fresh OS lacks Python binary mapping",
+      "Terminal searches predefined directory list",
+      "Missing location causes command not found",
+      "Hardcoding full path wastes engineering time"
+     ],
+     "say": [
+      {
+       "hi": "जब आप python.org से Python डाउनलोड करके इंस्टॉल करते हैं, तो कंप्यूटर को जादू से पता नहीं चलता कि वो कहाँ रखा है।",
+       "en": "Jab aap python.org se Python download karke install karte hain, to computer ko jaadu se pata nahi chalta ki wo kahan rakha hai."
+      },
+      {
+       "hi": "Operating System आपके Terminal या Command Prompt में टाइप किए गए किसी भी command को एक executable file की तरह ढूंढता है।",
+       "en": "Operating System aapke Terminal ya Command Prompt mein type kiye gaye kisi bhi command ko ek executable file ki tarah dhoondhta hai."
+      },
+      {
+       "hi": "अगर सिस्टम को नहीं पता कि python.exe किस folder में बैठा है, तो वो error फेंक देगा कि command not recognized.",
+       "en": "Agar system ko nahi pata ki python.exe kis folder mein baitha hai, to wo error phenk dega ki command not recognized."
+      },
+      {
+       "hi": "Real world में AI engineer रोज़ terminal पर काम करता है, इसलिए Python का direct access होना बुनियादी ज़रूरत है।",
+       "en": "Real world mein AI engineer roz terminal par kaam karta hai, isliye Python ka direct access hona buniyaadi zaroorat hai."
+      },
+      {
+       "hi": "हर बार पूरा path जैसे C Drive Program Files लिखना impractical है, इसलिए हमें environment setup समझना होगा।",
+       "en": "Har baar poora path jaise C Drive Program Files likhna impractical hai, isliye humein environment setup samajhna hoga."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "flow",
+     "title": "OS Command Execution Flow",
+     "steps": [
+      "User Types python",
+      "Check Current Directory",
+      "Scan PATH Directories",
+      "Execute python.exe"
+     ],
+     "say": [
+      {
+       "hi": "इस flow diagram को ध्यान से देखिए कि जब आप terminal में python लिखते हैं तो background में क्या होता है।",
+       "en": "Is flow diagram ko dhyan se dekhiye ki jab aap terminal mein python likhte hain to background mein kya hota hai."
+      },
+      {
+       "hi": "सबसे पहले Operating System आपकी current working directory को scan करता है कि क्या वहाँ python.exe मौजूद है।",
+       "en": "Sabse pehle Operating System aapki current working directory ko scan karta hai ki kya wahan python.exe maujood hai."
+      },
+      {
+       "hi": "अगर current folder में फाइल नहीं मिलती, तो वो सीधे PATH नाम के system environment variable को देखता है।",
+       "en": "Agar current folder mein file nahi milti, to wo seedhe PATH naam ke system environment variable ko dekhta hai."
+      },
+      {
+       "hi": "PATH variable असल में folders की एक list होती है जिसे OS एक-एक करके sequence में scan करता है।",
+       "en": "PATH variable asal mein folders ki ek list hoti hai jise OS ek-ek karke sequence mein scan karta hai."
+      },
+      {
+       "hi": "जैसे ही किसी folder के अंदर python.exe मिल जाता है, OS तुरंत उसे execute कर देता है और process start हो जाता है।",
+       "en": "Jaise hi kisi folder ke andar python.exe mil jaata hai, OS turant use execute kar deta hai aur process start ho jaata hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "compare",
+     "title": "Installer Setup: PATH Toggle",
+     "left": {
+      "head": "Add python.exe to PATH (Checked)",
+      "items": [
+       "Auto configures environment variable",
+       "Terminal works from any folder",
+       "pip package manager links directly",
+       "Required for VS Code and terminal tools"
+      ]
+     },
+     "right": {
+      "head": "PATH Unchecked (Default)",
+      "items": [
+       "Throws 'python is not recognized'",
+       "Requires manual Windows registry edit",
+       "Pip install commands silently fail",
+       "Blocks automated deployment scripts"
+      ]
+     },
+     "say": [
+      {
+       "hi": "जब आप Windows पर python.org का official installer चलाते हैं, तो नीचे एक checkbox आता है Add python.exe to PATH.",
+       "en": "Jab aap Windows par python.org ka official installer chalate hain, to neeche ek checkbox aata hai Add python.exe to PATH."
+      },
+      {
+       "hi": "Python installer इसे by default unchecked रखता है ताकि पुराने systems पर existing Python version disturb ना हो।",
+       "en": "Python installer ise by default unchecked rakhta hai taaki puraane systems par existing Python version disturb na ho."
+      },
+      {
+       "hi": "Left column देखिए, अगर आप इस checkbox को tick करते हैं, तो Windows खुद ब खुद system variable set कर देता है।",
+       "en": "Left column dekhiye, agar aap is checkbox ko tick karte hain, to Windows khud ba khud system variable set kar deta hai."
+      },
+      {
+       "hi": "Right column देखिए, अगर आपने इसे छोड़ दिया तो terminal में python लिखते ही fatal error आएगा।",
+       "en": "Right column dekhiye, agar aapne ise chhod diya to terminal mein python likhte hi fatal error aayega."
+      },
+      {
+       "hi": "फ्रेसर डेवलपर्स की नब्बे प्रतिशत setup problems इसी एक checkbox को miss करने की वजह से पैदा होती हैं।",
+       "en": "Fresher developers ki 90% setup problems isi ek checkbox ko miss karne ki wajah se paida hoti hain."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Windows Terminal Verification Commands",
+     "lang": "bash",
+     "code": "# Command Prompt ya PowerShell open karke verify karein\npython --version\n\n# Python executable ka exact location check karein\nwhere python",
+     "output": "Python 3.12.3\nC:\\Users\\Admin\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+     "say": [
+      {
+       "hi": "Installation complete होने के बाद नया Command Prompt खोलिए और पहली command चलाइए python double dash version.",
+       "en": "Installation complete hone ke baad naya Command Prompt kholiye aur pehli command chalaiye python double dash version."
+      },
+      {
+       "hi": "Output screen पर देखिए, अगर सब सही है तो Python का active version print होगा, जैसे Python 3.12.3.",
+       "en": "Output screen par dekhiye, agar sab sahi hai to Python ka active version print hoga, jaise Python 3.12.3."
+      },
+      {
+       "hi": "अगली command है where python, ये command Windows को बताती है कि वो binary का absolute path खोजकर दिखाए।",
+       "en": "Agli command hai where python, ye command Windows ko batati hai ki wo binary ka absolute path khojkar dikhaye."
+      },
+      {
+       "hi": "Output में आपको AppData folder का path दिखाई देगा, जिससे confirm होता है कि PATH variable बिल्कुल सही सेट हुआ है।",
+       "en": "Output mein aapko AppData folder ka path dikhayi dega, jisse confirm hota hai ki PATH variable bilkul sahi set hua hai."
+      },
+      {
+       "hi": "अगर output में Microsoft Store का shortcut दिखे, तो समझ जाइए कि genuine Python binary PATH में ऊपर नहीं है।",
+       "en": "Agar output mein Microsoft Store ka shortcut dikhe, to samajh jaiye ki genuine Python binary PATH mein upar nahi hai."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Linux Ubuntu Environment Setup",
+     "lang": "bash",
+     "code": "# Linux package list update aur Python3 install\nsudo apt update && sudo apt install -y python3 python3-pip\n\n# Version verification check\npython3 --version\n\n# Linux binary location verify karein\nwhich python3",
+     "output": "Python 3.12.3\n/usr/bin/python3",
+     "say": [
+      {
+       "hi": "Production servers जैसे AWS EC2 या Docker containers ज़्यादातर Ubuntu Linux पर चलते हैं, इसलिए Linux commands जानना अनिवार्य है।",
+       "en": "Production servers jaise AWS EC2 ya Docker containers zyadatar Ubuntu Linux par chalte hain, isliye Linux commands jaanna anivarya hai."
+      },
+      {
+       "hi": "Line number दो पर हमने apt package manager से python3 और package installer pip को install किया है।",
+       "en": "Line number 2 par humne apt package manager se python3 aur package installer pip ko install kiya hai."
+      },
+      {
+       "hi": "Line number पाँच पर हम python3 double dash version command run करके check करते हैं।",
+       "en": "Line number 5 par hum python3 double dash version command run karke check karte hain."
+      },
+      {
+       "hi": "Linux पर Windows के where command की जगह which command का इस्तेमाल किया जाता है, जैसा line आठ पर लिखा है।",
+       "en": "Linux par Windows ke where command ki jagah which command ka istemaal kiya jaata hai, jaisa line 8 par likha hai."
+      },
+      {
+       "hi": "Linux पर binary directory slash usr slash bin होती है, जो operating system के system PATH में default मौजूद रहती है।",
+       "en": "Linux par binary directory slash usr slash bin hoti hai, jo operating system ke system PATH mein default maujood rehti hai."
+      }
+     ]
+    },
+    {
+     "type": "flow",
+     "title": "Manual PATH Repair Steps",
+     "steps": [
+      "Open System Properties",
+      "Click Environment Variables",
+      "Select Path Under System",
+      "Add Python Installation Path"
+     ],
+     "say": [
+      {
+       "hi": "अगर आपने install करते वक्त checkbox छोड़ दिया था, तो reinstall करने की ज़रूरत नहीं, आप इसे manual fix कर सकते हैं।",
+       "en": "Agar aapne install karte waqt checkbox chhod diya tha, to reinstall karne ki zaroorat nahi, aap ise manual fix kar sakte hain."
+      },
+      {
+       "hi": "Windows Search में टाइप कीजिए System Environment Variables और System Properties window open कीजिए।",
+       "en": "Windows Search mein type kijiye System Environment Variables aur System Properties window open kijiye."
+      },
+      {
+       "hi": "Environment Variables button पर click करें और System variables section में Path variable को select करके Edit दबाएं।",
+       "en": "Environment Variables button par click karein aur System variables section mein Path variable ko select karke Edit dabayein."
+      },
+      {
+       "hi": "वहाँ New button दबाकर Python installation folder और उसके अंदर मौजूद Scripts folder दोनों का path paste कर दीजिए।",
+       "en": "Wahan New button dabaakar Python installation folder aur uske andar maujood Scripts folder dono ka path paste kar dijiye."
+      },
+      {
+       "hi": "Changes save करने के बाद terminal को restart करना compulsory है, वरना terminal old path cache को ही use करता रहेगा।",
+       "en": "Changes save karne ke baad terminal ko restart karna compulsory hai, warna terminal old path cache ko hi use karta rahega."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Interactive REPL Sanity Check",
+     "lang": "python",
+     "code": "# Terminal mein direct 'python' likhkar REPL start karein\n# UPI transaction fee calculation check\n\nbase_amount = 1499.00\ngst_rate = 0.18\ntotal_payable = base_amount + (base_amount * gst_rate)\n\nprint(f\"IRCTC Booking Total: INR {total_payable:.2f}\")\nexit()",
+     "output": "IRCTC Booking Total: INR 1768.82",
+     "say": [
+      {
+       "hi": "Terminal verify होने के बाद अब हम Python REPL यानी Read-Eval-Print-Loop का practical test करेंगे।",
+       "en": "Terminal verify hone ke baad ab hum Python REPL yaani Read-Eval-Print-Loop ka practical test karenge."
+      },
+      {
+       "hi": "Terminal में सिर्फ python लिखकर Enter दबाने पर Python का interactive interpreter shell launch हो जाता है।",
+       "en": "Terminal mein sirf python likhkar Enter dabaane par Python ka interactive interpreter shell launch ho jaata hai."
+      },
+      {
+       "hi": "Line number चार और पाँच में हमने IRCTC ticket base fare और GST rate define किया है।",
+       "en": "Line number 4 aur 5 mein humne IRCTC ticket base fare aur GST rate define kiya hai."
+      },
+      {
+       "hi": "Line number छह पर expression calculate हुआ और line सात पर formatted total screen पर successfully print हो गया।",
+       "en": "Line number 6 par expression calculate hua aur line 7 par formatted total screen par successfully print ho gaya."
+      },
+      {
+       "hi": "Shell से बाहर निकलने के लिए exit parenthesis call किया जाता है, जिससे आप वापस standard command prompt में आ जाते हैं।",
+       "en": "Shell se baahar nikalne ke liye exit parenthesis call kiya jaata hai, jisse aap waapas standard command prompt mein aa jaate hain."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Production Reality & Interview Traps",
+     "bullets": [
+      "Multiple Python versions cause PATH collision",
+      "Order matters: first match always wins",
+      "CI/CD pipelines fail on missing variables",
+      "Difference between where and which commands"
+     ],
+     "say": [
+      {
+       "hi": "Industry में अक्सर एक ही machine पर Python 3.10 और 3.12 दोनों installed होते हैं, खासकर machine learning projects में।",
+       "en": "Industry mein aksar ek hi machine par Python 3.10 aur 3.12 dono installed hote hain, khaaskar machine learning projects mein."
+      },
+      {
+       "hi": "Interview में पूछा जाता है कि अगर दो versions install हैं तो terminal कौन सा version execute करेगा।",
+       "en": "Interview mein poochha jaata hai ki agar do versions install hain to terminal kaun sa version execute karega."
+      },
+      {
+       "hi": "जवाब सीधा है: PATH variable की list में जो directory सबसे ऊपर होगी, OS उसी interpreter को उठाएगा।",
+       "en": "Jawaab seedha hai: PATH variable ki list mein jo directory sabse upar hogi, OS usi interpreter ko uthaayega."
+      },
+      {
+       "hi": "Production CI/CD pipelines जैसे GitHub Actions या Jenkins में अगर PATH properly configured नहीं है, तो automation build तुरंत crash हो जाता है।",
+       "en": "Production CI/CD pipelines jaise GitHub Actions ya Jenkins mein agar PATH properly configured nahi hai, to automation build turant crash ho jaata hai."
+      },
+      {
+       "hi": "इसलिए debugging के लिए Windows पर where python और Linux पर which python3 चलाना हर engineer की पहली आदत होनी चाहिए।",
+       "en": "Isliye debugging ke liye Windows par where python aur Linux par which python3 chalaana har engineer ki pehli aadat honi chahiye."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### Week 1, Day 1 (Part 2): Python Installation (python.org), PATH, and Verification\n\nEk software engineer aur AI developer ke liye Python environment ka clean setup aana pehla kadam hai. Terminal aur Operating System ke beech ka communication PATH environment variable ke zariye hota hai.\n\n---\n\n### 1. PATH Variable Kya Hai aur Kyun Zaroori Hai?\n- **Concept:** Jab aap terminal par koi command type karte hain (jaise `python`, `pip`, ya `git`), to Operating System pure hard drive ko scan nahi karta. Wo ek specific environment variable ko consult karta hai jiska naam hai **PATH**.\n- **Search Mechanism:** PATH ek ordered list of directories hoti hai. OS in folders mein sequentially check karta hai. Pehle match hote hi executable run ho jata hai.\n- **Problem:** Agar installer run karte waqt PATH configure nahi hua, to OS ko `python.exe` ka location nahi milta, aur terminal error deta hai: `'python' is not recognized as an internal or external command`.\n\n---\n\n### 2. Step-by-Step Installation Guide\n\n#### Windows (Official Installer):\n1. **Download:** Go to [python.org/downloads](https://www.python.org/downloads/) aur latest stable Python (e.g., 3.12.x) download karein.\n2. **Critical Step:** Installer screen par bottom mein **'Add python.exe to PATH'** checkbox ko MUST check karein.\n3. **Install Now:** Click karein aur installation complete hone dein.\n\n#### Linux / Ubuntu Production Environment:\n```bash\n# Package repository sync karein\nsudo apt update\n\n# Python3 aur pip package manager install karein\nsudo apt install -y python3 python3-pip\n```\n\n---\n\n### 3. Verification Commands & Diagnostics\n\nNaye terminal window mein verify karein:\n\n```bash\n# Check active version\npython --version        # Windows\npython3 --version       # Linux / macOS\n\n# Active executable ka location detect karein\nwhere python            # Windows output: C:\\Users\\<User>\\AppData\\Local\\Programs\\Python\\Python312\\python.exe\nwhich python3           # Linux output: /usr/bin/python3\n```\n\n---\n\n### 4. Interactive Sanity Test (REPL)\nInterpreter ko verify karne ke liye terminal mein Python REPL kholen:\n\n```python\n# Terminal mein type karein: python\n# Ek real-world calculation run karein (e.g., Zomato bill with delivery fee):\n\nfood_price = 450.0\ndelivery_fee = 35.0\ngst = food_price * 0.05\ntotal = food_price + delivery_fee + gst\nprint(f\"Total Order: Rs. {total:.2f}\")\n# Output: Total Order: Rs. 507.50\n\n# Exit karne ke liye:\nexit()\n```\n\n---\n\n### Common Galti\n* **Old Terminal Session Open Rakhna:** PATH change karne ya Python install karne ke baad usi purane command prompt window mein `python --version` try karna. Terminal start-up par environment variables load karta hai. **Fix:** Har installation ya PATH edit ke baad terminal ko completely band karke restart karein.\n* **Windows Store Alias:** Windows terminal mein `python` type karne par Microsoft Store pop up hona. Iska matlab installation PATH mein link nahi hui aur Windows App Execution Alias active hai.\n\n---\n\n### Interview Mein\n* **Q:** *\"Agar system par Python 3.10 aur Python 3.12 dono installed hain, to terminal mein 'python' chalane par kaun sa execute hoga, aur aap ise kaise inspect/change karenge?\"*\n* **A:** *\"Operating System PATH variable ki directory list ko top-to-bottom scan karta hai. Jo version PATH list mein pehle specified hoga, wahi execute hoga. Hum Windows par `where python` ya Linux par `which -a python3` run karke precedence check kar sakte hain, aur PATH ke order ko re-arrange karke active version change kar sakte hain.\"*"
+  },
+  {
+   "point": "VS Code + Python extension",
+   "scenes": [
+    {
+     "type": "compare",
+     "title": "Text Editor vs Modern AI Engineering IDE",
+     "left": {
+      "head": "Basic Text Editor",
+      "items": [
+       "No real-time type checks",
+       "Manual script execution only",
+       "No variable inspection"
+      ]
+     },
+     "right": {
+      "head": "VS Code + Python",
+      "items": [
+       "Pylance static analysis",
+       "Integrated terminal and runner",
+       "Interactive breakpoint debugger"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Production level AI development में साधारण Notepad या basic text editor का इस्तेमाल बिल्कुल नहीं किया जाता।",
+       "en": "Production level AI development mein sadharan Notepad ya basic text editor ka istemal bilkul nahi kiya jata."
+      },
+      {
+       "hi": "Large Language Model applications बनाते समय हमें complex data structures और API schemas को continuously validate करना होता है।",
+       "en": "Large Language Model applications banate samay humein complex data structures aur API schemas ko continuously validate karna hota hai."
+      },
+      {
+       "hi": "बिना smart editor के runtime exceptions जैसे AttributeError या TypeError को script crash होने से पहले पकड़ना असंभव है।",
+       "en": "Bina smart editor ke runtime exceptions jaise AttributeError ya TypeError ko script crash hone se pehle pakadna asambhav hai."
+      },
+      {
+       "hi": "VS Code industry standard code editor है जिसे Microsoft ने TypeScript और Electron framework पर develop किया है।",
+       "en": "VS Code industry standard code editor hai jise Microsoft ne TypeScript aur Electron framework par develop kiya hai."
+      },
+      {
+       "hi": "यह fast lightweight core engine और modular extensions ecosystem का एक बहुत ही powerful combination provide करता है।",
+       "en": "Yeh fast lightweight core engine aur modular extensions ecosystem ka ek bahut hi powerful combination provide karta hai."
+      },
+      {
+       "hi": "आज हम VS Code को industry ready Python environment की तरह configure करना zero से सीखेंगे।",
+       "en": "Aaj hum VS Code ko industry ready Python environment ki tarah configure karna zero se seekhenge."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "flow",
+     "title": "VS Code and Python Extension Architecture",
+     "steps": [
+      "User Types Python Code",
+      "VS Code Editor Window",
+      "Language Server Protocol",
+      "Pylance Language Engine",
+      "Python Runtime Interpreter"
+     ],
+     "say": [
+      {
+       "hi": "VS Code inherently सिर्फ एक text editor है, यह natively Python code की syntax analysis नहीं करता।",
+       "en": "VS Code inherently sirf ek text editor hai, yeh natively Python code ki syntax analysis nahi karta."
+      },
+      {
+       "hi": "जब आप official Python extension install करते हैं, तो Language Server Protocol background process के रूप में start होता है।",
+       "en": "Jab aap official Python extension install karte hain, to Language Server Protocol background process ke roop mein start hota hai."
+      },
+      {
+       "hi": "LSP editor core और language tooling engine के बीच unified communication bridge की तरह reliably काम करता है।",
+       "en": "LSP editor core aur language tooling engine ke beech unified communication bridge ki tarah reliably kaam karta hai."
+      },
+      {
+       "hi": "Microsoft का Pylance language server आपके source code को parse करके static syntax tree generate करता है।",
+       "en": "Microsoft ka Pylance language server aapke source code ko parse karke static syntax tree generate karta hai."
+      },
+      {
+       "hi": "यही engine auto-completion, import auto-fix, function hover documentation, और type mismatches को editor canvas पर display करता है।",
+       "en": "Yahi engine auto-completion, import auto-fix, function hover documentation, aur type mismatches ko editor canvas par display karta hai."
+      },
+      {
+       "hi": "Execution के लिए extension आपके operating system में installed selected Python interpreter binary को directly invoke करता है।",
+       "en": "Execution ke liye extension aapke operating system mein installed selected Python interpreter binary ko directly invoke karta hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "CLI Verification and Opening Workspace",
+     "lang": "bash",
+     "code": "# Verify VS Code CLI installation\ncode --version\n\n# Create project directory for workspace\nmkdir irctc_system && cd irctc_system\n\n# Open project folder directly in VS Code\ncode .",
+     "output": "1.85.2\n8b3775030ed1a69b13e4f4c628c612102e30a681\nx64",
+     "say": [
+      {
+       "hi": "VS Code install करने के बाद सबसे पहले command prompt या bash terminal खोलकर path integration verify कीजिए।",
+       "en": "VS Code install karne ke baad sabse pehle command prompt ya bash terminal kholkar path integration verify kijiye."
+      },
+      {
+       "hi": "कमांड code double hyphen version execute करने पर editor का specific semantic version print होना चाहिए।",
+       "en": "Command code double hyphen version execute karne par editor ka specific semantic version print hona chahiye."
+      },
+      {
+       "hi": "अगर command not found error आता है, तो आपने setup wizard में Add to PATH checkbox miss किया है।",
+       "en": "Agar command not found error aata hai, to aapne setup wizard mein Add to PATH checkbox miss kiya hai."
+      },
+      {
+       "hi": "हम mkdir irctc_system command से एक नया isolated project workspace folder create करेंगे।",
+       "en": "Hum mkdir irctc_system command se ek naya isolated project workspace folder create karenge."
+      },
+      {
+       "hi": "फिर cd command से उस folder में enter होकर code dot command run करेंगे।",
+       "en": "Phir cd command se us folder mein enter hokar code dot command run karenge."
+      },
+      {
+       "hi": "dot का मतलब current working directory है, जिससे current folder सीधे full editor workspace में load हो जाएगा।",
+       "en": "dot ka matlab current working directory hai, jisse current folder seedhe full editor workspace mein load ho jayega."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Installing Core Extensions via CLI",
+     "lang": "bash",
+     "code": "# Install official Microsoft Python extension\ncode --install-extension ms-python.python\n\n# Install high performance Pylance language server\ncode --install-extension ms-python.vscode-pylance\n\n# Verify installed extensions\ncode --list-extensions",
+     "output": "Installing extensions...\nExtension 'ms-python.python' v2024.0.0 was successfully installed.\nExtension 'ms-python.vscode-pylance' v2024.1.1 was successfully installed.\nms-python.python\nms-python.vscode-pylance",
+     "say": [
+      {
+       "hi": "Extensions को graphical user interface के अलावा script automation या CLI command से भी directly install कर सकते हैं।",
+       "en": "Extensions ko graphical user interface ke alawa script automation ya CLI command se bhi directly install kar sakte hain."
+      },
+      {
+       "hi": "हम code install-extension flag के साथ identifier ms-python dot python execute करते हैं।",
+       "en": "Hum code install-extension flag ke saath identifier ms-python dot python execute karte hain."
+      },
+      {
+       "hi": "यह primary extension debugging, workspace discovery, test explorer, और virtual environment detection provide करता है।",
+       "en": "Yeh primary extension debugging, workspace discovery, test explorer, aur virtual environment detection provide karta hai."
+      },
+      {
+       "hi": "इसके तुरंत बाद ms-python dot vscode-pylance install करना mandatory है, जो deep static typing engine है।",
+       "en": "Iske turant baad ms-python dot vscode-pylance install karna mandatory hai, jo deep static typing engine hai."
+      },
+      {
+       "hi": "अंत में code list-extensions command run करके verify करें कि दोनों extensions active registry में present हैं।",
+       "en": "Ant mein code list-extensions command run karke verify karein ki dono extensions active registry mein present hain."
+      },
+      {
+       "hi": "Production servers या remote container environments setup करते समय यह CLI workflow engineering best practice मानी जाती है।",
+       "en": "Production servers ya remote container environments setup karte samay yeh CLI workflow engineering best practice maani jaati hai."
+      }
+     ]
+    },
+    {
+     "type": "flow",
+     "title": "Selecting Target Python Interpreter",
+     "steps": [
+      "Press Ctrl+Shift+P",
+      "Type Python: Select Interpreter",
+      "Inspect Discovered Environments",
+      "Select Specific Python Binary",
+      "Status Bar Sync Updated"
+     ],
+     "say": [
+      {
+       "hi": "VS Code install होने के बाद सबसे crucial step target Python interpreter को workspace के साथ bind करना होता है।",
+       "en": "VS Code install hone ke baad sabse crucial step target Python interpreter ko workspace ke saath bind karna hota hai."
+      },
+      {
+       "hi": "Windows पर keyboard shortcut Control Shift P या Mac पर Command Shift P दबाकर Command Palette open कीजिए।",
+       "en": "Windows par keyboard shortcut Control Shift P ya Mac par Command Shift P dabakar Command Palette open kijiye."
+      },
+      {
+       "hi": "Input box में prompt search कीजिए: Python colon Select Interpreter और enter press कीजिए।",
+       "en": "Input box mein prompt search kijiye: Python colon Select Interpreter aur enter press kijiye."
+      },
+      {
+       "hi": "Editor automatic filesystem scanning करके आपके system में available global और isolated virtual environments की list दिखाता है।",
+       "en": "Editor automatic filesystem scanning karke aapke system mein available global aur isolated virtual environments ki list dikhata hai."
+      },
+      {
+       "hi": "वहां से सही python executable binary select कीजिए जिसे हमने पिछले step में setup किया था।",
+       "en": "Wahan se sahi python executable binary select kijiye jise humne pichle step mein setup kiya tha."
+      },
+      {
+       "hi": "Selection complete होते ही VS Code के bottom right corner status bar पर interpreter version reflect करने लगेगा।",
+       "en": "Selection complete hote hi VS Code ke bottom right corner status bar par interpreter version reflect karne lagega."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Testing IntelliSense with IRCTC Ticket Function",
+     "lang": "python",
+     "code": "def calculate_ticket(pnr: str, base_fare: float, is_tatkal: bool) -> f\n    charge: float = 150.0 if is_tatkal else 0.0\n    gst_rate: float = 0.05\n    total_fare: float = (base_fare + charge) * (1 + gst_rate)\n    return round(total_fare, 2)\n\nfinal_amount = calculate_ticket(\"2458910342\", 850.0, True)\nprint(f\"Final Booking Amount: INR {final_amount}\")",
+     "output": "Final Booking Amount: INR 1050.0",
+     "say": [
+      {
+       "hi": "अब हम workspace में main dot py file create करके Pylance IntelliSense capability verify करते हैं।",
+       "en": "Ab hum workspace mein main dot py file create karke Pylance IntelliSense capability verify karte hain."
+      },
+      {
+       "hi": "Code में calculate ticket function define किया है जो explicit type hints pnr string और base fare float लेता है।",
+       "en": "Code mein calculate ticket function define kiya hai jo explicit type hints pnr string aur base fare float leta hai."
+      },
+      {
+       "hi": "Tatkal flag boolean flag है, जिसके आधार पर condition ternary operator charge को apply करता है।",
+       "en": "Tatkal flag boolean flag hai, jiske aadhar par condition ternary operator charge ko apply karta hai."
+      },
+      {
+       "hi": "Notice कीजिए कि जब आप editor में dot type करते हैं, Pylance float class के methods तुरंत suggest करता है।",
+       "en": "Notice kijiye ki jab aap editor mein dot type karte hain, Pylance float class ke methods turant suggest karta hai."
+      },
+      {
+       "hi": "अगर आप base fare में accidental string pass करेंगे, तो runtime से पहले editor में red squiggly line आएगी।",
+       "en": "Agar aap base fare mein accidental string pass karenge, to runtime se pehle editor mein red squiggly line aayegi."
+      },
+      {
+       "hi": "Top right green Play button click करते ही internal terminal spawn होकर exact calculated output screen पर render करेगा।",
+       "en": "Top right green Play button click karte hi internal terminal spawn hokar exact calculated output screen par render karega."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Terminal Path vs Editor Language Server",
+     "left": {
+      "head": "Terminal OS Shell",
+      "items": [
+       "Reads active PATH variable",
+       "Runs whatever 'python' targets",
+       "Doesn't update editor syntax"
+      ]
+     },
+     "right": {
+      "head": "VS Code Language Server",
+      "items": [
+       "Reads .vscode/settings.json",
+       "Indexes modules for imports",
+       "Paints warning squiggles"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Freshers में सबसे common confusion interpreter path divergence की वजह से generate होता है।",
+       "en": "Freshers mein sabse common confusion interpreter path divergence ki wajah se generate hota hai."
+      },
+      {
+       "hi": "अक्सर terminal में package pip install run करने पर package successfully install हो जाता है।",
+       "en": "Aksar terminal mein package pip install run karne par package successfully install ho jata hai."
+      },
+      {
+       "hi": "लेकिन script file के अंदर import line पर yellow या red squiggly warning line show होती रहती है।",
+       "en": "Lekin script file ke andar import line par yellow ya red squiggly warning line show hoti rehti hai."
+      },
+      {
+       "hi": "ऐसा इसलिए होता है क्योंकि terminal shell system default Python use कर रहा होता है।",
+       "en": "Aisa isliye hota hai kyonki terminal shell system default Python use kar raha hota hai."
+      },
+      {
+       "hi": "जबकि VS Code editor window किसी completely different isolated virtual environment को point कर रही होती है।",
+       "en": "Jabki VS Code editor window kisi completely different isolated virtual environment ko point kar rahi hoti hai."
+      },
+      {
+       "hi": "दोनों environment layers को हमेशा identical interpreter path पर sync रखना professional engineer की responsibility है।",
+       "en": "Dono environment layers ko hamesha identical interpreter path par sync rakhna professional engineer ki responsibility hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Explicit Project Settings Configuration",
+     "lang": "json",
+     "code": "{\n  \"python.defaultInterpreterPath\": \"python\",\n  \"python.analysis.typeCheckingMode\": \"basic\",\n  \"python.analysis.autoImportCompletions\": true,\n  \"editor.formatOnSave\": true,\n  \"editor.defaultFormatter\": \"ms-python.python\"\n}",
+     "output": "Stored in .vscode/settings.json",
+     "say": [
+      {
+       "hi": "Manual confusion prevent करने के लिए enterprise projects हमेशा root directory में dot vscode folder maintain करते हैं।",
+       "en": "Manual confusion prevent karne ke liye enterprise projects hamesha root directory mein dot vscode folder maintain karte hain."
+      },
+      {
+       "hi": "Dot vscode folder के inside settings dot json file project-level hard configurations define करती है।",
+       "en": "Dot vscode folder ke inside settings dot json file project-level hard configurations define karti hai."
+      },
+      {
+       "hi": "Default interpreter path specify करने से workspace open होते ही extension exact interpreter को auto-bind कर लेता है।",
+       "en": "Default interpreter path specify karne se workspace open hote hi extension exact interpreter ko auto-bind kar leta hai."
+      },
+      {
+       "hi": "Type checking mode basic set करने से strict type inference enabled रहता है जो complex AI codebases के लिए essential है।",
+       "en": "Type checking mode basic set karne se strict type inference enabled rehta hai jo complex AI codebases ke liye essential hai."
+      },
+      {
+       "hi": "Format on save true configure करने से file save करते ही syntax PEP8 formatting standard के साथ format हो जाता है।",
+       "en": "Format on save true configure karne se file save karte hi syntax PEP8 formatting standard ke saath format ho jata hai."
+      },
+      {
+       "hi": "Interview में जब configuration repo architecture पूछा जाए, तो dot vscode settings dot json का mention system design maturity दिखाता है।",
+       "en": "Interview mein jab configuration repo architecture poocha jaye, to dot vscode settings dot json ka mention system design maturity dikhata hai."
+      }
+     ]
+    }
+   ],
+   "notes": "### Week 1, Day 1: Part 3 - VS Code + Python Extension Setup\n\nAI engineers raw text editors (jaise Notepad ya basic nano) mein code nahi likhte. Large Language Model (LLM) pipelines, data pipelines, aur API controllers mein complex data schemas hote hain jinhe type-safety aur deep static analysis ki zaroorat hoti hai. Microsoft ka **VS Code** open-source base aur high-performance ecosystem ki wajah se modern standard ban chuka hai.\n\n---\n\n### 1. Architectural Foundation: LSP & Pylance\n\nVS Code natively Python code ko process nahi karta. Yeh **Language Server Protocol (LSP)** use karta hai:\n* **VS Code (Client):** Editor window jo cursor events aur file changes capture karta hai.\n* **Python Extension:** Bridge jo language server process ko bootstrap karta hai.\n* **Pylance (Language Server Engine):** Microsoft ka Pyright-based language server jo AST (Abstract Syntax Tree) generate karta hai, types infer karta hai, aur real-time hints provide karta hai.\n* **Target Interpreter:** Aapke file system par installed Python binary jo syntax execute karta hai.\n\n---\n\n### 2. Setup Commands: CLI Workflow\n\n#### Verify VS Code CLI (Windows / Linux / macOS)\n```bash\n# Check if editor binary is exposed to global PATH\ncode --version\n\n# Create workspace directory\nmkdir ai_agent_workspace && cd ai_agent_workspace\n\n# Open workspace directly in VS Code\ncode .\n```\n\n#### Headless / Automated Extension Installation\n```bash\n# Core Python tooling extension\ncode --install-extension ms-python.python\n\n# Advanced Pylance static engine\ncode --install-extension ms-python.vscode-pylance\n\n# Verify installed extension bundles\ncode --list-extensions\n```\n\n---\n\n### 3. Setting the Target Interpreter\n1. Press `Ctrl + Shift + P` (Windows/Linux) or `Cmd + Shift + P` (macOS) to open the **Command Palette**.\n2. Search: `Python: Select Interpreter`.\n3. Available global installations aur virtual environments detect honge.\n4. Targeted Python version (`3.11` / `3.12`) select karein.\n5. Status bar (bottom-right) check karein ki correct environment active hai.\n\n---\n\n### 4. Hands-on Code: Pylance Type-Checking Test\nFile: `main.py`\n```python\ndef calculate_ticket(pnr: str, base_fare: float, is_tatkal: bool) -> float:\n    \"\"\"Calculates IRCTC ticket final cost with dynamic surcharge and GST.\"\"\"\n    surcharge: float = 150.0 if is_tatkal else 0.0\n    gst_multiplier: float = 1.05\n    total_fare: float = (base_fare + surcharge) * gst_multiplier\n    return round(total_fare, 2)\n\n# Valid execution\nbooking_cost = calculate_ticket(\"8923410521\", 920.0, True)\nprint(f\"Total Fare: INR {booking_cost}\")\n```\n\n---\n\n### 5. Standard Workspace Configuration: `.vscode/settings.json`\nProduction repositories team consistency maintain karne ke liye workspace settings commit karti hain:\n```json\n{\n  \"python.defaultInterpreterPath\": \"python3\",\n  \"python.analysis.typeCheckingMode\": \"basic\",\n  \"python.analysis.autoImportCompletions\": true,\n  \"editor.formatOnSave\": true,\n  \"editor.defaultFormatter\": \"ms-python.python\"\n}\n```\n\n---\n\n### Common Galti\n* **Terminal vs Editor Interpreter Mismatch:** Terminal me `pip install langchain` chala diya aur success aaya, par editor me line ke niche yellow squiggle `Import \"langchain\" could not be resolved` dikh raha hai. Reason: Terminal ka OS `$PATH` kisi alag Python ko point kar raha tha, aur VS Code Pylance language server kisi doosre Python binary ko read kar raha tha. Solution: `Ctrl+Shift+P` -> `Python: Select Interpreter` se terminal aur editor dono ko same environment path par lock karein.\n\n### Interview Mein\n* **Question:** *\"VS Code me code run-time se pehle types kaise check karta hai aur Pylance ka Language Server Protocol (LSP) model kyu efficient hai?\"*\n* **Answer:** *\"VS Code client-server architecture follow karta hai. LSP ke through VS Code client aur language engine (Pylance) decoupled process hote hain. Client text changes JSON-RPC ke through server ko send karta hai. Pylance background me static abstract syntax tree banakar bina code execute kiye type contracts match karta hai, isliye core UI thread kabhi freeze nahi hota.\"*"
+  },
+  {
+   "point": "virtual environment (python -m venv, activate)",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Kyun Chahiye Virtual Environment?",
+     "bullets": [
+      "Global Python creates dependency conflicts",
+      "Different projects need different versions",
+      "Zomato API requires old package",
+      "LLM app requires latest library",
+      "Breaking system Python damages OS"
+     ],
+     "say": [
+      {
+       "hi": "मान लो तुम दो अलग projects पर काम कर रहे हो, एक Zomato order dashboard और दूसरा LLM agent।",
+       "en": "Maan lo tum do alag projects par kaam kar rahe ho, ek Zomato order dashboard aur doosra LLM agent."
+      },
+      {
+       "hi": "Zomato dashboard पुरानी library pydantic version 1 use करता है, जबकि नया LLM framework pydantic version 2 मांगता है।",
+       "en": "Zomato dashboard puraani library pydantic version 1 use karta hai, jabki naya LLM framework pydantic version 2 maangta hai."
+      },
+      {
+       "hi": "अगर तुम global Python में pip install चलाओगे, तो नया version पुराने version को overwrite कर देगा।",
+       "en": "Agar tum global Python mein pip install chalaoge, to naya version puraane version ko overwrite kar dega."
+      },
+      {
+       "hi": "इससे तुम्हारा Zomato dashboard crash हो जाएगा और runtime import errors आने लगेंगे।",
+       "en": "Isse tumhara Zomato dashboard crash ho jaayega aur runtime import errors aane lagenge."
+      },
+      {
+       "hi": "इसी conflict से बचने के लिए हमें हर project का isolated sandbox यानी virtual environment चाहिए।",
+       "en": "Isi conflict se bachne ke liye humein har project ka isolated sandbox yaani virtual environment chahiye."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "compare",
+     "title": "Global Python vs Virtual Environment",
+     "left": {
+      "head": "Global Python Setup",
+      "items": [
+       "Single shared site-packages directory",
+       "Version mismatch breaks apps",
+       "Requires admin sudo permissions",
+       "Hard to reproduce production"
+      ]
+     },
+     "right": {
+      "head": "Isolated Virtual Environment",
+      "items": [
+       "Project specific site-packages folder",
+       "Independent library versions supported",
+       "No admin privileges needed",
+       "Matches production deployment exactly"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Global Python में केवल एक ही site-packages directory होती है जहां सारे installed packages रखे जाते हैं।",
+       "en": "Global Python mein keval ek hi site-packages directory hoti hai jahan saare installed packages rakhe jaate hain."
+      },
+      {
+       "hi": "वहां एक समय पर किसी library का सिर्फ एक single version ही मौजूद रह सकता है।",
+       "en": "Wahan ek samay par kisi library ka sirf ek single version hi maujood reh sakta hai."
+      },
+      {
+       "hi": "दूसरी तरफ, virtual environment हर project folder के अंदर एक dedicated site-packages directory बना देता है।",
+       "en": "Doosri taraf, virtual environment har project folder ke andar ek dedicated site-packages directory bana deta hai."
+      },
+      {
+       "hi": "Project A का package installation Project B के environment को कभी छुएगा भी नहीं।",
+       "en": "Project A ka package installation Project B ke environment ko kabhi chhuega bhi nahi."
+      },
+      {
+       "hi": "Production deployment में server पर container बनाते वक्त भी यही isolated pattern use किया जाता है।",
+       "en": "Production deployment mein server par container banate waqt bhi yahi isolated pattern use kiya jaata hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "flow",
+     "title": "Virtual Environment Lifecycle",
+     "steps": [
+      "Run venv module",
+      "Create local directory",
+      "Activate environment script",
+      "Install project dependencies",
+      "Deactivate when finished"
+     ],
+     "say": [
+      {
+       "hi": "Virtual environment का lifecycle बहुत सीधा और structured प्रोसेस follow करता है।",
+       "en": "Virtual environment ka lifecycle bahut seedha aur structured process follow karta hai."
+      },
+      {
+       "hi": "सबसे पहले तुम built-in venv module execute करके project root में एक folder generate करते हो।",
+       "en": "Sabse pehle tum built-in venv module execute karke project root mein ek folder generate karte ho."
+      },
+      {
+       "hi": "यह folder तुम्हारे base Python binary की copy या symlink और clean configuration hold करता है।",
+       "en": "Yeh folder tumhare base Python binary ki copy ya symlink aur clean configuration hold karta hai."
+      },
+      {
+       "hi": "इसके बाद activation script run करके तुम current terminal session का PATH variable modify करते हो।",
+       "en": "Iske baad activation script run karke tum current terminal session ka PATH variable modify karte ho."
+      },
+      {
+       "hi": "Terminal activate होने के बाद जो भी pip command चलेगा, वो सिर्फ इसी folder में install होगा।",
+       "en": "Terminal activate hone ke baad jo bhi pip command chalega, wo sirf isi folder mein install hoga."
+      },
+      {
+       "hi": "काम खत्म होने पर deactivate command चलाते ही terminal वापस normal global state में आ जाता है।",
+       "en": "Kaam khatam hone par deactivate command chalate hi terminal waapas normal global state mein aa jaata hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Environment Creation (.venv)",
+     "lang": "bash",
+     "code": "# Linux / macOS / Windows bash\npython -m venv .venv\n\n# Folder structure created:\n# .venv/\n#   ├── bin/ or Scripts/\n#   ├── include/\n#   ├── lib/ or Lib/site-packages/\n#   └── pyvenv.cfg",
+     "output": "# Directory .venv created successfully with pyvenv.cfg",
+     "say": [
+      {
+       "hi": "Environment create करने के लिए command है: python space dash m venv space dot venv।",
+       "en": "Environment create karne ke liye command hai: python space dash m venv space dot venv."
+      },
+      {
+       "hi": "यहाँ dash m flag का मतलब है कि हम Python के standard library module venv को execute कर रहे हैं।",
+       "en": "Yahan dash m flag ka matlab hai ki hum Python ke standard library module venv ko execute kar rahe hain."
+      },
+      {
+       "hi": "आखिरी argument डॉट venv उस directory का नाम है जो तुम्हारे project folder में बनेगी।",
+       "en": "Aakhiri argument dot venv us directory ka naam hai jo tumhare project folder mein banegi."
+      },
+      {
+       "hi": "Industry standard में इसका नाम हमेशा डॉट venv रखा जाता है ताकि यह hidden folder की तरह behave करे।",
+       "en": "Industry standard mein iska naam hamesha dot venv rakha jaata hai taaki yeh hidden folder ki tarah behave kare."
+      },
+      {
+       "hi": "इस folder के अंदर pyvenv config file बनती है जो base Python path point करती है।",
+       "en": "Is folder ke andar pyvenv config file banti hai jo base Python path point karti hai."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Activation: Windows vs Linux/macOS",
+     "lang": "bash",
+     "code": "# On Windows (PowerShell):\n.venv\\Scripts\\Activate.ps1\n\n# On Windows (Command Prompt cmd.exe):\n.venv\\Scripts\\activate.bat\n\n# On Linux or macOS:\nsource .venv/bin/activate",
+     "output": "(.venv) user@host:~/ai-project$ ",
+     "say": [
+      {
+       "hi": "Environment create करने से काम नहीं बनता, pip चलाने से पहले उसे activate करना mandatory है।",
+       "en": "Environment create karne se kaam nahi banta, pip chalane se pehle use activate karna mandatory hai."
+      },
+      {
+       "hi": "Windows PowerShell में activate करने का command है dot venv backward-slash Scripts backward-slash Activate dot ps1।",
+       "en": "Windows PowerShell mein activate karne ka command hai dot venv backward-slash Scripts backward-slash Activate dot ps1."
+      },
+      {
+       "hi": "अगर तुम Linux या macOS use कर रहे हो, तो command लिखोगे source dot venv forward-slash bin forward-slash activate।",
+       "en": "Agar tum Linux ya macOS use kar rahe ho, to command likhoge source dot venv forward-slash bin forward-slash activate."
+      },
+      {
+       "hi": "Activate होते ही terminal prompt के बिल्कुल शुरुआत में गोल brackets में dot venv लिखा हुआ दिखने लगेगा।",
+       "en": "Activate hote hi terminal prompt ke bilkul shuruat mein gol brackets mein dot venv likha hua dikhne lagega."
+      },
+      {
+       "hi": "यह bracketed prefix proof है कि अब तुम्हारा terminal sandbox environment के अंदर काम कर रहा है।",
+       "en": "Yeh bracketed prefix proof hai ki ab tumhara terminal sandbox environment ke andar kaam kar raha hai."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Verification aur Deactivation",
+     "lang": "bash",
+     "code": "# Linux/macOS path verification\nwhich python\n# Output: /home/user/ai-project/.venv/bin/python\n\n# Windows path verification\nwhere python\n# Output: C:\\ai-project\\.venv\\Scripts\\python.exe\n\n# Deactivate environment\ndeactivate",
+     "output": "/home/user/ai-project/.venv/bin/python",
+     "say": [
+      {
+       "hi": "Activate करने के बाद हमेशा verify करो कि system सच में virtual environment का binary use कर रहा है।",
+       "en": "Activate karne ke baad hamesha verify karo ki system sach mein virtual environment ka binary use kar raha hai."
+      },
+      {
+       "hi": "Linux पर which python और Windows पर where python command चला कर executable का path check करो।",
+       "en": "Linux par which python aur Windows par where python command chala kar executable ka path check karo."
+      },
+      {
+       "hi": "Output में तुम्हारे project folder के अंदर मौजूद dot venv path सबसे ऊपर दिखना चाहिए।",
+       "en": "Output mein tumhare project folder ke andar maujood dot venv path sabse upar dikhna chahiye."
+      },
+      {
+       "hi": "अगर system global path दिखा रहा है, तो समझ जाओ activation fail हुआ है और global Python active है।",
+       "en": "Agar system global path dikha raha hai, to samajh jao activation fail hua hai aur global Python active hai."
+      },
+      {
+       "hi": "जब project का काम पूरा हो जाए, तो terminal में सिर्फ deactivate लिख कर enter दबाओ।",
+       "en": "Jab project ka kaam poora ho jaaye, to terminal mein sirf deactivate likh kar enter dabao."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Windows ExecutionPolicy Fix",
+     "lang": "bash",
+     "code": "# Error: File Activate.ps1 cannot be loaded\n# Reason: Execution of scripts is disabled\n\n# Solution (Run in PowerShell as Administrator):\nSet-ExecutionPolicy RemoteSigned -Scope CurrentUser\n\n# Check current status:\nGet-ExecutionPolicy -List",
+     "output": "Scope: CurrentUser | ExecutionPolicy: RemoteSigned",
+     "say": [
+      {
+       "hi": "Windows users को activate करते समय सबसे common error आता है: script execution disabled on this system।",
+       "en": "Windows users ko activate karte samay sabse common error aata hai: script execution disabled on this system."
+      },
+      {
+       "hi": "यह Python की galti नहीं है, Windows PowerShell security policy by-default external scripts block करती है।",
+       "en": "Yeh Python ki galti nahi hai, Windows PowerShell security policy by-default external scripts block karti hai."
+      },
+      {
+       "hi": "इसको fix करने के लिए PowerShell खोलकर Set ExecutionPolicy RemoteSigned dash Scope CurrentUser चलाओ।",
+       "en": "Isko fix karne ke liye PowerShell kholkar Set ExecutionPolicy RemoteSigned dash Scope CurrentUser chalao."
+      },
+      {
+       "hi": "CurrentUser scope देने से system security compromise नहीं होती और तुम्हारा activate script smoothly execute हो जाता है।",
+       "en": "CurrentUser scope dene se system security compromise nahi hoti aur tumhara activate script smoothly execute ho jaata hai."
+      },
+      {
+       "hi": "Get ExecutionPolicy command से verify कर लो कि policy RemoteSigned पर set हो चुकी है।",
+       "en": "Get ExecutionPolicy command se verify kar lo ki policy RemoteSigned par set ho chuki hai."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Interview Angle: Under The Hood",
+     "bullets": [
+      "pyvenv.cfg stores home base path",
+      "PATH environment variable gets prepended",
+      "No actual full python duplication",
+      "Never commit .venv to git",
+      "Dependencies tracked via requirements.txt"
+     ],
+     "say": [
+      {
+       "hi": "Interview में senior engineer तुमसे पूछेगा कि virtual environment behind the scenes क्या काम करता है।",
+       "en": "Interview mein senior engineer tumse poochhega ki virtual environment behind the scenes kya kaam karta hai."
+      },
+      {
+       "hi": "जवाब यह है कि venv पूरा Python दोबारा install नहीं करता, बल्कि एक pyvenv config file बनाता है।",
+       "en": "Jawaab yeh hai ki venv poora Python dobaara install nahi karta, balki ek pyvenv config file banata hai."
+      },
+      {
+       "hi": "Activation script तुम्हारे terminal session के PATH variable में virtual environment की binary directory सबसे आगे जोड़ देती है।",
+       "en": "Activation script tumhare terminal session ke PATH variable mein virtual environment ki binary directory sabse aage jod deti hai."
+      },
+      {
+       "hi": "इसलिए जब OS python ढूंढता है, तो उसे global Python से पहले local environment का python मिल जाता है।",
+       "en": "Isliye jab OS python dhoondhta hai, to use global Python se pehle local environment ka python mil jaata hai."
+      },
+      {
+       "hi": "Interviewers यह भी check करते हैं कि तुम dot venv folder को git repository में commit करते हो या नहीं।",
+       "en": "Interviewers yeh bhi check karte hain ki tum dot venv folder ko git repository mein commit karte ho ya nahi."
+      },
+      {
+       "hi": "Dot venv को हमेशा gitignore में डालते हैं, project share करने के लिए केवल requirements file commit की जाती है।",
+       "en": "Dot venv ko hamesha gitignore mein daalte hain, project share karne ke liye keval requirements file commit ki jaati hai."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### Virtual Environment (python -m venv, activate)\n\n#### 1. Kyun Chahiye Virtual Environment?\nJab hum Python mein alag-alag projects banate hain (jaise ek puraana Zomato delivery tracking dashboard aur ek naya LangChain AI agent), dono projects ko alag-alag library versions ki zaroorat hoti hai. Agar hum system level par globally packages install karenge (`pip install ...`), to naya version puraane package ko overwrite kar dega aur production systems crash ho jayenge. Is issue ko resolve karne ke liye **Isolated Virtual Environment** banaya jaata hai.\n\n#### 2. Virtual Environment Kya Hota Hai?\nVirtual environment tumhare project folder ke andar ek self-contained directory tree hota hai jisme:\n1. Ek Python binary executable (symlink ya copy).\n2. Ek `pyvenv.cfg` configuration file jo base Python ko point karti hai.\n3. Ek dedicated `site-packages` directory jisme install hone wale packages globally leak nahi hote.\n\n#### 3. Hands-on Commands: Creation aur Setup\n\nProject root directory mein jaakar virtual environment create karein:\n\n```bash\n# Standard industry command (.venv hidden directory create karega)\npython -m venv .venv\n```\n\nIs command se project ke andar `.venv` folder banta hai:\n- **Windows**: `.venv/Scripts/` (contains `python.exe`, `pip.exe`, `Activate.ps1`, `activate.bat`)\n- **Linux/macOS**: `.venv/bin/` (contains `python`, `pip`, `activate`)\n\n#### 4. Activation aur Verification\n\n**Windows (PowerShell):**\n```bash\n.venv\\Scripts\\Activate.ps1\n```\n\n**Windows (Command Prompt):**\n```bash\n.venv\\Scripts\\activate.bat\n```\n\n**Linux / macOS:**\n```bash\nsource .venv/bin/activate\n```\n\n**Verify kaise karein:**\nTerminal prompt ke aage `(.venv)` ka prefix dikhai dega.\n```bash\n# Linux / macOS par check karein\nwhich python\n# Output: /path/to/project/.venv/bin/python\n\n# Windows par check karein\nwhere python\n# Output: C:\\path\\to\\project\\.venv\\Scripts\\python.exe\n```\n\n**Deactivate karne ke liye:**\n```bash\ndeactivate\n```\n\n#### 5. Common Galti\n1. **PowerShell Script Policy Error:** Windows PowerShell par activate chalane par error aata hai: `File Activate.ps1 cannot be loaded because running scripts is disabled on this system`. Isko theek karne ke liye PowerShell ko open karke run karein: `Set-ExecutionPolicy RemoteSigned -Scope CurrentUser`.\n2. **Git repo mein `.venv` commit karna:** Kabhi bhi `.venv/` folder ko GitHub/Gitlab par push mat karo. Hamesha `.gitignore` file mein `.venv/` add karo. Dependency track karne ke liye `pip freeze > requirements.txt` use kiya jaata hai.\n\n#### 6. Interview Mein\n**Question:** *\"Virtual environment activate hone par OS level par technically kya badalta hai?\"*\n**Answer:** Activation script terminal session ke environment variable `$PATH` (ya Windows `%PATH%`) ko modify karti hai. Wo virtual environment ke bin/Scripts folder path ko PATH variable ke sabse pehle (front mein) prepend kar deti hai. Jab shell `python` ya `pip` command resolve karta hai, to searching order mein sabse pehle virtual environment ka executable milta hai, global system Python bypass ho jata hai."
+  },
+  {
+   "point": "pip install",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "External Packages ki Zaroorat",
+     "bullets": [
+      "Standard library har kaam ke liye nahi",
+      "Reinventing the wheel band karo",
+      "Open-source packages ka massive ecosystem",
+      "AI engineering third-party libraries par dependent"
+     ],
+     "say": [
+      {
+       "hi": "Python के built-in standard library modules हर enterprise problem solve करने के लिए काफी नहीं होते।",
+       "en": "Python ke built-in standard library modules har enterprise problem solve karne ke liye kafi nahi hote."
+      },
+      {
+       "hi": "अगर तुम्हें Zomato जैसा order tracking system बनाना है, तो raw sockets या urllib लिखना बहुत tedious है।",
+       "en": "Agar tumhe Zomato jaisa order tracking system banana hai, to raw sockets ya urllib likhna bahut tedious hai."
+      },
+      {
+       "hi": "World-wide open source developers ने complex problems के robust tested solutions already बना रखे हैं।",
+       "en": "World-wide open source developers ne complex problems ke robust tested solutions already bana rakhe hain."
+      },
+      {
+       "hi": "Software engineering का core rule है कि tested solution को reinvent मत करो, directly integrate करो।",
+       "en": "Software engineering ka core rule hai ki tested solution ko reinvent mat karo, directly integrate karo."
+      },
+      {
+       "hi": "Modern AI engineering में NumPy, PyTorch, LangChain सब third-party external libraries हैं।",
+       "en": "Modern AI engineering mein NumPy, PyTorch, LangChain sab third-party external libraries hain."
+      },
+      {
+       "hi": "इन external packages को smoothly download, install और manage करने का tool pip कहलाता है।",
+       "en": "In external packages ko smoothly download, install aur manage karne ka tool pip kahlata hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "flow",
+     "title": "pip aur PyPI ka Architecture",
+     "steps": [
+      "pip install command run",
+      "PyPI server lookup",
+      "Wheel file download",
+      "Unpack to site-packages"
+     ],
+     "say": [
+      {
+       "hi": "PyPI यानी Python Package Index दुनिया भर की open-source libraries का central cloud repository है।",
+       "en": "PyPI yani Python Package Index duniya bhar ki open-source libraries ka central cloud repository hai."
+      },
+      {
+       "hi": "pip का technical full form Package Installer for Python है, जो CLI client की तरह act करता है।",
+       "en": "pip ka technical full form Package Installer for Python hai, jo CLI client ki tarah act karta hai."
+      },
+      {
+       "hi": "जब तुम install command execute करते हो, pip PyPI database से requested library metadata check करता है।",
+       "en": "Jab tum install command execute karte ho, pip PyPI database se requested library metadata check karta hai."
+      },
+      {
+       "hi": "Compatible version match होने पर internet से pre-compiled wheel file या source distribution download होता है।",
+       "en": "Compatible version match hone par internet se pre-compiled wheel file ya source distribution download hota hai."
+      },
+      {
+       "hi": "pip उस downloaded bundle को extract करके interpreter के site-packages directory में safe copy करता है।",
+       "en": "pip us downloaded bundle ko extract karke interpreter ke site-packages directory mein safe copy karta hai."
+      },
+      {
+       "hi": "Installation finalize होते ही Python runtime उस library को standard import statement से instantly recognize कर लेता है।",
+       "en": "Installation finalize hote hi Python runtime us library ko standard import statement se instantly recognize kar leta hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Installing requests Package",
+     "lang": "bash",
+     "code": "# Best practice execution command\npython -m pip install requests",
+     "output": "Collecting requests\n  Downloading requests-2.31.0-py3-none-any.whl (62 kB)\nCollecting urllib3<3,>=1.21.1\n  Downloading urllib3-2.2.1-py3-none-any.whl (121 kB)\nInstalling collected packages: urllib3, requests\nSuccessfully installed requests-2.31.0 urllib3-2.2.1",
+     "say": [
+      {
+       "hi": "Windows, macOS या Linux हर platform पर हमेशा python dash m pip install syntax ही use करो।",
+       "en": "Windows, macOS ya Linux har platform par hamesha python dash m pip install syntax hi use karo."
+      },
+      {
+       "hi": "यह syntax guarantee करता है कि currently active Python interpreter का ही pip module trigger हो रहा है।",
+       "en": "Yeh syntax guarantee karta hai ki currently active Python interpreter ka hi pip module trigger ho raha hai."
+      },
+      {
+       "hi": "यहाँ हमने requests library install की है, जो REST APIs और HTTP requests handle करने का standard है।",
+       "en": "Yahan humne requests library install ki hai, jo REST APIs aur HTTP requests handle karne ka standard hai."
+      },
+      {
+       "hi": "Terminal output notice करो: pip ने requests के साथ उसकी required dependency urllib3 भी automatically install कर दी।",
+       "en": "Terminal output notice karo: pip ne requests ke saath uski required dependency urllib3 bhi automatically install kar di."
+      },
+      {
+       "hi": "Wheel format यानी डॉट whl file direct extractable package होती है, जिसमें extra compile step नहीं लगता।",
+       "en": "Wheel format yani dot whl file direct extractable package hoti hai, jismein extra compile step nahi lagta."
+      },
+      {
+       "hi": "Successfully installed line confirm करती है कि package completely functional state में disk पर write हो चुका है।",
+       "en": "Successfully installed line confirm karti hai ki package completely functional state mein disk par write ho chuka hai."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Testing Installed Library",
+     "lang": "python",
+     "code": "import requests\n\n# Simulating live order lookup\nendpoint = \"https://httpbin.org/get\"\nquery_params = {\"order_id\": \"ZOM-892\", \"status\": \"dispatched\"}\n\nresponse = requests.get(endpoint, params=query_params)\nprint(\"HTTP Status:\", response.status_code)\n\npayload = response.json()\nprint(\"Tracked Order:\", payload[\"args\"][\"order_id\"])",
+     "output": "HTTP Status: 200\nTracked Order: ZOM-892",
+     "say": [
+      {
+       "hi": "Package install होने के बाद code file की first line में import requests लिखकर verify करते हैं।",
+       "en": "Package install hone ke baad code file ki first line mein import requests likhkar verify karte hain."
+      },
+      {
+       "hi": "Line 7 पर requests.get function cloud endpoint को target करके live HTTP network request trigger करता है।",
+       "en": "Line 7 par requests.get function cloud endpoint ko target karke live HTTP network request trigger karta hai."
+      },
+      {
+       "hi": "Status code 200 return होना confirm करता है कि remote server ने payload successfully acknowledge कर लिया।",
+       "en": "Status code 200 return hona confirm karta hai ki remote server ne payload successfully acknowledge kar liya."
+      },
+      {
+       "hi": "Line 10 पर response dot json method incoming raw string data को instantly Python dictionary बना देता है।",
+       "en": "Line 10 par response dot json method incoming raw string data ko instantly Python dictionary bana deta hai."
+      },
+      {
+       "hi": "अगर pip install step fail हुआ होता, तो line 1 पर Python ModuleNotFoundError raise करके crash हो जाता।",
+       "en": "Agar pip install step fail hua hota, to line 1 par Python ModuleNotFoundError raise karke crash ho jata."
+      },
+      {
+       "hi": "इस real-life workflow से clear है कि pip का single command external ecosystem को सीधे code से link करता है।",
+       "en": "Is real-life workflow se clear hai ki pip ka single command external ecosystem ko seedhe code se link karta hai."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Package Metadata Inspect Karna",
+     "lang": "bash",
+     "code": "# Inspect package details\npython -m pip show requests",
+     "output": "Name: requests\nVersion: 2.31.0\nSummary: Python HTTP for Humans.\nLocation: C:\\Python311\\Lib\\site-packages\nRequires: certifi, charset-normalizer, idna, urllib3\nRequired-by:",
+     "say": [
+      {
+       "hi": "Installed package का internal detail check करने के लिए python dash m pip show command use की जाती है।",
+       "en": "Installed package ka internal detail check karne ke liye python dash m pip show command use ki jaati hai."
+      },
+      {
+       "hi": "Version field critical है; production bug debugging में यह verify करना पड़ता है कि exact version क्या चल रहा है।",
+       "en": "Version field critical hai; production bug debugging mein yeh verify karna padta hai ki exact version kya chal raha hai."
+      },
+      {
+       "hi": "Location row बताती है कि package की binary files disk पर exact किस folder में reside कर रही हैं।",
+       "en": "Location row batati hai ki package ki binary files disk par exact kis folder mein reside kar rahi hain."
+      },
+      {
+       "hi": "Windows system पर यह Lib site-packages होता है और Linux systems पर usr local lib site-packages रहता है।",
+       "en": "Windows system par yeh Lib site-packages hota hai aur Linux systems par usr local lib site-packages rahta hai."
+      },
+      {
+       "hi": "Requires field उन child libraries की list display करती है जिनके बिना यह package independently काम नहीं करेगा।",
+       "en": "Requires field un child libraries ki list display karti hai jinke bina yeh package independently kaam nahi karega."
+      },
+      {
+       "hi": "इस command से enterprise environments में dependencies verify करना बहुत quick और structured हो जाता है।",
+       "en": "Is command se enterprise environments mein dependencies verify karna bahut quick aur structured ho jata hai."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Batch Dependency Management",
+     "lang": "bash",
+     "code": "# Export all installed dependencies\npython -m pip freeze > requirements.txt\n\n# Install all dependencies on another server\npython -m pip install -r requirements.txt",
+     "output": "# Content of requirements.txt:\ncertifi==2024.2.2\ncharset-normalizer==3.3.2\nidna==3.6\nrequests==2.31.0\nurllib3==2.2.1",
+     "say": [
+      {
+       "hi": "Production teams कभी भी servers पर manually एक-एक package install करने का risky approach नहीं अपनातीं।",
+       "en": "Production teams kabhi bhi servers par manually ek-ek package install karne ka risky approach nahi apnatin."
+      },
+      {
+       "hi": "pip freeze command environment के अंदर मौजूद हर single package को उसके exact version के साथ print करती है।",
+       "en": "pip freeze command environment ke andar maujood har single package ko uske exact version ke saath print karti hai."
+      },
+      {
+       "hi": "Greater-than symbol shell redirection operator है, जो terminal output को requirements dot txt file में write कर देता है।",
+       "en": "Greater-than symbol shell redirection operator hai, jo terminal output ko requirements dot txt file mein write kar deta hai."
+      },
+      {
+       "hi": "Double equals operator version pin करता है, जिसका मतलब runtime compatibility break होने का zero risk है।",
+       "en": "Double equals operator version pin karta hai, jiska matlab runtime compatibility break hone ka zero risk hai."
+      },
+      {
+       "hi": "दूसरे server पर pip install dash r requirements dot txt चलाकर exact clone environment replicate किया जाता है।",
+       "en": "Doosre server par pip install dash r requirements dot txt chalakar exact clone environment replicate kiya jata hai."
+      },
+      {
+       "hi": "DevOps pipelines, Docker containers और AI deployment workflows requirements dot txt file पर strongly rely करते हैं।",
+       "en": "DevOps pipelines, Docker containers aur AI deployment workflows requirements dot txt file par strongly rely karte hain."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Bare pip vs python -m pip",
+     "left": {
+      "head": "Bare pip (pip install)",
+      "items": [
+       "Global PATH se resolve hota hai",
+       "Wrong Python version ka high risk",
+       "Multi-version conflicts possible"
+      ]
+     },
+     "right": {
+      "head": "python -m pip",
+      "items": [
+       "Exact binary se bind hota hai",
+       "Deterministic installation",
+       "Industry standard best practice"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Freshers सबसे common mistake direct bare pip command execute करके करते हैं, जो production में unsafe है।",
+       "en": "Freshers sabse common mistake direct bare pip command execute karke karte hain, jo production mein unsafe hai."
+      },
+      {
+       "hi": "Direct pip system PATH variable lookup से execute होता है, जो often different Python build point कर सकता है।",
+       "en": "Direct pip system PATH variable lookup se execute hota hai, jo often different Python build point kar sakta hai."
+      },
+      {
+       "hi": "मान लो system पर Python 3.10 और 3.11 दोनों installed हैं, तो direct pip 3.10 में package install कर सकता है।",
+       "en": "Maan lo system par Python 3.10 aur 3.11 dono installed hain, to direct pip 3.10 mein package install kar sakta hai."
+      },
+      {
+       "hi": "फिर जब तुम Python 3.11 से script run करोगे, interpreter package ढूँढ नहीं पाएगा और crash हो जाएगा।",
+       "en": "Phir jab tum Python 3.11 se script run karoge, interpreter package dhoondh nahi payega aur crash ho jayega."
+      },
+      {
+       "hi": "python dash m pip command current chosen Python interpreter को specifically instruct करती है कि अपना pip run करो।",
+       "en": "python dash m pip command current chosen Python interpreter ko specifically instruct karti hai ki apna pip run karo."
+      },
+      {
+       "hi": "इसलिए production scripts, CI pipelines और local terminals में हमेशा python dash m pip ही enforce करो।",
+       "en": "Isliye production scripts, CI pipelines aur local terminals mein hamesha python dash m pip hi enforce karo."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "bullets",
+     "title": "Interview Angle: pip Under The Hood",
+     "bullets": [
+      "Wheel (.whl) vs Source (.tar.gz)",
+      "site-packages folder lookup",
+      "sys.path resolution mechanism",
+      "Strict version pinning relevance"
+     ],
+     "say": [
+      {
+       "hi": "Senior technical interviewers अक्सर पूछते हैं कि wheel file और source distribution tarball में architectural difference क्या है।",
+       "en": "Senior technical interviewers aksar poochhte hain ki wheel file aur source distribution tarball mein architectural difference kya hai."
+      },
+      {
+       "hi": "Wheel pre-built binary package होता है, जिसे client machine पर C++ compiler के बिना direct extract किया जा सकता है।",
+       "en": "Wheel pre-built binary package hota hai, jise client machine par C++ compiler ke bina direct extract kiya ja sakta hai."
+      },
+      {
+       "hi": "Source distribution में raw code होता है, जिसे install step के दौरान machine पर compile करना compulsory होता है।",
+       "en": "Source distribution mein raw code hota hai, jise install step ke dauran machine par compile karna compulsory hota hai."
+      },
+      {
+       "hi": "दूसरा popular interview question है: import statement execute होते ही Python files search कहाँ करता है?",
+       "en": "Doosra popular interview question hai: import statement execute hote hi Python files search kahan karta hai?"
+      },
+      {
+       "hi": "Answer है sys dot path list, जिसमें Python current directory के बाद pip के site-packages directory को scan करता है।",
+       "en": "Answer hai sys dot path list, jismein Python current directory ke baad pip ke site-packages directory ko scan karta hai."
+      },
+      {
+       "hi": "अगर package site-packages में नहीं मिलता, तभी Python runtime standard ModuleNotFoundError throw करता है।",
+       "en": "Agar package site-packages mein nahi milta, tabhi Python runtime standard ModuleNotFoundError throw karta hai."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### Module: pip and Package Management in Python\n\n#### 1. Why do we need pip?\nPython ships with a powerful Standard Library (e.g., `math`, `sys`, `json`), but modern software engineering and AI systems require external specialized tooling (e.g., `requests`, `numpy`, `pandas`, `langchain`). Writing raw network sockets or manual tensor engines from scratch is inefficient.\n\n`pip` (*Package Installer for Python*) connects your local development environment with the **Python Package Index (PyPI)**—the official public cloud registry hosting hundreds of thousands of open-source packages.\n\n---\n\n#### 2. Under The Hood: How pip Works\nWhen you run an installation command:\n1. **Index Query:** `pip` calls PyPI APIs (`https://pypi.org/pypi/<package>/json`) to find package metadata.\n2. **Dependency Resolution:** It checks child dependencies (e.g., `requests` needs `urllib3`, `certifi`, `idna`, `charset-normalizer`).\n3. **Artifact Download:** It prefers pre-compiled binary **Wheel** files (`.whl`). If unavailable, it falls back to a **Source Distribution** (`.tar.gz` / `sdist`), which requires a local compiler.\n4. **Unpacking:** Files are copied directly into the interpreter's `site-packages` directory on your file system.\n\n---\n\n#### 3. Hands-On Commands & Verification\n\n##### Universal Installation (Windows / Linux / macOS):\n```bash\n# Recommended standard command\npython -m pip install requests\n```\n\n##### Terminal Output:\n```text\nCollecting requests\n  Downloading requests-2.31.0-py3-none-any.whl (62 kB)\nCollecting urllib3<3,>=1.21.1\n  Downloading urllib3-2.2.1-py3-none-any.whl (121 kB)\nInstalling collected packages: urllib3, requests\nSuccessfully installed requests-2.31.0 urllib3-2.2.1\n```\n\n##### Verify Metadata and Installation Directory:\n```bash\npython -m pip show requests\n```\n*Output: Displays `Version`, `Requires`, and physical `Location` (`.../Lib/site-packages`).*\n\n##### Usage in Python Code:\n```python\nimport requests\n\nresponse = requests.get(\"https://httpbin.org/get\", params={\"order_id\": \"ZOM-892\"})\nprint(\"Status:\", response.status_code)\nprint(\"Response Data:\", response.json()[\"args\"])\n```\n\n---\n\n#### 4. Team & Production Dependency Management\nIn production, dependencies are reproducible and version-pinned using `requirements.txt`:\n\n```bash\n# Freeze current environment\npython -m pip freeze > requirements.txt\n\n# Reinstall exact versions on new server/machine\npython -m pip install -r requirements.txt\n```\n\nExample `requirements.txt` content:\n```text\ncertifi==2024.2.2\ncharset-normalizer==3.3.2\nidna==3.6\nrequests==2.31.0\nurllib3==2.2.1\n```\n\n---\n\n#### Common Galti\n* **Running bare `pip` instead of `python -m pip`:** Direct `pip` runs whatever executable is first in your system `PATH`. If you have multiple Python versions installed (e.g., Python 3.10 and 3.11), bare `pip install` might install into Python 3.10 while your editor runs Python 3.11, causing `ModuleNotFoundError`.\n* **Fix:** Always use `python -m pip install <package>` or specify the exact interpreter binary (`python3 -m pip install <package>`).\n\n---\n\n#### Interview Mein\n* **Q:** *What is the difference between a Wheel (`.whl`) and a Source Distribution (`.tar.gz`)?*\n* **A:** A Wheel is a pre-built binary package that unpacks directly into `site-packages` without requiring compile tools on the target system. An `sdist` contains raw source code and C/C++ extensions that must be compiled during installation via `setuptools`/local compilers.\n* **Q:** *How does Python know where to load installed libraries during `import requests`?*\n* **A:** When Python starts, it initializes `sys.path` (a list of directory paths). This list includes the current script directory, Python standard libraries, and crucially the `site-packages` directory. Python scans `sys.path` in sequential order."
+  },
+  {
+   "point": "pehla script chalana aur REPL",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "REPL: Read-Eval-Print Loop Kya Hai",
+     "bullets": [
+      "Instant code execution terminal",
+      "No file saving required",
+      "Fastest testing for logic",
+      "Evaluates expressions line by line"
+     ],
+     "say": [
+      {
+       "hi": "अब हम Python को चलाने के दो सबसे ज़रूरी तरीकों को समझेंगे: पहला REPL और दूसरा standalone script।",
+       "en": "Ab hum Python ko chalane ke do sabse zaroori tareeqon ko samjhenge: pehla REPL aur doosra standalone script."
+      },
+      {
+       "hi": "REPL का full form होता है Read, Eval, Print, aur Loop। यह एक interactive shell वातावरण है।",
+       "en": "REPL ka full form hota hai Read, Eval, Print, aur Loop. Yeh ek interactive shell vatavaran hai."
+      },
+      {
+       "hi": "जब आपको कोई छोटी calculation या single-line code test करना हो, तो पूरी file बनाने की ज़रूरत नहीं पड़ती।",
+       "en": "Jab aapko koi chhoti calculation ya single-line code test karna ho, to poori file banane ki zaroorat nahi padti."
+      },
+      {
+       "hi": "REPL आपके input को तुरंत read करता है, evaluate करता है, result print करता है, और अगले command के लिए loop करता है।",
+       "en": "REPL aapke input ko turant read karta hai, evaluate karta hai, result print karta hai, aur agle command ke liye loop karta hai."
+      },
+      {
+       "hi": "AI engineering में जब हम किसी library के quick outputs देखना चाहते हैं, तो REPL सबसे तेज़ tool साबित होता है।",
+       "en": "AI engineering mein jab hum kisi library ke quick outputs dekhna chahte hain, to REPL sabse tez tool saabit hota hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Interactive REPL Session Hands-on",
+     "lang": "bash",
+     "code": "$ python\nPython 3.12.2 (tags/v3.12.2:6abddd9)\nType \"help\", \"copyright\", \"credits\" for more information.\n>>> base_fare = 450\n>>> tatkal_charge = 150\n>>> total_ticket = base_fare + tatkal_charge\n>>> print(f\"IRCTC Booking Total: Rs.{total_ticket}\")\nIRCTC Booking Total: Rs.600\n>>> exit()",
+     "output": "IRCTC Booking Total: Rs.600",
+     "say": [
+      {
+       "hi": "Terminal में सीधे python लिखिए और enter दबाइए। आपके सामने primary prompt यानी triple chevron दिखने लगेगा।",
+       "en": "Terminal mein seedhe python likhiye aur enter dabaiye. Aapke saamne primary prompt yaani triple chevron dikhne lagega."
+      },
+      {
+       "hi": "यहाँ हमने base fare 450 और tatkal charge 150 assign किया, बिल्कुल जैसे IRCTC booking calculate होती है।",
+       "en": "Yahan humne base fare 450 aur tatkal charge 150 assign kiya, bilkul jaise IRCTC booking calculate hoti hai."
+      },
+      {
+       "hi": "Enter दबाते ही Python ने expression evaluate करके total ticket variable में 600 store कर दिया।",
+       "en": "Enter dabate hi Python ne expression evaluate karke total ticket variable mein 600 store kar diya."
+      },
+      {
+       "hi": "Print function से output तुरंत terminal पर display हो गया बिना किसी compile step के।",
+       "en": "Print function se output turant terminal par display ho gaya bina kisi compile step ke."
+      },
+      {
+       "hi": "REPL session से बाहर निकलने के लिए हमेशा exit parentheses run करें या Linux पर Ctrl+D और Windows पर Ctrl+Z दबाएँ।",
+       "en": "REPL session se baahar nikalne ke liye hamesha exit parentheses run karein ya Linux par Ctrl+D aur Windows par Ctrl+Z dabayein."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Pehla Python Script: order_service.py",
+     "lang": "python",
+     "code": "# Zomato order confirmation script\norder_id = \"ZM-98431\"\ncustomer_name = \"Aman Verma\"\nitem_name = \"Paneer Butter Masala\"\nitem_price = 320\ndelivery_fee = 40\ngst_amount = item_price * 0.05\n\nfinal_total = item_price + delivery_fee + gst_amount\n\nprint(\"=== ORDER INVOICE ===\")\nprint(f\"Order ID: {order_id}\")\nprint(f\"Customer: {customer_name}\")\nprint(f\"Item: {item_name}\")\nprint(f\"Final Bill: Rs.{final_total:.2f}\")\nprint(\"Status: Order Dispatched Successfully\")",
+     "say": [
+      {
+       "hi": "Production code कभी REPL में नहीं लिखा जाता, उसके लिए हम standalone python script file बनाते हैं।",
+       "en": "Production code kabhi REPL mein nahi likha jaata, uske liye hum standalone python script file banate hain."
+      },
+      {
+       "hi": "VS Code में जाकर एक file बनाइए जिसका extension dot py होना compulsory है, जैसे order service dot py।",
+       "en": "VS Code mein jaakar ek file banaiye jiska extension dot py hona compulsory hai, jaise order service dot py."
+      },
+      {
+       "hi": "यहाँ हमने Zomato order invoice का logic लिखा है: order ID, pricing, delivery charge, aur GST calculation।",
+       "en": "Yahan humne Zomato order invoice ka logic likha hai: order ID, pricing, delivery charge, aur GST calculation."
+      },
+      {
+       "hi": "Line number 8 पर हमने simple arithmetic calculation से final total compute किया है।",
+       "en": "Line number 8 par humne simple arithmetic calculation se final total compute kiya hai."
+      },
+      {
+       "hi": "Formattings के लिए हमने f-strings use की हैं, जो variables को cleanly string के अंदर inject करती हैं।",
+       "en": "Formattings ke liye humne f-strings use ki hain, jo variables ko cleanly string ke andar inject karti hain."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Terminal Se Script Execute Karna",
+     "lang": "bash",
+     "code": "# Windows (Command Prompt ya PowerShell)\npython order_service.py\n\n# Linux ya macOS Terminal\npython3 order_service.py",
+     "output": "=== ORDER INVOICE ===\nOrder ID: ZM-98431\nCustomer: Aman Verma\nItem: Paneer Butter Masala\nFinal Bill: Rs.376.00\nStatus: Order Dispatched Successfully",
+     "say": [
+      {
+       "hi": "Script को run करने के लिए आपको उस folder directory में होना चाहिए जहाँ यह script save है।",
+       "en": "Script ko run karne ke liye aapko us folder directory mein hona chahiye jahan yeh script save hai."
+      },
+      {
+       "hi": "Windows पर command prompt में लिखिए python space file ka naam, aur Linux par python3 space file ka naam।",
+       "en": "Windows par command prompt mein likhiye python space file ka naam, aur Linux par python3 space file ka naam."
+      },
+      {
+       "hi": "Terminal enter press करते ही Python interpreter file को load करके top-to-bottom execute करेगा।",
+       "en": "Terminal enter press karte hi Python interpreter file ko load karke top-to-bottom execute karega."
+      },
+      {
+       "hi": "Output screen पर line-by-line generate होकर print हो गया: Order invoice, total price 376 rupees, aur success status।",
+       "en": "Output screen par line-by-line generate hokar print ho gaya: Order invoice, total price 376 rupees, aur success status."
+      },
+      {
+       "hi": "यह script repeatable है, यानी आप इसे cron job या microservice workflow में automatically schedule कर सकते हैं।",
+       "en": "Yeh script repeatable hai, yaani aap ise cron job ya microservice workflow mein automatically schedule kar sakte hain."
+      }
+     ]
+    },
+    {
+     "type": "flow",
+     "title": "Python Execution Architecture (Under The Hood)",
+     "steps": [
+      "Source Code .py",
+      "Bytecode Compilation",
+      "Python Virtual Machine",
+      "Machine Hardware Run"
+     ],
+     "say": [
+      {
+       "hi": "अब एक critical technical सवाल: जब आप python file run करते हैं, तो अंदर वास्तव में क्या होता है?",
+       "en": "Ab ek critical technical sawaal: jab aap python file run karte hain, to andar vastav mein kya hota hai?"
+      },
+      {
+       "hi": "Python direct machine code execute नहीं करता। सबसे पहले source code Python bytecode में convert होता है।",
+       "en": "Python direct machine code execute nahi karta. Sabse pehle source code Python bytecode mein convert hota hai."
+      },
+      {
+       "hi": "Bytecode एक intermediate low-level instruction set होता है, जो platform independent होता है।",
+       "en": "Bytecode ek intermediate low-level instruction set hota hai, jo platform independent hota hai."
+      },
+      {
+       "hi": "यह bytecode Python Virtual Machine यानी PVM को सौंपा जाता है।",
+       "en": "Yeh bytecode Python Virtual Machine yaani PVM ko saunpa jaata hai."
+      },
+      {
+       "hi": "PVM bytecode को read करके specific OS और CPU instructions में convert करके execute करता है।",
+       "en": "PVM bytecode ko read karke specific OS aur CPU instructions mein convert karke execute karta hai."
+      },
+      {
+       "hi": "यही वजह है कि Python को byte-code compiled aur interpreted hybrid execution model कहा जाता है।",
+       "en": "Yahi wajah hai ki Python ko byte-code compiled aur interpreted hybrid execution model kaha jaata hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "compare",
+     "title": "REPL Interactive Mode vs Script Mode",
+     "left": {
+      "head": "Interactive REPL Mode",
+      "items": [
+       "Temporary scratchpad logic",
+       "Lost when session closed",
+       "Fast prototyping & debugging",
+       "Line by line execution"
+      ]
+     },
+     "right": {
+      "head": "Script Mode (.py)",
+      "items": [
+       "Persistent reusable file",
+       "Tracked in Git repository",
+       "Production deployment ready",
+       "Executed as complete module"
+      ]
+     },
+     "say": [
+      {
+       "hi": "इन दोनों modes का difference एक professional engineer को crystal clear होना चाहिए।",
+       "en": "In dono modes ka difference ek professional engineer ko crystal clear hona chahiye."
+      },
+      {
+       "hi": "Interactive REPL एक scratchpad की तरह है; session बंद होते ही सारी memory और variables destroy हो जाते हैं।",
+       "en": "Interactive REPL ek scratchpad ki tarah hai; session band hote hi saari memory aur variables destroy ho jaate hain."
+      },
+      {
+       "hi": "Script mode persistent code है। यह file hard drive पर save रहती है और version control में commit की जाती है।",
+       "en": "Script mode persistent code hai. Yeh file hard drive par save rehti hai aur version control mein commit ki jaati hai."
+      },
+      {
+       "hi": "REPL का use library documentation check करने और single API call verify करने के लिए किया जाता है।",
+       "en": "REPL ka use library documentation check karne aur single API call verify karne ke liye kiya jaata hai."
+      },
+      {
+       "hi": "Script mode का use actual AI pipelines, FastAPI servers, aur data workflows build करने के लिए होता है।",
+       "en": "Script mode ka use actual AI pipelines, FastAPI servers, aur data workflows build karne ke liye hota hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "bullets",
+     "title": "Freshers Ki Common Galtiyan",
+     "bullets": [
+      "Running bash commands inside REPL",
+      "Unsaved file executing in editor",
+      "Wrong working directory in terminal",
+      "File named python.py collision"
+     ],
+     "say": [
+      {
+       "hi": "शुरुआती engineers चार बहुत common practical गलतियाँ करते हैं जिनसे उनका काफी समय बर्बाद होता है।",
+       "en": "Shuruati engineers chaar bahut common practical galtiyan karte hain jinse unka kaafi samay barbaad hota hai."
+      },
+      {
+       "hi": "पहली गलती: जब terminal में triple chevron prompt खुला हो, तो वहाँ pip install या git command चलाने लगते हैं।",
+       "en": "Pehli galti: jab terminal mein triple chevron prompt khula ho, to wahan pip install ya git command chalane lagte hain."
+      },
+      {
+       "hi": "दूसरी गलती: VS Code में script में changes तो कर दिए, पर file save किए बिना ही terminal से run कर दिया।",
+       "en": "Doosri galti: VS Code mein script mein changes to kar diye, par file save kiye bina hi terminal se run kar diya."
+      },
+      {
+       "hi": "तीसरी गलती: Terminal किसी और folder में open है और script file किसी और folder में रखी है।",
+       "en": "Teesri galti: Terminal kisi aur folder mein open hai aur script file kisi aur folder mein rakhi hai."
+      },
+      {
+       "hi": "चौथी गलती: अपनी script का नाम python.py रख देना, जिससे standard library resolve होना बंद हो जाती है।",
+       "en": "Chauthi galti: Apni script ka naam python.py rakh dena, jisse standard library resolve hona band ho jaati hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "bullets",
+     "title": "Interview Angle: Execution Model",
+     "bullets": [
+      "Python interpreted or compiled?",
+      "Role of __pycache__ directory",
+      "CPython vs alternative runtimes",
+      "Code execution lifecycle explanation"
+     ],
+     "say": [
+      {
+       "hi": "Interview में standard question पूछा जाता है: क्या Python purely interpreted language है?",
+       "en": "Interview mein standard question poocha jaata hai: kya Python purely interpreted language hai?"
+      },
+      {
+       "hi": "अगर आपने कहा 'purely interpreted', तो interviewer तुरंत disqualify कर सकता है।",
+       "en": "Agar aapne kaha 'purely interpreted', to interviewer turant disqualify kar sakta hai."
+      },
+      {
+       "hi": "सही जवाब है: Standard Python यानी CPython पहले source code को bytecode में compile करता है, फिर PVM उसे interpret करती है।",
+       "en": "Sahi jawaab hai: Standard Python yaani CPython pehle source code ko bytecode mein compile karta hai, phir PVM use interpret karti hai."
+      },
+      {
+       "hi": "Interviewers pycache folder के बारे में भी पूछते हैं: जब modules import होते हैं, तो bytecode disk पर dot pyc files में cache होता है।",
+       "en": "Interviewers pycache folder ke baare mein bhi poochte hain: jab modules import hote hain, to bytecode disk par dot pyc files mein cache hota hai."
+      },
+      {
+       "hi": "यह caching अगली बार execution speed को optimize करने के लिए Python engine automatically manage करता है।",
+       "en": "Yeh caching agli baar execution speed ko optimize karne ke liye Python engine automatically manage karta hai."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### Python Script Chalana aur REPL: Deep Technical Guide\n\nPython code ko run karne ke do tareeqe hote hain: **Interactive REPL Mode** aur **Script Execution Mode**.\n\n---\n\n### 1. REPL (Read-Eval-Print Loop)\nREPL ek interactive terminal session hai jo quick testing aur prototyping ke liye use hota hai.\n\n#### REPL Launch Commands\n- **Windows (Command Prompt / PowerShell):**\n  ```bash\n  python\n  ```\n- **Linux / macOS (Bash / Zsh):**\n  ```bash\n  python3\n  ```\n\n#### REPL Hands-on Example\n```python\n>>> base_fare = 450\n>>> tatkal_charge = 150\n>>> total_ticket = base_fare + tatkal_charge\n>>> print(f\"IRCTC Booking Total: Rs.{total_ticket}\")\nIRCTC Booking Total: Rs.600\n```\n\n#### REPL Exit Commands\n- Type `exit()` or `quit()` and hit Enter.\n- Shortcut: `Ctrl + Z` then `Enter` (Windows) | `Ctrl + D` (Linux/macOS).\n\n---\n\n### 2. Standalone Script Mode (`.py` Files)\nProduction code hamesha `.py` files me store hota hai jise version control (Git) track karta hai.\n\n#### File: `order_service.py`\n```python\n# Zomato order confirmation script\norder_id = \"ZM-98431\"\ncustomer_name = \"Aman Verma\"\nitem_name = \"Paneer Butter Masala\"\nitem_price = 320\ndelivery_fee = 40\ngst_amount = item_price * 0.05\n\nfinal_total = item_price + delivery_fee + gst_amount\n\nprint(\"=== ORDER INVOICE ===\")\nprint(f\"Order ID: {order_id}\")\nprint(f\"Customer: {customer_name}\")\nprint(f\"Item: {item_name}\")\nprint(f\"Final Bill: Rs.{final_total:.2f}\")\nprint(\"Status: Order Dispatched Successfully\")\n```\n\n#### Run Script Command\n- **Windows:**\n  ```bash\n  python order_service.py\n  ```\n- **Linux / macOS:**\n  ```bash\n  python3 order_service.py\n  ```\n\n---\n\n### 3. Python Execution Lifecycle Under The Hood\n\n1. **Parsing:** Source code (`.py`) syntax verify hoti hai.\n2. **Bytecode Compilation:** Source code compact intermediate representation me convert hota hai (`.pyc`).\n3. **PVM Execution:** Python Virtual Machine (PVM) is bytecode instructions ko load karta hai aur machine code me translate karke CPU par execute karta hai.\n4. **`__pycache__`:** Jab koi script module ki tarah import hoti hai, to bytecode `__pycache__` directory me `.pyc` extension ke sath save hota hai taaki next run par compilation skip ho sake.\n\n---\n\n### Common Galti\n- **REPL vs Shell Confusion:** `>>>` prompt ke andar `pip install requests` ya `python script.py` chalana. Bash/Terminal command hamesha normal OS prompt par chalayein, REPL ke andar sirf valid Python code chalta hai.\n- **File Name Collision:** File ka naam `python.py` ya `random.py` mat rakho, warna import resolution break ho jata hai.\n\n---\n\n### Interview Mein\n**Q: Is Python an interpreted or compiled language?**\n*Answer:* Python is **both compiled and interpreted**. Source code pehle intermediate bytecode me compile hota hai (jo platform independent hota hai), aur phir **Python Virtual Machine (PVM)** is bytecode ko line-by-line machine instructions me interpret karti hai."
+  }
+ ],
+ "recap": [],
+ "quiz": [
+  {
+   "q": "Python installer mein 'Add python.exe to PATH' option select karne ka kya fayda hota hai?",
+   "options": [
+    "Python code automatically optimize ho jata hai",
+    "Terminal ya command prompt kisi bhi directory se python command pehchan leta hai",
+    "VS Code automatically install ho jata hai",
+    "Ye sirf administrator accounts ke liye zaroori hota hai"
+   ],
+   "answer": 1,
+   "why": "PATH environment variable update hone se OS kisi bhi folder ke terminal se python executable file ko locate aur execute kar pata hai."
+  },
+  {
+   "q": "Project ke liye isolated virtual environment create karne ki sahi standard command kaunsi hai?",
+   "options": [
+    "pip install venv",
+    "python create venv .venv",
+    "python -m venv .venv",
+    "virtualenv --start .venv"
+   ],
+   "answer": 2,
+   "why": "Standard library module venv ko execute karne ke liye 'python -m venv <folder_name>' use kiya jata hai."
+  },
+  {
+   "q": "Windows PowerShell mein virtual environment activate karne ke liye kaunsi script run karni hoti hai?",
+   "options": [
+    ".venv\\Scripts\\activate.bat",
+    ".venv\\Scripts\\Activate.ps1",
+    "source .venv/bin/activate",
+    "run .venv/activate"
+   ],
+   "answer": 1,
+   "why": "Windows PowerShell script execution ke liye '.venv\\Scripts\\Activate.ps1' use hota hai, jabki activate.bat standard Command Prompt ke liye hota hai."
+  },
+  {
+   "q": "Terminal mein Python interactive shell (REPL) se exit karne ke liye kya command execute ki jaati hai?",
+   "options": [
+    "stop()",
+    "close()",
+    "exit()",
+    ":q"
+   ],
+   "answer": 2,
+   "why": "Python interactive shell ko successfully terminate karne ke liye built-in exit() ya quit() function call kiya jata hai."
+  },
+  {
+   "q": "Production projects mein har app ke liye alag virtual environment kyun banaya jata hai?",
+   "options": [
+    "Taaki different projects ke dependency versions aapas mein conflict na karein",
+    "Taaki Python scripts bina RAM consume kiye chalein",
+    "Kyunki global python environment mein libraries install nahi ho sakti",
+    "Taaki code ka execution speed 2x ho jaye"
+   ],
+   "answer": 0,
+   "why": "Virtual environments har project ki libraries ko isolate rakhte hain taaki version mismatch ya dependency breaking changes na aayein."
+  }
+ ],
+ "interview": [
+  {
+   "q": "AI aur Machine Learning domain mein Python primary programming language kyun bani?",
+   "a": "Python ka simple syntax rapid prototyping facilitate karta hai, aur isme C/C++ backed high-performance libraries ka ecosystem hai jaise NumPy, PyTorch, aur Hugging Face transformers. Isse engineers core mathematical algorithms aur AI logic par focus karte hain bina low-level memory management ki chinta kiye."
+  },
+  {
+   "q": "Production server deployment mein Python virtual environment kyon mandatory mana jata hai?",
+   "a": "Production mein application isolation aur reproducibility critical hoti hai. Virtual environment ke bina different microservices ke required library versions clash kar sakte hain, aur 'pip freeze' ke through deterministic builds manage karna impossible ho jata hai."
+  },
+  {
+   "q": "Jab aap terminal mein 'python app.py' command run karte hain, toh background mein kya process hoti hai?",
+   "a": "Python interpreter pehle source code ko parse karke bytecode (.pyc) mein compile karta hai. Uske baad Python Virtual Machine (PVM) is bytecode ko sequentially load karke native machine instructions mein convert karke CPU par execute karti hai."
+  }
+ ],
+ "practice": "### Step-by-Step Task: Setup & First Script\n\n1. **Project Directory Banao Aur Open Karo:**\n   Terminal mein command execute karo: `mkdir python_day1 && cd python_day1` aur ise VS Code mein open karo (`code .`).\n\n2. **Virtual Environment Create & Activate Karo:**\n   - Windows PowerShell: `python -m venv .venv` phir execute karo: `.\\.venv\\Scripts\\Activate.ps1`\n   - Linux/macOS: `python3 -m venv .venv` phir execute karo: `source .venv/bin/activate`\n   *(Terminal prompt ke aage `(.venv)` dikhna chahiye.)*\n\n3. **Library Install Karo:**\n   Active environment ke andar `pip install requests` run karo aur `pip list` chala kar check karo ki requests package list mein show ho raha hai.\n\n4. **Script Create Aur Execute Karo:**\n   Root directory mein `main.py` file banao aur likho:\n   ```python\n   import requests\n\n   print(\"Engineer: Aman Sharma\")\n   print(\"Requests version:\", requests.__version__)\n   ```\n   Terminal mein run karo: `python main.py` aur output inspect karo.",
+ "summary": "Python setup, PATH variable configuration, aur VS Code development workflow ko standard industry practices ke sath setup karna seekha. Isolated virtual environment bana kar package management aur script execution ka complete foundation tayar kiya.",
+ "yt_title": "Python Setup & Virtual Environment Guide (Hindi)",
+ "yt_hook": "Python install karna, PATH issue fix karna aur production-ready virtual environment setup karna seekhein step-by-step. Har fresher ke liye complete practical workflow.",
+ "yt_learn": [
+  "Python installation aur PATH setup step-by-step",
+  "VS Code aur essential extensions ka configuration",
+  "Virtual Environment (venv) kyun aur kaise banayein",
+  "Pip package manager se libraries install karna",
+  "Pehla Python script aur interactive REPL chalana"
+ ],
+ "yt_tags": [
+  "python setup in hindi",
+  "python installation windows",
+  "python virtual environment in hindi",
+  "python venv tutorial",
+  "pip install tutorial",
+  "python for beginners in hindi",
+  "python path configuration",
+  "vscode python setup",
+  "how to run python script",
+  "python repl terminal",
+  "python tutorial in hindi",
+  "learn python for ai",
+  "python coding setup",
+  "python course for freshers",
+  "python development environment"
+ ]
+}
