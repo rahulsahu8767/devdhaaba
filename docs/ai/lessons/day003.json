@@ -1,0 +1,1397 @@
+{
+ "day": {
+  "day": 3,
+  "week": 1,
+  "week_title": "Python ki Neev",
+  "phase": "Python",
+  "kind": "lesson",
+  "title": "Lists, tuples, sets, dictionaries",
+  "points": [
+   "list methods aur slicing",
+   "tuple kab",
+   "set se duplicate hatana",
+   "dict: keys, values, items, get",
+   "nested data (JSON jaisa)",
+   "list/dict comprehension"
+  ],
+  "practice": "student marks dict se topper aur average nikalo",
+  "track": "ai",
+  "slot": 3
+ },
+ "sections": [
+  {
+   "point": "list methods aur slicing",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "List Methods Ki Zaroorat",
+     "bullets": [
+      "Dynamic data mein items add karna",
+      "Memory mein inplace changes karna",
+      "Performance optimize karna",
+      "Data ko sort ya reverse karna"
+     ],
+     "say": [
+      {
+       "hi": "Zomato app mein jab user cart mein item add karta hai, to list mein naya element append karna padta hai.",
+       "en": "Zomato app mein jab user cart mein item add karta hai, to list mein naya element append karna padta hai."
+      },
+      {
+       "hi": "Agar hum methods use nahi karenge, to har baar nayi list banani padegi, jo memory waste karegi.",
+       "en": "Agar hum methods use nahi karenge, to har baar nayi list banani padegi, jo memory waste karegi."
+      },
+      {
+       "hi": "Isi liye Python lists mein inplace modification ke liye built-in methods diye gaye hain.",
+       "en": "Isi liye Python lists mein inplace modification ke liye built-in methods diye gaye hain."
+      },
+      {
+       "hi": "Hum append, extend, insert aur remove methods ko detail mein samjhenge.",
+       "en": "Hum append, extend, insert aur remove methods ko detail mein samjhenge."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Append vs Extend",
+     "lang": "python",
+     "code": "cart = ['Biryani']\ncart.append('Coke')\nprint(cart)\n\nmore_items = ['Raita', 'Sweet']\ncart.extend(more_items)\nprint(cart)",
+     "output": "['Biryani', 'Coke']\n['Biryani', 'Coke', 'Raita', 'Sweet']",
+     "say": [
+      {
+       "hi": "Append method poore object ko as a single element end mein add karta hai.",
+       "en": "Append method poore object ko as a single element end mein add karta hai."
+      },
+      {
+       "hi": "Wahin extend method ek iterable ke saare elements ko alag-alag unroll karke jodta hai.",
+       "en": "Wahin extend method ek iterable ke saare elements ko alag-alag unroll karke jodta hai."
+      },
+      {
+       "hi": "Output mein dekho, extend ne list ke andar list nahi banayi, balki elements flatten kar diye.",
+       "en": "Output mein dekho, extend ne list ke andar list nahi banayi, balki elements flatten kar diye."
+      },
+      {
+       "hi": "Yehi galti log aksar karte hain jab multiple items add karne hote hain.",
+       "en": "Yehi galti log aksar karte hain jab multiple items add karne hote hain."
+      }
+     ]
+    },
+    {
+     "type": "flow",
+     "title": "List Mutation Flow",
+     "steps": [
+      "Original List",
+      "Method Call",
+      "Inplace Update",
+      "Memory Address Same"
+     ],
+     "say": [
+      {
+       "hi": "Python mein lists mutable hoti hain, matlab unka content same memory location par change hota hai.",
+       "en": "Python mein lists mutable hoti hain, matlab unka content same memory location par change hota hai."
+      },
+      {
+       "hi": "Jab tum append ya sort chalate ho, to naya object nahi banta, purana hi modify hota hai.",
+       "en": "Jab tum append ya sort chalate ho, to naya object nahi banta, purana hi modify hota hai."
+      },
+      {
+       "hi": "Is flow chart mein dekho ki method call hone ke baad list ka reference wahi rehta hai.",
+       "en": "Is flow chart mein dekho ki method call hone ke baad list ka reference wahi rehta hai."
+      },
+      {
+       "hi": "Yahi mutable nature lists ko tuples se alag banata hai.",
+       "en": "Yahi mutable nature lists ko tuples se alag banata hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Insert aur Remove Methods",
+     "lang": "python",
+     "code": "orders = ['Order1', 'Order3']\norders.insert(1, 'Order2')\nprint(orders)\n\norders.remove('Order1')\nprint(orders)\n\npopped = orders.pop(0)\nprint(popped)",
+     "output": "['Order1', 'Order2', 'Order3']\n['Order2', 'Order3']\nOrder2",
+     "say": [
+      {
+       "hi": "Insert method kisi specific index par naya element ghusaane ke liye use hota hai.",
+       "en": "Insert method kisi specific index par naya element ghusaane ke liye use hota hai."
+      },
+      {
+       "hi": "Remove method value ke base par pehle match hone wale element ko delete karta hai.",
+       "en": "Remove method value ke base par pehle match hone wale element ko delete karta hai."
+      },
+      {
+       "hi": "Pop method index leta hai, element remove karta hai, aur usko return bhi karta hai.",
+       "en": "Pop method index leta hai, element remove karta hai, aur usko return bhi karta hai."
+      },
+      {
+       "hi": "Agar pop ko index na do, to wo aakhri element ko uda deta hai.",
+       "en": "Agar pop ko index na do, to wo aakhri element ko uda deta hai."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Remove vs Pop vs Del",
+     "left": {
+      "head": "remove()",
+      "items": [
+       "Takes value as input",
+       "Deletes first occurrence",
+       "Returns None"
+      ]
+     },
+     "right": {
+      "head": "pop()",
+      "items": [
+       "Takes index as input",
+       "Deletes and returns item",
+       "Raises IndexError if empty"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Ab comparison dekho remove aur pop ke beech mein taaki koi confusion na rahe.",
+       "en": "Ab comparison dekho remove aur pop ke beech mein taaki koi confusion na rahe."
+      },
+      {
+       "hi": "Remove ko value chahiye, jaise item ka naam, jabki pop ko index position chahiye.",
+       "en": "Remove ko value chahiye, jaise item ka naam, jabki pop ko index position chahiye."
+      },
+      {
+       "hi": "Pop tumhare removed item ko return karta hai, remove kuch return nahi karta.",
+       "en": "Pop tumhare removed item ko return karta hai, remove kuch return nahi karta."
+      },
+      {
+       "hi": "Dono alag situations mein use hote hain real-world applications ke andar.",
+       "en": "Dono alag situations mein use hote hain real-world applications ke andar."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "List Slicing Syntax",
+     "lang": "python",
+     "code": "items = ['p0', 'p1', 'p2', 'p3', 'p4']\nprint(items[1:4])\nprint(items[:3])\nprint(items[2:])\nprint(items[::2])",
+     "output": "['p1', 'p2', 'p3']\n['p0', 'p1', 'p2']\n['p2', 'p3', 'p4']\n['p0', 'p2', 'p4']",
+     "say": [
+      {
+       "hi": "Slicing ka syntax hota hai start colon stop colon step, jisme stop exclusive hota hai.",
+       "en": "Slicing ka syntax hota hai start colon stop colon step, jisme stop exclusive hota hai."
+      },
+      {
+       "hi": "Pehle example mein index one se three tak ke elements slice hoke mil gaye.",
+       "en": "Pehle example mein index one se three tak ke elements slice hoke mil gaye."
+      },
+      {
+       "hi": "Agar start chhod doge, to wo zero se shuru karega automatically.",
+       "en": "Agar start chhod doge, to wo zero se shuru karega automatically."
+      },
+      {
+       "hi": "Step parameter ki madad se tum elements ko skip karke bhi access kar sakte ho.",
+       "en": "Step parameter ki madad se tum elements ko skip karke bhi access kar sakte ho."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Negative Slicing aur Reversing",
+     "lang": "python",
+     "code": "data = [10, 20, 30, 40, 50]\nprint(data[-3:])\nprint(data[::-1])\n\ndata[1:3] = [99, 88]\nprint(data)",
+     "output": "[30, 40, 50]\n[50, 40, 30, 20, 10]\n[10, 99, 88, 40, 50]",
+     "say": [
+      {
+       "hi": "Negative indices peeche se counting start karte hain, jaise minus one aakhri element hai.",
+       "en": "Negative indices peeche se counting start karte hain, jaise minus one aakhri element hai."
+      },
+      {
+       "hi": "Minus three colon likhne par aakhri ke teen elements nikal kar aa jate hain.",
+       "en": "Minus three colon likhne par aakhri ke teen elements nikal kar aa jate hain."
+      },
+      {
+       "hi": "Step mein minus one dene se poori list reverse ho jaati hai bina kisi method ke.",
+       "en": "Step mein minus one dene se poori list reverse ho jaati hai bina kisi method ke."
+      },
+      {
+       "hi": "Tum slice assignment se beech ke elements ko nayi values se replace bhi kar sakte ho.",
+       "en": "Tum slice assignment se beech ke elements ko nayi values se replace bhi kar sakte ho."
+      }
+     ]
+    }
+   ],
+   "notes": "### List Methods aur Slicing\n\nLists Python mein sabse zyada use hone wale data structures hain. Inhe modify karne ke liye aur unke parts access karne ke liye built-in methods aur slicing ka use hota hai.\n\n### Important Methods\n- `append(item)`: Adds a single item at the end.\n- `extend(iterable)`: Unpacks and adds multiple items.\n- `insert(index, item)`: Places item at specific index.\n- `remove(value)`: Deletes first matching value.\n- `pop(index)`: Removes and returns item by index.\n\n### Slicing Syntax\n```python\n# Syntax: list[start:stop:step]\nnums = [10, 20, 30, 40, 50]\nprint(nums[1:4])  # [20, 30, 40]\nprint(nums[::-1]) # [50, 40, 30, 20, 10]\n```\n\n### Common Galti\nLog `my_list = my_list.append(5)` likh dete hain, jisse `my_list` `None` ho jaati hai kyunki `append` in-place modify karta hai aur kuch return nahi karta.\n\n### Interview Mein\nInterviewer aksar poochte hain: 'What is the time complexity of `pop()` vs `pop(0)`?' \nJawab: `pop()` (aakhri element hatana) O(1) hota hai, jabki `pop(0)` (pehla element hatana) O(N) hota hai kyunki baaki sab elements ko shift karna padta hai."
+  },
+  {
+   "point": "tuple kab",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Tuple Kab Use Karein?",
+     "bullets": [
+      "Mutability vs Immutability in memory",
+      "Fixed data structures guarantee",
+      "Dictionary keys requirement",
+      "Performance and safety benefits"
+     ],
+     "say": [
+      {
+       "hi": "अब सवाल ये आता है कि लिस्ट होने के बावजूद हमें tuple की ज़रूरत कहाँ पड़ती है।",
+       "en": "Ab sawal ye aata hai ki list hone ke baad bhi hume tuple ki zaroorat kahan padti hai."
+      },
+      {
+       "hi": "जब तुम्हें ऐसा डेटा स्टोर करना हो जिसे प्रोग्राम में कभी बदला न जा सके।",
+       "en": "Jab tumhe aisa data store karna ho jise program mein kabhi badla na ja sake."
+      },
+      {
+       "hi": "इसे immutability कहते हैं जो डेटा को सुरक्षित रखती है accidental changes से।",
+       "en": "Ise immutability kehte hain jo data ko surakshit rakhti hai accidental changes se."
+      },
+      {
+       "hi": "जैसे UPI transaction status ya configuration constants jo change nahi hone chahiye.",
+       "en": "Jaise UPI transaction status ya configuration constants jo change nahi hone chahiye."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "compare",
+     "title": "List vs Tuple Memory",
+     "left": {
+      "head": "List Mutable",
+      "items": [
+       "Extra memory allocated",
+       "Can be resized",
+       "Risk of mutation",
+       "Slower iteration"
+      ]
+     },
+     "right": {
+      "head": "Tuple Immutable",
+      "items": [
+       "Exact memory allocated",
+       "Fixed size in RAM",
+       "Thread safe data",
+       "Faster iteration"
+      ]
+     },
+     "say": [
+      {
+       "hi": "कंप्यूटर की मेमोरी में list और tuple का storage बिल्कुल अलग तरीके से होता है।",
+       "en": "Computer ki memory mein list aur tuple ka storage bilkul alag tarike se hota hai."
+      },
+      {
+       "hi": "List का size dynamic होता है इसलिए python extra memory allocate करके रखता है।",
+       "en": "List ka size dynamic hota hai isliye python extra memory allocate karke rakhta hai."
+      },
+      {
+       "hi": "Tuple फिक्स होता है इसलिए Python exact memory size allocate करता है बिना overhead के।",
+       "en": "Tuple fix hota hai isliye Python exact memory size allocate karta hai bina overhead ke."
+      },
+      {
+       "hi": "इसीलिए tuples list से ज्यादा fast और memory efficient होते हैं।",
+       "en": "Isliye tuples list se jyada fast aur memory efficient hote hain."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "UPI Config Tuple Example",
+     "lang": "python",
+     "code": "UPI_NETWORKS = (\"NPCI\", \"IMPS\", \"NEFT\")\nTRANSACTION_STATUS = (\n    \"SUCCESS\",\n    \"FAILED\",\n    \"PENDING\"\n)\nprint(UPI_NETWORKS[0])\ntry:\n    UPI_NETWORKS[0] = \"VISA\"\nexcept TypeError as e:\n    print(f\"Error: {e}\")",
+     "output": "NPCI\nError: 'tuple' object does not support item assignment",
+     "say": [
+      {
+       "hi": "इस कोड में देखो, हमने UPI networks के नाम एक tuple में स्टोर किए हैं।",
+       "en": "Is code mein dekho, humne UPI networks ke naam ek tuple mein store kiye hain."
+      },
+      {
+       "hi": "जब हम पहले इंडेक्स को बदलने की कोशिश करते हैं तो Python error फेंकता है।",
+       "en": "Jab hum pehle index ko badalne ki koshish karte hain to Python error fenkta hai."
+      },
+      {
+       "hi": "TypeError बताता है कि tuple object items assign करने की अनुमति नहीं देता।",
+       "en": "TypeError batata hai ki tuple object items assign karne ki anumati nahi deta."
+      },
+      {
+       "hi": "यही सुरक्षा हमें production applications में bugs से बचाती है।",
+       "en": "Yahi suraksha hume production applications mein bugs se bachati hai."
+      }
+     ]
+    },
+    {
+     "type": "flow",
+     "title": "Tuple as Dict Key",
+     "steps": [
+      "Create Coordinates",
+      "Use as Key",
+      "Store Location Data",
+      "Lookup Fast"
+     ],
+     "say": [
+      {
+       "hi": "Tuple का एक बहुत बड़ा फायदा ये है कि इन्हें dictionaries में keys बनाया जा सकता है।",
+       "en": "Tuple ka ek bahut bada fayda ye hai ki inhe dictionaries mein keys banaya ja sakta hai."
+      },
+      {
+       "hi": "क्योंकि tuples hashable होते हैं, मतलब उनकी value कभी बदलती नहीं है।",
+       "en": "Kyonki tuples hashable hote hain, matlab unki value kabhi badalti nahi hai."
+      },
+      {
+       "hi": "List unhashable होती है इसलिए list को dictionary की key नहीं बना सकते।",
+       "en": "List unhashable hoti hai isliye list ko dictionary ki key nahi bana sakte."
+      },
+      {
+       "hi": "GPS coordinates जैसे (latitude, longitude) को store करने के लिए tuple बेस्ट है।",
+       "en": "GPS coordinates jaise (latitude, longitude) ko store karne ke liye tuple best hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Tuple as Dict Key Code",
+     "lang": "python",
+     "code": "locations = {}\nloc_delhi = (28.6139, 77.2090)\nlocations[loc_delhi] = \"Delhi Hub\"\nprint(locations[(28.6139, 77.2090)])\n\ntry:\n    bad_dict = {[1, 2]: \"Invalid\"}\nexcept TypeError as e:\n    print(f\"List Key Error: {e}\")",
+     "output": "Delhi Hub\nList Key Error: unhashable type: 'list'",
+     "say": [
+      {
+       "hi": "यहाँ हमने दिल्ली के GPS coordinates को tuple बनाकर dictionary की key बनाया है।",
+       "en": "Yahan humne delhi ke GPS coordinates ko tuple banakar dictionary ki key banaya hai."
+      },
+      {
+       "hi": "और जब हमने list को key बनाने की कोशिश की तो unhashable type error आया।",
+       "en": "Aur jab humne list ko key banane ki koshish ki to unhashable type error aaya."
+      },
+      {
+       "hi": "ये इंटरव्यू में पूछा जाने वाला बहुत ही कॉमन और इम्पोर्टेन्ट क्वेश्चन है।",
+       "en": "Ye interview mein pucha jaane wala bahut hi common aur important question hai."
+      },
+      {
+       "hi": "इसलिए हमेशा immutable डेटा स्ट्रक्चर को ही dictionary keys के लिए चुनें।",
+       "en": "Isliye hamesha immutable data structure ko hi dictionary keys ke liye chunein."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Tuple Packing & Unpacking",
+     "bullets": [
+      "Assign multiple variables in one line",
+      "Automatic packing of comma separated values",
+      "Unpacking requires exact matching elements",
+      "Asterisk operator for variable length"
+     ],
+     "say": [
+      {
+       "hi": "Python में tuple packing और unpacking बहुत powerful features हैं।",
+       "en": "Python mein tuple packing aur unpacking bahut powerful features hain."
+      },
+      {
+       "hi": "जब तुम बिना ब्रैकेट्स के वैल्यूज़ लिखते हो, Python उन्हें tuple मान लेता है।",
+       "en": "Jab tum bina brackets ke values likhte hain, Python unhe tuple maan leta hai."
+      },
+      {
+       "hi": "इसे packing कहते हैं और उसी tuple को अलग variables में खोलना unpacking है।",
+       "en": "Ise packing kehte hain aur usi tuple ko alag variables mein kholna unpacking hai."
+      },
+      {
+       "hi": "यह फंक्शन्स से multiple values return करने के लिए सबसे ज्यादा इस्तेमाल होता है।",
+       "en": "Yeh functions se multiple values return karne ke liye sabse jyada istemaal hota hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Unpacking Example",
+     "lang": "python",
+     "code": "def get_user():\n    return \"Rahul\", 25, \"Developer\"\n\nname, age, role = get_user()\nprint(name)\nprint(age)\nprint(role)\n\nnumbers = (1, 2, 3, 4, 5)\nfirst, *middle, last = numbers\nprint(middle)",
+     "output": "Rahul\n25\nDeveloper\n[2, 3, 4]",
+     "say": [
+      {
+       "hi": "इस फंक्शन get_user में हमने बिना ब्रैकेट के तीन वैल्यूज़ रिटर्न की हैं।",
+       "en": "Is function get_user mein humne bina bracket ke teen values return ki hain."
+      },
+      {
+       "hi": "Python इन्हें automatically pack करके tuple बना देता है।",
+       "en": "Python inhe automatically pack करके tuple bana deta hai."
+      },
+      {
+       "hi": "नीचे हमने star operator यानी asterisk का इस्तेमाल करके middle values को समेटा है।",
+       "en": "Neeche humne star operator yani asterisk ka istemaal karke middle values ko sameta hai."
+      },
+      {
+       "hi": "इससे code बहुत clean और readable बनता है AI applications में।",
+       "en": "Isse code bahut clean aur readable banta hai AI applications mein."
+      }
+     ]
+    }
+   ],
+   "notes": "### Tuple Kab Use Karein?\n\nTuples Python mein immutable sequence data types hain. Iska matlab ek baar tuple banne ke baad uske elements ko modify, add ya remove nahi kiya ja sakta.\n\n### Key Characteristics of Tuples\n- **Immutability:** Data remains constant throughout the program lifecycle.\n- **Memory Efficiency:** Python pre-allocates memory for tuples, making them faster than lists.\n- **Hashable:** Can be used as dictionary keys if all elements inside are hashable.\n- **Packing/Unpacking:** Easy assignment of multiple variables.\n\n### Setup Commands\nPython 3 is required. No external libraries needed for tuples.\n```bash\npython3 --version\n```\n\n### Python Code Example\n```python\n# Immutable configuration\nCONFIG = (\"127.0.0.1\", 8080)\n\n# Tuple as dictionary key\ncoordinates_db = {}\ncoordinates_db[(12.9716, 77.5946)] = \"Bangalore Office\"\nprint(coordinates_db[(12.9716, 77.5946)])\n\n# Unpacking with asterisk\nscores = (90, 85, 88, 92, 95)\nmin_score, *avg_scores, max_score = scores\nprint(avg_scores)\n```\n\n### Common Galti\nEk element ka tuple banate waqt comma lagana bhool jana. Jaise `t = (5)` ye integer hai, jabki `t = (5,)` ek valid tuple hai.\n\n### Interview Mein\nInterviewer pooch sakta hai: \"Jab list available hai, toh tuple use karne ka kya faida hai?\" Tumhe batana hoga ki immutability ki wajah se memory optimization milti hai, data safe rehta hai, aur tuples ko dictionary ki key banaya ja sakta hai jabki lists ko nahi."
+  },
+  {
+   "point": "set se duplicate hatana",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Real Problem: Duplicate Data in UPI Logs",
+     "bullets": [
+      "UPI payment logs mein duplicate entries aati hain",
+      "Ek hi transaction ID do baar record hoti hai",
+      "Total unique transactions count karna zaroori hai",
+      "Lists mein duplicates remove karna slow hota hai"
+     ],
+     "say": [
+      {
+       "hi": "मान लो तुम एक UPI payment app केbackend पर काम कर रहे हो।",
+       "en": "Maan lo tum ek UPI payment app ke backend par kaam kar rahe ho."
+      },
+      {
+       "hi": "Jab users payment karte hain, toh database mein logs aate hain।",
+       "en": "Jab users payment karte hain, toh database mein logs aate hain."
+      },
+      {
+       "hi": "Kabhi network issue ki wajah se ek hi transaction ID do baar record ho jaati hai।",
+       "en": "Kabhi network issue ki wajah se ek hi transaction ID do baar record ho jaati hai."
+      },
+      {
+       "hi": "Ab agar tumhein total unique users nikalne hain, toh duplicates hatane padenge।",
+       "en": "Ab agar tumhein total unique users nikalne hain, toh duplicates hatane padenge."
+      },
+      {
+       "hi": "List ke andar loop chala kar duplicate hatana bohot slow hota hai large data par।",
+       "en": "List ke andar loop chala kar duplicate hatana bohot slow hota hai large data par."
+      },
+      {
+       "hi": "Yahin par Python ka set data structure hamari problem solve karta hai।",
+       "en": "Yahin par Python ka set data structure hamari problem solve karta hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "flow",
+     "title": "How Set Removes Duplicates",
+     "steps": [
+      "Raw Payment List",
+      "Pass to set()",
+      "Hash Table Check",
+      "Unique Set Output"
+     ],
+     "say": [
+      {
+       "hi": "Chaliye dekhte hain ki set internal memory mein duplicates kaise hatata hai।",
+       "en": "Chaliye dekhte hain ki set internal memory mein duplicates kaise hatata hai."
+      },
+      {
+       "hi": "Pehle hamare paas ek list hoti hai jisme duplicate transaction IDs hoti hain।",
+       "en": "Pehle hamare paas ek list hoti hai jisme duplicate transaction IDs hoti hain."
+      },
+      {
+       "hi": "Jab hum is list ko set() function mein pass karte hain, toh magic hota hai।",
+       "en": "Jab hum is list ko set() function mein pass karte hain, toh magic hota hai."
+      },
+      {
+       "hi": "Set har element ka ek hash value generate karta hai internal memory ke liye।",
+       "en": "Set har element ka ek hash value generate karta hai internal memory ke liye."
+      },
+      {
+       "hi": "Duplicate values ka hash same hota hai, isliye set unhein automatically drop kar deta hai।",
+       "en": "Duplicate values ka hash same hota hai, isliye set unhein automatically drop kar deta hai."
+      },
+      {
+       "hi": "Hamein end mein sirf unique values ka ek clean set mil jata hai bina kisi error ke।",
+       "en": "Hamein end mein sirf unique values ka ek clean set mil jata hai bina kisi error ke."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Removing Duplicates Using Python Set",
+     "lang": "python",
+     "code": "txns = [101, 102, 101, 103, 102, 104]\nunique_txns = set(txns)\nclean_list = list(unique_txns)\nprint(\"Unique:\", clean_list)",
+     "output": "Unique: [101, 102, 103, 104]",
+     "say": [
+      {
+       "hi": "Ab iska Python code dekhte hain ki ye implementation kaise hoti hai।",
+       "en": "Ab iska Python code dekhte hain ki ye implementation kaise hoti hai."
+      },
+      {
+       "hi": "Line one mein humne ek txns naam ki list banayi hai jisme duplicate IDs hain।",
+       "en": "Line one mein humne ek txns naam ki list banayi hai jisme duplicate IDs hain."
+      },
+      {
+       "hi": "Line two mein set() function ne list ke saare duplicates turant hata diye hain।",
+       "en": "Line two mein set() function ne list ke saare duplicates turant hata diye hain."
+      },
+      {
+       "hi": "Line three mein humne wapas set ko list mein convert kar liya hai aage ke liye।",
+       "en": "Line three mein humne wapas set ko list mein convert kar liya hai aage ke liye."
+      },
+      {
+       "hi": "Jab hum code chalate hain, terminal par sirf unique transaction IDs print hoti hain।",
+       "en": "Jab hum code chalate hain, terminal par sirf unique transaction IDs print hoti hain."
+      },
+      {
+       "hi": "Ye approach O(n) time complexity leti hai jo ki bohot fast hai production mein।",
+       "en": "Ye approach O(n) time complexity leti hai jo ki bohot fast hai production mein."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "List vs Set Performance",
+     "left": {
+      "head": "List Duplicate Removal",
+      "items": [
+       "O(n square) time complexity",
+       "Slow on large data",
+       "Maintains insertion order"
+      ]
+     },
+     "right": {
+      "head": "Set Duplicate Removal",
+      "items": [
+       "O(n) time complexity",
+       "Extremely fast",
+       "No guaranteed order"
+      ]
+     },
+     "say": [
+      {
+       "hi": "List aur set ke performance mein bohot bada fark hota hai data engineering mein।",
+       "en": "List aur set ke performance mein bohot bada fark hota hai data engineering mein."
+      },
+      {
+       "hi": "Agar list mein loop laga kar duplicate hataoge, toh time complexity O(n square) hogi।",
+       "en": "Agar list mein loop laga kar duplicate hataoge, toh time complexity O(n square) hogi."
+      },
+      {
+       "hi": "Lekin set use karne par time complexity sirf O(n) reh jaati hai data processing mein।",
+       "en": "Lekin set use karne par time complexity sirf O(n) reh jaati hai data processing mein."
+      },
+      {
+       "hi": "Ek hi nuksan hai ki set mein original insertion order preserve nahi rehta hai।",
+       "en": "Ek hi nuksan hai ki set mein original insertion order preserve nahi rehta hai."
+      },
+      {
+       "hi": "Isliye jab order matter nahi karta, tab set hi best choice hoti hai software mein।",
+       "en": "Isliye jab order matter nahi karta, tab set hi best choice hoti hai software mein."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Running Python Script in Terminal",
+     "lang": "bash",
+     "code": "python3 -c \"txns = [1, 2, 2, 3]; print(list(set(txns)))\"",
+     "output": "[1, 2, 3]",
+     "say": [
+      {
+       "hi": "Chaliye ab terminal par is command ko run karke live test karte hain।",
+       "en": "Chaliye ab terminal par is command ko run karke live test karte hain."
+      },
+      {
+       "hi": "Windows ya Linux terminal par python3 -c command direct code execute karti hai।",
+       "en": "Windows ya Linux terminal par python3 -c command direct code execute karti hai."
+      },
+      {
+       "hi": "Humne ek line mein list ko set mein dala aur wapas list bana di।",
+       "en": "Humne ek line mein list ko set mein dala aur wapas list bana di."
+      },
+      {
+       "hi": "Terminal output mein hamein brackets ke andar sirf unique values milti hain.",
+       "en": "Terminal output mein hamein brackets ke andar sirf unique values milti hain."
+      },
+      {
+       "hi": "Ye command testing ke liye bohot handy hoti hai jab file nahi banani ho।",
+       "en": "Ye command testing ke liye bohot handy hoti hai jab file nahi banani ho."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Common Mistakes and Interview Tips",
+     "bullets": [
+      "Passing unhashable lists inside a set",
+      "Expecting ordered output from a set",
+      "Interviewer asks: O(1) membership check logic",
+      "Set uses hashtables under the hood"
+     ],
+     "say": [
+      {
+       "hi": "Ab dekhte hain ki developer is topic mein common galtiyan kahan karte hain।",
+       "en": "Ab dekhte hain ki developer is topic mein common galtiyan kahan karte hain."
+      },
+      {
+       "hi": "Kuch log list ke andar list pass kar dete hain set banane ke liye।",
+       "en": "Kuch log list ke andar list pass kar dete hain set banane ke liye."
+      },
+      {
+       "hi": "Python error deta hai kyunki list unhashable hoti hai aur set nahi ban sakti।",
+       "en": "Python error deta hai kyunki list unhashable hoti hai aur set nahi ban sakti."
+      },
+      {
+       "hi": "Interview mein aksar pucha jata hai ki set duplicates itni jaldi kaise hata deta hai।",
+       "en": "Interview mein aksar pucha jata hai ki set duplicates itni jaldi kaise hata deta hai."
+      },
+      {
+       "hi": "Toh tumhe batana hoga ki set internal hashtable aur hashing algorithm use karta hai।",
+       "en": "Toh tumhe batana hoga ki set internal hashtable aur hashing algorithm use karta hai."
+      },
+      {
+       "hi": "Isse membership checking O(1) constant time mein ho jati hai jo bohot powerful hai।",
+       "en": "Isse membership checking O(1) constant time mein ho jati hai jo bohot powerful hai."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### Week 1, Day 3: Set se Duplicate Hatana\n\nSets in Python are highly optimized data structures used primarily for storing unique elements and performing mathematical set operations. When building backend applications like UPI payment processors, removing duplicate transaction IDs efficiently is critical.\n\n### Why Use Sets for Duplicates?\nLists in Python allow duplicate values and maintain insertion order, but searching or removing duplicates from a large list takes $O(n^2)$ time if done naively. Sets use underlying hash tables, reducing duplicate removal and lookup time to $O(n)$ average time complexity.\n\n### Code Example\n```python\ntxns = [101, 102, 101, 103, 102, 104]\n# Convert list to set to remove duplicates\nunique_txns = set(txns)\n# Convert back to list if indexing is needed\nclean_list = list(unique_txns)\nprint(\"Unique Transactions:\", clean_list)\n```\n\n### Terminal Execution\nTo run quick Python snippets in Windows PowerShell or Linux Bash:\n```bash\npython3 -c \"txns = [1, 2, 2, 3]; print(list(set(txns)))\"\n```\nExpected output:\n```text\n[1, 2, 3]\n```\n\n### Common Galti\nTrying to create a set of lists (e.g., `set([[1, 2], [3, 4]])`) results in a `TypeError: unhashable type: 'list'`. Lists are mutable and therefore unhashable. Use tuples inside sets if nested structures are required.\n\n### Interview Mein\nInterviewer: \"How does a Python set achieve $O(1)$ average time complexity for lookups and duplicate elimination?\"\nAnswer: \"A Python set is implemented using a hash table. When an element is added, its hash value is computed using a built-in hashing function to determine its bucket index, allowing instant lookup and duplicate collision resolution.\""
+  },
+  {
+   "point": "dict: keys, values, items, get",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Zomato Order Tracking Map",
+     "bullets": [
+      "Store item status using key-value pair",
+      "Key is order ID, value is status",
+      "Fast O(1) lookup speed for delivery",
+      "Essential for real-time app tracking"
+     ],
+     "say": [
+      {
+       "hi": "Zomato mein order track karte waqt, har order id ke samne uska status store hota hai।",
+       "en": "Zomato mein order track karte waqt, har order id ke samne uska status store hota hai."
+      },
+      {
+       "hi": "Yahi key-value pair dictionary structure hota hai Python mein, jo fast access deta hai।",
+       "en": "Yahi key-value pair dictionary structure hota hai Python mein, jo fast access deta hai."
+      },
+      {
+       "hi": "Humein keys, values aur items nikalne ke methods sikhne honge production apps ke liye।",
+       "en": "Humein keys, values aur items nikalne ke methods sikhne honge production apps ke liye."
+      },
+      {
+       "hi": "Chalo dekhte hain Zomato order data par keys aur values method kaise kaam karte hain।",
+       "en": "Chalo dekhte hain Zomato order data par keys aur values method kaise kaam karte hain."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Using keys() and values()",
+     "lang": "python",
+     "code": "order = {\n    \"id\": \"ZOM101\",\n    \"item\": \"Biryani\",\n    \"status\": \"On the way\"\n}\nprint(order.keys())\nprint(order.values())",
+     "output": "dict_keys(['id', 'item', 'status'])\ndict_values(['ZOM101', 'Biryani', 'On the way'])",
+     "say": [
+      {
+       "hi": "Pehle code block mein humne ek dictionary banayi hai jiska naam order rakha gaya hai।",
+       "en": "Pehle code block mein humne ek dictionary banayi hai jiska naam order rakha gaya hai."
+      },
+      {
+       "hi": "order.keys() call karne par saari keys ek view object ke roop mein milti hain।",
+       "en": "order.keys() call karne par saari keys ek view object ke roop mein milti hain."
+      },
+      {
+       "hi": "order.values() saari values jaise ZOM101 aur Biryani ko output screen par print karta hai।",
+       "en": "order.values() saari values jaise ZOM101 aur Biryani ko output screen par print karta hai."
+      },
+      {
+       "hi": "Terminal output me tum dekh sakte ho dict_keys aur dict_values object return hue hain।",
+       "en": "Terminal output me tum dekh sakte ho dict_keys aur dict_values object return hue hain."
+      }
+     ]
+    },
+    {
+     "type": "flow",
+     "title": "Dict Data Extraction Flow",
+     "steps": [
+      "Get Dictionary",
+      "Call keys()",
+      "Call values()",
+      "Get items()"
+     ],
+     "say": [
+      {
+       "hi": "Ab is flow diagram ko dekho jo batata hai dictionary se data kaise extract hota hai।",
+       "en": "Ab is flow diagram ko dekho jo batata hai dictionary se data kaise extract hota hai."
+      },
+      {
+       "hi": "Sabse pehle humare paas main dictionary hoti hai jo memory mein stored rehti hai।",
+       "en": "Sabse pehle humare paas main dictionary hoti hai jo memory mein stored rehti hai."
+      },
+      {
+       "hi": "Fir keys() method saari unique keys ko ek sequence mein alag nikal leta hai।",
+       "en": "Fir keys() method saari unique keys ko ek sequence mein alag nikal leta hai."
+      },
+      {
+       "hi": "Aise hi values() aur items() methods baaki ka data systematically fetch karte hain।",
+       "en": "Aise hi values() aur items() methods baaki ka data systematically fetch karte hain."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Using items() Method",
+     "lang": "python",
+     "code": "order = {\n    \"id\": \"ZOM101\",\n    \"item\": \"Biryani\"\n}\nfor key, val in order.items():\n    print(key, \":\", val)",
+     "output": "id : ZOM101\nitem : Biryani",
+     "say": [
+      {
+       "hi": "items() method ek bohot important function hai jab tumhe loop chalana padta hai।",
+       "en": "items() method ek bohot important function hai jab tumhe loop chalana padta hai."
+      },
+      {
+       "hi": "Yeh method har ek key aur value pair ko tuple ke format mein return karta hai।",
+       "en": "Yeh method har ek key aur value pair ko tuple ke format mein return karta hai."
+      },
+      {
+       "hi": "Humne for loop mein key aur val variables mein unko unpack kar liya hai easily।",
+       "en": "Humne for loop mein key aur val variables mein unko unpack kar liya hai easily."
+      },
+      {
+       "hi": "Output mein dekho key aur value dono sath mein print ho rahe hain correctly।",
+       "en": "Output mein dekho key aur value dono sath mein print ho rahe hain correctly."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Direct Lookup vs get() method",
+     "left": {
+      "head": "Direct Access [key]",
+      "items": [
+       "Throws KeyError if missing",
+       "Crashes backend application",
+       "Hard to debug in production"
+      ]
+     },
+     "right": {
+      "head": "get() Method",
+      "items": [
+       "Returns None if missing",
+       "Prevents app crashing",
+       "Allows default value fallback"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Ab comparison dekho seedhi key access karne mein aur get() method use karne mein।",
+       "en": "Ab comparison dekho seedhi key access karne mein aur get() method use karne mein."
+      },
+      {
+       "hi": "Agar tum order['rating'] likhoge aur key nahi mili toh KeyError aayega aur code crash hoga।",
+       "en": "Agar tum order['rating'] likhoge aur key nahi mili toh KeyError aayega aur code crash hoga."
+      },
+      {
+       "hi": "Wahi par order.get('rating') safe tareeqe se None return karega bina error diye।",
+       "en": "Wahi par order.get('rating') safe tareeqe se None return karega bina error diye."
+      },
+      {
+       "hi": "Production level AI apps mein hum hamesha .get() method ka hi use karte hain।",
+       "en": "Production level AI apps mein hum hamesha .get() method ka hi use karte hain."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Using get() with Default",
+     "lang": "python",
+     "code": "order = {\n    \"id\": \"ZOM101\",\n    \"item\": \"Biryani\"\n}\nrating = order.get(\"rating\", 4.0)\nprint(\"Rating:\", rating)\nprint(\"Tip:\", order.get(\"tip\", 0))",
+     "output": "Rating: 4.0\nTip: 0",
+     "say": [
+      {
+       "hi": "Is code example mein humne get() method ke andar default value pass karna sikha hai।",
+       "en": "Is code example mein humne get() method ke andar default value pass karna sikha hai."
+      },
+      {
+       "hi": "order.get('rating', 4.0) ka matlab hai agar rating key nahi mili toh 4.0 return karo।",
+       "en": "order.get('rating', 4.0) ka matlab hai agar rating key nahi mili toh 4.0 return karo."
+      },
+      {
+       "hi": "Aise hi tip key nahi hone par default value 0 print ho jayegi terminal par.",
+       "en": "Aise hi tip key nahi hone par default value 0 print ho jayegi terminal par."
+      },
+      {
+       "hi": "Yeh approach API responses handle karte waqt missing keys se bachane ke liye best hai.",
+       "en": "Yeh approach API responses handle karte waqt missing keys se bachane ke liye best hai."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Summary of Dict Methods",
+     "bullets": [
+      "keys() fetches all dictionary keys",
+      "values() fetches all dictionary values",
+      "items() fetches key-value tuples",
+      "get() avoids missing key crashes"
+     ],
+     "say": [
+      {
+       "hi": "Toh is hisse mein humne chaar sabse main dictionary methods ko detail mein cover kiya hai।",
+       "en": "Toh is hisse mein humne chaar sabse main dictionary methods ko detail mein cover kiya hai."
+      },
+      {
+       "hi": "keys(), values() aur items() data iteration aur inspection ke liye use hote hain।",
+       "en": "keys(), values() aur items() data iteration aur inspection ke liye use hote hain."
+      },
+      {
+       "hi": "Aur get() method safe data fetching ke liye ek industry standard practice hai।",
+       "en": "Aur get() method safe data fetching ke liye ek industry standard practice hai."
+      },
+      {
+       "hi": "Agla hissa shuru karne se pehle in sabki practice apne terminal par zaroor kar lena.",
+       "en": "Agla hissa shuru karne se pehle in sabki practice apne terminal par zaroor kar lena."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### Week 1: Python ki Neev - Day 3 (Dict Methods: keys, values, items, get)\n\nDictionaries in Python are optimized for retrieving data when you know the key. In real-world AI applications, JSON payloads from LLM APIs or databases are handled as dictionaries. Understanding how to extract data safely is mandatory.\n\n### 1. keys(), values(), and items()\nThese methods return view objects that reflect changes made to the dictionary.\n\n```python\nuser_profile = {\n    \"user_id\": \"USR992\",\n    \"role\": \"AI Engineer\",\n    \"active\": True\n}\n\nprint(user_profile.keys())\nprint(user_profile.values())\nprint(user_profile.items())\n```\n\n### 2. Iterating with items()\nWhen looping through both keys and values, `items()` is cleaner than fetching keys separately.\n\n```python\nfor key, value in user_profile.items():\n    print(f\"{key} -> {value}\")\n```\n\n### 3. Safe Access using get()\nDirect bracket access `dict['key']` raises a `KeyError` if the key is missing, which breaks backend services. Always use `.get()`.\n\n```python\n# Safe access with a fallback default value\nsalary = user_profile.get(\"salary\", 120000)\nprint(salary)  # Returns 120000 since 'salary' is missing\n```\n\n### Common Galti\nUsing direct square brackets (`data['missing_key']`) when parsing external API responses or JSON files, causing production crashes. Always use `data.get('missing_key')`.\n\n### Interview Mein\nInterviewer might ask: \"How do you safely extract a nested configuration value from a dictionary without throwing an error if intermediate keys are missing?\" \nAnswer: \"While standard `.get()` handles top-level keys, for deeply nested dictionaries in modern Python, we combine `.get()` safely across levels or use external validation libraries like Pydantic.\""
+  },
+  {
+   "point": "nested data (JSON jaisa)",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Nested Data Structure Kyun?",
+     "bullets": [
+      "Real-world data is deeply hierarchical.",
+      "Flat dictionaries cannot store complex relations.",
+      "JSON APIs return nested lists and dicts.",
+      "AI agents process tree-like JSON structures."
+     ],
+     "say": [
+      {
+       "hi": "Real world mein data kabhi bhi simple flat form mein nahi hota hai.",
+       "en": "Real world mein data kabhi bhi simple flat form mein nahi hota hai."
+      },
+      {
+       "hi": "Jaise ek Zomato order mein ek customer ke multiple items aur addresses ho sakte hain.",
+       "en": "Jaise ek Zomato order mein ek customer ke multiple items aur addresses ho sakte hain."
+      },
+      {
+       "hi": "Yahan hume dictionary ke andar dictionary ya list dalni padti hai.",
+       "en": "Yahan hume dictionary ke andar dictionary ya list dalni padti hai."
+      },
+      {
+       "hi": "Isi ko nested data structure ya JSON jaisa format kehte hain.",
+       "en": "Isi ko nested data structure ya JSON jaisa format kehte hain."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "flow",
+     "title": "Zomato Nested JSON Architecture",
+     "steps": [
+      "Root Dict",
+      "Customer Details",
+      "Nested Items List",
+      "Item Object Dict"
+     ],
+     "say": [
+      {
+       "hi": "Is diagram mein dekho ek Zomato order ka nested structure kaise kaam karta hai.",
+       "en": "Is diagram mein dekho ek Zomato order ka nested structure kaise kaam karta hai."
+      },
+      {
+       "hi": "Sabse upar ek root dictionary hai jo poore order ko hold karti hai.",
+       "en": "Sabse upar ek root dictionary hai jo poore order ko hold karti hai."
+      },
+      {
+       "hi": "Uske andar customer ki details aur items ki ek list hoti hai.",
+       "en": "Uske andar customer ki details aur items ki ek list hoti hai."
+      },
+      {
+       "hi": "List ke andar har item khud ek alag dictionary hota hai.",
+       "en": "List ke andar har item khud ek alag dictionary hota hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Nested Dict Implementation",
+     "lang": "python",
+     "code": "order = {\n    \"order_id\": 101,\n    \"user\": {\n        \"name\": \"Rahul\",\n        \"city\": \"Delhi\"\n    },\n    \"items\": [\n        {\"food\": \"Biryani\", \"qty\": 2},\n        {\"food\": \"Coke\", \"qty\": 1}\n    ]\n}\nprint(order[\"user\"][\"city\"])\nprint(order[\"items\"][0][\"food\"])",
+     "output": "Delhi\nBiryani",
+     "say": [
+      {
+       "hi": "Chalo ab Python code mein ek nested dictionary banakar dekhte hain.",
+       "en": "Chalo ab Python code mein ek nested dictionary banakar dekhte hain."
+      },
+      {
+       "hi": "Yahan order variable ke andar user key par ek aur dictionary hai.",
+       "en": "Yahan order variable ke andar user key par ek aur dictionary hai."
+      },
+      {
+       "hi": "Aur items key ke andar dictionaries ki ek list dali gayi hai.",
+       "en": "Aur items key ke andar dictionaries ki ek list dali gayi hai."
+      },
+      {
+       "hi": "Nested data ko access karne ke liye chaining brackets use karte hain.",
+       "en": "Nested data ko access karne ke liye chaining brackets use karte hain."
+      },
+      {
+       "hi": "order bracket user bracket city likhne par Delhi output milta hai.",
+       "en": "order bracket user bracket city likhne par Delhi output milta hai."
+      },
+      {
+       "hi": "Same tarike se items list ke pehle element ka food access kiya hai.",
+       "en": "Same tarike se items list ke pehle element ka food access kiya hai."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Flat vs Nested Data",
+     "left": {
+      "head": "Flat Structure",
+      "items": [
+       "Single level keys only",
+       "Cannot store lists inside",
+       "Fails for hierarchical data"
+      ]
+     },
+     "right": {
+      "head": "Nested Structure",
+      "items": [
+       "Dicts inside dicts",
+       "Lists inside dicts",
+       "Matches JSON API response"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Flat aur nested data structure mein yeh bada fark hota hai.",
+       "en": "Flat aur nested data structure mein yeh bada fark hota hai."
+      },
+      {
+       "hi": "Flat structure mein sirf single level keys hoti hain jo complex nahi hoti.",
+       "en": "Flat structure mein sirf single level keys hoti hain jo complex nahi hoti."
+      },
+      {
+       "hi": "Nested structure mein tum dicts ke andar lists aur dicts rakh sakte ho.",
+       "en": "Nested structure mein tum dicts ke andar lists aur dicts rakh sakte ho."
+      },
+      {
+       "hi": "Jab bhi LLM ya APIs ke sath kaam karoge nested hi milega.",
+       "en": "Jab bhi LLM ya APIs ke sath kaam karoge nested hi milega."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Iterating Nested Data",
+     "lang": "python",
+     "code": "data = {\n    \"restaurant\": \"Taj\",\n    \"menu\": [\n        {\"dish\": \"Dal\", \"price\": 200},\n        {\"dish\": \"Roti\", \"price\": 20}\n    ]\n}\nfor item in data[\"menu\"]:\n    print(item[\"dish\"], item[\"price\"])",
+     "output": "Dal 200\nRoti 20",
+     "say": [
+      {
+       "hi": "Ab dekhte hain ki nested data par loop kaise chalaya jata hai.",
+       "en": "Ab dekhte hain ki nested data par loop kaise chalaya jata hai."
+      },
+      {
+       "hi": "Yahan data dictionary ke andar menu key par ek list of dicts hai.",
+       "en": "Yahan data dictionary ke andar menu key par ek list of dicts hai."
+      },
+      {
+       "hi": "Humne data bracket menu par ek for loop lagaya hai.",
+       "en": "Humne data bracket menu par ek for loop lagaya hai."
+      },
+      {
+       "hi": "Har iteration mein item ek individual dictionary ban jata hai.",
+       "en": "Har iteration mein item ek individual dictionary ban jata hai."
+      },
+      {
+       "hi": "Fir item bracket dish aur item bracket price print kar lete hain.",
+       "en": "Fir item bracket dish aur item bracket price print kar lete hain."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Common Mistakes in Nested Data",
+     "bullets": [
+      "Accessing non-existent nested keys throws KeyError",
+      "Forgetting list indexing before accessing dict keys",
+      "Modifying dictionary while iterating over it",
+      "Not handling None values in deep structures"
+     ],
+     "say": [
+      {
+       "hi": "Nested data ke sath kaam karte waqt kuch common galtiyan hoti hain.",
+       "en": "Nested data ke sath kaam karte waqt kuch common galtiyan hoti hain."
+      },
+      {
+       "hi": "Agar koi nested key exist nahi karti toh KeyError aa jata hai.",
+       "en": "Agar koi nested key exist nahi karti toh KeyError aa jata hai."
+      },
+      {
+       "hi": "List par direct key access karne se bhi error milta hai.",
+       "en": "List par direct key access karne se bhi error milta hai."
+      },
+      {
+       "hi": "Hamesha check karo ki list index sahi se diya gaya hai ya nahi.",
+       "en": "Hamesha check karo ki list index sahi se diya gaya hai ya nahi."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Safe Nested Access",
+     "lang": "python",
+     "code": "response = {\n    \"status\": 200,\n    \"data\": None\n}\nres = response.get(\"data\")\nif res:\n    print(res.get(\"name\"))\nelse:\n    print(\"No data found\")",
+     "output": "No data found",
+     "say": [
+      {
+       "hi": "Production code mein nested data ko safe tarike se access karna padta hai.",
+       "en": "Production code mein nested data ko safe tarike se access karna padta hai."
+      },
+      {
+       "hi": "Direct bracket notation ki jagah get method use karna behtar hota hai.",
+       "en": "Direct bracket notation ki jagah get method use karna behtar hota hai."
+      },
+      {
+       "hi": "Yahan response dot get data karne par None milta hai.",
+       "en": "Yahan response dot get data karne par None milta hai."
+      },
+      {
+       "hi": "Agar hum check nahi karenge toh program crash ho sakta hai.",
+       "en": "Agar hum check nahi karenge toh program crash ho sakta hai."
+      },
+      {
+       "hi": "Isliye if condition lagakar safe access ensure kiya gaya hai.",
+       "en": "Isliye if condition lagakar safe access ensure kiya gaya hai."
+      }
+     ]
+    }
+   ],
+   "notes": "### Nested Data (JSON Jaisa) in Python\n\nReal-world applications (like Zomato, IRCTC, or LLM API responses) return data in a hierarchical format. In Python, this is represented using nested data structures: dictionaries containing other dictionaries and lists.\n\n### Why Nested Data?\n- APIs return JSON which maps directly to Python dictionaries and lists.\n- Complex entities have relationships (e.g., An Order has a User, and a User has multiple Addresses).\n\n### Code Example: Creating and Accessing Nested Data\n```python\norder = {\n    \"order_id\": 101,\n    \"user\": {\n        \"name\": \"Rahul\",\n        \"city\": \"Delhi\"\n    },\n    \"items\": [\n        {\"food\": \"Biryani\", \"qty\": 2},\n        {\"food\": \"Coke\", \"qty\": 1}\n    ]\n}\n\nprint(order[\"user\"][\"city\"])         # Output: Delhi\nprint(order[\"items\"][0][\"food\"])    # Output: Biryani\n```\n\n### Iterating Over Nested Structures\n```python\ndata = {\n    \"restaurant\": \"Taj\",\n    \"menu\": [\n        {\"dish\": \"Dal\", \"price\": 200},\n        {\"dish\": \"Roti\", \"price\": 20}\n    ]\n}\n\nfor item in data[\"menu\"]:\n    print(item[\"dish\"], item[\"price\"]);\n```\n\n### Common Galti\n- Using direct bracket notation `data['user']['address']` when a key might be missing, causing a `KeyError`. Always use `.get()` method or check existence for deep keys.\n- Confusing list indexing with dictionary keys (e.g., trying to access a list with a string key).\n\n### Interview Mein Kaise Poocha Jaata Hai\nInterviewer might give you a deeply nested JSON response (similar to an OpenAI API response) and ask you to extract a specific nested value safely without crashing the program if a key is missing."
+  },
+  {
+   "point": "list/dict comprehension",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Kyun: Loop aur If-Else Ki Lambi Kahani",
+     "bullets": [
+      "Multiple lines code likhna padta hai",
+      "Performance thodi slow ho sakti hai",
+      "Readability kam hoti hai bade code mein",
+      "Chhote kaam ke liye bada code"
+     ],
+     "say": [
+      {
+       "hi": "Jab tumhe kisi list ke har item par loop lagana ho aur ek condition check karni ho, toh tum normal for loop likhte ho.",
+       "en": "Jab tumhe kisi list ke har item par loop lagana ho aur ek condition check karni ho, toh tum normal for loop likhte ho."
+      },
+      {
+       "hi": "Ye code chaar ya paanch lines ka ho jata hai, jisse code thoda lamba lagne lagta hai.",
+       "en": "Ye code chaar ya paanch lines ka ho jata hai, jisse code thoda lamba lagne lagta hai."
+      },
+      {
+       "hi": "Production mein jab complex data processing karni ho, toh code ko compact aur fast banana zaroori hota hai.",
+       "en": "Production mein jab complex data processing karni ho, toh code ko compact aur fast banana zaroori hota hai."
+      },
+      {
+       "hi": "Isi problem ko solve karne ke liye Python mein Comprehensions ka use kiya jata hai.",
+       "en": "Isi problem ko solve karne ke liye Python mein Comprehensions ka use kiya jata hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Kya: Normal Loop vs List Comprehension",
+     "lang": "python",
+     "code": "prices = [100, 200, 300, 400]\n# Normal Loop\nres1 = []\nfor p in prices:\n    if p > 200:\n        res1.append(p)\n# Comprehension\nres2 = [p for p in prices if p > 200]",
+     "output": "res2 will be [300, 400]",
+     "say": [
+      {
+       "hi": "Yahan maine ek Zomato orders ke prices ki list li hai jisme se 200 se bade prices nikalne hain.",
+       "en": "Yahan maine ek Zomato orders ke prices ki list li hai jisme se 200 se bade prices nikalne hain."
+      },
+      {
+       "hi": "Pehle tarike mein humne empty list banai, loop chalaya, aur append kiya jo ki lambi approach hai.",
+       "en": "Pehle tarike mein humne empty list banai, loop chalaya, aur append kiya jo ki lambi approach hai."
+      },
+      {
+       "hi": "Doosre tarike mein humne sirf ek line mein bracket ke andar poora logic likh diya.",
+       "en": "Doosre tarike mein humne sirf ek line mein bracket ke andar poora logic likh diya."
+      },
+      {
+       "hi": "Ise hi List Comprehension kehte hain jo Python mein memory aur time dono bachata hai.",
+       "en": "Ise hi List Comprehension kehte hain jo Python mein memory aur time dono bachata hai."
+      }
+     ]
+    },
+    {
+     "type": "flow",
+     "title": "Kaise: Comprehension Execution Flow",
+     "steps": [
+      "Iterate over sequence",
+      "Apply Condition filter",
+      "Transform Expression item",
+      "Store in new list"
+     ],
+     "say": [
+      {
+       "hi": "Ab samajhte hain ki ye line background mein kaise execute hoti hai step by step.",
+       "en": "Ab samajhte hain ki ye line background mein kaise execute hoti hai step by step."
+      },
+      {
+       "hi": "Sabse pehle Python sequence ke har element par ek ek karke iterate karta hai.",
+       "en": "Sabse pehle Python sequence ke har element par ek ek karke iterate karta hai."
+      },
+      {
+       "hi": "Uske baad agar condition di hai, toh wo item ko filter karta hai.",
+       "en": "Uske baad agar condition di hai, toh wo item ko filter karta hai."
+      },
+      {
+       "hi": "Filter hone ke baad item expression ke hisab se transform hota hai aur nayi list mein save ho jata hai.",
+       "en": "Filter hone ke baad item expression ke hisab se transform hota hai aur nayi list mein save ho jata hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Kaise: Dictionary Comprehension Setup",
+     "lang": "python",
+     "code": "items = ['burger', 'pizza']\nprices = [150, 300]\nmenu = {\n    items[i]: prices[i] \n    for i in range(len(items))\n}\nprint(menu)",
+     "output": "{'burger': 150, 'pizza': 300}",
+     "say": [
+      {
+       "hi": "Jaise list comprehension hoti hai, waise hi dictionary comprehension bhi hoti hai.",
+       "en": "Jaise list comprehension hoti hai, waise hi dictionary comprehension bhi hoti hai."
+      },
+      {
+       "hi": "Yahan hum key aur value ka pair colon ke sath curly braces ke andar likhte hain.",
+       "en": "Yahan hum key aur value ka pair colon ke sath curly braces ke andar likhte hain."
+      },
+      {
+       "hi": "Maine items aur prices ki lists ko jod kar ek clean menu dictionary bana di hai.",
+       "en": "Maine items aur prices ki lists ko jod kar ek clean menu dictionary bana di hai."
+      },
+      {
+       "hi": "Ye approach tab bahut useful hoti hai jab tumhe API response se data map karna ho.",
+       "en": "Ye approach tab bahut useful hoti hai jab tumhe API response se data map karna ho."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "List vs Dict Comprehension",
+     "left": {
+      "head": "List Comprehension",
+      "items": [
+       "Uses square brackets []",
+       "Returns a single list",
+       "Best for filtering items",
+       "Sequential data processing"
+      ]
+     },
+     "right": {
+      "head": "Dict Comprehension",
+      "items": [
+       "Uses curly braces {}",
+       "Returns key-value pairs",
+       "Best for mapping keys",
+       "Lookup optimization"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Dono comprehensions mein main fark brackets aur unke output ka hota hai.",
+       "en": "Dono comprehensions mein main fark brackets aur unke output ka hota hai."
+      },
+      {
+       "hi": "List comprehension square brackets use karti hai aur ek simple sequence deti hai.",
+       "en": "List comprehension square brackets use karti hai aur ek simple sequence deti hai."
+      },
+      {
+       "hi": "Wahi dictionary comprehension curly braces use karti hai aur key value pairs banati hai.",
+       "en": "Wahi dictionary comprehension curly braces use karti hai aur key value pairs banati hai."
+      },
+      {
+       "hi": "Apni zaroorat ke hisab se sahi structure chunna ek senior developer ki pehchan hai.",
+       "en": "Apni zaroorat ke hisab se sahi structure chunna ek senior developer ki pehchan hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Common Galti: Nested Comprehension Complexity",
+     "lang": "python",
+     "code": "# Galat Tarika: Bohot complex ek line\nres = [y for x in matrix for y in x if y % 2 == 0]\n# Sahi Tarika: Readable approach\nres = []\nfor x in matrix:\n    for y in x:\n        if y % 2 == 0:\n            res.append(y)",
+     "output": "Both give same output but second is readable",
+     "say": [
+      {
+       "hi": "Sabse badi galti jo log karte hain, wo hai ek line mein bahut saare loops likhna.",
+       "en": "Sabse badi galti jo log karte hain, wo hai ek line mein bahut saare loops likhna."
+      },
+      {
+       "hi": "Aisa karne se code unreadable ho jata hai aur baaki developers ko samajh nahi aata.",
+       "en": "Aisa karne se code unreadable ho jata hai aur baaki developers ko samajh nahi aata."
+      },
+      {
+       "hi": "Agar logic complex hai, toh standard loops ka use karna hi behtar hota hai.",
+       "en": "Agar logic complex hai, toh standard loops ka use karna hi behtar hota hai."
+      },
+      {
+       "hi": "Readability hamesha code ki brevity se zyada important hoti hai production systems mein.",
+       "en": "Readability hamesha code ki brevity se zyada important hoti hai production systems mein."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Interview Mein Kaise Poocha Jaata Hai",
+     "bullets": [
+      "Explain list comprehension internal speed advantage",
+      "Convert nested loop to comprehension",
+      "When to avoid comprehensions completely",
+      "Memory difference with generator expressions"
+     ],
+     "say": [
+      {
+       "hi": "Interviews mein aksar pucha jata hai ki kya comprehensions normal loops se fast hote hain.",
+       "en": "Interviews mein aksar pucha jata hai ki kya comprehensions normal loops se fast hote hain."
+      },
+      {
+       "hi": "Iska jawab hai haan, kyunki ye C level par optimize hote hain Python interpreter mein.",
+       "en": "Iska jawab hai haan, kyunki ye C level par optimize hote hain Python interpreter mein."
+      },
+      {
+       "hi": "Tumse ye bhi pooch sakte hain ki kab comprehension use nahi karni chahiye.",
+       "en": "Tumse ye bhi pooch sakte hain ki kab comprehension use nahi karni chahiye."
+      },
+      {
+       "hi": "Jab side effects ya complex error handling ho, tab hume comprehensions avoid karni chahiye.",
+       "en": "Jab side effects ya complex error handling ho, tab hume comprehensions avoid karni chahiye."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### List and Dictionary Comprehensions in Python\n\nComprehensions provide a concise way to create lists and dictionaries in Python. They are often faster and more readable than standard `for` loops when used correctly.\n\n### 1. List Comprehension\nUsed to create new lists based on existing iterables with optional filtering.\n\n```python\n# Example: Extracting valid UPI transaction amounts\namounts = [150, 500, 50, 1200]\nvalid_txns = [amt for amt in amounts if amt >= 100]\nprint(valid_txns)  # Output: [150, 500, 1200]\n```\n\n### 2. Dictionary Comprehension\nUsed to construct dictionaries dynamically from iterables.\n\n```python\n# Example: Mapping Zomato item IDs to prices\nitem_ids = [101, 102]\nprices = [250, 450]\nmenu_map = {item_ids[i]: prices[i] for i in range(len(item_ids))}\nprint(menu_map)  # Output: {101: 250, 102: 450}\n```\n\n### Setup Commands (Windows / Linux)\nPython 3.x is required. No external libraries needed.\n```bash\n# Verify python installation\npython --version\n\n# Run python interactive shell\npython\n```\n\n### Common Galti\nWriting overly complex nested comprehensions in a single line. If a comprehension requires more than two `for` clauses or multiple nested `if-else` conditions, switch to a traditional `for` loop to maintain code readability.\n\n### Interview Mein\nInterviewer might ask: \"Why are list comprehensions faster than standard for loops?\"\nAnswer: List comprehensions are evaluated in C under the hood within the CPython interpreter, avoiding the overhead of explicit `.append()` method calls during loop execution."
+  }
+ ],
+ "recap": [],
+ "quiz": [
+  {
+   "q": "Python mein list aur tuple mein sabse bada fark kya hota hai?",
+   "options": [
+    "List mutable hoti hai, tuple immutable",
+    "Tuple mutable hoti hai, list immutable",
+    "Dono same hain",
+    "Tuple mein sirf numbers aate hain"
+   ],
+   "answer": 0,
+   "why": "List ko change kiya ja sakta hai (mutable), jabki tuple ek baar banne ke baad badli nahi ja sakti (immutable)."
+  },
+  {
+   "q": "Dict ka kaun sa method error nahi deta agar key na mile?",
+   "options": [
+    "dict[key]",
+    "dict.get(key)",
+    "dict.find(key)",
+    "dict.search(key)"
+   ],
+   "answer": 1,
+   "why": "get() method key na milne par None return karta hai, jabki bracket notation KeyError deta hai."
+  },
+  {
+   "q": "List se duplicate elements hatane ke liye sabse aasaan tareeqa kya hai?",
+   "options": [
+    "Loop lagao",
+    "List ko sort karo",
+    "Set mein convert karo",
+    "Pop use karo"
+   ],
+   "answer": 2,
+   "why": "Set data structure duplicate values allow nahi karta, isliye list ko set mein convert karke wapas list bana sakte hain."
+  },
+  {
+   "q": "List comprehension ka syntax inmein se kaun sa sahi hai?",
+   "options": [
+    "[x for x in list]",
+    "(x for x in list)",
+    "{x in list}",
+    "[list for x]"
+   ],
+   "answer": 0,
+   "why": "List comprehension square brackets [] ke andar likhi jaati hai."
+  },
+  {
+   "q": "Dict ke sabhi keys ko access karne ke liye kaun sa method hai?",
+   "options": [
+    "dict.values()",
+    "dict.keys()",
+    "dict.items()",
+    "dict.all()"
+   ],
+   "answer": 1,
+   "why": "keys() method dictionary ki sari keys ka view object return karta hai."
+  }
+ ],
+ "interview": [
+  {
+   "q": "What is the difference between a list and a tuple in Python?",
+   "a": "Lists are mutable (can be modified after creation, uses more memory) while tuples are immutable (cannot be changed, faster execution and used for fixed data)."
+  },
+  {
+   "q": "How do you handle missing keys in a Python dictionary?",
+   "a": "We use the dict.get(key) method which returns None if the key is missing instead of throwing a KeyError, or we can use dict.setdefault()."
+  },
+  {
+   "q": "Explain list comprehension and its advantage.",
+   "a": "List comprehension is a concise way to create lists in a single line of code. It is faster and more readable than traditional for-loops."
+  }
+ ],
+ "practice": "1. Ek dictionary banao jismein students ke naam as keys aur unke marks (list of numbers) as values hon.\n2. Loop ya methods ka use karke har student ka average marks calculate karo.\n3. Ek variable mein track karo ki kiske sabse zyada average marks hain.\n4. Topper ka naam aur uska average print karo.",
+ "summary": "Python data structures (lists, tuples, sets, dicts) ko practical examples ke sath samjha, aur methods, slicing, comprehensions seekhe.",
+ "yt_title": "Python Lists Tuples Sets Dictionaries: Complete Guide (Hindi)",
+ "yt_hook": "Python ke lists, tuples, sets aur dictionaries ko zero se master karo. Dekho methods, slicing, aur nested data.",
+ "yt_learn": [
+  "List methods aur slicing ki working",
+  "Tuple kab aur kyun use karein",
+  "Set ki madad se duplicates hatana",
+  "Dictionary keys, values, aur get method",
+  "Nested data aur JSON handling",
+  "List aur dict comprehension"
+ ],
+ "yt_tags": [
+  "python lists in hindi",
+  "python tuples tutorial",
+  "python sets duplicate remove",
+  "python dictionaries get items",
+  "list comprehension python",
+  "python data structures",
+  "python for beginners",
+  "python slicing in hindi",
+  "learn python in hindi",
+  "python dict methods",
+  "devdhaaba python",
+  "python interview questions",
+  "python programming",
+  "nested dictionaries python",
+  "python tutorial for freshers"
+ ]
+}
