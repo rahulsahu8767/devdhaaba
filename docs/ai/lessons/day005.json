@@ -1,0 +1,1549 @@
+{
+ "day": {
+  "day": 5,
+  "week": 1,
+  "week_title": "Python ki Neev",
+  "phase": "Python",
+  "kind": "lesson",
+  "title": "Files, errors aur modules",
+  "points": [
+   "open() aur with",
+   "text, CSV, JSON read/write",
+   "try/except/finally",
+   "custom exception",
+   "modules aur packages",
+   "__name__ == \"__main__\"",
+   "pathlib"
+  ],
+  "practice": "CSV expense file padho aur JSON report likho",
+  "track": "ai",
+  "slot": 5
+ },
+ "sections": [
+  {
+   "point": "open() aur with",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Kyun Zaroori Hai Files?",
+     "bullets": [
+      "Variables RAM mein store hote hain",
+      "Program band hone par data lost",
+      "Permanent storage ke liye files chahiye",
+      "Zomato order logs file mein save"
+     ],
+     "say": [
+      {
+       "hi": "Jab hum python variables mein data rakhte hain, toh woh RAM mein hota hai.",
+       "en": "Jab hum python variables mein data rakhte hain, toh woh RAM mein hota hai."
+      },
+      {
+       "hi": "Jaise hi program band hota hai, saara data delete ho jata hai.",
+       "en": "Jaise hi program band hota hai, saara data delete ho jata hai."
+      },
+      {
+       "hi": "Agar Zomato app ko user ki history yaad rakhni hai, toh files use karni hongi.",
+       "en": "Agar Zomato app ko user ki history yaad rakhni hai, toh files use karni hongi."
+      },
+      {
+       "hi": "Isliye Python mein file handling seekhna ek AI engineer ke liye sabse pehla step hai.",
+       "en": "Isliye Python mein file handling seekhna ek AI engineer ke liye sabse pehla step hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "flow",
+     "title": "File Lifecycle",
+     "steps": [
+      "Open file",
+      "Read or Write",
+      "Process data",
+      "Close file"
+     ],
+     "say": [
+      {
+       "hi": "Kisi bhi file ke saath kaam karne ke liye humein yeh chaar steps follow karne padte hain.",
+       "en": "Kisi bhi file ke saath kaam karne ke liye humein yeh chaar steps follow karne padte hain."
+      },
+      {
+       "hi": "Pehle file ko open karte hain, phir usme read ya write karte hain.",
+       "en": "Pehle file ko open karte hain, phir usme read ya write karte hain."
+      },
+      {
+       "hi": "Kaam khatam hone par file ko close karna bilkul zaroori hai.",
+       "en": "Kaam khatam hone par file ko close karna bilkul zaroori hai."
+      },
+      {
+       "hi": "Agar close nahi kiya, toh memory leak ho sakti hai aur data corrupt ho sakta hai.",
+       "en": "Agar close nahi kiya, toh memory leak ho sakti hai aur data corrupt ho sakta hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Basic open() Function",
+     "lang": "python",
+     "code": "file = open('order.txt', 'w')\nfile.write('Paneer Roll')\nfile.close()\n\nfile = open('order.txt', 'r')\ndata = file.read()\nprint(data)\nfile.close()",
+     "output": "Paneer Roll",
+     "say": [
+      {
+       "hi": "Yahan humne open function use kiya hai 'w' mode ke matlab write ke liye.",
+       "en": "Yahan humne open function use kiya hai 'w' mode ke matlab write ke liye."
+      },
+      {
+       "hi": "File ke andar 'Paneer Roll' likha aur phir file.close() call kiya.",
+       "en": "File ke andar 'Paneer Roll' likha aur phir file.close() call kiya."
+      },
+      {
+       "hi": "Agli line mein 'r' mode yaani read mode se file ko wapas khola.",
+       "en": "Agli line mein 'r' mode yaani read mode se file ko wapas khola."
+      },
+      {
+       "hi": "file.read() ne data ko string format mein read karke print kar diya.",
+       "en": "file.read() ne data ko string format mein read karke print kar diya."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "open() vs with statement",
+     "left": {
+      "head": "Traditional open()",
+      "items": [
+       "Manual close() zaroori",
+       "Error aane par close skip",
+       "Memory leak risk"
+      ]
+     },
+     "right": {
+      "head": "Modern with statement",
+      "items": [
+       "Automatic close()",
+       "Safe exception handling",
+       "Clean code"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Traditional tareeqe mein close() bhoolne ka khatra hamesha bana rehta hai.",
+       "en": "Traditional tareeqe mein close() bhoolne ka khatra hamesha bana rehta hai."
+      },
+      {
+       "hi": "Agar beech mein koi error aa gaya, toh close() execute hi nahi hoga.",
+       "en": "Agar beech mein koi error aa gaya, toh close() execute hi nahi hoga."
+      },
+      {
+       "hi": "Is problem ko solve karne ke liye Python mein with statement aati hai.",
+       "en": "Is problem ko solve karne ke liye Python mein with statement aati hai."
+      },
+      {
+       "hi": "Yeh context manager automatically file ko close kar deta hai.",
+       "en": "Yeh context manager automatically file ko close kar deta hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Using with Statement",
+     "lang": "python",
+     "code": "with open('bill.txt', 'w') as f:\n    f.write('Total: 450 INR')\n\nwith open('bill.txt', 'r') as f:\n    content = f.read()\n    print(content)",
+     "output": "Total: 450 INR",
+     "say": [
+      {
+       "hi": "Yahan humne 'with open' use kiya hai jo ki python ka standard practice hai.",
+       "en": "Yahan humne 'with open' use kiya hai jo ki python ka standard practice hai."
+      },
+      {
+       "hi": "as f likhne se file object ka reference variable f mein mil jata hai.",
+       "en": "as f likhne se file object ka reference variable f mein mil jata hai."
+      },
+      {
+       "hi": "Jaise hi indentation block khatam hoga, python khud file close kar dega.",
+       "en": "Jaise hi indentation block khatam hoga, python khud file close kar dega."
+      },
+      {
+       "hi": "Terminal par output mein Total: 450 INR print ho kar aa gaya hai.",
+       "en": "Terminal par output mein Total: 450 INR print ho kar aa gaya hai."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "File Open Modes",
+     "bullets": [
+      "'r': Read only, file must exist",
+      "'w': Write, overwrites existing file",
+      "'a': Append, adds to file end",
+      "'r+': Read and write mode"
+     ],
+     "say": [
+      {
+       "hi": "File kholne ke alag-alag modes hote hain jinki zaroorat situation ke hisab se padti hai.",
+       "en": "File kholne ke alag-alag modes hote hain jinki zaroorat situation ke hisab se padti hai."
+      },
+      {
+       "hi": "'r' mode tab use karo jab sirf data padhna ho aur file pehle se honi chahiye.",
+       "en": "'r' mode tab use karo jab sirf data padhna ho aur file pehle se honi chahiye."
+      },
+      {
+       "hi": "'w' mode purana data uda deta hai aur naya data likhta hai.",
+       "en": "'w' mode purana data uda deta hai aur naya data likhta hai."
+      },
+      {
+       "hi": "Agar purana data bachana hai aur naya end mein add karna hai, toh 'a' mode use karo.",
+       "en": "Agar purana data bachana hai aur naya end mein add karna hai, toh 'a' mode use karo."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Append Mode Example",
+     "lang": "python",
+     "code": "with open('logs.txt', 'a') as f:\n    f.write('User logged in\\n')\n\nwith open('logs.txt', 'r') as f:\n    print(f.read())",
+     "output": "User logged in",
+     "say": [
+      {
+       "hi": "Is example mein humne 'a' mode yaani append mode ka use kiya hai.",
+       "en": "Is example mein humne 'a' mode yaani append mode ka use kiya hai."
+      },
+      {
+       "hi": "Jab bhi naya log aayega, woh purane data ke baad add ho jayega.",
+       "en": "Jab bhi naya log aayega, woh purane data ke baad add ho jayega."
+      },
+      {
+       "hi": "\\n lagane se nayi line mein text likha jata hai jo readability badhata hai.",
+       "en": "\\n lagane se nayi line mein text likha jata hai jo readability badhata hai."
+      },
+      {
+       "hi": "AI agents jab logs create karte hain, toh yeh append mode bahut use hota hai.",
+       "en": "AI agents jab logs create karte hain, toh yeh append mode bahut log use karte hain."
+      }
+     ]
+    }
+   ],
+   "notes": "### Week 1, Day 5: Files, errors aur modules (Hissa 1: open() aur with)\n\nJab hum AI applications (jaise RAG systems ya LLM agents) banate hain, toh humein documents read karne padte hain, logs store karne padte hain, aur cache maintain karna padta hai. Iske liye file handling zaroori hai.\n\n### 1. Kyun Zaroori Hai Files?\nRAM volatile hoti hai (program band, data khatam). Hard disk non-volatile hoti hai. Data ko persist karne ke liye files ka use hota hai.\n\n### 2. Traditional open() vs Modern with Statement\n\n- **open()**: Isme manually `file.close()` call karna padta hai. Agar beech mein error aa gaya, toh close nahi hoga aur memory leak hogi.\n- **with statement (Context Manager)**: Yeh automatically file close kar deta hai chahe code successfully chale ya beech mein error aaye.\n\n### 3. Code Example\n```python\n# Writing to a file safely using with\nwith open('agent_output.txt', 'w') as f:\n    f.write('Generated response from LLM\\n')\n\n# Reading from the file\nwith open('agent_output.txt', 'r') as f:\n    content = f.read()\n    print(content)\n```\n\n### 4. File Open Modes Summary\n- `'r'`: Read (default). Error if file not found.\n- `'w'`: Write. Creates new or overwrites existing file.\n- `'a'`: Append. Adds data at the end of file.\n- `'r+'`: Read and Write both.\n\n### Common Galti\n`open()` use karne ke baad `file.close()` bhool jana, ya phir `w` mode mein file kholkar galti se purana sara data uda dena.\n\n### Interview Mein Kaise Poocha Jaata Hai\nInterviewer pooch sakta hai: \"Why should we use the `with` statement instead of traditional `open()` and `close()` in Python?\" \nAnswer hona chahiye: \"Because `with` acts as a context manager, ensuring that system resources like file descriptors are automatically and safely released even if exceptions occur inside the block.\""
+  },
+  {
+   "point": "text, CSV, JSON read/write",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Text Files Read Write",
+     "bullets": [
+      "Open file using open() function",
+      "Use mode r for reading data",
+      "Use mode w for writing data",
+      "Always close the file safely"
+     ],
+     "say": [
+      {
+       "hi": "Text files ke sath kaam karne ke liye Python mein open function ka use hota hai.",
+       "en": "Text files ke sath kaam karne ke liye Python mein open function ka use hota hai."
+      },
+      {
+       "hi": "Jab tumhe Zomato order ki receipt save karni ho, tab text file best hai.",
+       "en": "Jab tumhe Zomato order ki receipt save karni ho, tab text file best hai."
+      },
+      {
+       "hi": "Read mode mein file kholne par data read hota hai aur write mode mein data likha jata hai.",
+       "en": "Read mode mein file kholne par data read hota hai aur write mode mein data likha jata hai."
+      },
+      {
+       "hi": "File close karna zaroori hai taki system memory leak na ho.",
+       "en": "File close karna zaroori hai taki system memory leak na ho."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Text File Example",
+     "lang": "python",
+     "code": "file = open('order.txt', 'w')\nfile.write('Zomato Order #101\\nBurger')\nfile.close()\n\nfile = open('order.txt', 'r')\ndata = file.read()\nprint(data)\nfile.close()",
+     "output": "Zomato Order #101\nBurger",
+     "say": [
+      {
+       "hi": "Pehle line mein open function order dot text ko write mode mein kholta hai.",
+       "en": "Pehle line mein open function order dot text ko write mode mein kholta hai."
+      },
+      {
+       "hi": "Dusri line mein write method ka use karke humne order ki details save ki hain.",
+       "en": "Dusri line mein write method ka use karke humne order ki details save ki hain."
+      },
+      {
+       "hi": "Teesri line mein file dot close karke humne connection band kar diya.",
+       "en": "Teesri line mein file dot close karke humne connection band kar diya."
+      },
+      {
+       "hi": "Baad mein read mode me kholkar file dot read se data print kar liya.",
+       "en": "Baad mein read mode me kholkar file dot read se data print kar liya."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "CSV Files Handling",
+     "bullets": [
+      "CSV stands for Comma Separated Values",
+      "Used for tabular data like Excel sheets",
+      "Python provides built in csv module",
+      "Rows are read as lists or dictionaries"
+     ],
+     "say": [
+      {
+       "hi": "Ab hum CSV files ki baat karte hain jo tabular data ke liye use hoti hain.",
+       "en": "Ab hum CSV files ki baat karte hain jo tabular data ke liye use hoti hain."
+      },
+      {
+       "hi": "Jaise UPI transaction history ko hum Excel ya CSV format me save karte hain.",
+       "en": "Jaise UPI transaction history ko hum Excel ya CSV format me save karte hain."
+      },
+      {
+       "hi": "Python ke andar ek built in csv module milta hai jo isko asaan banata hai.",
+       "en": "Python ke andar ek built in csv module milta hai jo isko asaan banata hai."
+      },
+      {
+       "hi": "Har row comma se separated hoti hai aur reader function list return karta hai.",
+       "en": "Har row comma se separated hoti hai aur reader function list return karta hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "CSV Read Write Code",
+     "lang": "python",
+     "code": "import csv\n\nwith open('upi.csv', 'w', newline='') as f:\n    writer = csv.writer(f)\n    writer.writerow(['ID', 'Amount'])\n    writer.writerow(['1', '500'])\n\nwith open('upi.csv', 'r') as f:\n    reader = csv.reader(f)\n    for row in reader:\n        print(row)",
+     "output": "['ID', 'Amount']\n['1', '500']",
+     "say": [
+      {
+       "hi": "Sabse pehle import csv likh kar module ko apne program mein import karte hain.",
+       "en": "Sabse pehle import csv likh kar module ko apne program mein import karte hain."
+      },
+      {
+       "hi": "With block ka use karne se file automatic close ho jati hai.",
+       "en": "With block ka use karne se file automatic close ho jati hai."
+      },
+      {
+       "hi": "Csv dot writer row method se hum columns aur values insert karte hain.",
+       "en": "Csv dot writer row method se hum columns aur values insert karte hain."
+      },
+      {
+       "hi": "Reader loop chalakar har ek row ko print kar leta hai output mein.",
+       "en": "Reader loop chalakar har ek row ko print kar leta hai output mein."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "JSON Data Format",
+     "bullets": [
+      "JSON stands for JavaScript Object Notation",
+      "Standard format for API responses",
+      "Python json module handles conversion",
+      "Maps directly to Python dictionaries"
+     ],
+     "say": [
+      {
+       "hi": "JSON aajkal modern applications aur APIs mein sabse zyada use hone wala format hai.",
+       "en": "JSON aajkal modern applications aur APIs mein sabse zyada use hone wala format hai."
+      },
+      {
+       "hi": "Jab IRCTC se train seat check karte ho, tab data JSON format me milta hai.",
+       "en": "Jab IRCTC se train seat check karte ho, tab data JSON format me milta hai."
+      },
+      {
+       "hi": "Python mein JSON data bilkul dictionaries aur lists ki tarah behave karta hai.",
+       "en": "Python mein JSON data bilkul dictionaries aur lists ki tarah behave karta hai."
+      },
+      {
+       "hi": "Python ka json module dump aur load methods provide karta hai.",
+       "en": "Python ka json module dump aur load methods provide karta hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "JSON Dump and Load",
+     "lang": "python",
+     "code": "import json\n\ndata = {\"train\": \"Rajdhani\", \"seats\": 42}\n\nwith open('train.json', 'w') as f:\n    json.dump(data, f)\n\nwith open('train.json', 'r') as f:\n    loaded = json.load(f)\n    print(loaded['train'])",
+     "output": "Rajdhani",
+     "say": [
+      {
+       "hi": "Yahan humne ek Python dictionary banayi hai train name aur seats ke sath.",
+       "en": "Yahan humne ek Python dictionary banayi hai train name aur seats ke sath."
+      },
+      {
+       "hi": "Json dot dump method dictionary ko JSON string mein convert karke file me likhta hai.",
+       "en": "Json dot dump method dictionary ko JSON string mein convert karke file me likhta hai."
+      },
+      {
+       "hi": "Json dot load method file se read karke wapas Python dictionary bana deta hai.",
+       "en": "Json dot load method file se read karke wapas Python dictionary bana deta hai."
+      },
+      {
+       "hi": "Last mein humne loaded dictionary se train key ki value print kar li hai.",
+       "en": "Last mein humne loaded dictionary se train key ki value print kar li hai."
+      }
+     ]
+    },
+    {
+     "type": "flow",
+     "title": "Data Processing Flow",
+     "steps": [
+      "Open File Stream",
+      "Process via Module",
+      "Read or Write",
+      "Close Connection"
+     ],
+     "say": [
+      {
+       "hi": "Chaliye ab poora data processing flow samajhte hain step by step.",
+       "en": "Chaliye ab poora data processing flow samajhte hain step by step."
+      },
+      {
+       "hi": "Pehle step mein file stream open hoti hai read ya write mode ke sath.",
+       "en": "Pehle step mein file stream open hoti hai read ya write mode ke sath."
+      },
+      {
+       "hi": "Dusre step mein csv ya json module data format ko handle karta hai.",
+       "en": "Dusre step mein csv ya json module data format ko handle karta hai."
+      },
+      {
+       "hi": "Teesre step mein actual read ya write operation perform hota hai.",
+       "en": "Teesre step mein actual read ya write operation perform hota hai."
+      },
+      {
+       "hi": "Chauthe step mein connection safely close ho jata hai bina kisi error ke.",
+       "en": "Chauthe step mein connection safely close ho jata hai bina kisi error ke."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### Week 1, Day 5: Files, Errors aur Modules - Text, CSV, JSON Read/Write\n\nIs section mein humne seekha ki Python ke through different file formats jaise ki Text (.txt), CSV, aur JSON ko kaise read aur write kiya jata hai.\n\n### 1. Text Files Read/Write\nText files unstructured data store karne ke liye use hoti hain (jaise Zomato order receipt).\n- `open('file.txt', 'r')`: Read mode mein kholna.\n- `open('file.txt', 'w')`: Write mode mein kholna (purana data overwrite ho jata hai).\n- `file.close()`: File resources free karne ke liye zaroori hai.\n\n### 2. CSV Files Handling\nCSV (Comma Separated Values) tabular data ke liye use hota hai (jaise UPI transaction history).\n- `import csv`: Built-in module.\n- `csv.writer()`: Rows likhne ke liye.\n- `csv.reader()`: Rows padhne ke liye.\n- `newline=''` parameter zaroori hota hai Windows par extra blank lines avoid karne ke liye.\n\n### 3. JSON Format\nJSON (JavaScript Object Notation) API responses aur structured data ke liye standard hai (jaise IRCTC seat availability).\n- `json.dump(data, file)`: Python dictionary ko JSON file mein save karne ke liye.\n- `json.load(file)`: JSON file ko wapas Python dictionary mein lane ke liye.\n\n### Code Example\n```python\nimport json\n\n# Writing JSON\ndata = {\"service\": \"UPI\", \"status\": \"Success\"}\nwith open('transaction.json', 'w') as f:\n    json.dump(data, f)\n\n# Reading JSON\nwith open('transaction.json', 'r') as f:\n    res = json.load(f)\n    print(res['status'])\n```\n\n### Common Galti\nCSV write karte waqt agar `newline=''` pass nahi karoge, toh Windows systems mein har row ke baad ek extra blank line add ho jayegi.\n\n### Interview Mein\nQ: Bade JSON files ko read karte waqt memory crash se kaise bachein?\nA: Bade files ke liye standard `json.load()` use karne se memory overload ho sakti hai. Iske liye `ijson` jaisi streaming libraries ka use karna chahiye jo iterative parsing allow karti hain."
+  },
+  {
+   "point": "try/except/finally",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Kyun: Production Code Me Crash Kyun Roken?",
+     "bullets": [
+      "Zomato payment fail crash rokna",
+      "User ko server error nahi dikhana",
+      "Code ko gracefully handle karna",
+      "App down hone se bachana"
+     ],
+     "say": [
+      {
+       "hi": "Jab hamara Python application production mein chalta hai, toh unexpected errors aana bahut common hai.",
+       "en": "Jab hamara Python application production mein chalta hai, toh unexpected errors aana bahut common hai."
+      },
+      {
+       "hi": "Maano user Zomato par payment kar raha hai aur database connection beech mein hi toot gaya.",
+       "en": "Maano user Zomato par payment kar raha hai aur database connection beech mein hi toot gaya."
+      },
+      {
+       "hi": "Agar code ne error handle nahi kiya, toh poora server crash ho jayega aur app band ho jayegi.",
+       "en": "Agar code ne error handle nahi kiya, toh poora server crash ho jayega aur app band ho jayegi."
+      },
+      {
+       "hi": "Isi crash ko rokne ke liye hum try, except aur finally block ka use karte hain.",
+       "en": "Isi crash ko rokne ke liye hum try, except aur finally block ka use karte hain."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "flow",
+     "title": "Kya: Try-Except-Finally Execution Flow",
+     "steps": [
+      "Try block run",
+      "Error aaya?",
+      "Except block handle",
+      "Finally hamesha chalega"
+     ],
+     "say": [
+      {
+       "hi": "Ab samajhte hain ki yeh try-except-finally block exactly kaise kaam karta hai execution ke dauran.",
+       "en": "Ab samajhte hain ki yeh try-except-finally block exactly kaise kaam karta hai execution ke dauran."
+      },
+      {
+       "hi": "Sabse pehle Python try block ke andar likha hua code run karta hai normal flow se.",
+       "en": "Sabse pehle Python try block ke andar likha hua code run karta hai normal flow se."
+      },
+      {
+       "hi": "Agar wahan koi error aata hai, toh turant control except block par jump kar jata hai.",
+       "en": "Agar wahan koi error aata hai, toh turant control except block par jump kar jata hai."
+      },
+      {
+       "hi": "Aur chahe error aaye ya na aaye, finally block bina kisi fail ke hamesha run hota hai.",
+       "en": "Aur chahe error aaye ya na aaye, finally block bina kisi fail ke hamesha run hota hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Kaise: Zomato Payment Error Handling",
+     "lang": "python",
+     "code": "def process_payment(amount):\n    try:\n        print(f\"Processing Rs {amount}\")\n        result = amount / 0\n    except ZeroDivisionError:\n        print(\"Error: Invalid amount calculation!\")\n    finally:\n        print(\"Closing database connection.\\n\")\n\nprocess_payment(500)",
+     "output": "Processing Rs 500\nError: Invalid amount calculation!\nClosing database connection.",
+     "say": [
+      {
+       "hi": "Is Python code ko dekho jahan humne ek chhota sa Zomato payment function banaya hai.",
+       "en": "Is Python code ko dekho jahan humne ek chhota sa Zomato payment function banaya hai."
+      },
+      {
+       "hi": "Try block ke andar hum amount print kar rahe hain aur jaan boojh kar zero se divide kar rahe hain.",
+       "en": "Try block ke andar hum amount print kar rahe hain aur jaan boojh kar zero se divide kar rahe hain."
+      },
+      {
+       "hi": "Jaise hi ZeroDivisionError aayega, Python except block ko execute karega jo message print karega.",
+       "en": "Jaise hi ZeroDivisionError aayega, Python except block ko execute karega jo message print karega."
+      },
+      {
+       "hi": "Aakhir mein finally block chalega jo database connection ko safely close kar dega.",
+       "en": "Aakhir mein finally block chalega jo database connection ko safely close kar dega."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Sahi Tarika vs Galat Tarika",
+     "left": {
+      "head": "Sahi Tarika",
+      "items": [
+       "Specific exception likho",
+       "Finally me cleanup karo",
+       "Logging use karo"
+      ]
+     },
+     "right": {
+      "head": "Galat Tarika",
+      "items": [
+       "Blank except: use karna",
+       "Errors ko chupana",
+       "Cleanup miss karna"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Production code likhte waqt hamein hamesha sahi practices follow karni padti hain interviews ke liye.",
+       "en": "Production code likhte waqt hamein hamesha sahi practices follow karni padti hain interviews ke liye."
+      },
+      {
+       "hi": "Left side mein hum specific exception jaise ZeroDivisionError pakad rahe hain jo ki professional tarika hai.",
+       "en": "Left side mein hum specific exception jaise ZeroDivisionError pakad rahe hain jo ki professional tarika hai."
+      },
+      {
+       "hi": "Right side mein blank except likhna ek buri habit hai kyunki yeh saari system errors chupaa leta hai.",
+       "en": "Right side mein blank except likhna ek buri habit hai kyunki yeh saari system errors chupaa leta hai."
+      },
+      {
+       "hi": "Hamesha specific errors catch karo taaki debugging asaan rahe aur bugs jaldi pakde jayein.",
+       "en": "Hamesha specific errors catch karo taaki debugging asaan rahe aur bugs jaldi pakde jayein."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Kaise: Multiple Exceptions Handling",
+     "lang": "python",
+     "code": "def read_order_file(filename):\n    try:\n        file = open(filename, 'r')\n        data = file.read()\n        value = int(data)\n    except FileNotFoundError:\n        print(\"File not found on server!\")\n    except ValueError:\n        print(\"File data is not a number!\")\n    finally:\n        print(\"File handle closed.\")\n\nread_order_file(\"missing.txt\")",
+     "output": "File not found on server!\nFile handle closed.",
+     "say": [
+      {
+       "hi": "Real world applications mein ek hi try block ke andar alag-alag tarah ke errors aa sakte hain.",
+       "en": "Real world applications mein ek hi try block ke andar alag-alag tarah ke errors aa sakte hain."
+      },
+      {
+       "hi": "Yahan hum file open kar rahe hain jo ki FileNotFoundError de sakti hai agar file missing ho.",
+       "en": "Yahan hum file open kar rahe hain jo ki FileNotFoundError de sakti hai agar file missing ho."
+      },
+      {
+       "hi": "Aur agar file ke andar text likha hai toh int() function ValueError de sakta hai.",
+       "en": "Aur agar file ke andar text likha hai toh int() function ValueError de sakta hai."
+      },
+      {
+       "hi": "Isliye humne alag-alag except blocks lagaye hain taaki har error ko sahi se handle kar sakein.",
+       "en": "Isliye humne alag-alag except blocks lagaye hain taaki har error ko sahi se handle kar sakein."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Common Galti: Bare Except Ka Use",
+     "bullets": [
+      "except: likhne se bugs chup jaate hain",
+      "KeyboardInterrupt bhi catch ho jata hai",
+      "Debugging impossible ho jati hai",
+      "Hamesha specific exception class do"
+     ],
+     "say": [
+      {
+       "hi": "Ab baat karte hain us common galti ki jo 90 percent freshers coding karte waqt karte hain.",
+       "en": "Ab baat karte hain us common galti ki jo 90 percent freshers coding karte waqt karte hain."
+      },
+      {
+       "hi": "Woh sirf 'except:' likh kar chhod dete hain bina kisi specific exception ka naam diye.",
+       "en": "Woh sirf 'except:' likh kar chhod dete hain bina kisi specific exception ka naam diye."
+      },
+      {
+       "hi": "Isse KeyboardInterrupt ya system exit jaisi critical errors bhi chup jaati hain.",
+       "en": "Isse KeyboardInterrupt ya system exit jaisi critical errors bhi chup jaati hain."
+      },
+      {
+       "hi": "Isliye yaad rakho, hamesha exception ka naam likho jaise ValueError ya TypeError.",
+       "en": "Isliye yaad rakho, hamesha exception ka naam likho jaise ValueError ya TypeError."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "bullets",
+     "title": "Interview Me Kaise Poocha Jaata Hai",
+     "bullets": [
+      "Finally block kab execute nahi hota?",
+      "Try-except vs if-else difference batao",
+      "Custom exception kab banani chahiye?",
+      "Resource leaks kaise prevent karte hain?"
+     ],
+     "say": [
+      {
+       "hi": "Interviewers is topic par kafi tricky questions poochte hain jo aapko clear hone chahiye.",
+       "en": "Interviewers is topic par kafi tricky questions poochte hain jo aapko clear hone chahiye."
+      },
+      {
+       "hi": "Jaise ki woh pooch sakte hain ki kya aisi koi situation hai jahan finally block execute na ho.",
+       "en": "Jaise ki woh pooch sakte hain ki kya aisi koi situation hai jahan finally block execute na ho."
+      },
+      {
+       "hi": "Iska jawab hai jab program mein os._exit() call ho ya infinite loop mein power cut ho jaye.",
+       "en": "Iska jawab hai jab program mein os._exit() call ho ya infinite loop mein power cut ho jaye."
+      },
+      {
+       "hi": "In sab concepts ko strong rakho kyunki AI backend development mein error handling bahut zaroori hai.",
+       "en": "In sab concepts ko strong rakho kyunki AI backend development mein error handling bahut zaroori hai."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### Week 1, Day 5: Try / Except / Finally in Python\n\nProduction-grade applications mein code ka crash hona ek serious issue hai. Jab hum Zomato ya IRCTC jaisi systems ke liye backend likhte hain, toh external APIs, database connections, aur file operations kabhi bhi fail ho sakte hain. Is section mein hum seekhenge ki Python mein errors ko gracefully kaise handle kiya jata hai.\n\n### 1. Kyun: Error Handling ki Zaroorat\n- Server crashes ko rokne ke liye.\n- User ko unexpected stack traces dikhane se bachne ke liye.\n- Database connections aur file handlers ko safely close karne ke liye.\n\n### 2. Kya: Try-Except-Finally Flow\n- **try**: Yahan wo code likhte hain jisme error aane ka risk ho.\n- **except**: Agar try block mein error aaye, toh ye block execute hota hai.\n- **finally**: Ye block hamesha chalega, chahe error aaye ya na aaye.\n\n### 3. Kaise: Code Implementation\n```python\ndef process_payment(amount):\n    try:\n        print(f\"Processing Rs {amount}\")\n        result = amount / 0\n    except ZeroDivisionError:\n        print(\"Error: Invalid amount calculation!\")\n    finally:\n        print(\"Closing database connection.\\n\")\n\nprocess_payment(500)\n```\n\n### 4. Common Galti\nFreshers aksar `except:` likh kar chhod dete hain (bare except). Isse saari system errors chup jaati hain aur debugging mushkil ho jati hai. Hamesha specific exception class specify karein.\n\n### 5. Interview Mein Kaise Poocha Jaata Hai\n**Q:** Kya aisi koi condition hai jahan `finally` block execute nahi hoga?\n**Ans:** Haan, agar try block ke andar `os._exit()` call ho jaye ya phir infinite loop/power failure ho jaye, tab finally block execute nahi hota."
+  },
+  {
+   "point": "custom exception",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Custom Exceptions Kyun Banayein?",
+     "bullets": [
+      "Built-in exceptions har business logic nahi cover karte",
+      "UPI payment failed hone par specific error chahiye",
+      "Debugging aur error tracking aasan ho jati hai",
+      "Professional code mein custom errors zaroori hote hain"
+     ],
+     "say": [
+      {
+       "hi": "Jab hum Zomato ya UPI jaisa real world application banate hain, toh Python ke built-in errors kaafi nahi hote.",
+       "en": "Jab hum Zomato ya UPI jaisa real world application banate hain, toh Python ke built-in errors kaafi nahi hote."
+      },
+      {
+       "hi": "Jaise agar UPI payment mein balance kam hai, toh humein ek specific error raise karna padta hai.",
+       "en": "Jaise agar UPI payment mein balance kam hai, toh humein ek specific error raise karna padta hai."
+      },
+      {
+       "hi": "Isi wajah se hum Python mein apni khud ki custom exceptions create karte hain.",
+       "en": "Isi wajah se hum neembu ki tarah nahi, balki professional tareeqe se custom exceptions create karte hain."
+      },
+      {
+       "hi": "Chaliye dekhte hain ki ye custom exceptions kaise kaam karti hain aur inka syntax kya hai.",
+       "en": "Chaliye dekhte hain ki ye custom exceptions kaise kaam karti hain aur inka syntax kya hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "flow",
+     "title": "Custom Exception Lifecycle",
+     "steps": [
+      "Inherit Exception class",
+      "Define init method",
+      "Raise custom error",
+      "Catch in try block"
+     ],
+     "say": [
+      {
+       "hi": "Custom exception banane ke liye sabse pehle humein Python ki base Exception class ko inherit karna padta hai.",
+       "en": "Custom exception banane ke liye sabse pehle humein Python ki base Exception class ko inherit karna padta hai."
+      },
+      {
+       "hi": "Uske baad hum apna init constructor define karte hain jisme error ka message pass hota hai.",
+       "en": "Uske baad hum apna init constructor define karte hain jisme error ka message pass hota hai."
+      },
+      {
+       "hi": "Jab galat condition milti hai, tab hum 'raise' keyword ka use karke is error ko trigger karte hain.",
+       "en": "Jab galat condition milti hai, tab hum 'raise' keyword ka use karke is error ko trigger karte hain."
+      },
+      {
+       "hi": "Aur aakhir mein try aur except block ka use karke is error ko gracefully handle kar lete hain.",
+       "en": "Aur aakhir mein try aur except block ka use karke is error ko gracefully handle kar lete hain."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "UPI Insufficient Balance Error",
+     "lang": "python",
+     "code": "class InsufficientBalanceError(Exception):\n    pass\n\ndef make_upi_payment(balance, amount):\n    if amount > balance:\n        raise InsufficientBalanceError(\n            \"Balance kam hai bhai!\"\n        )\n    return \"Payment successful\"\n\ntry:\n    print(make_upi_payment(100, 500))\nexcept InsufficientBalanceError as e:\n    print(e)",
+     "output": "Balance kam hai bhai!",
+     "say": [
+      {
+       "hi": "Yahan code mein dekho, humne 'InsufficientBalanceError' naam ki ek custom exception class banayi hai.",
+       "en": "Yahan code mein dekho, humne 'InsufficientBalanceError' naam ki ek custom exception class banayi hai."
+      },
+      {
+       "hi": "Ye class Exception class ko inherit karti hai jisse Python ko pata chalta hai ki ye ek error hai.",
+       "en": "Ye class Exception class ko inherit karti hai jisse Python ko pata chalta hai ki ye ek error hai."
+      },
+      {
+       "hi": "Function 'make_upi_payment' ke andar hum check karte hain ki amount balance se zyada toh nahi.",
+       "en": "Function 'make_upi_payment' ke andar hum check karte hain ki amount balance se zyada toh nahi."
+      },
+      {
+       "hi": "Agar amount zyada hai, toh hum 'raise' keyword ke sath apni custom exception trigger kar dete hain.",
+       "en": "Agar amount zyada hai, toh hum 'raise' keyword ke sath apni custom exception trigger kar dete hain."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Handling Custom Exception",
+     "lang": "python",
+     "code": "try:\n    make_upi_payment(500, 1200)\nexcept InsufficientBalanceError as e:\n    print(f\"Transaction failed: {e}\")\nexcept Exception as e:\n    print(f\"Unknown error: {e}\")",
+     "output": "Transaction failed: Balance kam hai bhai!",
+     "say": [
+      {
+       "hi": "Ab is error ko handle kaise karna hai, wo hum is try-except block mein dekh rahe hain.",
+       "en": "Ab is error ko handle kaise karna hai, wo hum is try-except block mein dekh rahe hain."
+      },
+      {
+       "hi": "Humne try block mein function call kiya jahan balance paanch sau hai aur amount barah sau.",
+       "en": "Humne try block mein function call kiya jahan balance paanch sau hai aur amount barah sau."
+      },
+      {
+       "hi": "Except block mein humne specifically 'InsufficientBalanceError' ko pakda hai aur message print kiya.",
+       "en": "Except block mein humne specifically 'InsufficientBalanceError' ko pakda hai aur message print kiya."
+      },
+      {
+       "hi": "Agar koi aur unexpected error aata hai, toh wo neeche wale generic exception block mein chala jayega.",
+       "en": "Agar koi aur unexpected error aata hai, toh wo neeche wale generic exception block mein chala jayega."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Built-in vs Custom Exceptions",
+     "left": {
+      "head": "Built-in Exceptions",
+      "items": [
+       "ValueError, TypeError etc",
+       "Generic error messages",
+       "Pre-defined by Python",
+       "Hard to debug domain logic"
+      ]
+     },
+     "right": {
+      "head": "Custom Exceptions",
+      "items": [
+       "Domain specific errors",
+       "Custom error messages",
+       "Inherited from Exception",
+       "Easy to track business rules"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Chaliye ab compare karte hain built-in exceptions aur custom exceptions ke beech ke fark ko.",
+       "en": "Chaliye ab compare karte hain built-in exceptions aur custom exceptions ke beech ke fark ko."
+      },
+      {
+       "hi": "Built-in exceptions jaise ValueError ya TypeError python ke andar pehle se hi bani hoti hain.",
+       "en": "Built-in exceptions jaise ValueError ya TypeError python ke andar pehle se hi bani hoti hain."
+      },
+      {
+       "hi": "Lekin jab baat aati hai business logic ki, toh wo generic messages zyada help nahi karte.",
+       "en": "Lekin jab baat aati hai business logic ki, toh wo generic messages zyada help nahi karte."
+      },
+      {
+       "hi": "Custom exceptions se hum exact domain errors banate hain jo debugging ko behad asaan bana dete hain.",
+       "en": "Custom exceptions se hum exact domain errors banate hain jo debugging ko behad asaan bana dete hain."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Zomato Delivery Radius Error",
+     "lang": "python",
+     "code": "class OutOfDeliveryRangeError(Exception):\n    pass\n\ndef check_delivery(distance_km):\n    if distance_km > 10:\n        raise OutOfDeliveryRangeError(\n            \"Restaurant 10km se door hai\"\n        )\n    return \"Order accepted\"\n\ntry:\n    print(check_delivery(12))\nexcept OutOfDeliveryRangeError as e:\n    print(e)",
+     "output": "Restaurant 10km se door hai",
+     "say": [
+      {
+       "hi": "Ek aur real life example dekhte hain Zomato app ka jahan restaurant delivery range check hoti hai.",
+       "en": "Ek aur real life example dekhte hain Zomato app ka jahan restaurant delivery range check hoti hai."
+      },
+      {
+       "hi": "Agar distance das kilometre se zyada hai, toh hum 'OutOfDeliveryRangeError' raise karte hain.",
+       "en": "Agar distance das kilometre se zyada hai, toh hum 'OutOfDeliveryRangeError' raise karte hain."
+      },
+      {
+       "hi": "Ye custom error user ko saaf saaf bata deta hai ki order kyu accept nahi hua hai.",
+       "en": "Ye custom error user ko saaf saaf bata deta hai ki order kyu accept nahi hua hai."
+      },
+      {
+       "hi": "Aise specific errors likhne se code ki readability aur maintainability dono bahut badh jaati hain.",
+       "en": "Aise specific errors likhne se code ki readability aur maintainability dono bahut badh jaati hain."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Interview Mein Kaise Poocha Jaata Hai",
+     "bullets": [
+      "Custom exception kyu banate hain interview question",
+      "Exception class ko inherit karna zaroori hai",
+      "Real world domain errors ke examples do",
+      "Base Exception vs custom exception ka antar"
+     ],
+     "say": [
+      {
+       "hi": "Interview mein aksar ye sawal pucha jata hai ki humein custom exceptions ki zaroorat kyu padti hai.",
+       "en": "Interview mein aksar ye sawal pucha jata hai ki humein custom exceptions ki zaroorat kyu padti hai."
+      },
+      {
+       "hi": "Tab aapko batana hoga ki business logic ke errors ko handle karne ke liye ye use hoti hain.",
+       "en": "Tab aapko batana hoga ki business logic ke errors ko handle karne ke liye ye use hoti hain."
+      },
+      {
+       "hi": "Hamesha yaad rakhein ki custom exception banate waqt use Exception class se inherit karna zaroori hai.",
+       "en": "Hamesha yaad rakhein ki custom exception banate waqt use Exception class se inherit karna zaroori hai."
+      },
+      {
+       "hi": "Zomato ya UPI jaise live examples dekar interviewer ko impress karna bilkul mat bhooliyega.",
+       "en": "Zomato ya UPI jaise live examples dekar interviewer ko impress karna bilkul mat bhooliyega."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### Week 1: Python ki Neev - Day 5 (Files, errors aur modules)\n#### Topic: Custom Exceptions\n\nJab hum real-world applications (jaise Zomato, UPI, IRCTC) banate hain, toh Python ke built-in exceptions (jaise `ValueError`, `TypeError`) kaafi nahi hote. Humein apne business logic ke hisaab se specific errors ki zaroorat padti hai.\n\n### Custom Exception Kaise Banayein?\nPython mein custom exception banane ke liye humein ek nayi class banani padti hai jo built-in `Exception` class ko inherit karti hai.\n\n```python\nclass InsufficientBalanceError(Exception):\n    pass\n\ndef make_upi_payment(balance, amount):\n    if amount > balance:\n        raise InsufficientBalanceError(\"Balance kam hai bhai!\")\n    return \"Payment successful\"\n```\n\n### Exception Handle Karna\nIs custom error ko catch karne ke liye hum `try-except` block ka use karte hain:\n\n```python\ntry:\n    make_upi_payment(500, 1200)\nexcept InsufficientBalanceError as e:\n    print(f\"Transaction failed: {e}\")\nexcept Exception as e:\n    print(f\"Unknown error: {e}\")\n```\n\n### Common Galti\nBahut se log custom exception banate waqt `Exception` class ko inherit karna bhool jaate hain, ya phir `print` karke error chod dete hain bina `raise` keyword use kiye. Hamesha `raise` keyword ka use karein.\n\n### Interview Mein Kaise Poocha Jaata Hai\nInterviewer pooch sakta hai: \"Python mein custom exception kyu banate hain jab hamare paas built-in errors pehle se hain?\" \nJawab: Built-in errors generic hote hain (jaise ValueError). Custom exceptions se hum apne application ke domain-specific errors (jaise `OutOfDeliveryRangeError` ya `InsufficientBalanceError`) define kar sakte hain jisse debugging aur code clarity behtar hoti hai."
+  },
+  {
+   "point": "modules aur packages",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Modules aur Packages Kaunsi Problem Solve Karte Hain?",
+     "bullets": [
+      "Ek file mein sab code likhna impossible hai.",
+      "Large projects ko logically split karna padta hai.",
+      "Code ko dusre projects mein reuse karna hai.",
+      "Naming conflicts aur namespace pollution se bachna hai."
+     ],
+     "say": [
+      {
+       "hi": "Jab hamara Python project bada ho jata hai, tab saara code ek hi file mein likhna impossible ho jata hai.",
+       "en": "Jab hamara Python project bada ho jata hai, tab saara code ek hi file mein likhna impossible ho jata hai."
+      },
+      {
+       "hi": "Agar hum payment gateway, database connection aur UI logic sab ek jagah likhenge, to code gande se mess mein badal jayega.",
+       "en": "Agar hum payment gateway, database connection aur UI logic sab ek jagah likhenge, to code gande se mess mein badal jayega."
+      },
+      {
+       "hi": "Is real problem ka solution hai modules aur packages, jisse hum apne code ko chote, manageable hisso mein divide karte hain.",
+       "en": "Is real problem ka solution hai modules aur packages, jisse hum apne code ko chote, manageable hisso mein divide karte hain."
+      },
+      {
+       "hi": "Real life example ke liye, Zomato app mein restaurant search, cart management aur UPI payment ke liye alag alag folders hote hain.",
+       "en": "Real life example ke liye, Zomato app mein restaurant search, cart management aur UPI payment ke liye alag alag folders hote hain."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "flow",
+     "title": "Module vs Package Structure",
+     "steps": [
+      "Python File .py",
+      "Multiple Files Module",
+      "Folder with __init__",
+      "Hierarchical Package"
+     ],
+     "say": [
+      {
+       "hi": "Chaliye samajhte hain ki module aur package mein kya difference hai aur inka structure kaise kaam karta hai.",
+       "en": "Chaliye samajhte hain ki module aur package mein kya difference hai aur inka structure kaise kaam karta hai."
+      },
+      {
+       "hi": "Ek simple Python file jismein functions ya variables hain, use hum module kehte hain.",
+       "en": "Ek simple Python file jismein functions ya variables hain, use hum module kehte hain."
+      },
+      {
+       "hi": "Jab hum kai modules ko ek folder mein rakhte hain, aur us folder mein __init__.py file hoti hai, tab woh package ban jata hai.",
+       "en": "Jab hum kai modules ko ek folder mein rakhte hain, aur us folder mein __init__.py file hoti hai, tab woh package ban jata hai."
+      },
+      {
+       "hi": "Python 3 mein __init__.py optional ho gaya hai namespace packages ke liye, par best practice ke liye hum ise abhi bhi use karte hain.",
+       "en": "Python 3 mein __init__.py optional ho gaya hai namespace packages ke liye, par best practice ke liye hum ise abhi bhi use karte hain."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Creating a Custom Module",
+     "lang": "python",
+     "code": "def process_upi_payment(amount):\n    print(f\"Processing UPI: Rs.{amount}\")\n    return \"SUCCESS\"",
+     "output": "Processing UPI: Rs.500\nSUCCESS",
+     "say": [
+      {
+       "hi": "Maan lijiye hum ek payment module bana rahe hain jiska naam upi.py rakhte hain.",
+       "en": "Maan lijiye hum ek payment module bana rahe hain jiska naam upi.py rakhte hain."
+      },
+      {
+       "hi": "Is file ke andar humne ek function likha hai process_upi_payment jo amount leta hai aur payment process karta hai.",
+       "en": "Is file ke andar humne ek function likha hai process_upi_payment jo amount leta hai aur payment process karta hai."
+      },
+      {
+       "hi": "print statement ke andar f-string ka use karke hum amount print kar rahe hain aur end mein SUCCESS return kar rahe hain.",
+       "en": "print statement ke andar f-string ka use karke hum amount print kar rahe hain aur end mein SUCCESS return kar rahe hain."
+      },
+      {
+       "hi": "Ab is module ko kisi dusri file mein kaise import karke use karna hai, woh hum agle step mein dekhenge.",
+       "en": "Ab is module ko kisi dusri file mein kaise import karke use karna hai, woh hum agle step mein dekhenge."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Importing and Using Module",
+     "lang": "python",
+     "code": "import upi\n\nstatus = upi.process_upi_payment(500)\nprint(f\"Status: {status}\")",
+     "output": "Processing UPI: Rs.500\nSUCCESS\nStatus: SUCCESS",
+     "say": [
+      {
+       "hi": "Dusri file mein hum import keyword ka use karke upi module ko load karte hain.",
+       "en": "Dusri file mein hum import keyword ka use karke upi module ko load karte hain."
+      },
+      {
+       "hi": "Jab hum import upi likhte hain, to Python upi.py file ko dhundta hai aur run kar deta hai.",
+       "en": "Jab hum import upi likhte hain, to Python upi.py file ko dhundta hai aur run kar deta hai."
+      },
+      {
+       "hi": "Fir hum upi.process_upi_payment(500) call karke function ko execute karte hain.",
+       "en": "Fir hum upi.process_upi_payment(500) call karke function ko execute karte hain."
+      },
+      {
+       "hi": "Terminal par output mein hume pehle function ke andar ka print dikhta hai, aur fir status print hota hai.",
+       "en": "Terminal par output mein hume pehle function ke andar ka print dikhta hai, aur fir status print hota hai."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "import vs from...import",
+     "left": {
+      "head": "import module",
+      "items": [
+       "Loads entire module namespace",
+       "Access via module_name.func()",
+       "Safe from naming collisions",
+       "Good for large modules"
+      ]
+     },
+     "right": {
+      "head": "from module import func",
+      "items": [
+       "Imports specific item only",
+       "Access directly as func()",
+       "Risk of overriding existing names",
+       "Cleaner for small utilities"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Python mein import karne ke do main tareeqe hain, aur interview mein inka difference zaroor pucha jata hai.",
+       "en": "Python mein import karne ke do main tareeqe hain, aur interview mein inka difference zaroor pucha jata hai."
+      },
+      {
+       "hi": "Jab hum import upi karte hain, toh pura module load hota hai aur hume dot notation use karni padti hai.",
+       "en": "Jab hum import upi karte hain, toh pura module load hota hai aur hume dot notation use karni padti hai."
+      },
+      {
+       "hi": "Lekin jab hum from upi import process_upi_payment karte hain, toh function seedha memory mein aa jata hai.",
+       "en": "Lekin jab hum from upi import process_upi_payment karte hain, toh function seedha memory mein aa jata hai."
+      },
+      {
+       "hi": "Agar kisi aur file mein bhi same naam ka function hua, toh from...import wala tareeqa purane function ko overwrite kar sakta hai.",
+       "en": "Agar kisi aur file mein bhi same naam ka function hua, toh from...import wala tareeqa purane function ko overwrite kar sakta hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Package Structure and Import",
+     "lang": "python",
+     "code": "# Folder structure:\n# payments/\n#   __init__.py\n#   upi.py\n\nfrom payments.upi import process_upi_payment\nprocess_upi_payment(1000)",
+     "output": "Processing UPI: Rs.1000\nSUCCESS",
+     "say": [
+      {
+       "hi": "Ab dekhte hain ki packages ke andar se kaise import kiya jata hai jab folders nested hote hain.",
+       "en": "Ab dekhte hain ki packages ke andar se kaise import kiya jata hai jab folders nested hote hain."
+      },
+      {
+       "hi": "Yaha payments naam ka folder ek package hai jiske andar upi.py module rakha hua hai.",
+       "en": "Yaha payments naam ka folder ek package hai jiske andar upi.py module rakha hua hai."
+      },
+      {
+       "hi": "Hum from payments.upi import process_upi_payment likh kar directly nested function ko access kar sakte hain.",
+       "en": "Hum from payments.upi import process_upi_payment likh kar directly nested function ko access kar sakte hain."
+      },
+      {
+       "hi": "Yehi modular approach bade AI applications mein jaise LangChain ya LlamaIndex mein code ko organize karne ke liye use hoti hai.",
+       "en": "Yehi modular approach bade AI applications mein jaise LangChain ya LlamaIndex mein code ko organize karne ke liye use hoti hai."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Common Galti aur Interview Mein Sawal",
+     "bullets": [
+      "Circular imports ki galti mat karna.",
+      "sys.path mein current directory check karo.",
+      "Interview: What is sys.path and PYTHONPATH?",
+      "Interview: How Python finds imported modules."
+     ],
+     "say": [
+      {
+       "hi": "Modules use karte waqt sabse common galti hoti hai circular imports ki, jismein module A module B ko import karta hai aur B wapas A ko.",
+       "en": "Modules use karte waqt sabse common galti hoti hai circular imports ki, jismein module A module B ko import karta hai aur B wapas A ko."
+      },
+      {
+       "hi": "Isse ImportError ya AttributeError aa jata hai kyunki module fully load nahi hua hota.",
+       "en": "Isse ImportError ya AttributeError aa jata hai kyunki module fully load nahi hua hota."
+      },
+      {
+       "hi": "Interview mein aksar pucha jata hai ki Python ko kaise pata chalta hai ki module kahan hai?",
+       "en": "Interview mein aksar pucha jata hai ki Python ko kaise pata chalta hai ki module kahan hai?"
+      },
+      {
+       "hi": "Iska jawab hai sys.path, jo ki directories ki list hai jismein Python import ke samay search karta hai.",
+       "en": "Iska jawab hai sys.path, jo ki directories ki list hai jismein Python import ke samay search karta hai."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### Week 1, Day 5: Modules aur Packages\n\nModules aur packages Python mein code ko organize, reuse aur scale karne ka foundation hain. Jab project bada hota hai, ek hi file mein sab kuch rakhna impossible ho jata hai.\n\n### Module Kya Hai?\nEk simple Python file (`.py`) jismein functions, classes aur variables hote hain, use module kehte hain.\n\n### Package Kya Hai?\nModules ka collection ek folder ke andar, jismein `__init__.py` file hoti hai, use package kehte hain. Ye hierarchical structure provide karta hai.\n\n### Code Example: Custom Module\n```python\n# upi.py\ndef process_upi_payment(amount):\n    print(f\"Processing UPI: Rs.{amount}\")\n    return \"SUCCESS\"\n```\n\n### Code Example: Importing Module\n```python\n# main.py\nimport upi\n\nstatus = upi.process_upi_payment(500)\nprint(f\"Status: {status}\")\n```\n\n### Setup Commands\nWindows / Linux mein module run karne ke liye:\n```bash\npython main.py\n```\n\n### Common Galti\nCircular Imports: Jab `module_a.py` `module_b.py` ko import karta hai aur `module_b.py` wapas `module_a.py` ko import karta hai, tab Python execution fail ho jata hai aur `ImportError` deta hai.\n\n### Interview Mein Kaise Poocha Jaata Hai\n**Q:** Python kaise decide karta hai ki koi module kahan se import karna hai?\n**Answer:** Python `sys.path` list ko check karta hai jo current directory, PYTHONPATH environment variables, aur standard library paths ko contain karta hai."
+  },
+  {
+   "point": "__name__ == \"__main__\"",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Kyun Zaroori Hai __name__ == __main__",
+     "bullets": [
+      "Module jab import ho to code na chale",
+      "Direct run karne par hi code chale",
+      "Reusable functions banana aasan ho jata hai",
+      "Production grade Python scripts likhne ka rule"
+     ],
+     "say": [
+      {
+       "hi": "Jab hum ek module ko kisi doosri file mein import karte hain, to uska poora code apne aap execute ho jata hai.",
+       "en": "Jab hum ek module ko kisi doosri file mein import karte hain, to uska poora code apne aap execute ho jata hai."
+      },
+      {
+       "hi": "Yeh ek badi problem hai kyunki humein sirf functions chahiye hote hain, test execution nahi.",
+       "en": "Yeh ek badi problem hai kyunki humein sirf functions chahiye hote hain, test execution nahi."
+      },
+      {
+       "hi": "Isi problem ko solve karne ke liye Python mein ek special variable hota hai jiska naam __name__ hai.",
+       "en": "Isi problem ko solve karne ke liye Python mein ek special variable hota hai jiska naam __name__ hai."
+      },
+      {
+       "hi": "Aao dekhte hain ki yeh variable background mein kaise kaam karta hai aur iska exact matlab kya hai.",
+       "en": "Aao dekhte hain ki yeh variable background mein kaise kaam karta hai aur iska exact matlab kya hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "flow",
+     "title": "Python Execution Flow",
+     "steps": [
+      "Script Direct Run",
+      "__name__ becomes __main__",
+      "Script Imported",
+      "__name__ becomes filename"
+     ],
+     "say": [
+      {
+       "hi": "Jab tum terminal se python file chalate ho, to Python interpreter __name__ variable ki value __main__ set kar deta hai.",
+       "en": "Jab tum terminal se python file chalate ho, to Python interpreter __name__ variable ki value __main__ set kar deta hai."
+      },
+      {
+       "hi": "Lekin jab tum usi file ko kisi doosri file mein import karte ho, to __name__ ki value module ka naam ban jaati hai.",
+       "en": "Lekin jab tum usi file ko kisi doosri file mein import karte ho, to __name__ ki value module ka naam ban jaati hai."
+      },
+      {
+       "hi": "Is check ki madad se hum control kar sakte hain ki kaun sa code kab execute hona chahiye.",
+       "en": "Is check ki madad se hum control kar sakte hain ki kaun sa code kab execute hona chahiye."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Practical Example - helper.py",
+     "lang": "python",
+     "code": "def calculate_bill(amount):\n    return amount * 1.18\n\nif __name__ == '__main__':\n    print('Testing helper.py:')\n    res = calculate_bill(100)\n    print(res)",
+     "output": "Testing helper.py:\n118.0",
+     "say": [
+      {
+       "hi": "Yahan humne ek helper.py file banayi hai jisme calculate_bill function hai.",
+       "en": "Yahan humne ek helper.py file banayi hai jisme calculate_bill function hai."
+      },
+      {
+       "hi": "Neeche humne if condition lagayi hai jo check karti hai ki kya yeh file direct run ho rahi hai.",
+       "en": "Neeche humne if condition lagayi hai jo check karti hai ki kya yeh file direct run ho rahi hai."
+      },
+      {
+       "hi": "Agar hum is file ko direct chalate hain, to print statement execute hogi aur output dikhega.",
+       "en": "Agar hum is file ko direct chalate hain, to print statement execute hogi aur output dikhega."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Terminal Execution",
+     "lang": "bash",
+     "code": "python helper.py",
+     "output": "Testing helper.py:\n118.0",
+     "say": [
+      {
+       "hi": "Terminal mein jab tum python helper.py likhte ho, to __name__ ki value __main__ ho jaati hai.",
+       "en": "Terminal mein jab tum python helper.py likhte ho, to __name__ ki value __main__ ho jaati hai."
+      },
+      {
+       "hi": "Isliye if condition True ho jaati hai aur testing code run ho jata hai.",
+       "en": "Isliye if condition True ho jaati hai aur testing code run ho jata hai."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Importing helper.py in main.py",
+     "lang": "python",
+     "code": "from helper import calculate_bill\n\nfinal = calculate_bill(500)\nprint('Final:', final)",
+     "output": "Final: 590.0",
+     "say": [
+      {
+       "hi": "Ab dekho kya hota hai jab hum is function ko doosri file main.py mein import karte hain.",
+       "en": "Ab dekho kya hota hai jab hum is function ko doosri file main.py mein import karte hain."
+      },
+      {
+       "hi": "Kyunki __name__ ab helper ban chuka hai, __main__ wali condition False ho jaati hai.",
+       "en": "Kyunki __name__ ab helper ban chuka hai, __main__ wali condition False ho jaati hai."
+      },
+      {
+       "hi": "Isliye testing code run nahi hota aur terminal par sirf hamara main output print hota hai.",
+       "en": "Isliye testing code run nahi hota aur terminal par sirf hamara main output print hota hai."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Direct Run vs Import",
+     "left": {
+      "head": "Direct Execution",
+      "items": [
+       "python script.py",
+       "__name__ is '__main__'",
+       "Tests and prints run"
+      ]
+     },
+     "right": {
+      "head": "Imported Module",
+      "items": [
+       "import script",
+       "__name__ is 'script'",
+       "Only functions loaded"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Dono scenarios ko dhyan se dekho. Direct run karne par testing code chalna chahiye.",
+       "en": "Dono scenarios ko dhyan se dekho. Direct run karne par testing code chalna chahiye."
+      },
+      {
+       "hi": "Lekin jab hum import karte hain, tab testing code nahi chalna chahiye taaki clutter na ho.",
+       "en": "Lekin jab hum import karte hain, tab testing code nahi chalna chahiye taaki clutter na ho."
+      },
+      {
+       "hi": "Yahi professional Python developers ka standard tareeqa hai apne modules banane ka.",
+       "en": "Yahi professional Python developers ka standard tareeqa hai apne modules banane ka."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "bullets",
+     "title": "Best Practices & Common Mistakes",
+     "bullets": [
+      "Hamesha module ke end mein use karein",
+      "Global variables ko avoid karein",
+      "Main block mein sirf function calls rakhein",
+      "Production code mein unit tests alag hon"
+     ],
+     "say": [
+      {
+       "hi": "Production level par kaam karte waqt yeh dhyan rakho ki main block ke andar heavy logic na likho.",
+       "en": "Production level par kaam karte waqt yeh dhyan rakho ki main block ke andar heavy logic na likho."
+      },
+      {
+       "hi": "Main block sirf ek entry point hona chahiye jo main function ko call kare.",
+       "en": "Main block sirf ek entry point hona chahiye jo main function ko call kare."
+      },
+      {
+       "hi": "Agle session mein hum error handling aur exceptions ke baare mein detail mein padhenge.",
+       "en": "Agle session mein hum error handling aur exceptions ke baare mein detail mein padhenge."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### Week 1, Day 5: Files, errors aur modules - Part 6: __name__ == \"__main__\"\n\n### Introduction\nJab hum Python mein bade applications banate hain, toh code ko multiple files (modules) mein divide karte hain. Hamein yeh control karna padta hai ki kaun sa code tab chale jab file direct run ho, aur kaun sa code tab chale jab file kisi doosri file mein import ho.\n\n### Kya Hai __name__ == \"__main__\"?\nPython interpreter jab bhi koi file run karta hai, toh kuch special built-in variables set karta hai. Unmein se ek hai `__name__`.\n- Agar file direct terminal se run ho rahi hai, toh `__name__` ki value `\"__main__\"` hoti hai.\n- Agar file kisi doosri file mein import ho rahi hai, toh `__name__` ki value us module ka naam ban jati hai.\n\n### Code Example\n```python\n# helper.py\ndef calculate_gst(amount):\n    return amount * 0.18\n\nif __name__ == '__main__':\n    print('Running tests for helper.py')\n    print(calculate_gst(1000))\n```\n\nJab tum ise terminal mein chaloge:\n```bash\npython helper.py\n```\nOutput:\n```text\nRunning tests for helper.py\n180.0\n```\n\nLekin jab tum ise doosri file mein import karoge:\n```python\nfrom helper import calculate_gst\ntotal = calculate_gst(5000)\nprint(total)\n```\nToh testing prints execute nahi honge, sirf function import hoga.\n\n### Common Galti\nBahut se beginners `if __name__ == \"__main__\"` likhna bhool jate hain aur module level par hi print statements ya function calls likh dete hain. Jab wo module import hota hai, toh unwanted prints terminal par aa jate hain.\n\n### Interview Mein Sawal\n**Q:** Python mein `if __name__ == '__main__':` ka kya use hai?\n**Ans:** Yeh check karne ke liye use hota hai ki script direct run ho rahi hai ya kisi doosri file mein import ki gayi hai. Isse hum module ke testing code ko import hone par execute hone se rokte hain."
+  },
+  {
+   "point": "pathlib",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Pathlib Kyun Use Karein",
+     "bullets": [
+      "String based paths create bugs",
+      "OS specific slash issues resolve",
+      "Modern Python ka standard tareeqa",
+      "Path manipulation bahut aasaan hoti"
+     ],
+     "say": [
+      {
+       "hi": "Jab hum file paths ko strings ki tarah handle karte hain, toh Windows aur Linux ke alag slashes ki wajah se bugs aate hain.",
+       "en": "Jab hum file paths ko strings ki tarah handle karte hain, toh Windows aur Linux ke alag slashes ki wajah se bugs aate hain."
+      },
+      {
+       "hi": "Isi problem ko solve karne ke liye Python 3.4 mein pathlib module introduce kiya gaya tha.",
+       "en": "Isi problem ko solve karne ke liye Python 3.4 mein pathlib module introduce kiya gaya tha."
+      },
+      {
+       "hi": "Ye module paths ko objects ki tarah treat karta hai taaki cross platform compatibility bani rahe.",
+       "en": "Ye module paths ko objects ki tarah treat karta hai taaki cross platform compatibility bani rahe."
+      },
+      {
+       "hi": "Hum Zomato order ki logs file ke path ko handle karne ke liye pathlib ka use karenge.",
+       "en": "Hum Zomato order ki logs file ke path ko handle karne ke liye pathlib ka use karenge."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "flow",
+     "title": "Pathlib Execution Flow",
+     "steps": [
+      "Import Path",
+      "Create Path Object",
+      "Check Existence",
+      "Read or Write"
+     ],
+     "say": [
+      {
+       "hi": "Pathlib ka use karne ka flow bahut seedha aur saaf suthra hai.",
+       "en": "Pathlib ka use karne ka flow bahut seedha aur saaf suthra hai."
+      },
+      {
+       "hi": "Sabse pehle hum pathlib module se Path class ko import karte hain.",
+       "en": "Sabse pehle hum pathlib module se Path class ko import karte hain."
+      },
+      {
+       "hi": "Uske baad hum target file ya folder ke liye ek Path object create karte hain.",
+       "en": "Uske baad hum target file ya folder ke liye ek Path object create karte hain."
+      },
+      {
+       "hi": "Operations perform karne se pehle hum check karte hain ki path exist karta hai ya nahi.",
+       "en": "Operations perform karne se pehle hum check karte hain ki path exist karta hai ya nahi."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Pathlib Basic Usage",
+     "lang": "python",
+     "code": "from pathlib import Path\n\nlog_path = Path('zomato_logs') / 'orders.txt'\nprint('Absolute:', log_path.resolve())\nprint('Parent:', log_path.parent)\nprint('Suffix:', log_path.suffix)",
+     "output": "Absolute: /home/dev/zomato_logs/orders.txt\nParent: zomato_logs\nSuffix: .txt",
+     "say": [
+      {
+       "hi": "Is code mein humne Pathlib import kiya hai aur slash operator ka use karke path banaya hai.",
+       "en": "Is code mein humne Pathlib import kiya hai aur slash operator ka use karke path banaya hai."
+      },
+      {
+       "hi": "Ye slash operator OS ke hisaab se automatic forward ya backward slash adjust kar leta hai.",
+       "en": "Ye slash operator OS ke hisaab se automatic forward ya backward slash adjust kar leta hai."
+      },
+      {
+       "hi": "resolve method humein poora absolute path nikal kar deta hai jo debugging mein help karta hai.",
+       "en": "resolve method humein poora absolute path nikal kar deta hai jo debugging mein help karta hai."
+      },
+      {
+       "hi": "parent method se folder ka naam milta hai aur suffix se file ka extension milta hai.",
+       "en": "parent method se folder ka naam milta hai aur suffix se file ka extension milta hai."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Reading And Writing Files",
+     "lang": "python",
+     "code": "from pathlib import Path\n\nfile_path = Path('order.txt')\nfile_path.write_text('Order ID: 9982')\n\ncontent = file_path.read_text()\nprint(content)",
+     "output": "Order ID: 9982",
+     "say": [
+      {
+       "hi": "Purane tareeqe mein humein open function likh kar with block lagana padta tha file read write ke liye.",
+       "en": "Purane tareeqe mein humein open function likh kar with block lagana padta tha file read write ke liye."
+      },
+      {
+       "hi": "Pathlib humein direct write_text aur read_text methods provide karta hai bina context manager ke.",
+       "en": "Pathlib humein direct write_text aur read_text methods provide karta hai bina context manager ke."
+      },
+      {
+       "hi": "write_text method automatic file create karta hai aur data ko UTF-8 encoding mein likhta hai.",
+       "en": "write_text method automatic file create karta hai aur data ko UTF-8 encoding mein likhta hai."
+      },
+      {
+       "hi": "read_text method poora content ek single string mein wapas de deta hai bina kisi extra code ke.",
+       "en": "read_text method poora content ek single string mein wapas de deta hai bina kisi extra code ke."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "os module vs pathlib",
+     "left": {
+      "head": "os.path module",
+      "items": [
+       "String based manipulation",
+       "Verbose function calls",
+       "OS dependent slashes"
+      ]
+     },
+     "right": {
+      "head": "pathlib module",
+      "items": [
+       "Object oriented approach",
+       "Clean operator overloading",
+       "Cross platform safe"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Yahan hum os.path aur pathlib dono ko compare kar rahe hain taaki fark samajh aaye.",
+       "en": "Yahan hum os.path aur pathlib dono ko compare kar rahe hain taaki fark samajh aaye."
+      },
+      {
+       "hi": "Purana os.path module strings ke sath deal karta tha jo ki error prone hota tha.",
+       "en": "Purana os.path module strings ke sath deal karta tha jo ki error prone hota tha."
+      },
+      {
+       "hi": "Pathlib ek modern object oriented approach hai jo code ko clean aur readable banata hai.",
+       "en": "Pathlib ek modern object oriented approach hai jo code ko clean aur readable banata hai."
+      },
+      {
+       "hi": "AI engineer ke taur par humein hamesha pathlib ka use karna chahiye production code mein.",
+       "en": "AI engineer ke taur par humein hamesha pathlib ka use karna chahiye production code mein."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Directory Iteration",
+     "lang": "python",
+     "code": "from pathlib import Path\n\nbase_dir = Path('.')\nfor file in base_dir.glob('*.txt'):\n    print(file.name)",
+     "output": "order.txt\nlog.txt",
+     "say": [
+      {
+       "hi": "Agar humein kisi folder ke andar ki specific files ko dhundhna ho, toh glob method use hota hai.",
+       "en": "Agar humein kisi folder ke andar ki specific files ko dhundhna ho, toh glob method use hota hai."
+      },
+      {
+       "hi": "Is code mein hum current directory ki sabhi text files ko loop ke zariye print kar rahe hain.",
+       "en": "Is code mein hum current directory ki sabhi text files ko loop ke zariye print kar rahe hain."
+      },
+      {
+       "hi": "glob('* .txt') pattern matching karta hai aur matching paths ka generator return karta hai.",
+       "en": "glob('* .txt') pattern matching karta hai aur matching paths ka generator return karta hai."
+      },
+      {
+       "hi": "Ye LLM apps mein documents load karne ke liye bahut zyada use hone wala pattern hai.",
+       "en": "Ye LLM apps mein documents load karne ke liye bahut zyada use hone wala pattern hai."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Pathlib Best Practices",
+     "bullets": [
+      "Always use Path objects over strings",
+      "Use / operator for path joining",
+      "Check exists before reading files",
+      "Use resolve for absolute paths"
+     ],
+     "say": [
+      {
+       "hi": "Pathlib use karte waqt kuch best practices hain jinhe humein hamesha yaad rakhna chahiye.",
+       "en": "Pathlib use karte waqt kuch best practices hain jinhe humein hamesha yaad rakhna chahiye."
+      },
+      {
+       "hi": "Kabhi bhi path strings ko manually plus operator se mat jodo, hamesha slash operator use karo.",
+       "en": "Kabhi bhi path strings ko manually plus operator se mat jodo, hamesha slash operator use karo."
+      },
+      {
+       "hi": "File read karne se pehle check karo ki path exist karta hai taaki FileNotFoundError na aaye.",
+       "en": "File read karne se pehle check karo ki path exist karta hai taaki FileNotFoundError na aaye."
+      },
+      {
+       "hi": "Ye sab cheezein aapke AI backend code ko robust aur production ready banati hain.",
+       "en": "Ye sab cheezein aapke AI backend code ko robust aur production ready banati hain."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### Pathlib in Python (Week 1, Day 5)\n\nPathlib is a modern Python module introduced in PEP 428 that handles file system paths using an object-oriented approach. It replaces the old string-based `os.path` methods and works seamlessly across Windows, macOS, and Linux.\n\n### Why Use Pathlib?\n- **Cross-Platform Safety:** Automatically handles forward slashes (`/`) on Unix and backslashes (`\\`) on Windows.\n- **Readability:** Uses operator overloading (`/`) to join paths instead of awkward string concatenation.\n- **Built-in Methods:** Direct methods like `.read_text()` and `.write_text()` reduce boilerplate code.\n\n### Code Example: Zomato Order Path Handling\n```python\nfrom pathlib import Path\n\n# Creating a safe cross-platform path\nlog_dir = Path('zomato_logs')\nlog_file = log_dir / 'orders.txt'\n\n# Creating directory if it does not exist\nlog_dir.mkdir(exist_ok=True)\n\n# Writing text directly\nlog_file.write_text('Zomato Order ID: 4920 - Status: Delivered')\n\n# Reading text back\nprint(log_file.read_text())\n```\n\n### Common Galti (Common Mistake)\nUsing normal string addition like `'folder' + '/' + 'file.txt'` which breaks when running the Python script on Windows operating systems.\n\n### Interview Mein (Interview Question)\n**Q: Why should you prefer `pathlib` over `os.path` in modern Python applications?**\n**A:** `pathlib` provides an object-oriented approach to path manipulation, making code more readable and robust across different operating systems while reducing boilerplate code for basic file operations."
+  }
+ ],
+ "recap": [],
+ "quiz": [
+  {
+   "q": "Python mein file ko safely close karne aur resource leak se bachne ke liye sabse best approach kaun si hai?",
+   "options": [
+    "file.close() ko program ke ant mein likhna",
+    "'with' context manager ka use karna",
+    "try-except block ke andar file open karna",
+    "finally block mein file delete karna"
+   ],
+   "answer": 1,
+   "why": "'with' statement automatic resource management provide karti hai aur block exit hone par file apne aap close ho jati hai."
+  },
+  {
+   "q": "CSV file ko Python mein read/write karne ke liye standard library ka kaun sa module use hota hai?",
+   "options": [
+    "json",
+    "pickle",
+    "csv",
+    "pathlib"
+   ],
+   "answer": 2,
+   "why": "Python mein CSV files ke rows ko handle karne ke liye built-in 'csv' module hota hai."
+  },
+  {
+   "q": "Python script mein agar koi error aaye aur program crash na ho, iske liye aap kya use karenge?",
+   "options": [
+    "if-else condition",
+    "try-except block",
+    "import sys",
+    "def main()"
+   ],
+   "answer": 1,
+   "why": "try-except block runtime errors (exceptions) ko catch karke handle karne ke liye use hota hai."
+  },
+  {
+   "q": "Python mein '__name__ == \"__main__\"' ka kya matlab hota hai?",
+   "options": [
+    "Script ko internet se run kiya ja raha hai",
+    "Script ko directly execute kiya ja raha hai na ki kisi doosri file mein import kiya gaya hai",
+    "Ye ek syntax error hai",
+    "Ye sirf class ke andar kaam karta hai"
+   ],
+   "answer": 1,
+   "why": "Ye check karta hai ki file directly run ho rahi hai ya as a module import ki gayi hai."
+  },
+  {
+   "q": "OS-independent file paths (Windows aur Linux dono ke liye) banane ke liye kaun sa modern module recommend kiya jata hai?",
+   "options": [
+    "os.path",
+    "sys",
+    "pathlib",
+    "glob"
+   ],
+   "answer": 2,
+   "why": "pathlib module object-oriented approach deta hai jo sabhi operating systems par cross-platform path handling asaan banata hai."
+  }
+ ],
+ "interview": [
+  {
+   "q": "Python mein open() function ke sath 'with' keyword (context manager) use karne ka kya fayda hai?",
+   "a": "'with' keyword ensure karta hai ki file ka operation khatam hone par ya koi error aane par file automatically close ho jaye. Isse file descriptors leak nahi hote aur memory management behtar rehti hai."
+  },
+  {
+   "q": "Custom exception kab aur kaise banayi jati hai?",
+   "a": "Jab humein business logic ke hisaab se koi specific error throw karna ho jo Python ke built-in errors mein nahi hai, tab hum ek nayi class banate hain jo Exception class ko inherit karti hai. Jaise: class InvalidAgeError(Exception): pass."
+  },
+  {
+   "q": "if __name__ == '__main__': block ka production code mein kya role hai?",
+   "a": "Ye block ensure karta hai ki jab us file ko kisi doosri file mein module ki tarah import kiya jaye, tab uska testing ya execution code automatically run na ho, balki sirf tabhi chale jab script directly execute ho."
+  }
+ ],
+ "practice": "1. Ek 'expenses.csv' file read karo jisme columns hon: date, category, amount.\n2. CSV data ko read karke Python mein ek list of dictionaries banao.\n3. Try-except block ka use karke file not found ya invalid data errors ko handle karo.\n4. Saare expenses ko category-wise total calculate karke ek dictionary taiyar karo.\n5. Us final summary ko 'expense_report.json' file mein json.dump() ka use karke save karo.",
+ "summary": "Is lesson mein humne file I/O (text, CSV, JSON), exception handling, aur pathlib ke sath modular programming seekhi jo production-grade apps ke liye zaroori hai.",
+ "yt_title": "Python File Handling & Exceptions: Zero se Mastery (Hindi)",
+ "yt_hook": "Python mein files (Text, CSV, JSON) read/write kaise karein? Sikhein Error Handling, Custom Exceptions aur Pathlib step-by-step Hindi mein.",
+ "yt_learn": [
+  "open() aur with context manager ka asli use",
+  "Text, CSV, aur JSON files read/write karna",
+  "Try, except, aur finally se errors handle karna",
+  "Apni khud ki custom exceptions banana",
+  "Modules, packages aur __name__ == '__main__'",
+  "Pathlib se cross-platform file paths handle karna",
+  "Real-world practice task: CSV to JSON expense report"
+ ],
+ "yt_tags": [
+  "python file handling in hindi",
+  "python read write csv json",
+  "try except finally python",
+  "python custom exceptions",
+  "pathlib python tutorial",
+  "python modules and packages",
+  "devdhaaba python",
+  "python for beginners",
+  "backend development python",
+  "python error handling",
+  "with open python",
+  "python __name__ == __main__",
+  "read csv file python",
+  "write json file python",
+  "python placement course"
+ ]
+}
