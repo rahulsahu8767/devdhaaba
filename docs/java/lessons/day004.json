@@ -1,0 +1,1411 @@
+{
+ "day": {
+  "day": 4,
+  "week": 1,
+  "week_title": "Java ki Neev: JVM se Arrays tak",
+  "phase": "Java Core",
+  "kind": "lesson",
+  "title": "Control flow aur methods",
+  "points": [
+   "if/else, switch (naya arrow switch)",
+   "loops: for, while, do-while, enhanced for",
+   "break/continue/labels",
+   "methods, parameters, return",
+   "pass-by-value (Java mein sab copy hota hai)",
+   "method overloading"
+  ],
+  "practice": "FizzBuzz, prime checker, aur ek menu-driven calculator",
+  "track": "java",
+  "slot": 4
+ },
+ "sections": [
+  {
+   "point": "if/else, switch (naya arrow switch)",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Real Problem: UPI Payment Routing",
+     "bullets": [
+      "UPI payment requires routing logic",
+      "Different banks need different handling",
+      "Linear execution fails here",
+      "Need conditional branching"
+     ],
+     "say": [
+      {
+       "hi": "जब हम Zomato या Google Pay पर UPI payment करते हैं, तो पीछे एक real problem होती है।",
+       "en": "Jab hum Zomato ya Google Pay par UPI payment karte hain, to peeche ek real problem hoti hai."
+      },
+      {
+       "hi": "System को चेक करना पड़ता है कि user का account SBI में है या HDFC में।",
+       "en": "System ko check karna padta hai ki user ka account SBI mein hai ya HDFC mein."
+      },
+      {
+       "hi": "अगर SBI है, तो SBI server पर request जानी चाहिए।",
+       "en": "Agar SBI hai, to SBI server par request jaani chahiye."
+      },
+      {
+       "hi": "इस decision making के बिना कोई भी backend app काम नहीं कर सकता।",
+       "en": "Is decision making ke bina koi bhi backend app kaam nahi kar sakta."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "flow",
+     "title": "UPI Routing Flow",
+     "steps": [
+      "Receive UPI request",
+      "Check Bank Type",
+      "If SBI: Route SBI",
+      "If HDFC: Route HDFC",
+      "Else: Fail Transaction"
+     ],
+     "say": [
+      {
+       "hi": "इस flow को ध्यान से देखो, हर backend system में यही logic चलता है।",
+       "en": "Is flow ko dhyan se dekho, har backend system mein yahi logic chalta hai."
+      },
+      {
+       "hi": "सबसे पहले UPI request आती है और bank type check होता है।",
+       "en": "Sabse pehle UPI request aati hai aur bank type check hota hai."
+      },
+      {
+       "hi": "Condition के हिसाब से सही server पर request भेजी जाती है।",
+       "en": "Condition ke hisaab se sahi server par request bheji jaati hai."
+      },
+      {
+       "hi": "अगर bank match न हो, तो transaction fail हो जाती है।",
+       "en": "Agar bank match na ho, to transaction fail ho jaati hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Traditional If-Else in UPI",
+     "lang": "java",
+     "code": "public class UpiRouter {\n    public static void main(String[] args) {\n        String bank = \"SBI\";\n        if (bank.equals(\"SBI\")) {\n            System.out.println(\"Routing to SBI Server\");\n        } else if (bank.equals(\"HDFC\")) {\n            System.out.println(\"Routing to HDFC Server\");\n        } else {\n            System.out.println(\"Invalid Bank\");\n        }\n    }\n}",
+     "output": "Routing to SBI Server",
+     "say": [
+      {
+       "hi": "अब देखते हैं कि Java में if-else condition कैसे लिखी जाती है।",
+       "en": "Ab dekhte hain ki Java mein if-else condition kaise likhi jaati hai."
+      },
+      {
+       "hi": "यहाँ हमने String compare करने के लिए equals method का इस्तेमाल किया है।",
+       "en": "Yahan humne String compare karne ke liye equals method ka istemal kiya hai."
+      },
+      {
+       "hi": "पहला block check करेगा कि bank SBI है या नहीं।",
+       "en": "Pehla block check karega ki bank SBI hai ya nahi."
+      },
+      {
+       "hi": "Terminal पर output आएगा Routing to SBI Server.",
+       "en": "Terminal par output aayega Routing to SBI Server."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Old Switch vs New Arrow Switch",
+     "left": {
+      "head": "Old Switch",
+      "items": [
+       "Requires break keyword",
+       "Prone to fall-through bugs",
+       "Verbose syntax"
+      ]
+     },
+     "right": {
+      "head": "New Arrow Switch",
+      "items": [
+       "No break needed",
+       "Cleaner syntax",
+       "Supports expressions"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Java 14 के बाद switch statement पूरी तरह बदल चुकी है।",
+       "en": "Java 14 ke baad switch statement poori tarah badal chuki hai."
+      },
+      {
+       "hi": "पुराने switch में break keyword भूलने पर bugs आ जाते थे।",
+       "en": "Purane switch mein break keyword bhoolne par bugs aa jaate the."
+      },
+      {
+       "hi": "नया arrow switch बहुत clean है और break की जरूरत नहीं पड़ती।",
+       "en": "Naya arrow switch bahut clean hai aur break ki zaroorat nahi padti."
+      },
+      {
+       "hi": "Modern backend development में हमेशा नया arrow switch ही इस्तेमाल होता है।",
+       "en": "Modern backend development mein hamesha naya arrow switch hi istemal hota hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Modern Arrow Switch in Java",
+     "lang": "java",
+     "code": "public class UpiSwitch {\n    public static void main(String[] args) {\n        String bank = \"HDFC\";\n        String status = switch (bank) {\n            case \"SBI\" -> \"Processing SBI\";\n            case \"HDFC\" -> \"Processing HDFC\";\n            default -> \"Unknown Bank\";\n        };\n        System.out.println(status);\n    }\n}",
+     "output": "Processing HDFC",
+     "say": [
+      {
+       "hi": "अब देखिए Java में arrow switch का syntax कितना आसान है।",
+       "en": "Ab dekhiye Java mein arrow switch ka syntax kitna aasan hai."
+      },
+      {
+       "hi": "यहाँ हमने switch को सीधा एक variable में assign कर दिया है।",
+       "en": "Yahan humne switch ko seedha ek variable mein assign kar diya hai."
+      },
+      {
+       "hi": "Arrow operator यानी कि -> automatically value return कर देता है।",
+       "en": "Arrow operator yaani ki -> automatically value return kar deta hai."
+      },
+      {
+       "hi": "Terminal पर output print होगा Processing HDFC.",
+       "en": "Terminal par output print hoga Processing HDFC."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Common Mistakes in Control Flow",
+     "bullets": [
+      "Using == for String comparison",
+      "Forgetting break in old switch",
+      "Missing default case in switch",
+      "Deep nesting of if-else"
+     ],
+     "say": [
+      {
+       "hi": "Junior developers control flow लिखते वक्त अक्सर कुछ गलतियां करते हैं।",
+       "en": "Junior developers control flow likhte wakt aksar kuch galtiyan karte hain."
+      },
+      {
+       "hi": "Strings को compare करने के लिए कभी भी == operator मत लगाओ।",
+       "en": "Strings ko compare karne ke liye kabhi bhi == operator mat lagao."
+      },
+      {
+       "hi": "Hamesha .equals() method का ही इस्तेमाल करो backend code में।",
+       "en": "Hamesha .equals() method ka hi istemal karo backend code mein."
+      },
+      {
+       "hi": "Deep nesting से बचो, code padhne में मुश्किल हो जाता है।",
+       "en": "Deep nesting se bacho, code padhne mein mushkil ho jata hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "bullets",
+     "title": "Interview Perspective",
+     "bullets": [
+      "Explain arrow switch vs old switch",
+      "Switch expression vs statement difference",
+      "Performance of if-else vs switch",
+      "Handling null in switch cases"
+     ],
+     "say": [
+      {
+       "hi": "Interview में Java control flow पर अक्सर ये सवाल पूछे जाते हैं।",
+       "en": "Interview mein Java control flow par aksar ye sawal puche jaate hain."
+      },
+      {
+       "hi": "Interviewer पूछ सकता है कि switch expression और statement में क्या अंतर है।",
+       "en": "Interviewer puch sakta hai ki switch expression aur statement mein kya antar hai."
+      },
+      {
+       "hi": "आपको बताना होगा कि arrow switch value return कर सकता है।",
+       "en": "Aapko batana hoga ki arrow switch value return kar sakta hai."
+      },
+      {
+       "hi": "Null pointer exception से बचने के लिए null check पहले ही लगाओ।",
+       "en": "Null pointer exception se bachne ke liye null check pehle hi lagao."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### Week 1, Day 4: Control Flow aur Methods (If/Else & Arrow Switch)\n\nWelcome to DevDhaaba backend training. Today we are covering conditional execution in Java, focusing on traditional if-else statements and modern Java arrow switch expressions.\n\n### 1. Real-World Problem: UPI Routing\nIn backend development, processing transactions requires routing based on conditions. For example, a payment gateway must check whether a UPI ID belongs to SBI, HDFC, or ICICI to forward the request to the correct banking partner API.\n\n### 2. Traditional If-Else Syntax\n```java\npublic class UpiRouter {\n    public static void main(String[] args) {\n        String bank = \"SBI\";\n        if (bank.equals(\"SBI\")) {\n            System.out.println(\"Routing to SBI Server\");\n        } else if (bank.equals(\"HDFC\")) {\n            System.out.println(\"Routing to HDFC Server\");\n        } else {\n            System.out.println(\"Invalid Bank\");\n        }\n    }\n}\n```\n\n### 3. Modern Arrow Switch (Java 14+)\nJava introduced arrow switch (`->`) to eliminate fall-through bugs and make code concise. It can also act as an expression returning a value directly.\n\n```java\npublic class UpiSwitch {\n    public static void main(String[] args) {\n        String bank = \"HDFC\";\n        String status = switch (bank) {\n            case \"SBI\" -> \"Processing SBI\";\n            case \"HDFC\" -> \"Processing HDFC\";\n            default -> \"Unknown Bank\";\n        };\n        System.out.println(status);\n    }\n}\n```\n\n### Setup & Execution Commands\nCompile and run using terminal:\n```bash\njavac UpiSwitch.java\njava UpiSwitch\n```\n\n### Common Galti\nUsing `==` to compare Strings (e.g., `bank == \"SBI\"`) instead of `bank.equals(\"SBI\")`. The `==` operator compares memory references, not the actual text content.\n\n### Interview Mein\nInterviewer: \"What is the difference between traditional switch and arrow switch in Java?\"\nAnswer: \"Traditional switch uses colons `:` and requires explicit `break` statements to prevent fall-through. Arrow switch (`->`) evaluates a single expression per case, does not require `break`, prevents fall-through bugs, and can be used directly as an expression to assign values.\""
+  },
+  {
+   "point": "loops: for, while, do-while, enhanced for",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Loops ki Real Problem",
+     "bullets": [
+      "Ek hi code bar bar likhna",
+      "Zomato par 1000 orders process karna",
+      "Manual repeating code error banata hai",
+      "Memory waste aur time loss"
+     ],
+     "say": [
+      {
+       "hi": "Zomato par jab 1000 users ek saath order place karte hain, toh system ko har ek order ke liye payment verify karna padta hai।",
+       "en": "Zomato par jab 1000 users ek saath order place karte hain, toh system ko har ek order ke liye payment verify karna padta hai."
+      },
+      {
+       "hi": "Agar tum har user ke liye alag se code likhoge, toh tumhara code hazaro lines ka ho jayega aur maintain karna impossible hoga।",
+       "en": "Agar tum har user ke liye alag se code likhoge, toh tumhara code hazaro lines ka ho jayega aur maintain karna impossible hoga."
+      },
+      {
+       "hi": "Isi repetitive task ko automate karne ke liye hum Java mein loops ka use karte hain, taaki code ek hi jagah likh kar bar bar chal sake।",
+       "en": "Isi repetitive task ko automate karne ke liye hum Java mein loops ka use karte hain, taaki code ek hi jagah likh kar bar bar chal sake."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "flow",
+     "title": "Loop Execution Flow",
+     "steps": [
+      "Initialize Counter",
+      "Check Condition",
+      "Execute Block",
+      "Update Counter"
+     ],
+     "say": [
+      {
+       "hi": "Loop hamesha ek initialization se shuru hota hai jahan hum counter variable banate hain।",
+       "en": "Loop hamesha ek initialization se shuru hota hai jahan hum counter variable banate hain."
+      },
+      {
+       "hi": "Uske baad condition check hoti hai, agar woh true nikli toh loop ke andar ka block execute hota hai।",
+       "en": "Uske baad condition check hoti hai, agar woh true nikli toh loop ke andar ka block execute hota hai."
+      },
+      {
+       "hi": "Block chalne ke baad counter update hota hai aur yehi process condition false hone tak repeat hoti rehti hai।",
+       "en": "Block chalne ke baad counter update hota hai aur yehi process condition false hone tak repeat hoti rehti hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "For Loop Example",
+     "lang": "java",
+     "code": "public class ForDemo {\n    public static void main(String[] args) {\n        for(int i = 1; i <= 3; i++) {\n            System.out.println(\"Order: \" + i);\n        }\n    }\n}",
+     "output": "Order: 1\nOrder: 2\nOrder: 3",
+     "say": [
+      {
+       "hi": "Yahan for loop ke andar humne teen parts likhe hain: initialization int i = 1, condition i <= 3, aur increment i++।",
+       "en": "Yahan for loop ke andar humne teen parts likhe hain: initialization int i = 1, condition i <= 3, aur increment i++."
+      },
+      {
+       "hi": "Jab i ki value 1 hai, tab condition true hai, isliye print statement chalti hai aur Order 1 print hota hai।",
+       "en": "Jab i ki value 1 hai, tab condition true hai, isliye print statement chalti hai aur Order 1 print hota hai."
+      },
+      {
+       "hi": "Ye process tab tak chalegi jab tak i ki value 3 se zyada nahi ho jati, aur phir loop terminate ho jayega।",
+       "en": "Ye process tab tak chalegi jab tak i ki value 3 se zyada nahi ho jati, aur phir loop terminate ho jayega."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "While Loop Example",
+     "lang": "java",
+     "code": "public class WhileDemo {\n    public static void main(String[] args) {\n        int attempts = 1;\n        while(attempts <= 3) {\n            System.out.println(\"UPI Try: \" + attempts);\n            attempts++;\n        }\n    }\n}",
+     "output": "UPI Try: 1\nUPI Try: 2\nUPI Try: 3",
+     "say": [
+      {
+       "hi": "Jab hamein exact pata na ho ki loop kitni baar chalega, jaise UPI payment retry logic, tab hum while loop use karte hain।",
+       "en": "Jab hamein exact pata na ho ki loop kitni baar chalega, jaise UPI payment retry logic, tab hum while loop use karte hain."
+      },
+      {
+       "hi": "Yahan variable loop ke bahar initialize hota hai, aur condition sirf brackets ke andar check hoti hai।",
+       "en": "Yahan variable loop ke bahar initialize hota hai, aur condition sirf brackets ke andar check hoti hai."
+      },
+      {
+       "hi": "Agar condition shuru mein hi false ho jaye, toh while loop ek baar bhi nahi chalega।",
+       "en": "Agar condition shuru mein hi false ho jaye, toh while loop ek baar bhi nahi chalega."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Do-While Loop Example",
+     "lang": "java",
+     "code": "public class DoWhileDemo {\n    public static void main(String[] args) {\n        int balance = 500;\n        do {\n            System.out.println(\"Deducting fee...\");\n        } while(balance < 100);\n    }\n}",
+     "output": "Deducting fee...",
+     "say": [
+      {
+       "hi": "Do-while loop ek aisa control flow structure hai jo condition check karne se pehle kam se kam ek baar zaroor chalta hai।",
+       "en": "Do-while loop ek aisa control flow structure hai jo condition check karne se pehle kam se kam ek baar zaroor chalta hai."
+      },
+      {
+       "hi": "Yahan balance 500 hai, condition balance less than 100 false hai, phir bhi print statement execute hogi।",
+       "en": "Yahan balance 500 hai, condition balance less than 100 false hai, phir bhi print statement execute hogi."
+      },
+      {
+       "hi": "Iska use tab hota hai jab hamein user se kam se kam ek baar input ya action lena hi hota hai।",
+       "en": "Iska use tab hota hai jab hamein user se kam se kam ek baar input ya action lena hi hota hai."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Enhanced For Loop",
+     "lang": "java",
+     "code": "public class EnhancedForDemo {\n    public static void main(String[] args) {\n        int[] prices = {100, 200, 300};\n        for(int p : prices) {\n            System.out.println(\"Price: \" + p);\n        }\n    }\n}",
+     "output": "Price: 100\nPrice: 200\nPrice: 300",
+     "say": [
+      {
+       "hi": "Enhanced for loop ko for-each loop bhi kehte hain, jo arrays ya collections ko traverse karne ke liye sabse best hai।",
+       "en": "Enhanced for loop ko for-each loop bhi kehte hain, jo arrays ya collections ko traverse karne ke liye sabse best hai."
+      },
+      {
+       "hi": "Yahan hamein index variable i ya counter maintain karne ki koi zaroorat nahi padti hai direct values milti hain।",
+       "en": "Yahan hamein index variable i ya counter maintain karne ki koi zaroorat nahi padti hai direct values milti hain."
+      },
+      {
+       "hi": "Ye syntax clean banata hai aur ArrayIndexOutOfBoundsException jaisi galtiyo se hamein bachata hai।",
+       "en": "Ye syntax clean banata hai aur ArrayIndexOutOfBoundsException jaisi galtiyo se hamein bachata hai."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "For vs While vs Do-While",
+     "left": {
+      "head": "For Loop",
+      "items": [
+       "Fixed iterations ke liye best",
+       "Counter loop ke andar",
+       "Compact syntax"
+      ]
+     },
+     "right": {
+      "head": "While Loop",
+      "items": [
+       "Condition-based execution",
+       "Counter bahar initialize hota hai",
+       "Zero iterations possible"
+      ]
+     },
+     "say": [
+      {
+       "hi": "For loop aur while loop dono hi entry-controlled loops hain, matlab condition pehle check hoti hai।",
+       "en": "For loop aur while loop dono hi entry-controlled loops hain, matlab condition pehle check hoti hai."
+      },
+      {
+       "hi": "Jab hamein pata ho kitni baar chalana hai tab for use karo, jab sirf condition pata ho tab while use karo।",
+       "en": "Jab hamein pata ho kitni baar chalana hai tab for use karo, jab sirf condition pata ho tab while use karo."
+      },
+      {
+       "hi": "Do-while exit-controlled loop hai, jo guarantee deta hai ki block kam se kam ek baar chalega hi।",
+       "en": "Do-while exit-controlled loop hai, jo guarantee deta hai ki block kam se kam ek baar chalega hi."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "bullets",
+     "title": "Common Galti & Interview",
+     "bullets": [
+      "Infinite loop ban jana",
+      "Off-by-one index error",
+      "Interview mein nested loops complexity",
+      "Choose right loop wisely"
+     ],
+     "say": [
+      {
+       "hi": "Sabse badi common galti ye hoti hai ki developers counter ko increment karna bhool jaate hain jisse infinite loop ban jata hai।",
+       "en": "Sabse badi common galti ye hoti hai ki developers counter ko increment karna bhool jaate hain jisse infinite loop ban jata hai."
+      },
+      {
+       "hi": "Interview mein aksar pucha jata hai ki enhanced for loop mein index kyu nahi milta, toh answer hai ye read-only traversal ke liye hai।",
+       "en": "Interview mein aksar pucha jata hai ki enhanced for loop mein index kyu nahi milta, toh answer hai ye read-only traversal ke liye hai."
+      },
+      {
+       "hi": "Hamesha dhyan rakho ki agar array modify karna hai toh standard for loop hi use karna padega।",
+       "en": "Hamesha dhyan rakho ki agar array modify karna hai toh standard for loop hi use karna padega."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### Week 1: Java ki Neev - Day 4: Loops (Control Flow)\n\nLoops ka use hum tab karte hain jab hamein kisi code block ko bar bar execute karna ho. Jaise Zomato ya UPI systems mein hazaro transactions ko process karna.\n\n### 1. For Loop\nJab iterations ki limit pehle se pata ho.\n```java\nfor(int i = 1; i <= 5; i++) {\n    System.out.println(i);\n}\n```\n\n### 2. While Loop\nJab sirf condition pata ho, iterations nahi.\n```java\nint x = 1;\nwhile(x <= 5) {\n    System.out.println(x);\n    x++;\n}\n```\n\n### 3. Do-While Loop\nJab code ko kam se kam ek baar chalana hi ho.\n```java\nint val = 10;\ndo {\n    System.out.println(\"Runs once even if false\");\n} while(val < 5);\n```\n\n### 4. Enhanced For Loop (For-Each)\nArrays aur collections ko asani se traverse karne ke liye.\n```java\nint[] numbers = {10, 20, 30};\nfor(int n : numbers) {\n    System.out.println(n);\n}\n```\n\n### Common Galti\nCounter ko update karna bhool jana, jisse program infinite loop mein phas jata hai aur CPU usage 100% ho jata hai.\n\n### Interview Mein\nInterviewer puch sakta hai ki enhanced for loop ke andar array ki value modify kyu nahi hoti? Answer: Kyunki enhanced for loop mein element ki copy milti hai, original array reference nahi."
+  },
+  {
+   "point": "break/continue/labels",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Control Flow Interruption Kyun?",
+     "bullets": [
+      "UPI payment processing mein early exit",
+      "Invalid retry attempts ko turant rokna",
+      "Loop ko beech mein terminate karna",
+      "CPU cycles aur memory bachana"
+     ],
+     "say": [
+      {
+       "hi": "UPI payment system mein agar pin galat ho jaye, toh loop ko aur chalane ki zaroorat nahi hai।",
+       "en": "UPI payment system mein agar pin galat ho jaye, toh loop ko aur chalane ki zaroorat nahi hai."
+      },
+      {
+       "hi": "Humein turant execution ko rokna padta hai taki server par load na pade।",
+       "en": "Humein turant execution ko rokna padta hai taki server par load na pade."
+      },
+      {
+       "hi": "Yahi kaam control flow statements yaani break aur continue karte hain।",
+       "en": "Yahi kaam control flow statements yaani break aur continue karte hain."
+      },
+      {
+       "hi": "Inke bina bade loops ko control karna impossible ho jata hai development mein।",
+       "en": "Inke bina bade loops ko control karna impossible ho jata hai development mein."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "compare",
+     "title": "Break vs Continue",
+     "left": {
+      "head": "Break Statement",
+      "items": [
+       "Loop ko poori tarah terminate karta hai",
+       "Control loop ke bahar bhejta hai",
+       "UPI max retry limit par use hota hai"
+      ]
+     },
+     "right": {
+      "head": "Continue Statement",
+      "items": [
+       "Sirf current iteration ko skip karta hai",
+       "Control next iteration par bhejta hai",
+       "Blocked UPI IDs ko skip karne ke liye"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Break statement loop ko beech mein hi poori tarah se tod deta hai।",
+       "en": "Break statement loop ko beech mein hi poori tarah se tod deta hai."
+      },
+      {
+       "hi": "Jabki continue statement sirf current iteration ko skip karke aage badhta hai।",
+       "en": "Jabki continue statement sirf current iteration ko skip karke aage badhta hai."
+      },
+      {
+       "hi": "Zomato delivery check mein agar item unavailable hai, toh continue use hota hai।",
+       "en": "Zomato delivery check mein agar item unavailable hai, toh continue use hota hai."
+      },
+      {
+       "hi": "Agar restaurant hi band hai, toh break laga kar poora search rokte hain।",
+       "en": "Agar restaurant hi band hai, toh break laga kar poora search rokte hain."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "flow",
+     "title": "Break Execution Flow",
+     "steps": [
+      "Loop Start",
+      "Condition Check",
+      "Break Triggered",
+      "Exit Loop Body"
+     ],
+     "say": [
+      {
+       "hi": "Is flow diagram mein dekho ki break execution ko kaise handle karta hai।",
+       "en": "Is flow diagram mein dekho ki break execution ko kaise handle karta hai."
+      },
+      {
+       "hi": "Jab loop chal raha hota hai aur condition match hoti hai, break hit hota hai।",
+       "en": "Jab loop chal raha hota hai aur condition match hoti hai, break hit hota hai."
+      },
+      {
+       "hi": "Turant control loop ki body se bahar nikal kar next statement par jata hai।",
+       "en": "Turant control loop ki body se bahar nikal kar next statement par jata hai."
+      },
+      {
+       "hi": "Bache hue sare iterations bina chale hi skip ho jaate hain memory mein।",
+       "en": "Bache hue sare iterations bina chale hi skip ho jaate hain memory mein."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Break Example in UPI Retry",
+     "lang": "java",
+     "code": "public class UpiRetry {\n    public static void main(String[] args) {\n        for (int i = 1; i <= 5; i++) {\n            System.out.println(\"Attempt: \" + i);\n            if (i == 3) {\n                System.out.println(\"Pin correct!\");\n                break;\n            }\n        }\n    }\n}",
+     "output": "Attempt: 1\nAttempt: 2\nAttempt: 3\nPin correct!",
+     "say": [
+      {
+       "hi": "Yahan code mein humne UPI pin retry ka ek chhota sa example banaya hai।",
+       "en": "Yahan code mein humne UPI pin retry ka ek chhota sa example banaya hai."
+      },
+      {
+       "hi": "Loop panch baar chalna chahta hai, par teesre attempt par pin sahi ho jata hai।",
+       "en": "Loop panch baar chalna chahta hai, par teesre attempt par pin sahi ho jata hai."
+      },
+      {
+       "hi": "Jaise hi i ki value teen hoti hai, break statement execute ho jata hai।",
+       "en": "Jaise hi i ki value teen hoti hai, break statement execute ho jata hai."
+      },
+      {
+       "hi": "Output mein dekho, attempt chaar aur panch print hi nahi huye hain।",
+       "en": "Output mein dekho, attempt chaar aur panch print hi nahi huye hain."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Continue Example in Zomato",
+     "lang": "java",
+     "code": "public class ZomatoFilter {\n    public static void main(String[] args) {\n        for (int i = 1; i <= 4; i++) {\n            if (i == 2) {\n                System.out.println(\"Item 2 out of stock\");\n                continue;\n            }\n            System.out.println(\"Processing item: \" + i);\n        }\n    }\n}",
+     "output": "Processing item: 1\nItem 2 out of stock\nProcessing item: 3\nProcessing item: 4",
+     "say": [
+      {
+       "hi": "Ab is code mein dekho ki continue statement kaise kaam karta hai restaurant app par।",
+       "en": "Ab is code mein dekho ki continue statement kaise kaam karta hai restaurant app par."
+      },
+      {
+       "hi": "Jab item number do out of stock hota hai, toh hum continue chalate hain।",
+       "en": "Jab item number do out of stock hota hai, toh hum continue chalate hain."
+      },
+      {
+       "hi": "Isse niche ka processing code skip ho jata hai aur loop agle item par jata hai।",
+       "en": "Isse niche ka processing code skip ho jata hai aur loop agle item par jata hai."
+      },
+      {
+       "hi": "Output me item two process nahi hua, par three aur four successfully process huye।",
+       "en": "Output me item two process nahi hua, par three aur four successfully process huye."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Java Labels Kya Hote Hain?",
+     "bullets": [
+      "Nested loops se bahar aane ke liye",
+      "Label name ke sath colon syntax",
+      "break labelName; command ka use",
+      "Complex algorithms aur matrix searching mein"
+     ],
+     "say": [
+      {
+       "hi": "Kabhi kabhi humein nested loops ke andar se direct outer loop todna padta hai।",
+       "en": "Kabhi kabhi humein nested loops ke andar se direct outer loop todna padta hai."
+      },
+      {
+       "hi": "Normal break sirf sabse paas wale inner loop ko hi terminate kar pata hai।",
+       "en": "Normal break sirf sabse paas wale inner loop ko hi terminate kar pata hai."
+      },
+      {
+       "hi": "Is problem ko solve karne ke liye Java mein labels ka concept use hota hai।",
+       "en": "Is problem ko solve karne ke liye Java mein labels ka concept use hota hai."
+      },
+      {
+       "hi": "Hum outer loop ko ek naam dekar break ke sath target kar sakte hain easily।",
+       "en": "Hum outer loop ko ek naam dekar break ke sath target kar sakte hain easily."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Labeled Break in Nested Loops",
+     "lang": "java",
+     "code": "public class LabeledDemo {\n    public static void main(String[] args) {\n        outerLoop: \n        for (int i = 1; i <= 3; i++) {\n            for (int j = 1; j <= 3; j++) {\n                if (i == 2 && j == 2) {\n                    break outerLoop;\n                }\n                System.out.println(i + \" - \" + j);\n            }\n        }\n    }\n}",
+     "output": "1 - 1\n1 - 2\n1 - 3\n2 - 1",
+     "say": [
+      {
+       "hi": "Is code mein outerLoop naam ka label humne pehle for loop ke aage lagaya hai।",
+       "en": "Is code mein outerLoop naam ka label humne pehle for loop ke aage lagaya hai."
+      },
+      {
+       "hi": "Jab i aur j dono ki value do hoti hai, toh hum break outerLoop likhte hain।",
+       "en": "Jab i aur j dono ki value do hoti hai, toh hum break outerLoop likhte hain."
+      },
+      {
+       "hi": "Isse sirf inner loop hi nahi, balki poora outer loop ek sath terminate ho jata hai।",
+       "en": "Isse sirf inner loop hi nahi, balki poora outer loop ek sath terminate ho jata hai."
+      },
+      {
+       "hi": "Output dekho, i equal to two aur j equal to two ke baad execution ruk gaya hai।",
+       "en": "Output dekho, i equal to two aur j equal to two ke baad execution ruk gaya hai."
+      }
+     ]
+    }
+   ],
+   "notes": "### Control Flow: Break, Continue, aur Labels\n\nIs lesson mein humne seekha ki Java mein loops ke execution flow ko beech mein kaise control kiya jata hai. Real-world applications jaise UPI payment retry ya Zomato item filtering mein humein kai baar loops ko roakna ya skip karna padta hai.\n\n### 1. Break Statement\nBreak statement ka use loop ko poori tarah terminate karne ke liye kiya jata hai. Jab bhi condition match hoti hai, control loop ke bahar chala jata hai.\n\n```java\npublic class UpiRetry {\n    public static void main(String[] args) {\n        for (int i = 1; i <= 5; i++) {\n            if (i == 3) {\n                break;\n            }\n        }\n    }\n}\n```\n\n### 2. Continue Statement\nContinue statement current iteration ko skip karke control ko loop ke next iteration par bhej deta hai.\n\n```java\npublic class ZomatoFilter {\n    public static void main(String[] args) {\n        for (int i = 1; i <= 4; i++) {\n            if (i == 2) {\n                continue;\n            }\n            System.out.println(i);\n        }\n    }\n}\n```\n\n### 3. Labeled Breaks\nNested loops mein agar aapko inner loop se direct outer loop ko todna ho, toh Java mein labels ka use hota hai.\n\n```java\npublic class LabeledDemo {\n    public static void main(String[] args) {\n        outerLoop:\n        for (int i = 1; i <= 3; i++) {\n            for (int j = 1; j <= 3; j++) {\n                if (i == 2 && j == 2) {\n                    break outerLoop;\n                }\n            }\n        }\n    }\n}\n```\n\n### Common Galti\nKuch developers `continue` ke baad loop variable ko manually modify karne ki koshish karte hain, jisse infinite loop ya unexpected skips ho sakte hain. `continue` khud hi next iteration par chala jata hai, extra increment ki zaroorat nahi hoti.\n\n### Interview Mein Kaise Poocha Jaata Hai\nInterviewers aksar poochte hain: \"Kya Java mein `goto` statement hota hai?\" \nAnswer: Java mein direct `goto` keyword nahi hai, par Java `labeled break` aur `labeled continue` ka use karke wahi behavior achieve karne ki permission deta hai nested loops ke andar."
+  },
+  {
+   "point": "methods, parameters, return",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Method ki Zaroorat",
+     "bullets": [
+      "Code duplication roknのために",
+      "Logic ko modular banana",
+      "Reusability badhana",
+      "Maintenance aasan karna"
+     ],
+     "say": [
+      {
+       "hi": "Jab hum ek hi UPI payment validation logic ko baar baar likhte hain, to code ganda ho jata hai.",
+       "en": "Jab hum ek hi UPI payment validation logic ko baar baar likhte hain, to code ganda ho jata hai."
+      },
+      {
+       "hi": "Agar future mein rule badla, to har jagah jaakar change karna padega jo ki galti ka karan banta hai.",
+       "en": "Agar future mein rule badla, to har jagah jaakar change karna padega jo ki galti ka karan banta hai."
+      },
+      {
+       "hi": "Isi real-world problem ko solve karne ke liye Java mein methods ka use kiya jata hai.",
+       "en": "Isi real-world problem ko solve karne ke liye Java mein methods ka use kiya jata hai."
+      },
+      {
+       "hi": "Method ek reusable block of code hota hai jo ek specific task ko perform karta hai.",
+       "en": "Method ek reusable block of code hota hai jo ek specific task ko perform karta hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "flow",
+     "title": "Method Execution Flow",
+     "steps": [
+      "Call Method",
+      "Pass Parameters",
+      "Execute Body",
+      "Return Result"
+     ],
+     "say": [
+      {
+       "hi": "Method tabhi chalta hai jab hum use main method ya kisi aur jagah se call karte hain.",
+       "en": "Method tabhi chalta hai jab hum use main method ya kisi aur jagah se call karte hain."
+      },
+      {
+       "hi": "Call karte waqt hum kuch data bhej sakte hain jise parameters ya arguments kehte hain.",
+       "en": "Call karte waqt hum kuch data bhej sakte hain jise parameters ya arguments kehte hain."
+      },
+      {
+       "hi": "Method ke andar ka code run hota hai aur apna kaam poora karta hai.",
+       "en": "Method ke andar ka code run hota hai aur apna kaam poora karta hai."
+      },
+      {
+       "hi": "Aant mein return keyword ki madad se result wapas caller ke paas bhej diya jata hai.",
+       "en": "Aant mein return keyword ki madad se result wapas caller ke paas bhej diya jata hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Basic Method Structure",
+     "lang": "java",
+     "code": "public class UpiService {\n    public static boolean verifyPin(int pin) {\n        if (pin == 1234) {\n            return true;\n        }\n        return false;\n    }\n    public static void main(String[] args) {\n        boolean isValid = verifyPin(1234);\n        System.out.println(isValid);\n    }\n}",
+     "output": "true",
+     "say": [
+      {
+       "hi": "Yahan humne verifyPin naam ka ek method banaya hai jo boolean return karta hai.",
+       "en": "Yahan humne verifyPin naam ka ek method banaya hai jo boolean return karta hai."
+      },
+      {
+       "hi": "Isme public static access modifiers hain aur int pin ek parameter hai.",
+       "en": "Isme public static access modifiers hain aur int pin ek parameter hai."
+      },
+      {
+       "hi": "Method body ke andar pin check hota hai aur true ya false return hota hai.",
+       "en": "Method body ke andar pin check hota hai aur true ya false return hota hai."
+      },
+      {
+       "hi": "Main method se humne verifyPin ko 1234 pass karke call kiya aur output print kiya.",
+       "en": "Main method se humne verifyPin ko 1234 pass karke call kiya aur output print kiya."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Parameters vs Arguments",
+     "left": {
+      "head": "Parameters",
+      "items": [
+       "Method definition mein hote hain",
+       "Variables ki tarah act karte hain",
+       "Data receive karte hain"
+      ]
+     },
+     "right": {
+      "head": "Arguments",
+      "items": [
+       "Method call mein hote hain",
+       "Actual values ya variables",
+       "Data pass karte hain"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Bahut se log parameters aur arguments mein confuse ho jate hain, ise dhyan se samjho.",
+       "en": "Bahut se log parameters aur arguments mein confuse ho jate hain, ise dhyan se samjho."
+      },
+      {
+       "hi": "Jab aap method banate hain, brackets ke andar jo likhte hain wo parameters hain.",
+       "en": "Jab aap method banate hain, brackets ke andar jo likhte hain wo parameters hain."
+      },
+      {
+       "hi": "Jab aap method ko call karte waqt asli value dete hain, wo arguments kehlate hain.",
+       "en": "Jab aap method ko call karte waqt asli value dete hain, wo arguments kehlate hain."
+      },
+      {
+       "hi": "Jaise definition mein int amount ek parameter hai aur call karte waqt 500 argument hai.",
+       "en": "Jaise definition mein int amount ek parameter hai aur call karte waqt 500 argument hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Zomato Bill Calculator Method",
+     "lang": "java",
+     "code": "public class ZomatoBill {\n    public static double calculateTotal(double price, double tax) {\n        double total = price + (price * tax);\n        return total;\n    }\n    public static void main(String[] args) {\n        double finalAmount = calculateTotal(400.0, 0.05);\n        System.out.println(finalAmount);\n    }\n}",
+     "output": "420.0",
+     "say": [
+      {
+       "hi": "Ek real-life Zomato bill calculation ka example dekhte hain jisme multiple parameters hain.",
+       "en": "Ek real-life Zomato bill calculation ka example dekhte hain jisme multiple parameters hain."
+      },
+      {
+       "hi": "calculateTotal method do parameters leta hai, price aur tax percentage.",
+       "en": "calculateTotal method do parameters leta hai, price aur tax percentage."
+      },
+      {
+       "hi": "Ye method calculations karke double type ka final amount return karta hai.",
+       "en": "Ye method calculations karke double type ka final amount return karta hai."
+      },
+      {
+       "hi": "Main method mein 400.0 aur 0.05 pass karke humne 420.0 output paaya.",
+       "en": "Main method mein 400.0 aur 0.05 pass karke humne 420.0 output paaya."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Return Types aur Void",
+     "bullets": [
+      "Return type data type specify karta hai",
+      "Void matlab kuch return nahi hoga",
+      "Return statement ke baad code unreachable hota hai",
+      "Har non-void method ko return likhna zaroori"
+     ],
+     "say": [
+      {
+       "hi": "Method ka return type batata hai ki method execution ke baad kis tarah ka data dega.",
+       "en": "Method ka return type batata hai ki method execution ke baad kis tarah ka data dega."
+      },
+      {
+       "hi": "Agar method kuch wapas nahi dena chahta, to hum void keyword ka use karte hain.",
+       "en": "Agar method kuch wapas nahi dena chahta, to hum void keyword ka use karte hain."
+      },
+      {
+       "hi": "Yad rakhein, return statement execute hote hi method wahin terminate ho jata hai.",
+       "en": "Yad rakhein, return statement execute hote hi method wahin terminate ho jata hai."
+      },
+      {
+       "hi": "Return ke baad agar koi code likhenge to compiler unreachable code ki error dega.",
+       "en": "Return ke baad agar koi code likhenge to compiler unreachable code ki error dega."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Return Type Error Example",
+     "lang": "java",
+     "code": "public class Test {\n    public static int getScore() {\n        int score = 100;\n        return score;\n        // System.out.println(\"Done\"); \n    }\n    public static void main(String[] args) {\n        System.out.println(getScore());\n    }\n}",
+     "output": "100",
+     "say": [
+      {
+       "hi": "Is code mein getScore ek int return karta hai jo ki 100 hai.",
+       "en": "Is code mein getScore ek int return karta hai jo ki 100 hai."
+      },
+      {
+       "hi": "Maine comment mein ek print statement likhi hai return ke turant baad.",
+       "en": "Maine comment mein ek print statement likhi hai return ke turant baad."
+      },
+      {
+       "hi": "Agar aap ye comment hata denge to Java compiler compilation error de dega.",
+       "en": "Agar aap ye comment hata denge to Java compiler compilation error de dega."
+      },
+      {
+       "hi": "Kyunki return statement ke baad method khatam ho jata hai aur kuch run nahi hota.",
+       "en": "Kyunki return statement ke baad method khatam ho jata hai aur kuch run nahi hota."
+      }
+     ]
+    }
+   ],
+   "notes": "### Week 1: Java ki Neev - Day 4: Methods, Parameters, aur Return\n\nIs section mein humne seekha ki Java mein methods kaise banaye jate hain, parameters kaise pass hote hain, aur return types ka kya matlab hai.\n\n### 1. Method Kyun Zaroori Hai?\n- **Code Duplication:** Ek hi logic ko baar baar likhne se bachne ke liye.\n- **Maintainability:** Agar business logic badle to sirf ek jagah change karna pade.\n- **Readability:** Code chote chote modules mein divide ho jata hai.\n\n### 2. Method Definition Syntax\n```java\naccessModifier returnType methodName(parameters) {\n    // body\n    return value;\n}\n```\n\n### 3. Parameters vs Arguments\n- **Parameters:** Jab method define karte hain tab jo variables declare hote hain.\n- **Arguments:** Jab method call karte waqt jo actual values pass ki jati hain.\n\n### 4. Code Example: IRCTC Fare Calculator\n```java\npublic class IrctcFare {\n    public static double calculateFare(double baseFare, boolean isTatkal) {\n        if (isTatkal) {\n            return baseFare + 200.0;\n        }\n        return baseFare;\n    }\n    public static void main(String[] args) {\n        double finalFare = calculateFare(500.0, true);\n        System.out.println(\"Total Fare: \" + finalFare);\n    }\n}\n```\n\n### Setup Commands (Windows / Linux)\n```bash\njavac IrctcFare.java\njava IrctcFare\n```\n\n### Common Galti\n- Return type `int` declare karke method ke andar se `String` return karna ya `return` statement hi bhool jana.\n- `return` statement ke baad code likhna jisse unreachable code error aati hai.\n\n### Interview Mein Kaise Poocha Jaata Hai\n- **Q:** Kya Java mein methods pass by value hote hain ya pass by reference?\n- **Ans:** Java always uses **Pass by Value**. Primitives ki exact value copy hoti hai aur objects ke case mein reference ki copy pass hoti hai, original reference nahi."
+  },
+  {
+   "point": "pass-by-value (Java mein sab copy hota hai)",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Pass-by-Value Concept",
+     "bullets": [
+      "Java mein sab kuch pass-by-value hai",
+      "Original variable ki value copy hoti hai",
+      "Method ke andar changes reflect nahi hote",
+      "Primitive aur reference types dono par lagu"
+     ],
+     "say": [
+      {
+       "hi": "Java backend development mein sabse bada confusion pass-by-value aur pass-by-reference ka hota hai।",
+       "en": "Java backend development mein sabse bada confusion pass-by-value aur pass-by-reference ka hota hai."
+      },
+      {
+       "hi": "Yaad rakho, Java mein hamesha pass-by-value kaam karta hai, reference nahi hota।",
+       "en": "Yaad rakho, Java mein hamesha pass-by-value kaam karta hai, reference nahi hota."
+      },
+      {
+       "hi": "Jab bhi tum kisi method mein variable bhejte ho, toh original variable ki copy jaati hai।",
+       "en": "Jab bhi tum kisi method mein variable bhejte ho, toh original variable ki copy jaati hai."
+      },
+      {
+       "hi": "Iska matlab method ke andar kiye gaye badlaav main method mein nahi dikhenge।",
+       "en": "Iska matlab method ke andar kiye gaye badlaav main method mein nahi dikhenge."
+      },
+      {
+       "hi": "Chalo ek real life UPI payment example se isko detail mein samajhte hain.",
+       "en": "Chalo ek real life UPI payment example se isko detail mein samajhte hain."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Primitive Pass-by-Value Code",
+     "lang": "java",
+     "code": "public class UpiTest {\n    public static void main(String[] args) {\n        int balance = 5000;\n        deductMoney(balance);\n        System.out.println(balance);\n    }\n    static void deductMoney(int bal) {\n        bal = bal - 500;\n    }\n}",
+     "output": "5000",
+     "say": [
+      {
+       "hi": "Yeh code dekho jisme UPI wallet balance ka ek primitive variable banaya gaya hai.",
+       "en": "Yeh code dekho jisme UPI wallet balance ka ek primitive variable banaya gaya hai."
+      },
+      {
+       "hi": "Main method mein balance 5000 hai, jise deductMoney method mein pass kiya gaya hai.",
+       "en": "Main method mein balance 5000 hai, jise deductMoney method mein pass kiya gaya hai."
+      },
+      {
+       "hi": "Method ke andar bal ki value 500 se kam hokar 4500 ho jaati hai.",
+       "en": "Method ke andar bal ki value 500 se kam hokar 4500 ho jaati hai."
+      },
+      {
+       "hi": "Lekin jab main method mein dobara balance print karte hain, toh output 5000 hi aata hai.",
+       "en": "Lekin jab main method mein dobara balance print karte hain, toh output 5000 hi aata hai."
+      },
+      {
+       "hi": "Aisa isliye kyunki deductMoney ko balance variable ki sirf ek copy mili thi.",
+       "en": "Aisa isliye kyunki deductMoney ko balance variable ki sirf ek copy mili thi."
+      },
+      {
+       "hi": "Original variable memory mein bilkul safe aur untouched rehta hai.",
+       "en": "Original variable memory mein bilkul safe aur untouched rehta hai."
+      }
+     ]
+    },
+    {
+     "type": "flow",
+     "title": "Primitive Copy Flow",
+     "steps": [
+      "Original Balance: 5000",
+      "Copy Created: 5000",
+      "Method Modifies Copy",
+      "Original Remains 5000"
+     ],
+     "say": [
+      {
+       "hi": "Is flow diagram mein dekho ki memory mein actually kya process run hoti hai.",
+       "en": "Is flow diagram mein dekho ki memory mein actually kya process run hoti hai."
+      },
+      {
+       "hi": "Pehle original balance variable ki memory location par value 5000 store hoti hai.",
+       "en": "Pehle original balance variable ki memory location par value 5000 store hoti hai."
+      },
+      {
+       "hi": "Jab method call hota hai, toh ek nayi memory box mein value copy ho jaati hai.",
+       "en": "Jab method call hota hai, toh ek nayi memory box mein value copy ho jaati hai."
+      },
+      {
+       "hi": "Method sirf apni copy par operation perform karta hai, original ko haath nahi lagata.",
+       "en": "Method sirf apni copy par operation perform karta hai, original ko haath nahi lagata."
+      },
+      {
+       "hi": "Isi wajah se primitive data types ke andar pass-by-value clear tarike se kaam karta hai.",
+       "en": "Isi wajah se primitive data types ke andar pass-by-value clear tarike se kaam karta hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Reference Pass-by-Value Code",
+     "lang": "java",
+     "code": "public class ZomatoTest {\n    public static void main(String[] args) {\n        String[] cart = {\"Pizza\"};\n        addItem(cart);\n        System.out.println(cart[1]);\n    }\n    static void addItem(String[] c) {\n        c = new String[]{\"Pizza\", \"Burger\"};\n    }\n}",
+     "output": "ArrayIndexOutOfBoundsException",
+     "say": [
+      {
+       "hi": "Ab dekhte hain ki reference types yaani ki objects aur arrays ke case mein kya hota hai.",
+       "en": "Ab dekhte hain ki reference types yaani ki objects aur arrays ke case mein kya hota hai."
+      },
+      {
+       "hi": "Yahan humne ek Zomato cart array banaya hai jisme pehle se Pizza item hai.",
+       "en": "Yahan humne ek Zomato cart array banaya hai jisme pehle se Pizza item hai."
+      },
+      {
+       "hi": "addItem method ke andar hum reference variable c ko ek naye array se point kar dete hain.",
+       "en": "addItem method ke andar hum reference variable c ko ek naye array se point kar dete hain."
+      },
+      {
+       "hi": "Lekin jab main method mein cart[1] print karne ki koshish karte hain, toh error aata hai.",
+       "en": "Lekin jab main method mein cart[1] print karne ki koshish karte hain, toh error aata hai."
+      },
+      {
+       "hi": "Yeh prove karta hai ki reference variable ki value yaani memory address bhi copy hota hai.",
+       "en": "Yeh prove karta hai ki reference variable ki value yaani memory address bhi copy hota hai."
+      },
+      {
+       "hi": "Method ke andar reference variable ko badalna original reference ko nahi badalta.",
+       "en": "Method ke andar reference variable ko badalna original reference ko nahi badalta."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Value vs Reference Copy",
+     "left": {
+      "head": "Primitive Pass",
+      "items": [
+       "Value gets copied directly",
+       "Stack memory stores actual data",
+       "Changes never affect original",
+       "Examples: int, double, boolean"
+      ]
+     },
+     "right": {
+      "head": "Reference Pass",
+      "items": [
+       "Reference address gets copied",
+       "Heap object remains shared",
+       "Re-assignment fails on original",
+       "Examples: Arrays, Objects, Strings"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Is comparison table se dono concepts ke beech ka main fark bilkul saaf ho jata hai.",
+       "en": "Is comparison table se dono concepts ke beech ka main fark bilkul saaf ho jata hai."
+      },
+      {
+       "hi": "Primitive pass mein actual value copy hoti hai, isliye stack mein data alag rehta hai.",
+       "en": "Primitive pass mein actual value copy hoti hai, isliye stack mein data alag rehta hai."
+      },
+      {
+       "hi": "Reference pass mein memory address copy hota hai, lekin heap object ek hi rehta hai.",
+       "en": "Reference pass mein memory address copy hota hai, lekin heap object ek hi rehta hai."
+      },
+      {
+       "hi": "Agar tum method ke andar naya object bana doge, toh original reference change nahi hoga.",
+       "en": "Agar tum method ke andar naya object bana doge, toh original reference change nahi hoga."
+      },
+      {
+       "hi": "Yeh interviewers ka sabse favourite trap hota hai jisme juniors fas jaate hain.",
+       "en": "Yeh interviewers ka sabse favourite trap hota hai jisme juniors fas jaate hain."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Mutating Object State",
+     "lang": "java",
+     "code": "public class OrderTest {\n    public static void main(String[] args) {\n        StringBuilder sb = new StringBuilder(\"IRCTC\");\n        updateStatus(sb);\n        System.out.println(sb);\n    }\n    static void updateStatus(StringBuilder s) {\n        s.append(\" Confirmed\");\n    }\n}",
+     "output": "IRCTC Confirmed",
+     "say": [
+      {
+       "hi": "Yahan ek aur zaroori scenario dekho jahan IRCTC booking status update kiya ja raha hai.",
+       "en": "Yahan ek aur zaroori scenario dekho jahan IRCTC booking status update kiya ja raha hai."
+      },
+      {
+       "hi": "Humne StringBuilder ka object banaya hai jisme value IRCTC store hai.",
+       "en": "Humne StringBuilder ka object banaya hai jisme value IRCTC store hai."
+      },
+      {
+       "hi": "Method updateStatus ke andar humne s.append method call kiya hai.",
+       "en": "Method updateStatus ke andar humne s.append method call kiya hai."
+      },
+      {
+       "hi": "Is baar object ke andar ki state change ho gayi hai, naya object nahi banaya.",
+       "en": "Is baar object ke andar ki state change ho gayi hai, naya object nahi banaya."
+      },
+      {
+       "hi": "Jab main method mein print karte hain, toh output IRCTC Confirmed aata hai.",
+       "en": "Jab main method mein print karte hain, toh output IRCTC Confirmed aata hai."
+      },
+      {
+       "hi": "Kyunki address ki copy same heap object ko point kar rahi thi, state badal gayi.",
+       "en": "Kyunki address ki copy same heap object ko point kar rahi thi, state badal gayi."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Summary & Rules",
+     "bullets": [
+      "Java is strictly pass-by-value always",
+      "Primitives copy the exact data value",
+      "References copy the memory address value",
+      "Mutating object state reflects outside method"
+     ],
+     "say": [
+      {
+       "hi": "Toh final conclusion yeh hai ki Java mein pass-by-reference ka concept hota hi nahi hai.",
+       "en": "Toh final conclusion yeh hai ki Java mein pass-by-reference ka concept hota hi nahi hai."
+      },
+      {
+       "hi": "Java hamesha aur sirf pass-by-value hi follow karta hai, bina kisi exception ke.",
+       "en": "Java hamesha aur sirf pass-by-value hi follow karta hai, bina kisi exception ke."
+      },
+      {
+       "hi": "Bas farak itna hai ki primitive mein value data hoti hai, aur reference mein address hota hai.",
+       "en": "Bas farak itna hai ki primitive mein value data hoti hai, aur reference mein address hota hai."
+      },
+      {
+       "hi": "Agar object ki internal state badaloge, toh main method mein bhi change dikhega.",
+       "en": "Agar object ki internal state badaloge, toh main method mein bhi change dikhega."
+      },
+      {
+       "hi": "Agle session mein hum arrays aur methods ke advanced combinations par baat karenge.",
+       "en": "Agle session mein hum arrays aur methods ke advanced combinations par baat karenge."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### Pass-by-Value in Java\n\nJava is **strictly pass-by-value**. There is no concept of pass-by-reference in Java. Whether you are passing a primitive data type (like `int`, `double`) or a reference data type (like an `Array`, `String`, or custom `Object`), a copy of the variable's value is always passed into the method.\n\n### 1. Primitive Pass-by-Value\nWhen passing primitive variables, the exact numerical value stored in the stack memory is copied.\n\n```java\npublic class UpiTest {\n    public static void main(String[] args) {\n        int balance = 5000;\n        deductMoney(balance);\n        System.out.println(balance); // Output: 5000\n    }\n    static void deductMoney(int bal) {\n        bal = bal - 500;\n    }\n}\n```\n\n### 2. Reference Pass-by-Value\nWhen passing reference variables, the value being copied is the **memory address** (reference) pointing to the heap object, not the object itself.\n\n- **Re-assignment inside method:** If you assign a `new` object to the reference parameter inside the method, it only changes the local copy of the reference. The original reference in the calling method remains untouched.\n- **Mutating state inside method:** If you modify the internal state of the object using its methods (e.g., `sb.append()`), both the original reference and the copied reference point to the same heap object, so the change reflects outside.\n\n### Common Galti\nFreshers often assume that because an object's internal data changed inside a method, Java must be using pass-by-reference. Remember: the reference address itself was passed by value, and mutating heap data is different from re-assigning the reference variable.\n\n### Interview Mein\n**Q:** Is Java pass-by-value or pass-by-reference?\n**Ans:** Java is strictly pass-by-value. For object references, the variable value is the reference address, and that address is copied and passed by value."
+  },
+  {
+   "point": "method overloading",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Method Overloading Real Problem",
+     "bullets": [
+      "Different data types need same action",
+      "UPI payment for int and String",
+      "Unique method names create confusion",
+      "Clean code requires flexible naming"
+     ],
+     "say": [
+      {
+       "hi": "Real-world mein jab hum UPI payment process karte hain, to alag-alag data types ke liye humein alag kaam karna padta hai.",
+       "en": "Real-world mein jab hum UPI payment process karte hain, to alag-alag data types ke liye humein alag kaam karna padta hai."
+      },
+      {
+       "hi": "Jaise ek method integer amount ke liye aur ek method String UPI ID ke liye likhna padta hai.",
+       "en": "Jaise ek method integer amount ke liye aur ek method String UPI ID ke liye likhna padta hai."
+      },
+      {
+       "hi": "Agar hum har baar naya naam banayein, toh code yaad rakhna mushkil ho jata hai.",
+       "en": "Agar hum har baar naya naam banayein, toh code yaad rakhna mushkil ho jata hai."
+      },
+      {
+       "hi": "Isi problem ko solve karne ke liye Java mein method overloading ka concept use hota hai.",
+       "en": "Isi problem ko solve karne ke liye Java mein method overloading ka concept use hota hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "flow",
+     "title": "Method Overloading Concept",
+     "steps": [
+      "Same Method Name",
+      "Different Parameters",
+      "Compile-time Binding",
+      "Polymorphism Action"
+     ],
+     "say": [
+      {
+       "hi": "Method overloading ka matlab hai ek hi class ke andar ek hi naam ke multiple methods banana.",
+       "en": "Method overloading ka matlab hai ek hi class ke andar ek hi naam ke multiple methods banana."
+      },
+      {
+       "hi": "Lekin unke parameters ya arguments alag hone chahiye, ya toh type mein ya count mein.",
+       "en": "Lekin unke parameters ya arguments alag hone chahiye, ya toh type mein ya count mein."
+      },
+      {
+       "hi": "Compiler compile-time par hi decide kar leta hai ki kaunsa method call karna hai.",
+       "en": "Compiler compile-time par hi decide kar leta hai ki kaunsa method call karna hai."
+      },
+      {
+       "hi": "Yeh compile-time polymorphism ka ek behtareen example hai Java programming language mein.",
+       "en": "Yeh compile-time polymorphism ka ek behtareen example hai Java programming language mein."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "UPI Overloading Example",
+     "lang": "java",
+     "code": "public class UpiPayment {\n    void pay(int amount) {\n        System.out.println(amount);\n    }\n    void pay(String upiId) {\n        System.out.println(upiId);\n    }\n    public static void main(String[] args) {\n        UpiPayment p = new UpiPayment();\n        p.pay(500);\n        p.pay(\"abc@ybl\");\n    }\n}",
+     "output": "500\nabc@ybl",
+     "say": [
+      {
+       "hi": "Yahan maine ek UpiPayment class banai hai jisme do pay naam ke methods hain.",
+       "en": "Yahan maine ek UpiPayment class banai hai jisme do pay naam ke methods hain."
+      },
+      {
+       "hi": "Pehle pay method ka parameter int type ka amount hai, jo integer print karta hai.",
+       "en": "Pehle pay method ka parameter int type ka amount hai, jo integer print karta hai."
+      },
+      {
+       "hi": "Dusre pay method ka parameter String type ki UPI ID hai, jo text print karti hai.",
+       "en": "Dusre pay method ka parameter String type ki UPI ID hai, jo text print karti hai."
+      },
+      {
+       "hi": "Main method mein jab hum pay(500) likhte hain, toh compiler automatically int wala method chunta hai.",
+       "en": "Main method mein jab hum pay(500) likhte hain, toh compiler automatically int wala method chunta hai."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Valid vs Invalid Overloading",
+     "left": {
+      "head": "Valid Overloading",
+      "items": [
+       "Different parameter types",
+       "Different parameter count",
+       "Different parameter order"
+      ]
+     },
+     "right": {
+      "head": "Invalid Overloading",
+      "items": [
+       "Only changing return type",
+       "Same parameter list",
+       "Only changing variable names"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Method overloading karte waqt kuch rules ka dhyan rakhna behad zaroori hai dosto.",
+       "en": "Method overloading karte waqt kuch rules ka dhyan rakhna behad zaroori hai dosto."
+      },
+      {
+       "hi": "Agar tum sirf return type badaloge aur parameters same rakhoge, toh compiler error dega.",
+       "en": "Agar tum sirf return type badaloge aur parameters same rakhoge, toh compiler error dega."
+      },
+      {
+       "hi": "Parameters ka type, count, ya order alag hona hi chahiye overloading ke liye.",
+       "en": "Parameters ka type, count, ya order alag hona hi chahiye overloading ke liye."
+      },
+      {
+       "hi": "Sirf variable name badalne se overloading nahi hoti hai, yeh baat hamesha yaad rakhna.",
+       "en": "Sirf variable name badalne se overloading nahi hoti hai, yeh baat hamesha yaad rakhna."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Parameter Order Overloading",
+     "lang": "java",
+     "code": "public class OrderTest {\n    void display(int a, String b) {\n        System.out.println(a);\n    }\n    void display(String b, int a) {\n        System.out.println(a);\n    }\n    public static void main(String[] args) {\n        OrderTest t = new OrderTest();\n        t.display(10, \"Test\");\n        t.display(\"Test\", 10);\n    }\n}",
+     "output": "10\n10",
+     "say": [
+      {
+       "hi": "Is code mein dekho humne parameter ka order change karke overloading ki hai.",
+       "en": "Is code mein dekho humne parameter ka order change karke overloading ki hai."
+      },
+      {
+       "hi": "Pehle display method mein pehle int hai phir String hai.",
+       "en": "Pehle display method mein pehle int hai phir String hai."
+      },
+      {
+       "hi": "Dusre display method mein pehle String hai phir int hai.",
+       "en": "Dusre display method mein pehle String hai phir int hai."
+      },
+      {
+       "hi": "Yeh bilkul valid overloading hai kyunki order alag hone se signature badal jata hai.",
+       "en": "Yeh bilkul valid overloading hai kyunki order alag hone se signature badal jata hai."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Common Galti in Overloading",
+     "bullets": [
+      "Changing only return type signature",
+      "Assuming access modifiers matter here",
+      "Ignoring type promotion rules",
+      "Creating ambiguous method calls"
+     ],
+     "say": [
+      {
+       "hi": "Ab baat karte hain us common galti ki jo sabse zyada freshers interview mein karte hain.",
+       "en": "Ab baat karte hain us common galti ki jo sabse zyada freshers interview mein karte hain."
+      },
+      {
+       "hi": "Log sochte hain ki return type badal dene se overloading ho jayegi, jo ki galat hai.",
+       "en": "Log sochte hain ki return type badal dene se overloading ho jayegi, jo ki galat hai."
+      },
+      {
+       "hi": "Ek aur galti type promotion ki hoti hai, jahan compiler confuse ho jata hai.",
+       "en": "Ek aur galti type promotion ki hoti hai, jahan compiler confuse ho jata hai."
+      },
+      {
+       "hi": "Jaise int pass karne par agar long aur float dono methods hain toh ambiguity error aayegi.",
+       "en": "Jaise int pass karne par agar long aur float dono methods hain toh ambiguity error aayegi."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "bullets",
+     "title": "Interview Question on Overloading",
+     "bullets": [
+      "Can we overload main method?",
+      "Answer is yes absolutely possible",
+      "JVM only looks for standard signature",
+      "Explain with custom overloaded main"
+     ],
+     "say": [
+      {
+       "hi": "Interview mein aksar yeh sawaal pucha jata hai ki kya hum main method ko overload kar sakte hain?",
+       "en": "Interview mein aksar yeh sawaal pucha jata hai ki kya hum main method ko overload kar sakte hain?"
+      },
+      {
+       "hi": "Iska seedha jawab hai, haan hum main method ko bilkul overload kar sakte hain.",
+       "en": "Iska seedha jawab hai, haan hum main method ko bilkul overload kar sakte hain."
+      },
+      {
+       "hi": "Lekin JVM sirf usi main method ko run karega jiska signature String array leta hai.",
+       "en": "Lekin JVM sirf usi main method ko run karega jiska signature String array leta hai."
+      },
+      {
+       "hi": "Baki overloaded main methods ko hamein khud explicitly call karna padega code se.",
+       "en": "Baki overloaded main methods ko hamein khud explicitly call karna padega code se."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### Week 1, Day 4: Method Overloading\n\nMethod overloading Java mein polymorphism ka part hai jahan ek hi class ke andar multiple methods ka naam same hota hai lekin unke parameters alag hote hain.\n\n### Kyun Zaroori Hai?\nReal-world applications mein jaise UPI payment jahan user amount (int), UPI ID (String), ya Bank Account (long) se pay kar sakta hai, wahan har baar alag method naam yaad rakhna mushkil hota hai. Overloading se code readable aur clean banta hai.\n\n### Rules for Method Overloading\n- Method name must be same.\n- Parameters must be different (in type, count, or order).\n- Return type alone does NOT make valid overloading.\n- Access modifiers do not matter for overloading.\n\n### Code Example\n```java\npublic class UpiPayment {\n    void pay(int amount) {\n        System.out.println(\"Paid via amount: \" + amount);\n    }\n    void pay(String upiId) {\n        System.out.println(\"Paid via UPI ID: \" + upiId);\n    }\n    public static void main(String[] args) {\n        UpiPayment p = new UpiPayment();\n        p.pay(500);\n        p.pay(\"abc@ybl\");\n    }\n}\n```\n\n### Setup Commands (Windows / Linux)\n```bash\njavac UpiPayment.java\njava UpiPayment\n```\n\n### Common Galti\nSirf return type badal kar overloading karne ki koshish karna. Jaise `int add(int a, int b)` aur `double add(int a, int b)` likhna compile-time error dega.\n\n### Interview Mein Kaise Poocha Jaata Hai\nInterviewer poochega: \"Can we overload the main(String[] args) method?\" \nAnswer: \"Yes, we can overload the main method by changing its parameters, but JVM will only execute the standard `public static void main(String[] args)` method as the entry point.\""
+  }
+ ],
+ "recap": [],
+ "quiz": [
+  {
+   "q": "Java mein method arguments kaise pass hote hain?",
+   "options": [
+    "Pass by reference",
+    "Pass by value",
+    "Pass by pointer",
+    "Pass by address"
+   ],
+   "answer": 1,
+   "why": "Java mein hamesha pass-by-value hota hai. Primitive values ki copy jaati hai aur object variables mein reference ki value copy hoti hai."
+  },
+  {
+   "q": "Modern enhanced switch (arrow ->) ke baare mein kya sahi hai?",
+   "options": [
+    "Isme break keyword dena padta hai",
+    "Ye fall-through allow karta hai",
+    "Isme break ki zaroorat nahi padti aur fall-through nahi hota",
+    "Ye sirf String ke saath kaam karta hai"
+   ],
+   "answer": 2,
+   "why": "Java 14+ ke arrow switch syntax mein har case ke baad automatic break hota hai aur fall-through nahi hota."
+  },
+  {
+   "q": "Method overloading ke liye kya zaroori hai?",
+   "options": [
+    "Sirf return type alag hona chahiye",
+    "Method name same aur parameter list alag honi chahiye",
+    "Access modifier alag hona chahiye",
+    "Exceptions same hone chahiye"
+   ],
+   "answer": 1,
+   "why": "Method overloading ke liye method ka naam same par parameters (type, number, ya order) alag hone zaroori hain."
+  },
+  {
+   "q": "Do-while loop aur while loop mein kya antar hai?",
+   "options": [
+    "Do-while kam se kam ek baar zaroor chalta hai",
+    "While loop fast chalta hai",
+    "Do-while mein condition pehle check hoti hai",
+    "Koi antar nahi hai"
+   ],
+   "answer": 0,
+   "why": "Do-while loop exit-control loop hai jisme condition baad mein check hoti hai, isliye block kam se kam ek baar execute hota hai."
+  },
+  {
+   "q": "Labeled break ka use kahan hota hai?",
+   "options": [
+    "Sirf method se bahar aane ke liye",
+    "Nested loops se ek saath bahar aane ke liye",
+    "Exception throw karne ke liye",
+    "Switch case skip karne ke liye"
+   ],
+   "answer": 1,
+   "why": "Labeled break ka use nested loops ke andar se outer loop ko bhi ek sath break karne ke liye kiya jata hai."
+  }
+ ],
+ "interview": [
+  {
+   "q": "Java mein pass-by-reference kyun nahi hota?",
+   "a": "Java mein variables memory addresses ko direct expose nahi karte. Jab aap method ko object pass karte hain, toh object ke reference ki value (memory address ki copy) pass hoti hai, isliye ise pass-by-value hi kaha jata hai."
+  },
+  {
+   "q": "Method overloading aur Method overriding mein kya difference hai?",
+   "a": "Method overloading compile-time polymorphism hai jisme same class mein methods ke naam same par parameters alag hote hain. Method overriding run-time polymorphism hai jisme subclass apni parent class ke method ko redefine karti hai."
+  },
+  {
+   "q": "Switch statement mein Java 14 ke baad kya naye features aaye hain?",
+   "a": "Java 14 mein arrow syntax (->) introduce hua jo fall-through behavior ko hatata hai, break ki zaroorat khatam karta hai, aur switch ko ek expression ki tarah use karke value return karne ki suvidha deta hai."
+  }
+ ],
+ "practice": "1. **FizzBuzz Implement Karo**: 1 se 100 tak print karo. Agar number 3 ka multiple hai toh 'Fizz', 5 ka hai toh 'Buzz', aur dono ka hai toh 'FizzBuzz' print ho.\n2. **Prime Checker Method Banao**: Ek method likho jo ek integer parameter le aur check kare ki wo prime number hai ya nahi, boolean return kare.\n3. **Menu-Driven Calculator Banao**: Do-while loop aur switch case ka use karke ek menu banao jo user se choice le (Add, Subtract, Multiply, Divide) aur tab tak chale jab tak user 'Exit' na select kare.",
+ "summary": "Control flow statements (if/else, switch) aur loops ki madad se program ka execution control karna seekha. Methods, parameters, return types, aur pass-by-value ke concept ko samajhte hue method overloading aur practice tasks implement kiye.",
+ "yt_title": "Java Control Flow aur Methods: Conditional, Loops & Overloading (Hindi)",
+ "yt_hook": "Java mein if/else, naye arrow switch, loops, aur methods kaise kaam karte hain? Seekhein pass-by-value aur method overloading ko code ke sath.",
+ "yt_learn": [
+  "if/else aur ternary operator ka sahi use",
+  "Modern arrow switch (Java 14+) syntax aur rules",
+  "for, while, do-while aur enhanced for loops",
+  "break, continue aur labeled break ka prayog",
+  "Methods, parameters aur return types ki working",
+  "Java mein Pass-by-Value ka concept clear karna",
+  "Method Overloading ke rules aur examples"
+ ],
+ "yt_tags": [
+  "java control flow in hindi",
+  "java if else switch statement",
+  "java loops for while do while",
+  "java methods and parameters",
+  "pass by value in java",
+  "method overloading in java",
+  "java tutorial for beginners",
+  "java backend development course",
+  "devdhaaba java course",
+  "java arrow switch syntax",
+  "java interview questions control flow",
+  "java programming in hindi",
+  "java functions tutorial",
+  "fizzbuzz in java",
+  "java advanced control statements"
+ ]
+}
