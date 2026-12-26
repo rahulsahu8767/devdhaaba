@@ -1,0 +1,1311 @@
+{
+ "day": {
+  "day": 2,
+  "week": 1,
+  "week_title": "Java ki Neev: JVM se Arrays tak",
+  "phase": "Java Core",
+  "kind": "lesson",
+  "title": "Variables, data types aur memory",
+  "points": [
+   "primitive types aur unki range",
+   "reference types",
+   "stack vs heap memory diagram",
+   "type casting (widening, narrowing)",
+   "wrapper classes aur autoboxing",
+   "integer overflow ka bug"
+  ],
+  "practice": "int overflow dikhane wala program likho aur long se fix karo",
+  "track": "java",
+  "slot": 2
+ },
+ "sections": [
+  {
+   "point": "primitive types aur unki range",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Primitive Types Problem",
+     "bullets": [
+      "Memory waste hoti hai galat size se",
+      "UPI amount ke liye float fail hota hai",
+      "Exact precision chahiye financial apps mein",
+      "Java mein 8 primitive types hote hain"
+     ],
+     "say": [
+      {
+       "hi": "Jab tum Zomato ya UPI par payment process karte ho, toh data ki precision sabse important hoti hai.",
+       "en": "Jab tum Zomato ya UPI par payment process karte ho, toh data ki precision sabse important hoti hai."
+      },
+      {
+       "hi": "Agar tum galat data type chunoge, toh memory waste hogi ya phir calculation errors aa jayenge.",
+       "en": "Agar tum galat data type chunoge, toh memory waste hogi ya phir calculation errors aa jayenge."
+      },
+      {
+       "hi": "Java mein 8 primitive data types hote hain jo memory mein directly value store karte hain.",
+       "en": "Java mein 8 primitive data types hote hain jo memory mein directly value store karte hain."
+      },
+      {
+       "hi": "Aaj hum inhi 8 primitives aur unki memory range ko detail mein samajhne wale hain.",
+       "en": "Aaj hum inhi 8 primitives aur unki memory range ko detail mein samajhne wale hain."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "flow",
+     "title": "Primitive Memory Layout",
+     "steps": [
+      "int (4 Bytes)",
+      "long (8 Bytes)",
+      "double (8 Bytes)",
+      "boolean (1 Bit)"
+     ],
+     "say": [
+      {
+       "hi": "Yeh flow dekho, har primitive type ke liye JVM pehle se memory size fix karke rakhta hai.",
+       "en": "Yeh flow dekho, har primitive type ke liye JVM pehle se memory size fix karke rakhta hai."
+      },
+      {
+       "hi": "Jaise int ke liye 4 bytes allocate hote hain, jiska matlab hai yeh 32 bits use karta hai.",
+       "en": "Jaise int ke liye 4 bytes allocate hote hain, jiska matlab hai yeh 32 bits use karta hai."
+      },
+      {
+       "hi": "Wahin long ke liye 8 bytes milte hain taaki tum bohot bade numbers store kar sako.",
+       "en": "Wahin long ke liye 8 bytes milte hain taaki tum bohot bade numbers store kar sako."
+      },
+      {
+       "hi": "Boolean sabse chhota hota hai kyunki ise sirf true ya false yaad rakhna hota hai.",
+       "en": "Boolean sabse chhota hota hai kyunki ise sirf true ya false yaad rakhna hota hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "PrimitiveRanges.java",
+     "lang": "java",
+     "code": "public class PrimitiveRanges {\n    public static void main(String[] args) {\n        byte bMax = 127;\n        short sMax = 32767;\n        int iMax = 2147483647;\n        long lMax = 9223372036854775807L;\n        double price = 99.99;\n        boolean status = true;\n        System.out.println(iMax);\n        System.out.println(price);\n    }\n}",
+     "output": "2147483647\n99.99",
+     "say": [
+      {
+       "hi": "Ab is Java class ko dekho jahan humne alag-alag primitive types ki maximum limits define ki hain.",
+       "en": "Ab is Java class ko dekho jahan humne alag-alag primitive types ki maximum limits define ki hain."
+      },
+      {
+       "hi": "Pehle line mein byte bMax ko 127 assign kiya hai jo iska maximum limit hai.",
+       "en": "Pehle line mein byte bMax ko 127 assign kiya hai jo iska maximum limit hai."
+      },
+      {
+       "hi": "Chauthi line mein long value ke aakhri mein L lagana zaroori hai, warna Java ise int maan lega.",
+       "en": "Chauthi line mein long value ke aakhri mein L lagana zaroori hai, warna Java ise int maan lega."
+      },
+      {
+       "hi": "Aakhri lines mein humne System.out.println use karke console par output print karwaya hai.",
+       "en": "Aakhri lines mein humne System.out.println use karke console par output print karwaya hai."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "int vs long",
+     "left": {
+      "head": "int (4 Bytes)",
+      "items": [
+       "Range: -2B to +2B",
+       "Fast arithmetic operations",
+       "Standard for loop counters",
+       "Default integer type"
+      ]
+     },
+     "right": {
+      "head": "long (8 Bytes)",
+      "items": [
+       "Range: Huge numbers",
+       "Used for timestamps",
+       "Required for DB IDs",
+       "Requires 'L' suffix"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Int aur long mein comparison dekho, int ka use hum standard counting aur loop variables ke liye karte hain.",
+       "en": "Int aur long mein comparison dekho, int ka use hum standard counting aur loop variables ke liye karte hain."
+      },
+      {
+       "hi": "Iska range minus two billion se positive two billion tak hota hai jo normal apps ke liye kaafi hai.",
+       "en": "Iska range minus two billion se positive two billion tak hota hai jo normal apps ke liye kaafi hai."
+      },
+      {
+       "hi": "Lekin jab baat database ke primary keys ya epoch timestamps ki aati hai, tab long use hota hai.",
+       "en": "Lekin jab baat database ke primary keys ya epoch timestamps ki aati hai, tab long use hota hai."
+      },
+      {
+       "hi": "Long 8 bytes leta hai aur isme bohot badi values store ki ja sakti hain without overflow.",
+       "en": "Long 8 bytes leta hai aur isme bohot badi values store ki ja sakti hain without overflow."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "FloatDouble.java",
+     "lang": "java",
+     "code": "public class FloatDouble {\n    public static void main(String[] args) {\n        float taxRate = 18.5f;\n        double balance = 45999.50;\n        char grade = 'A';\n        boolean isPaid = false;\n        System.out.println(taxRate);\n        System.out.println(balance);\n        System.out.println(grade);\n        System.out.println(isPaid);\n    }\n}",
+     "output": "18.5\n45999.5\nA\nfalse",
+     "say": [
+      {
+       "hi": "Ab decimals aur characters ke liye float, double aur char ka code dekhte hain.",
+       "en": "Ab decimals aur characters ke liye float, double aur char ka code dekhte hain."
+      },
+      {
+       "hi": "Float value ke aakhri mein f ya F lagana padta hai kyunki Java default mein decimals ko double manta hai.",
+       "en": "Float value ke aakhri mein f ya F lagana padta hai kyunki Java default mein decimals ko double manta hai."
+      },
+      {
+       "hi": "Double 8 bytes leta hai aur zyada precision provide karta hai, isliye banking apps mein double use hota hai.",
+       "en": "Double 8 bytes leta hai aur zyada precision provide karta hai, isliye banking apps mein double use hota hai."
+      },
+      {
+       "hi": "Char single quotes ke andar ek single character store karta hai aur boolean true ya false rakhta hai.",
+       "en": "Char single quotes ke andar ek single character store karta hai aur boolean true ya false rakhta hai."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Common Galti & Interview",
+     "bullets": [
+      "Long ke aakhri mein L bhool jana",
+      "Float mein f suffix na lagana",
+      "Range exceed hone par overflow error",
+      "Interview mein bit size par sawaal"
+     ],
+     "say": [
+      {
+       "hi": "Developers aksar ek badi galti karte hain ki long value declare karte waqt aakhri mein L lagana bhool jaate hain.",
+       "en": "Developers aksar ek badi galti karte hain ki long value declare karte waqt aakhri mein L lagana bhool jaate hain."
+      },
+      {
+       "hi": "Isse compiler error throw karta hai kyunki Java use default int samajh kar range check karta hai.",
+       "en": "Isse compiler error throw karta hai kyunki Java use default int samajh kar range check karta hai."
+      },
+      {
+       "hi": "Interview mein aksar pucha jata hai ki boolean ka exact size kya hota hai.",
+       "en": "Interview mein aksar pucha jata hai ki boolean ka exact size kya hota hai."
+      },
+      {
+       "hi": "JVM specification ke hisab se boolean ka size exact defined nahi hai, par yeh ek bit ya byte leta hai.",
+       "en": "JVM specification ke hisab se boolean ka size exact defined nahi hai, par yeh ek bit ya byte leta hai."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### Week 1 - Day 2: Primitive Types aur Unki Range\n\nIs lesson mein humne Java ke 8 primitive data types ko detail mein samjha hai. Primitive types woh data types hote hain jo Java mein pre-defined hote hain aur directly memory mein raw values store karte hain.\n\n### 8 Primitive Data Types in Java:\n1. **byte**: 1 Byte (-128 to 127)\n2. **short**: 2 Bytes (-32,768 to 32,767)\n3. **int**: 4 Bytes (-2,147,483,648 to 2,147,483,647)\n4. **long**: 8 Bytes (Very large integer values)\n5. **float**: 4 Bytes (Decimal values, single precision)\n6. **double**: 8 Bytes (Decimal values, double precision)\n7. **char**: 2 Bytes (Single Unicode character, e.g., 'A')\n8. **boolean**: JVM dependent (true or false)\n\n### Hands-On Code Example:\n```java\npublic class PrimitiveDemo {\n    public static void main(String[] args) {\n        int userId = 1001;\n        long accountNumber = 9876543210L;\n        double accountBalance = 55430.75;\n        boolean isActive = true;\n        \n        System.out.println(\"User ID: \" + userId);\n        System.out.println(\"Balance: \" + accountBalance);\n    }\n}\n```\n\n### Setup & Execution Commands (Windows & Linux):\n```bash\n# Compile the Java file\njavac PrimitiveDemo.java\n\n# Run the compiled bytecode\njava PrimitiveDemo\n```\n\n### Common Galti:\n- Long numbers declare karte waqt aakhri mein `L` ya `f` lagana bhool jana, jisse compilation error aata hai.\n- Floating-point numbers ke liye `float` use karna jahan high precision ki zaroorat ho (hamesha `double` use karein financial calculations ke liye).\n\n### Interview Mein Kaise Poocha Jaata Hai:\n> **Q:** Java mein `float` aur `double` ke beech mein kya difference hai?\n> **Ans:** `float` 4 bytes ka hota hai aur single precision support karta hai, jabki `double` 8 bytes ka hota hai aur double precision deta hai. Java mein decimals ka default literal `double` hota hai."
+  },
+  {
+   "point": "reference types",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Reference Types Kya Hain",
+     "bullets": [
+      "Store memory address not actual value",
+      "Point to objects in heap area",
+      "String, Arrays and Objects are reference",
+      "Default value is always null"
+     ],
+     "say": [
+      {
+       "hi": "Primitive types mein value seedhe stack memory mein save hoti hai。",
+       "en": "Primitive types mein value seedhe stack memory mein save hoti hai."
+      },
+      {
+       "hi": "Lekin reference types mein memory ka address store hota hai。",
+       "en": "Lekin reference types mein memory ka address store hota hai."
+      },
+      {
+       "hi": "Asli data heap memory ke andar kisi object mein rakha hota hai。",
+       "en": "Asli data heap memory ke andar kisi object mein rakha hota hai."
+      },
+      {
+       "hi": "Jab tum reference variable banate ho, wo heap ke address ko point karta hai。",
+       "en": "Jab tum reference variable banate ho, wo heap ke address ko point karta hai."
+      },
+      {
+       "hi": "Agar value assign nahi ki, to reference variable ki default value null hoti hai。",
+       "en": "Agar value assign nahi ki, to reference variable ki default value null hoti hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "flow",
+     "title": "Reference Memory Allocation",
+     "steps": [
+      "Declare Variable in Stack",
+      "Create Object in Heap",
+      "Store Address in Stack",
+      "Access Data via Pointer"
+     ],
+     "say": [
+      {
+       "hi": "Chalo dekhte hain memory mein reference type kaise banta hai。",
+       "en": "Chalo dekhte hain memory mein reference type kaise banta hai."
+      },
+      {
+       "hi": "Pehle stack memory mein ek variable ka naam banta hai。",
+       "en": "Pehle stack memory mein ek variable ka naam banta hai."
+      },
+      {
+       "hi": "Fir new keyword use karke heap memory mein object create hota hai。",
+       "en": "Fir new keyword use karke heap memory mein object create hota hai."
+      },
+      {
+       "hi": "Heap ka wo address stack wale variable ke andar store ho jata hai。",
+       "en": "Heap ka wo address stack wale variable ke andar store ho taala hai."
+      },
+      {
+       "hi": "Isi address ke through hum heap ke data ko access karte hain。",
+       "en": "Isi address ke through hum heap ke data ko access karte hain."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "ReferenceTypeDemo.java",
+     "lang": "java",
+     "code": "public class ReferenceTypeDemo {\n    public static void main(String[] args) {\n        String name = \"DevDhaaba\";\n        int[] scores = {90, 85, 95};\n        System.out.println(name);\n        System.out.println(scores[0]);\n    }\n}",
+     "output": "DevDhaaba\n90",
+     "say": [
+      {
+       "hi": "Is Java code mein maine do reference types declare kiye hain。",
+       "en": "Is Java code mein maine do reference types declare kiye hain."
+      },
+      {
+       "hi": "Phla String type ka variable hai jisme text store hai。",
+       "en": "Phla String type ka variable hai jisme text store hai."
+      },
+      {
+       "hi": "Dusra int array hai jo multiple integer values ko point karta hai。",
+       "en": "Dusra int array hai jo multiple integer values ko point karta hai."
+      },
+      {
+       "hi": "System dot out print line command heap se data nikal kar print karegi。",
+       "en": "System dot out print line command heap se data nikal kar print karegi."
+      },
+      {
+       "hi": "Output mein pehle DevDhaaba aur fir array ka pehla element 90 print hoga。",
+       "en": "Output mein pehle DevDhaaba aur fir array ka pehla element 90 print hoga."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Primitive vs Reference Memory",
+     "left": {
+      "head": "Primitive Types",
+      "items": [
+       "Stores raw data directly",
+       "Exists only in Stack",
+       "Fixed memory size",
+       "Cannot be null"
+      ]
+     },
+     "right": {
+      "head": "Reference Types",
+      "items": [
+       "Stores memory address",
+       "Data lives in Heap",
+       "Dynamic memory size",
+       "Can hold null value"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Dono memory types ka antar samajhna backend developer ke liye zaroori hai。",
+       "en": "Dono memory types ka antar samajhna backend developer ke liye zaroori hai."
+      },
+      {
+       "hi": "Primitive types seedha data stack par rakhte hain aur null nahi ho sakte。",
+       "en": "Primitive types seedha data stack par rakhte hain aur null nahi ho sakte."
+      },
+      {
+       "hi": "Wahi reference types heap ka address rakhte hain aur null value rakh sakte hain。",
+       "en": "Wahi reference types heap ka address rakhte hain aur null value rakh sakte hain."
+      },
+      {
+       "hi": "Primitive ka size fixed hota hai, par reference ka size object par depend karta hai。",
+       "en": "Primitive ka size fixed hota hai, par reference ka size object par depend karta hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "NullPointerDemo.java",
+     "lang": "java",
+     "code": "public class NullPointerDemo {\n    public static void main(String[] args) {\n        String text = null;\n        try {\n            System.out.println(text.length());\n        } catch(NullPointerException e) {\n            System.out.println(\"Caught null pointer\");\n        }\n    }\n}",
+     "output": "Caught null pointer",
+     "say": [
+      {
+       "hi": "Ab dekhte hain jab reference variable null ho toh kya hota hai。",
+       "en": "Ab dekhte hain jab reference variable null ho toh kya hota hai."
+      },
+      {
+       "hi": "Maine ek String variable banaya aur usme null assign kar diya.",
+       "en": "Maine ek String variable banaya aur usme null assign kar diya."
+      },
+      {
+       "hi": "Jab null object par koi method chalayenge toh error aayegi。",
+       "en": "Jab null object par koi method chalayenge toh error aayegi."
+      },
+      {
+       "hi": "Yahan NullPointerException aayegi jise maine try catch mein handle kiya hai。",
+       "en": "Yahan NullPointerException aayegi jise maine try catch mein handle kiya hai."
+      },
+      {
+       "hi": "Terminal par outputCaught null pointer print ho jayega。",
+       "en": "Terminal par output Caught null pointer print ho jayega."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Common Galti & Interview",
+     "bullets": [
+      "Calling methods on null references",
+      "Assuming reference variables store actual objects",
+      "Interview: Difference between Stack and Heap",
+      "Interview: Why strings are immutable"
+     ],
+     "say": [
+      {
+       "hi": "Sabse badi galti ye hoti hai ki developers null check lagana bhool jaate hain。",
+       "en": "Sabse badi galti ye hoti hai ki developers null check lagana bhool jaate hain."
+      },
+      {
+       "hi": "Null reference par method call karne se application crash ho jati hai。",
+       "en": "Null reference par method call karne se application crash ho jati hai."
+      },
+      {
+       "hi": "Interview mein aksar pucha jata hai ki stack aur heap memory mein kya farak hai。",
+       "en": "Interview mein aksar pucha jata hai ki stack aur heap memory mein kya farak hai."
+      },
+      {
+       "hi": "Toh yaad rakho, primitives stack mein aur objects heap mein store hote hain。",
+       "en": "Toh yaad rakho, primitives stack mein aur objects heap mein store hote hain."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### Reference Types in Java (Week 1, Day 2)\n\n#### 1. Kyun Zaroori Hai?\nJab hume complex data jaise user profiles, lists, ya transactions store karne hote hain, tab primitive data types kaafi nahi hote. Hume aise variables chahiye jo bade objects aur dynamic data ko point kar sakein.\n\n#### 2. Kya Hain Reference Types?\nReference types wo variables hain jo actual value ko store nahi karte, balki memory (Heap) ke us address ko store karte hain jahan wo object rakha hota hai. Java mein String, Arrays, aur saare classes reference types hote hain.\n\n#### 3. Memory Structure (Stack vs Heap)\n- **Stack Memory:** Yahan reference variable ka naam aur uska heap address store hota hai.\n- **Heap Memory:** Yahan actual object ka data store hota hai.\n\n#### 4. Code Example\n```java\npublic class ReferenceTypeDemo {\n    public static void main(String[] args) {\n        String name = \"DevDhaaba\";\n        int[] scores = {90, 85, 95};\n        System.out.println(name);\n        System.out.println(scores[0]);\n    }\n}\n```\n\n#### 5. Common Galti\nReference variable ko initialize kiye bina ya `null` rakh kar us par methods call karna, jisse `NullPointerException` aata hai.\n\n#### 6. Interview Mein Kaise Poocha Jaata Hai\n**Q:** What is the default value of a reference variable in Java?\n**Ans:** The default value of any reference variable is `null` because it does not point to any heap memory object initially."
+  },
+  {
+   "point": "stack vs heap memory diagram",
+   "scenes": [
+    {
+     "type": "flow",
+     "title": "Method Call Memory Allocation",
+     "steps": [
+      "Main Method Push",
+      "Primitive Variables",
+      "Object Reference",
+      "Heap Allocation"
+     ],
+     "say": [
+      {
+       "hi": "Jab program execute hota hai, JVM RAM ko do main parts mein divide karta hai, stack aur heap.",
+       "en": "Jab program execute hota hai, JVM RAM ko do main parts mein divide karta hai, stack aur heap."
+      },
+      {
+       "hi": "Stack memory mein har method ka frame banta hai aur local variables store hote hain.",
+       "en": "Stack memory mein har method ka frame banta hai aur local variables store hote hain."
+      },
+      {
+       "hi": "Heap memory mein saare objects aur unke actual data rakhe jaate hain dynamic allocation se.",
+       "en": "Heap memory mein saare objects aur unke actual data rakhe jaate hain dynamic allocation se."
+      },
+      {
+       "hi": "Reference variable stack mein rehta hai aur point karta hai heap ke object ko.",
+       "en": "Reference variable stack mein rehta hai aur point karta hai heap ke object ko."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "compare",
+     "title": "Stack vs Heap Comparison",
+     "left": {
+      "head": "Stack Memory",
+      "items": [
+       "Stores primitives and references",
+       "LIFO order allocation",
+       "Thread safe isolation",
+       "Automatic cleanup on exit"
+      ]
+     },
+     "right": {
+      "head": "Heap Memory",
+      "items": [
+       "Stores all Java objects",
+       "Global shared memory space",
+       "Managed by Garbage Collector",
+       "Dynamic size allocation"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Chalo stack aur heap ka antar ek table ke zariye clear karte hain taaki koi confusion na ho.",
+       "en": "Chalo stack aur heap ka antar ek table ke zariye clear karte hain taaki koi confusion na ho."
+      },
+      {
+       "hi": "Stack strictly Last In First Out order follow karta hai aur bahut fast access deta hai.",
+       "en": "Stack strictly Last In First Out order follow karta hai aur bahut fast access deta hai."
+      },
+      {
+       "hi": "Heap poori application ke liye shared hota hai aur objects yahi par create hote hain.",
+       "en": "Heap poori application ke liye shared hota hai aur objects yahi par create hote hain."
+      },
+      {
+       "hi": "Garbage collector sirf heap ko clean karta hai, stack apne aap scope khatam hone par saaf hota hai.",
+       "en": "Garbage collector sirf heap ko clean karta hai, stack apne aap scope khatam hone par saaf hota hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "MemoryDemo.java",
+     "lang": "java",
+     "code": "public class MemoryDemo {\n    public static void main(String[] args) {\n        int age = 25;\n        String name = \"Zomato\";\n        System.out.println(age);\n        System.out.println(name);\n    }\n}",
+     "output": "25\nZomato",
+     "say": [
+      {
+       "hi": "Is code mein dekho, int age ek primitive hai jo direct stack memory mein store hota hai.",
+       "en": "Is code mein dekho, int age ek primitive hai jo direct stack memory mein store hota hai."
+      },
+      {
+       "hi": "Lekin String name ek object hai, iska reference stack mein hai aur value heap mein hai.",
+       "en": "Lekin String name ek object hai, iska reference stack mein hai aur value heap mein hai."
+      },
+      {
+       "hi": "Jab main method khatam hoga, stack se age aur name ka reference dono gayab ho jayenge.",
+       "en": "Jab main method khatam hoga, stack se age aur name ka reference dono gayab ho jayenge."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Key Memory Rules",
+     "bullets": [
+      "Primitives live directly on stack",
+      "Objects live inside heap space",
+      "References bridge stack and heap",
+      "Stack size is fixed per thread",
+      "Heap grows dynamically as needed"
+     ],
+     "say": [
+      {
+       "hi": "Ye paanch rules hamesha yaad rakhna Java mein coding karte waqt, interview mein kaam aayenge.",
+       "en": "Ye paanch rules hamesha yaad rakhna Java mein coding karte waqt, interview mein kaam aayenge."
+      },
+      {
+       "hi": "Primitives hamesha stack par rahenge aur objects hamesha heap par allocate honge.",
+       "en": "Primitives hamesha stack par rahenge aur objects hamesha heap par allocate honge."
+      },
+      {
+       "hi": "Stack thread specific hota hai jabki heap shared memory area hota hai saare threads ke liye.",
+       "en": "Stack thread specific hota hai jabki heap shared memory area hota hai saare threads ke liye."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "MemoryAllocationTest.java",
+     "lang": "java",
+     "code": "public class MemoryAllocationTest {\n    int id = 101;\n    public static void main(String[] args) {\n        MemoryAllocationTest obj = new MemoryAllocationTest();\n        System.out.println(obj.id);\n    }\n}",
+     "output": "101",
+     "say": [
+      {
+       "hi": "Is example mein new keyword ka use karke humne object heap memory mein allocate kiya hai.",
+       "en": "Is example mein new keyword ka use karke humne object heap memory mein allocate kiya hai."
+      },
+      {
+       "hi": "Variable obj stack mein store hota hai aur heap ke object ka memory address hold karta hai.",
+       "en": "Variable obj stack mein store hota hai aur heap ke object ka memory address hold karta hai."
+      },
+      {
+       "hi": "Dot operator use karke hum stack ke reference se heap ke variable id ko access karte hain.",
+       "en": "Dot operator use karke hum stack ke reference se heap ke variable id ko access karte hain."
+      }
+     ]
+    },
+    {
+     "type": "flow",
+     "title": "Garbage Collection Process",
+     "steps": [
+      "Unreferenced Object",
+      "Mark Phase",
+      "Sweep Phase",
+      "Memory Freed"
+     ],
+     "say": [
+      {
+       "hi": "Jab heap mein kisi object ka koi reference nahi bachta, tab garbage collector active ho jata hai.",
+       "en": "Jab heap mein kisi object ka koi reference nahi bachta, tab garbage collector active ho jata hai."
+      },
+      {
+       "hi": "Pehle step mein unreferenced objects ko mark kiya jata hai jo abhi program mein use nahi ho rahe.",
+       "en": "Pehle step mein unreferenced objects ko mark kiya jata hai jo abhi program mein use nahi ho rahe."
+      },
+      {
+       "hi": "Dusre step mein sweep karke memory ko free kar diya jata hai taaki naye objects ban sakein.",
+       "en": "Dusre step mein sweep karke memory ko free kar diya jata hai taaki naye objects ban sakein."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "bullets",
+     "title": "Common Memory Pitfalls",
+     "bullets": [
+      "Memory leaks from static references",
+      "StackOverflowError from infinite recursion",
+      "OutOfMemoryError from giant arrays",
+      "Unclosed database connections leaking heap"
+     ],
+     "say": [
+      {
+       "hi": "Developers aksar kuch aisi galtiyan karte hain jisse memory issues aa jaate hain production mein.",
+       "en": "Developers aksar kuch aisi galtiyan karte hain jisse memory issues aa jaate hain production mein."
+      },
+      {
+       "hi": "Infinite recursion ki wajah se stack memory bhar jaati hai aur StackOverflowError throw hota hai.",
+       "en": "Infinite recursion ki wajah se stack memory bhar jaati hai aur StackOverflowError throw hota hai."
+      },
+      {
+       "hi": "Static collections mein objects add karke bhulne se memory leak ho sakta hai heap ke andar.",
+       "en": "Static collections mein objects add karke bhulne se memory leak ho sakta hai heap ke andar."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### Week 1: Java ki Neev - Day 2 (Stack vs Heap Memory)\n\n### Introduction\nJava mein memory management JVM ke dwara handle ki jaati hai. Jab bhi hum koi program run karte hain, JVM RAM ko do main components mein divide karta hai: **Stack Memory** aur **Heap Memory**.\n\n### Stack Memory\n- **Kiska data store hota hai?** Primitive data types (int, float, boolean, etc.) aur object references.\n- **Kaise kaam karta hai?** LIFO (Last In, First Out) order mein. Jab bhi koi method call hota hai, ek naya stack frame banta hai.\n- **Cleanup:** Jaise hi method execution khatam hota hai, stack frame apne aap remove ho jata hai.\n\n### Heap Memory\n- **Kiska data store hota hai?** Saare Java objects aur unke instance variables (jaise `new` keyword se banaye gaye objects).\n- **Kaise kaam karta hai?** Poori application ke liye ek single shared pool hota hai.\n- **Cleanup:** Garbage Collector (GC) ke dwara automatically clean kiya jata hai jab object ka koi reference nahi bachta.\n\n### Code Example\n```java\npublic class MemoryDemo {\n    public static void main(String[] args) {\n        int age = 25; // Stored in Stack\n        String name = \"Zomato\"; // Reference in Stack, Value in Heap\n        System.out.println(age);\n        System.out.println(name);\n    }\n}\n```\n\n### Common Galti\nSochna ki object ka pura data stack mein store hota hai. Hamesha yaad rakho, stack mein sirf object ka reference (memory address) rehta hai, actual object heap mein hi banta hai.\n\n### Interview Mein Kaise Poocha Jaata Hai\n**Q: StackOverflowError aur OutOfMemoryError mein kya difference hai?**\n*Answer:* StackOverflowError tab hota hai jab stack memory limit cross ho jaati hai (jaise infinite recursion mein). OutOfMemoryError tab hota hai jab heap memory poori tarah bhar jaati hai aur Garbage Collector bhi naye objects ke liye jagah nahi bana pata."
+  },
+  {
+   "point": "type casting (widening, narrowing)",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Type Casting Ki Real Problem",
+     "bullets": [
+      "Different data types assign karna padta hai",
+      "Chhote bucket ko bade bucket mein rakhna",
+      "Data loss ka risk ho sakta hai",
+      "Compiler errors ko handle karna zaroori hai"
+     ],
+     "say": [
+      {
+       "hi": "Jab hum Zomato ya UPI app banate hain, to alag-alag data types ke sath kaam karna padta hai.",
+       "en": "Jab hum Zomato ya UPI app banate hain, to alag-alag data types ke sath kaam karna padta hai."
+      },
+      {
+       "hi": "Jaise int variable ko double mein convert karna, ya double ko int mein lana.",
+       "en": "Jaise int variable ko double mein convert karna, ya double ko int mein lana."
+      },
+      {
+       "hi": "Agar hum ye sahi tarike se nahi karenge, to data loss hoga ya compiler error aayegi.",
+       "en": "Agar hum ye sahi tarike se nahi karenge, to data loss hoga ya compiler error aayegi."
+      },
+      {
+       "hi": "Isi conversion process ko Java mein type casting kaha jata hai.",
+       "en": "Isi conversion process ko Java mein type casting kaha jata hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "compare",
+     "title": "Widening vs Narrowing Casting",
+     "left": {
+      "head": "Widening Casting",
+      "items": [
+       "Chhota type se bada type",
+       "Automatically hota hai implicit",
+       "Koi data loss nahi hota",
+       "Safe conversion process hai"
+      ]
+     },
+     "right": {
+      "head": "Narrowing Casting",
+      "items": [
+       "Bada type se chhota type",
+       "Manually karna padta hai explicit",
+       "Data loss ho sakta hai",
+       "Syntax mein parentheses zaroori hain"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Type casting do tarah ki hoti hai: Widening aur Narrowing casting.",
+       "en": "Type casting do tarah ki hoti hai: Widening aur Narrowing casting."
+      },
+      {
+       "hi": "Widening casting mein chhota data type bade data type mein automatically convert ho jata hai.",
+       "en": "Widening casting mein chhota data type bade data type mein automatically convert ho jata hai."
+      },
+      {
+       "hi": "Isme koi data loss nahi hota kyunki bada container aaram se value rakh leta hai.",
+       "en": "Isme koi data loss nahi hota kyunki bada container aaram se value rakh leta hai."
+      },
+      {
+       "hi": "Wahi Narrowing casting mein tumhe manually batana padta hai kyunki data loss ka risk hota hai.",
+       "en": "Wahi Narrowing casting mein tumhe manually batana padta hai kyunki data loss ka risk hota hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "flow",
+     "title": "Widening Conversion Flow",
+     "steps": [
+      "int variable declare",
+      "Value store karo",
+      "double mein assign",
+      "Implicit casting complete"
+     ],
+     "say": [
+      {
+       "hi": "Ab dekhte hain ki widening casting kaise kaam karti hai memory level par.",
+       "en": "Ab dekhte hain ki widening casting kaise kaam karti hai memory level par."
+      },
+      {
+       "hi": "Jab tum int value ko double variable mein dalte ho, Java khud casting kar deta hai.",
+       "en": "Jab tum int value ko double variable mein dalte ho, Java khud casting kar deta hai."
+      },
+      {
+       "hi": "Ise implicit conversion ya widening kehte hain, kyunki range expand ho rahi hai.",
+       "en": "Ise implicit conversion ya widening kehte hain, kyunki range expand ho rahi hai."
+      },
+      {
+       "hi": "Isme developer ko extra syntax likhne ki koi zaroorat nahi padti.",
+       "en": "Isme developer ko extra syntax likhne ki koi zaroorat nahi padti."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Widening Casting Example",
+     "lang": "java",
+     "code": "public class WideningDemo {\n    public static void main(String[] args) {\n        int basePrice = 450;\n        double finalPrice = basePrice;\n        System.out.println(basePrice);\n        System.out.println(finalPrice);\n    }\n}",
+     "output": "450\n450.0",
+     "say": [
+      {
+       "hi": "Is code mein humne ek int variable basePrice banaya hai jiski value 450 hai.",
+       "en": "Is code mein humne ek int variable basePrice banaya hai jiski value 450 hai."
+      },
+      {
+       "hi": "Phir humne usko double variable finalPrice mein bina kisi cast operator ke assign kar diya.",
+       "en": "Phir humne usko double variable finalPrice mein bina kisi cast operator ke assign kar diya."
+      },
+      {
+       "hi": "Java compiler ne khud int ko double mein convert kar diya widening rule ke mutabiq.",
+       "en": "Java compiler ne khud int ko double mein convert kar diya widening rule ke mutabiq."
+      },
+      {
+       "hi": "Output mein dekho, 450 ab 450.0 ban gaya hai bina kisi data loss ke.",
+       "en": "Output mein dekho, 450 ab 450.0 ban gaya hai bina kisi data loss ke."
+      }
+     ]
+    },
+    {
+     "type": "flow",
+     "title": "Narrowing Conversion Flow",
+     "steps": [
+      "double variable declare",
+      "Decimal value do",
+      "int mein cast",
+      "Explicit syntax use"
+     ],
+     "say": [
+      {
+       "hi": "Ab baat karte hain narrowing casting ki, jahan hum bade type ko chote type mein laate hain.",
+       "en": "Ab baat karte hain narrowing casting ki, jahan hum bade type ko chote type mein laate hain."
+      },
+      {
+       "hi": "Yahan Java khud se conversion nahi karega kyunki decimal point ke baad ka data hat sakta hai.",
+       "en": "Yahan Java khud se conversion nahi karega kyunki decimal point ke baad ka data hat sakta hai."
+      },
+      {
+       "hi": "Tumhe explicitly parentheses ke andar target data type likhna padta hai.",
+       "en": "Tumhe explicitly parentheses ke andar target data type likhna padta hai."
+      },
+      {
+       "hi": "Is process ko explicit casting ya narrowing kehte hain.",
+       "en": "Is process ko explicit casting ya narrowing kehte hain."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Narrowing Casting Example",
+     "lang": "java",
+     "code": "public class NarrowingDemo {\n    public static void main(String[] args) {\n        double rating = 4.8;\n        int intRating = (int) rating;\n        System.out.println(rating);\n        System.out.println(intRating);\n    }\n}",
+     "output": "4.8\n4",
+     "say": [
+      {
+       "hi": "Yahan code mein double rating variable hai jiski value 4.8 hai.",
+       "en": "Yahan code mein double rating variable hai jiski value 4.8 hai."
+      },
+      {
+       "hi": "Humne usko int variable intRating mein convert kiya hai (int) operator use karke.",
+       "en": "Humne usko int variable intRating mein convert kiya hai (int) operator use karke."
+      },
+      {
+       "hi": "Compiler ne decimal ke baad ka hissa yani .8 hata diya hai.",
+       "en": "Compiler ne decimal ke baad ka hissa yani .8 hata diya hai."
+      },
+      {
+       "hi": "Output mein rating 4.8 thi par intRating sirf 4 reh gayi, ise data loss kehte hain.",
+       "en": "Output mein rating 4.8 thi par intRating sirf 4 reh gayi, ise data loss kehte hain."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Common Galti Aur Interview Tips",
+     "bullets": [
+      "Narrowing mein data loss samajhna zaroori",
+      "Parentheses lagana mat bhoolo casting mein",
+      "Overflow case ko hamesha dhyan rakho",
+      "Interview mein implicit vs explicit puchte hain"
+     ],
+     "say": [
+      {
+       "hi": "Type casting karte waqt developers aksar narrowing mein parentheses lagana bhool jaate hain.",
+       "en": "Type casting karte waqt developers aksar narrowing mein parentheses lagana bhool jaate hain."
+      },
+      {
+       "hi": "Agar tum bade integer ko chote byte mein daloge aur value limit se zyada hai, to overflow hoga.",
+       "en": "Agar tum bade integer ko chote byte mein daloge aur value limit se zyada hai, to overflow hoga."
+      },
+      {
+       "hi": "Interview mein aksar ye sawal hota hai ki widening automatic kyun hoti hai aur narrowing kyun nahi.",
+       "en": "Interview mein aksar ye sawal hota hai ki widening automatic kyun hoti hai aur narrowing kyun nahi."
+      },
+      {
+       "hi": "Iska jawab hai safety: widening safe hai isliye compiler khud karta hai, narrowing risky hai.",
+       "en": "Iska jawab hai safety: widening safe hai isliye compiler khud karta hai, narrowing risky hai."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### Type Casting in Java (Widening & Narrowing)\n\nType casting ek data type ki value ko dusre data type mein convert karne ka process hai. Real-life mein jaise hum bade container ka paani chhote container mein daalein aur kuch paani gir jaye, wahi concept yahan memory mein hota hai.\n\n### 1. Widening Casting (Implicit)\n- **Kyun:** Jab chhote data type ki value ko bade data type mein rakhna ho.\n- **Kaise:** Java compiler ise automatically kar deta hai. Koi data loss nahi hota.\n- **Example:** `int` to `double`.\n\n```java\npublic class WideningDemo {\n    public static void main(String[] args) {\n        int basePrice = 450;\n        double finalPrice = basePrice;\n        System.out.println(basePrice);\n        System.out.println(finalPrice);\n    }\n}\n```\n\n### 2. Narrowing Casting (Explicit)\n- **Kyun:** Jab bade data type ki value ko chhote data type mein lana ho.\n- **Kaise:** Developer ko explicitly parentheses `(targetType)` mein likhna padta hai. Data loss ho sakta hai.\n- **Example:** `double` to `int`.\n\n```java\npublic class NarrowingDemo {\n    public static void main(String[] args) {\n        double rating = 4.8;\n        int intRating = (int) rating;\n        System.out.println(rating);\n        System.out.println(intRating);\n    }\n}\n```\n\n### Setup Commands (Windows / Linux)\n- Compile: `javac ClassName.java`\n- Run: `java ClassName`\n\n### Common Galti\nNarrowing casting karte waqt parentheses `(int)` na lagana ya overflow range ka dhyan na rakhna, jisse unexpected negative values aa sakti hain.\n\n### Interview Mein Kaise Poocha Jaata Hai\n\"Why does Java allow implicit widening casting but requires explicit narrowing casting?\" \nAnswer: Widening mein memory capacity badhti hai isliye data loss ka risk nahi hota, jabki narrowing mein decimal ya higher bits truncate hone ka risk hota hai, isliye developer ki explicit permission mangi jati hai."
+  },
+  {
+   "point": "wrapper classes aur autoboxing",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Kyun Zaroorat Padi Wrapper Classes Ki",
+     "bullets": [
+      "Primitives objects nahi hote memory mein",
+      "Collections sirf objects ko store karte hain",
+      "Null value primitive ko assign nahi hoti",
+      "Utility methods primitive par direct nahi"
+     ],
+     "say": [
+      {
+       "hi": "Java mein primitives jaise int ya double objects nahi hote hain.",
+       "en": "Java mein primitives jaise int ya double objects nahi hote hain."
+      },
+      {
+       "hi": "Jab hamein data structures jaise ArrayList mein data rakhna ho.",
+       "en": "Jab hamein data structures jaise ArrayList mein data rakhna ho."
+      },
+      {
+       "hi": "Tab hamein in primitives ko object mein convert karna padta hai.",
+       "en": "Tab hamein in primitives ko object mein convert karna padta hai."
+      },
+      {
+       "hi": "Isi problem ko solve karne ke liye wrapper classes aati hain.",
+       "en": "Isi problem ko solve karne ke liye wrapper classes aati hain."
+      },
+      {
+       "hi": "Har primitive type ke liye ek corresponding wrapper class hoti hai.",
+       "en": "Har primitive type ke liye ek corresponding wrapper class hoti hai."
+      },
+      {
+       "hi": "Jaise int ke liye Integer aur double ke liye Double class.",
+       "en": "Jaise int ke liye Integer aur double ke liye Double class."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "flow",
+     "title": "Autoboxing aur Unboxing Process",
+     "steps": [
+      "Primitive int value",
+      "Integer object creation",
+      "Heap memory mein store",
+      "Automatic conversion"
+     ],
+     "say": [
+      {
+       "hi": "Ab samajhte hain ki autoboxing aur unboxing exactly kya hoti hai.",
+       "en": "Ab samajhte hain ki autoboxing aur unboxing exactly kya hoti hai."
+      },
+      {
+       "hi": "Jab compiler khud primitive ko wrapper object mein badal de.",
+       "en": "Jab compiler khud primitive ko wrapper object mein badal de."
+      },
+      {
+       "hi": "Use hum autoboxing kehte hain, jaise int se Integer banana.",
+       "en": "Use hum autoboxing kehte hain, jaise int se Integer banana."
+      },
+      {
+       "hi": "Aur iske ulte process ko unboxing kehte hain object se primitive.",
+       "en": "Aur iske ulte process ko unboxing kehte hain object se primitive."
+      },
+      {
+       "hi": "Ye sab Java compiler background mein automatically handle karta hai.",
+       "en": "Ye sab Java compiler background mein automatically handle karta hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "WrapperClassesDemo.java",
+     "lang": "java",
+     "code": "public class WrapperClassesDemo {\n    public static void main(String[] args) {\n        int primitiveAge = 25;\n        Integer boxedAge = primitiveAge;\n        int unboxedAge = boxedAge;\n        System.out.println(boxedAge);\n        System.out.println(unboxedAge);\n    }\n}",
+     "output": "25\n25",
+     "say": [
+      {
+       "hi": "Yahan code mein dekho primitiveAge ek simple int variable hai.",
+       "en": "Yahan code mein dekho primitiveAge ek simple int variable hai."
+      },
+      {
+       "hi": "Humne seedhe boxedAge mein primitiveAge ko assign kar diya.",
+       "en": "Humne seedhe boxedAge mein primitiveAge ko assign kar diya."
+      },
+      {
+       "hi": "Ye autoboxing hai jahan int automatically Integer object ban gaya.",
+       "en": "Ye autoboxing hai jahan int automatically Integer object ban gaya."
+      },
+      {
+       "hi": "Agli line mein unboxedAge me Integer ko wapas int mein dala.",
+       "en": "Agli line mein unboxedAge me Integer ko wapas int mein dala."
+      },
+      {
+       "hi": "Ye unboxing hai, aur output mein dono values barabar milti hain.",
+       "en": "Ye unboxing hai, aur output mein dono values barabar milti hain."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Primitive vs Wrapper Comparison",
+     "left": {
+      "head": "Primitive Types",
+      "items": [
+       "Store exact values",
+       "Fast execution speed",
+       "No null allowed",
+       "Stack memory use"
+      ]
+     },
+     "right": {
+      "head": "Wrapper Classes",
+      "items": [
+       "Store object references",
+       "Slightly slow overhead",
+       "Can hold null",
+       "Heap memory use"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Chaliye ab primitive aur wrapper class ke beech ka antar dekhte hain.",
+       "en": "Chaliye ab primitive aur wrapper class ke beech ka antar dekhte hain."
+      },
+      {
+       "hi": "Primitives stack memory par chalte hain aur fast hote hain.",
+       "en": "Primitives stack memory par chalte hain aur fast hote hain."
+      },
+      {
+       "hi": "Inme null store nahi kar sakte, default value zero hoti hai.",
+       "en": "Inme null store nahi kar sakte, default value zero hoti hai."
+      },
+      {
+       "hi": "Wahin wrappers heap memory use karte hain aur null hold kar sakte hain.",
+       "en": "Wahin wrappers heap memory use karte hain aur null hold kar sakte hain."
+      },
+      {
+       "hi": "Inka use tab hota hai jab hamein null values handle karni ho.",
+       "en": "Inka use tab hota hai jab hamein null values handle karni ho."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "NullPointerExceptionDemo.java",
+     "lang": "java",
+     "code": "public class NullPointerExceptionDemo {\n    public static void main(String[] args) {\n        Integer wrapperScore = null;\n        try {\n            int primitiveScore = wrapperScore;\n            System.out.println(primitiveScore);\n        } catch (Exception e) {\n            System.out.println(\"Error: \" + e);\n        }\n    }\n}",
+     "output": "Error: java.lang.NullPointerException",
+     "say": [
+      {
+       "hi": "Ye code dekho ye bahut important concept explain karta hai.",
+       "en": "Ye code dekho ye bahut important concept explain karta hai."
+      },
+      {
+       "hi": "Humne Integer wrapperScore ko null value assign kar di hai.",
+       "en": "Humne Integer wrapperScore ko null value assign kar di hai."
+      },
+      {
+       "hi": "Jab hum ise primitive int mein unbox karne ki koshish karte hain.",
+       "en": "Jab hum ise primitive int mein unbox karne ki koshish karte hain."
+      },
+      {
+       "hi": "Tab Java run time par ek exception throw karta hai.",
+       "en": "Tab Java run time par ek exception throw karta hai."
+      },
+      {
+       "hi": "Is error ko hum NullPointerException kehte hain production ki duniya mein.",
+       "en": "Is error ko hum NullPointerException kehte hain production ki duniya mein."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Interview Questions on Wrappers",
+     "bullets": [
+      "Integer caching range minus 128 to 127",
+      "== operator compares object references not values",
+      "Always use equals method for object comparison",
+      "Performance overhead of wrapper boxing unboxing"
+     ],
+     "say": [
+      {
+       "hi": "Interview mein wrapper classes se jude kuch sawal zaroor poochte hain.",
+       "en": "Interview mein wrapper classes se jude kuch sawal zaroor poochte hain."
+      },
+      {
+       "hi": "Pehla sawal Integer caching par hota hai jo minus 128 se 127 tak hoti hai.",
+       "en": "Pehla sawal Integer caching par hota hai jo minus 128 se 127 tak hoti hai."
+      },
+      {
+       "hi": "Is range ke andar same object reference reuse hota hai memory bachane ke liye.",
+       "en": "Is range ke andar same object reference reuse hota hai memory bachane ke liye."
+      },
+      {
+       "hi": "Dusra sawal yeh hota hai ki objects ko compare karne ke liye equals use karein.",
+       "en": "Dusra sawal yeh hota hai ki objects ko compare karne ke liye equals use karein."
+      },
+      {
+       "hi": "Double equal operator sirf memory reference check karta hai value nahi.",
+       "en": "Double equal operator sirf memory reference check karta hai value nahi."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### Wrapper Classes aur Autoboxing in Java\n\nJava mein primitives (jaise int, char, boolean) objects nahi hote. Lekin jab hume data structures (jaise ArrayList) ya frameworks ke sath kaam karna hota hai, tab hamein objects ki zaroorat padti hai. Yahin par **Wrapper Classes** aur **Autoboxing/Unboxing** ka concept aata hai.\n\n### Kya Hai Wrapper Class?\nHar primitive data type ke liye Java ne `java.lang` package mein ek corresponding class banayi hai:\n- `int` -> `Integer`\n- `double` -> `Double`\n- `char` -> `Character`\n- `boolean` -> `Boolean`\n\n### Autoboxing aur Unboxing\n- **Autoboxing**: Automatic conversion of primitive type into its corresponding wrapper class object by the compiler.\n- **Unboxing**: Automatic conversion of a wrapper class object back into its primitive type by the compiler.\n\n```java\npublic class WrapperDemo {\n    public static void main(String[] args) {\n        int a = 10;\n        Integer wrapped = a; // Autoboxing\n        int b = wrapped;     // Unboxing\n        System.out.println(wrapped + \" \" + b);\n    }\n}\n```\n\n### Setup Commands\nJava compile aur run karne ke liye terminal commands (Windows/Linux):\n```bash\njavac WrapperDemo.java\njava WrapperDemo\n```\n\n### Common Galti\nWrapper objects ko unbox karte waqt agar object ki value `null` hai, toh `NullPointerException` aata hai. Hamesha null check lagayein:\n```java\nInteger score = null;\n// int val = score; // Throws NullPointerException\nint val = (score != null) ? score : 0;\n```\n\n### Interview Mein Kaise Poocha Jaata Hai\nInterviewer aksah poochta hai ki `Integer a = 1000; Integer b = 1000; System.out.println(a == b);` ka output kya hoga. Answer hai `false` kyunki ye object reference compare karta hai aur 127 ke baad Integer caching kaam nahi karti. Value comparison ke liye hamesha `a.equals(b)` use karna chahiye."
+  },
+  {
+   "point": "integer overflow ka bug",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Integer Overflow Ka Real Problem",
+     "bullets": [
+      "Fixed memory size in primitive types",
+      "UPI payment amount limit crossing",
+      "Negative value output on max limit",
+      "Silent data corruption in backend systems"
+     ],
+     "say": [
+      {
+       "hi": "System mein integer overflow ek bahut khatarnak bug hai jo tab hota hai jab value limits cross karti hai.",
+       "en": "System mein integer overflow ek bahut khatarnak bug hai jo tab hota hai jab value limits cross karti hai."
+      },
+      {
+       "hi": "Maan lo ek UPI payment gateway hai jisme transaction limit 2147483647 rupees set ki gayi hai.",
+       "en": "Maan lo ek UPI payment gateway hai jisme transaction limit 2147483647 rupees set ki gayi hai."
+      },
+      {
+       "hi": "Agar user isse zyada amount enter karega, toh Java error nahi dega balki silent corruption kar dega.",
+       "en": "Agar user isse zyada amount enter karega, toh Java error nahi dega balki silent corruption kar dega."
+      },
+      {
+       "hi": "Ye bug production me financial loss kara sakta hai, isliye isko samajhna aur roknu zaroori hai.",
+       "en": "Ye bug production me financial loss kara sakta hai, isliye isko samajhna aur roknu zaroori hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "flow",
+     "title": "Overflow Process Flow",
+     "steps": [
+      "Max Int Reached",
+      "Add One More",
+      "Bit Flip Occurs",
+      "Negative Value Output"
+     ],
+     "say": [
+      {
+       "hi": "Chaliye dekhte hain ki memory ke andar overflow ka ye process kaise kaam karta hai step by step.",
+       "en": "Chaliye dekhte hain ki memory ke andar overflow ka ye process kaise kaam karta hai step by step."
+      },
+      {
+       "hi": "Jab variable apni maximum limit par pahunchta hai, toh saare bits 1 ho jaate hain.",
+       "en": "Jab variable apni maximum limit par pahunchta hai, toh saare bits 1 ho jaate hain."
+      },
+      {
+       "hi": "Jaise hi tum usme ek aur add karte ho, binary addition ki wajah se bit flip ho jata hai.",
+       "en": "Jaise hi tum usme ek aur add karte ho, binary addition ki wajah se bit flip ho jata hai."
+      },
+      {
+       "hi": "Natija ye hota hai ki positive number achanak se ek chhota negative number ban jata hai.",
+       "en": "Natija ye hota hai ki positive number achanak se ek chhota negative number ban jata hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "UPI Overflow Bug Example",
+     "lang": "java",
+     "code": "public class UpiOverflow {\n    public static void main(String[] args) {\n        int maxLimit = 2147483647;\n        System.out.println(maxLimit);\n        int overflow = maxLimit + 1;\n        System.out.println(overflow);\n    }\n}",
+     "output": "2147483647\n-2147483648",
+     "say": [
+      {
+       "hi": "Is Java code mein maine ek variable banaya hai jisme Integer ki maximum value store ki hai.",
+       "en": "Is Java code mein maine ek variable banaya hai jisme Integer ki maximum value store ki hai."
+      },
+      {
+       "hi": "Pehle print statement me wohi maximum value sahi salamat print hoti hai jo ki limit hai.",
+       "en": "Pehle print statement me wohi maximum value sahi salamat print hoti hai jo ki limit hai."
+      },
+      {
+       "hi": "Agli line me maine maxLimit me ek add karke overflow variable me store kar diya hai.",
+       "en": "Agli line me maine maxLimit me ek add karke overflow variable me store kar diya hai."
+      },
+      {
+       "hi": "Output me dekho, value positive se seedha -2147483648 ban gayi hai bina kisi exception ke.",
+       "en": "Output me dekho, value positive se seedha -2147483648 ban gayi hai bina kisi exception ke."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "int vs long for Large Amounts",
+     "left": {
+      "head": "int Type",
+      "items": [
+       "4 bytes memory size",
+       "Max limit 2 billion",
+       "Causes overflow in large UPI",
+       "Faster execution speed"
+      ]
+     },
+     "right": {
+      "head": "long Type",
+      "items": [
+       "8 bytes memory size",
+       "Max limit 9 quintillion",
+       "Safe for big transactions",
+       "Slightly more memory usage"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Ab hum compare karte hain ki int aur long me se hume kis type ka use karna chahiye.",
+       "en": "Ab hum compare karte hain ki int aur long me se hume kis type ka use karna chahiye."
+      },
+      {
+       "hi": "Int sirf chaar bytes leta hai aur iski limit do billion par khatam ho jati hai.",
+       "en": "Int sirf chaar bytes leta hai aur iski limit do billion par khatam ho jati hai."
+      },
+      {
+       "hi": "Wahi dusri taraf long aath bytes leta hai aur iski limit bahut badi hoti hai.",
+       "en": "Wahi dusri taraf long aath bytes leta hai aur iski limit bahut badi hoti hai."
+      },
+      {
+       "hi": "Backend development me financial data ke liye hamesha long ya BigDecimal use karo.",
+       "en": "Backend development me financial data ke liye hamesha long ya BigDecimal use karo."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Fixing Overflow Using Long",
+     "lang": "java",
+     "code": "public class UpiFixed {\n    public static void main(String[] args) {\n        long safeLimit = 2147483647L;\n        System.out.println(safeLimit);\n        long correctVal = safeLimit + 1L;\n        System.out.println(correctVal);\n    }\n}",
+     "output": "2147483647\n2147483648",
+     "say": [
+      {
+       "hi": "Is problem ko fix karne ke liye hume int ki jagah long data type ka istemal karna padega.",
+       "en": "Is problem ko fix karne ke liye hume int ki jagah long data type ka istemal karna padega."
+      },
+      {
+       "hi": "Number ke aage L lagana zaroori hai taaki compiler ko pata chale ye long literal hai.",
+       "en": "Number ke aage L lagana zaroori hai taaki compiler ko pata chale ye long literal hai."
+      },
+      {
+       "hi": "Ab agar hum limit me ek add karenge toh value negative nahi hogi balki correct aayegi.",
+       "en": "Ab agar hum limit me ek add karenge toh value negative nahi hogi balki correct aayegi."
+      },
+      {
+       "hi": "Output me ab tum dekh sakte ho ki 2147483648 bilkul sahi print ho raha hai.",
+       "en": "Output me ab tum dekh sakte ho ki 2147483648 bilkul sahi print ho raha hai."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Common Galti Aur Interview Sawaal",
+     "bullets": [
+      "Using int for money in backend",
+      "Forgetting L suffix in large long",
+      "Interview: Explain integer wraparound concept",
+      "Interview: Math.addExact usage in Java"
+     ],
+     "say": [
+      {
+       "hi": "Developers aksar paise ya count ke liye int use karte hain jo production me fat jata hai.",
+       "en": "Developers aksar paise ya count ke liye int use karte hain jo production me fat jata hai."
+      },
+      {
+       "hi": "Dusri badi galti ye hoti hai ki long value banate waqt ant me L likhna bhool jaate hain.",
+       "en": "Dusri badi galti ye hoti hai ki long value banate waqt ant me L likhna bhool jaate hain."
+      },
+      {
+       "hi": "Interview me yeh sawal zaroor pucha jata hai ki integer overflow hone par Java kya karta hai.",
+       "en": "Interview me yeh sawal zaroor pucha jata hai ki integer overflow hone par Java kya karta hai."
+      },
+      {
+       "hi": "Tumhe batana hoga ki Java exception nahi deta, balki wrap around karke negative value deta hai.",
+       "en": "Tumhe batana hoga ki Java exception nahi deta, balki wrap around karke negative value deta hai."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### Integer Overflow Ka Bug\n\nInteger overflow ek aisi situation hai jab arithmetic operation ka result allocated data type ki maximum limit se bahar nikal jata hai. Java me primitives ki fixed memory size hoti hai, isliye excess bits discard ho jaati hain.\n\n### Real-Life Example\nSocho ek UPI payment system hai jisme integer limit (2,147,483,647) cross hoti hai. Agar koi transaction isse upar gayi, toh int wrap around ho kar negative value ban jata hai.\n\n### Code Example\n```java\npublic class UpiOverflow {\n    public static void main(String[] args) {\n        int maxLimit = 2147483647;\n        int overflow = maxLimit + 1;\n        System.out.println(overflow); // Output: -2147483648\n    }\n}\n```\n\n### Common Galti\nFinancial ya inventory applications me int ya float use karna jabki data limit exceed hone ka risk ho. Hamesha long ya `Math.addExact()` use karo jo overflow hone par `ArithmeticException` throw karta hai.\n\n### Interview Mein Kaise Poocha Jaata Hai\nQ: What happens when an integer overflows in Java? Does it throw an exception?\nA: No, Java does not throw an exception on primitive integer overflow. It silently wraps around to the minimum negative value. To throw an exception, use `Math.addExact(a, b)`."
+  }
+ ],
+ "recap": [],
+ "quiz": [
+  {
+   "q": "Java mein int data type ka size kitna hota hai?",
+   "options": [
+    "1 byte",
+    "2 bytes",
+    "4 bytes",
+    "8 bytes"
+   ],
+   "answer": 2,
+   "why": "Java mein int primitive type 4 bytes (32 bits) memory leta hai."
+  },
+  {
+   "q": "Stack memory mein kya store hota hai?",
+   "options": [
+    "Primitive variables aur method calls",
+    "Sirf Objects",
+    "Sirf Strings",
+    "Database connection"
+   ],
+   "answer": 0,
+   "why": "Stack memory mein local primitive variables aur method execution frames store hote hain."
+  },
+  {
+   "q": "Widening casting ke dauran kya hota hai?",
+   "options": [
+    "Bade data type ko chhote mein convert karte hain",
+    "Chhote data type ko bade meinautomatically convert kiya jata hai",
+    "Data loss hota hai",
+    "Compile-time error aati hai"
+   ],
+   "answer": 1,
+   "why": "Widening casting (jaise int se long) implicit hoti hai aur bina data loss ke hoti hai."
+  },
+  {
+   "q": "Autoboxing ka matlab kya hai?",
+   "options": [
+    "Object ko primitive mein convert karna",
+    "Primitive ko uski corresponding wrapper class object mein convert karna",
+    "Memory leak fix karna",
+    "Garbage collection"
+   ],
+   "answer": 1,
+   "why": "Autoboxing automatic conversion hai primitive type (jaise int) ka wrapper class (jaise Integer) mein."
+  },
+  {
+   "q": "Jab int ki maximum limit cross ho jaati hai toh kya hota hai?",
+   "options": [
+    "Exception throw hoti hai",
+    "Program crash ho jata hai",
+    "Integer overflow hoke value negative se shuru ho jaati hai",
+    "Kuch nahi hota"
+   ],
+   "answer": 2,
+   "why": "Java mein overflow hone par koi error nahi aati, balki value wrap around hokar negative range mein chali jaati hai."
+  }
+ ],
+ "interview": [
+  {
+   "q": "Stack aur Heap memory mein kya antar hai Java mein?",
+   "a": "Stack memory thread-specific hoti hai aur yahan local primitives aur object references store hote hain, jo fast hoti hai. Heap memory sabhi threads ke liye shared hoti hai jahan actual Objects aur instance variables store hote hain, aur ye Garbage Collection dwara managed hoti hai."
+  },
+  {
+   "q": "Primitive types ko Wrapper classes mein convert karne ki zaroorat kyun padti hai?",
+   "a": "Java ki Collections framework (jaise ArrayList, HashMap) sirf objects ke sath kaam karti hai, primitives ke sath nahi. Iske alawa wrapper classes null values support karti hain aur kai utility methods provide karti hain."
+  },
+  {
+   "q": "Narrowing casting kya hai aur isme data loss kyun hota hai?",
+   "a": "Jab aap bade data type (jaise long ya int) ko chhote data type (jaise int ya short) mein explicit cast karte hain, toh use narrowing kehte hain. Extra higher-order bits cut jaati hain kyunki target type ke paas kam bytes hote hain, jisse value change ho jaati hai."
+  }
+ ],
+ "practice": "1. Ek class banao jiska naam OverflowDemo ho aur main method likho.\n2. Ek int variable lo jisme Integer.MAX_VALUE assign karo, aur usme 1 add karke print karo taaki overflow dikhe.\n3. Ek long variable lo, usme same calculation karo taaki overflow na ho.\n4. Code ko compile karke run karo aur terminal output compare karo.",
+ "summary": "Is session mein humne Java primitives, Stack-Heap memory, type casting, aur integer overflow ko detail mein samjha. Saath hi wrapper classes aur autoboxing ke concepts clear kiye.",
+ "yt_title": "Java Variables & Memory: Stack vs Heap & Integer Overflow",
+ "yt_hook": "Java mein variables, primitive data types aur memory allocation kaise kaam karta hai? Seekho Stack vs Heap, type casting aur integer overflow ka bug.",
+ "yt_learn": [
+  "Primitive data types aur unki exact ranges",
+  "Reference types aur unka use",
+  "Stack vs Heap memory allocation diagram",
+  "Type casting (widening aur narrowing)",
+  "Wrapper classes aur autoboxing",
+  "Integer overflow bug aur uska fix"
+ ],
+ "yt_tags": [
+  "java variables in hindi",
+  "java data types and memory",
+  "stack vs heap memory java",
+  "type casting in java",
+  "widening and narrowing casting java",
+  "wrapper classes in java",
+  "autoboxing and unboxing java",
+  "integer overflow bug java",
+  "java backend development course",
+  "devdhaaba java",
+  "learn java step by step",
+  "java primitives range",
+  "java memory management",
+  "java interview questions variables",
+  "fresher java training"
+ ]
+}
