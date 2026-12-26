@@ -1,0 +1,1533 @@
+{
+ "day": {
+  "day": 4,
+  "week": 1,
+  "week_title": "Python ki Neev",
+  "phase": "Python",
+  "kind": "lesson",
+  "title": "Control flow aur functions",
+  "points": [
+   "if/elif/else",
+   "for, while, range, enumerate, zip",
+   "break/continue",
+   "functions, default args, *args, **kwargs",
+   "return multiple values",
+   "scope",
+   "lambda"
+  ],
+  "practice": "prime numbers aur FizzBuzz functions ke saath",
+  "track": "ai",
+  "slot": 4
+ },
+ "sections": [
+  {
+   "point": "if/elif/else",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Real Problem: UPI Payment Status",
+     "bullets": [
+      "Code ko decision lena padta hai",
+      "UPI payment success ya fail check",
+      "Zomato order deliver ya cancel",
+      "Control flow bina app nahi chalega"
+     ],
+     "say": [
+      {
+       "hi": "Jab tum UPI payment karte ho, to system ko decide karna padta hai ki payment successful hui ya nahi.",
+       "en": "Jab tum UPI payment karte ho, to system ko decide karna padta hai ki payment successful hui ya nahi."
+      },
+      {
+       "hi": "Agar balance kam hai, to transaction fail honi chahiye, warna success ka message aana chahiye.",
+       "en": "Agar balance kam hai, to transaction fail honi chahiye, warna success ka message aana chahiye."
+      },
+      {
+       "hi": "Real-world mein har AI application ko aise hi conditions check karke aage badhna padta hai.",
+       "en": "Real-world mein har AI application ko aise hi conditions check karke aage badhna padta hai."
+      },
+      {
+       "hi": "Isi decision making ko Python mein control flow kehte hain, aur aaj hum if elif else padhenge.",
+       "en": "Isi decision making ko Python mein control flow kehte hain, aur aaj hum if elif else padhenge."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "flow",
+     "title": "UPI Payment Decision Flow",
+     "steps": [
+      "User Enters PIN",
+      "Check Balance",
+      "If Balance OK",
+      "Success Message"
+     ],
+     "say": [
+      {
+       "hi": "Is flow diagram ko dekho, sabse pehle user apna UPI PIN enter karta hai.",
+       "en": "Is flow diagram ko dekho, sabse pehle user apna UPI PIN enter karta hai."
+      },
+      {
+       "hi": "Fir code check karta hai ki account mein balance sufficient hai ya nahi.",
+       "en": "Fir code check karta hai ki account mein balance sufficient hai ya nahi."
+      },
+      {
+       "hi": "Agar condition True hoti hai, tabhi aage ka step yaani success message display hota hai.",
+       "en": "Agar condition True hoti hai, tabhi aage ka step yaani success message display hota hai."
+      },
+      {
+       "hi": "Yehi saari logic hum Python ke if, elif aur else statements ka use karke likhte hain.",
+       "en": "Yehi saari logic hum Python ke if, elif aur else statements ka use karke likhte hain."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Basic If Else Syntax",
+     "lang": "python",
+     "code": "balance = 500\nif balance >= 1000:\n    print('Payment Successful')\nelse:\n    print('Insufficient Balance')",
+     "output": "Insufficient Balance",
+     "say": [
+      {
+       "hi": "Yahan maine ek variable banaya hai balance jisme paanch sau value store ki hai.",
+       "en": "Yahan maine ek variable banaya hai balance jisme paanch sau value store ki hai."
+      },
+      {
+       "hi": "If statement check karta hai ki kya balance ek hazaar se zyada ya barabar hai.",
+       "en": "If statement check karta hai ki kya balance ek hazaar se zyada ya barabar hai."
+      },
+      {
+       "hi": "Kyunki paanch sau ek hazaar se chhota hai, isliye if block skip ho jata hai.",
+       "en": "Kyunki paanch sau ek hazaar se chhota hai, isliye if block skip ho jata hai."
+      },
+      {
+       "hi": "Control seedha else block par jata hai aur Insufficient Balance print ho jata hai.",
+       "en": "Control seedha else block par jata hai aur Insufficient Balance print ho jata hai."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "If vs Elif",
+     "left": {
+      "head": "If Statement",
+      "items": [
+       "Check every condition",
+       "Independent checks",
+       "Multiple can run"
+      ]
+     },
+     "right": {
+      "head": "Elif Statement",
+      "items": [
+       "Checks if previous false",
+       "Chained conditions",
+       "Only one runs"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Bahut sare students confuse hote hain ki if aur elif mein kya fark hota hai.",
+       "en": "Bahut sare students confuse hote hain ki if aur elif mein kya fark hota hai."
+      },
+      {
+       "hi": "Jab tum multiple if use karte ho, to Python har ek condition ko alag se check karta hai.",
+       "en": "Jab tum multiple if use karte ho, to Python har ek condition ko alag se check karta hai."
+      },
+      {
+       "hi": "Lekin jab tum elif use karte ho, to pehli condition false hone par hi agli check hoti hai.",
+       "en": "Lekin jab tum elif use karte ho, to pehli condition false hone par hi agli check hoti hai."
+      },
+      {
+       "hi": "Isse hamara code fast chalta hai aur unwanted execution bilkul nahi hoti hai.",
+       "en": "Isse hamara code fast chalta hai aur unwanted execution bilkul nahi hoti hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Zomato Discount Logic",
+     "lang": "python",
+     "code": "cart_total = 1200\nif cart_total > 2000:\n    print('20% Discount')\nelif cart_total > 1000:\n    print('10% Discount')\nelse:\n    print('No Discount')",
+     "output": "10% Discount",
+     "say": [
+      {
+       "hi": "Ab ek real life Zomato ka example dekho jahan multiple conditions ki zaroorat padti hai.",
+       "en": "Ab ek real life Zomato ka example dekho jahan multiple conditions ki zaroorat padti hai."
+      },
+      {
+       "hi": "Cart total mein barah sau rupees hain, pehli if condition check hoti hai jo ki false hai.",
+       "en": "Cart total mein barah sau rupees hain, pehli if condition check hoti hai jo ki false hai."
+      },
+      {
+       "hi": "Kyunki barah sau do hazaar se bada nahi hai, control elif statement par chala jata hai.",
+       "en": "Kyunki barah sau do hazaar se bada nahi hai, control elif statement par chala jata hai."
+      },
+      {
+       "hi": "Yahan condition true ho jati hai aur 10 percent discount print hokar program ruk jata hai.",
+       "en": "Yahan condition true ho jati hai aur 10 percent discount print hokar program ruk jata hai."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Python Indentation Rules",
+     "bullets": [
+      "Code blocks space se define hote hain",
+      "Standard 4 spaces ya 1 Tab",
+      "IndentationError common galti hai",
+      "Braces {} Python mein nahi lagte"
+     ],
+     "say": [
+      {
+       "hi": "Python mein brackets ya curly braces ka use nahi hota blocks banane ke liye.",
+       "en": "Python mein brackets ya curly braces ka use nahi hota blocks banane ke liye."
+      },
+      {
+       "hi": "Yahan sab kuch indentation yaani spaces par depend karta hai jo bahut zaroori hai.",
+       "en": "Yahan sab kuch indentation yaani spaces par depend karta hai jo bahut zaroori hai."
+      },
+      {
+       "hi": "Agar tumne ek bhi space kam ya zyada kiya, to compiler error de dega.",
+       "en": "Agar tumne ek bhi space kam ya zyada kiya, to compiler error de dega."
+      },
+      {
+       "hi": "Hamesha char spaces ka use karo apne code ko clean aur readable rakhne ke liye.",
+       "en": "Hamesha char spaces ka use karo apne code ko clean aur readable rakhne ke liye."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Indentation Error Example",
+     "lang": "python",
+     "code": "amount = 500\nif amount > 100:\n    print('High amount')\nelse:\n    print('Low amount')",
+     "output": "High amount",
+     "say": [
+      {
+       "hi": "Is code ko dhyan se dekho, maine print statement ke pehle indentation nahi di hai.",
+       "en": "Is code ko dhyan se dekho, maine print statement ke pehle indentation nahi di hai."
+      },
+      {
+       "hi": "Jaise hi tum is file ko run karoge, Python ek IndentationError throw kar dega.",
+       "en": "Jaise hi tum is file ko run karoge, Python ek IndentationError throw kar dega."
+      },
+      {
+       "hi": "Ye sabse common mistake hai jo naye developers coding karte waqt aksar karte hain.",
+       "en": "Ye sabse common mistake hai jo naye developers coding karte waqt aksar karte hain."
+      },
+      {
+       "hi": "Iska dhyan rakhna ki colon ke baad wali line hamesha andar ki taraf tab honi chahiye.",
+       "en": "Iska dhyan rakhna ki colon ke baad wali line hamesha andar ki taraf tab honi chahiye."
+      }
+     ]
+    }
+   ],
+   "notes": "### Week 1: Python ki Neev - Day 4: Control Flow aur Functions (Part 1)\n\n#### Kyun (Real Problem)\nJab bhi hum koi software ya AI application banate hain, code ko real-time decisions lene padte hain. Jaise UPI payment app mein balance check karna, ya Zomato par order amount ke hisaab se discount apply karna. Ye saari decision-making logic `if`, `elif`, aur `else` statements ke bina implement nahi ho sakti.\n\n#### Kya (Definition & Logic)\nControl flow ka matlab hai code execution ke path ko control karna conditions ke basis par. \n- **if**: Jab ek specific condition true ho.\n- **elif**: Agar pichli condition false ho, toh nayi condition check karo.\n- **else**: Jab upar ki koi bhi condition true na ho.\n\n#### Kaise (Code Implementation)\n```python\n# UPI Balance Check Example\nbalance = 500\nif balance >= 1000:\n    print('Payment Successful')\nelif balance >= 500:\n    print('Processing with warning')\nelse:\n    print('Insufficient Balance')\n```\n\nSetup Commands (Windows / Linux):\n```bash\n# Python install check\npython --version\n\n# Script run karne ke liye\npython decision.py\n```\n\n#### Common Galti\nPython mein curly braces `{}` ya parentheses `()` ka use nahi hota condition ke liye, aur **Indentation** (spaces) sabse important hai. Ek bhi space ki galti `IndentationError` de degi.\n\n#### Interview Mein Kaise Poocha Jaata Hai\nInterviewer pooch sakta hai: \"Multiple `if` statements aur `if-elif-else` ladder mein kya fark hai?\" \n*Jawab:* Multiple `if` chalane par saari conditions evaluate hoti hain chahe pehli true hi kyun na ho jaye. Lekin `if-elif-else` mein jaise hi ek condition true milti hai, baaki sab skip ho jati hain, jo ki zyada efficient hai."
+  },
+  {
+   "point": "for, while, range, enumerate, zip",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Control Flow - Loops Aur Iterations",
+     "bullets": [
+      "Repetitive tasks automation ke liye",
+      "for aur while loop ka use",
+      "range function sequence generation",
+      "enumerate aur zip advanced iterating"
+     ],
+     "say": [
+      {
+       "hi": "Programming mein jab tumhe ek hi kaam bar bar karna ho, tab loops ka use hota hai.",
+       "en": "Programming mein jab tumhe ek hi kaam bar bar karna ho, tab loops ka use hota hai."
+      },
+      {
+       "hi": "Maano tumhe ek Zomato order ke 5 items ek ek karke print karne hain.",
+       "en": "Maano tumhe ek Zomato order ke 5 items ek ek karke print karne hain."
+      },
+      {
+       "hi": "Agar tum print function paanch baar likhoge, to code ganda aur lamba ho jayega.",
+       "en": "Agar tum print function paanch baar likhoge, to code ganda aur lamba ho jayega."
+      },
+      {
+       "hi": "Isi problem ko solve karne ke liye Python mein for loop aur while loop milte hain.",
+       "en": "Isi problem ko solve karne ke liye Python mein for loop aur while loop milte hain."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "For Loop aur Range Function",
+     "lang": "python",
+     "code": "items = [\"Biryani\", \"Pizza\", \"Burger\"]\nfor item in items:\n    print(item)\n\nfor i in range(1, 4):\n    print(i)",
+     "output": "Biryani\nPizza\nBurger\n1\n2\n3",
+     "say": [
+      {
+       "hi": "Yahan pehle code mein humne items ki ek list banayi hai Zomato orders ki.",
+       "en": "Yahan pehle code mein humne items ki ek list banayi hai Zomato orders ki."
+      },
+      {
+       "hi": "For item in items likhne se har ek dish variable mein aa jati hai.",
+       "en": "For item in items likhne se har ek dish variable mein aa jati hai."
+      },
+      {
+       "hi": "Dusre part mein range 1 se 4 tak numbers generate karta hai.",
+       "en": "Dusre part mein range 1 se 4 tak numbers generate karta hai."
+      },
+      {
+       "hi": "Yaad rakho range function hamesha stop value se ek kam tak chalta hai.",
+       "en": "Yaad rakho range function hamesha stop value se ek kam tak chalta hai."
+      }
+     ]
+    },
+    {
+     "type": "flow",
+     "title": "While Loop Execution Flow",
+     "steps": [
+      "Condition check",
+      "True hai?",
+      "Block execute",
+      "Variable update",
+      "Loop terminate"
+     ],
+     "say": [
+      {
+       "hi": "Ab dekhte hain while loop kaise kaam karta hai jab condition pe depend ho.",
+       "en": "Ab dekhte hain while loop kaise kaam karta hai jab condition pe depend ho."
+      },
+      {
+       "hi": "Pehle condition check hoti hai ki wo True hai ya False.",
+       "en": "Pehle condition check hoti hai ki wo True hai ya False."
+      },
+      {
+       "hi": "Agar True hai to andar ka code block execute hota hai.",
+       "en": "Agar True hai to andar ka code block execute hota hai."
+      },
+      {
+       "hi": "Loop ke andar variable update karna zaroori hai warna infinite loop ban jayega.",
+       "en": "Loop ke andar variable update karna zaroori hai warna infinite loop ban jayega."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "While Loop Practical Example",
+     "lang": "python",
+     "code": "attempts = 3\nwhile attempts > 0:\n    print(\"Attempts left:\", attempts)\n    attempts -= 1\nprint(\"Locked\")",
+     "output": "Attempts left: 3\nAttempts left: 2\nAttempts left: 1\nLocked",
+     "say": [
+      {
+       "hi": "Is code mein hum UPI pin enter karne ki attempts track kar rahe hain.",
+       "en": "Is code mein hum UPI pin enter karne ki attempts track kar rahe hain."
+      },
+      {
+       "hi": "Jab tak attempts 3 se zyada hain, while loop chalega.",
+       "en": "Jab tak attempts 3 se zyada hain, while loop chalega."
+      },
+      {
+       "hi": "Har iteration mein attempts minus one ho raha hai.",
+       "en": "Har iteration mein attempts minus one ho raha hai."
+      },
+      {
+       "hi": "Jab attempts zero ho jayenge, loop ruk jayega aur Locked print hoga.",
+       "en": "Jab attempts zero ho jayenge, loop ruk jayega aur Locked print hoga."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Enumerate Function Usage",
+     "lang": "python",
+     "code": "dishes = [\"Dosa\", \"Idli\", \"Vada\"]\nfor index, dish in enumerate(dishes):\n    print(index, dish)",
+     "output": "0 Dosa\n1 Idli\n2 Vada",
+     "say": [
+      {
+       "hi": "Kai baar hamein loop ke andar item ke sath uska index bhi chahiye hota hai.",
+       "en": "Kai baar hamein loop ke andar item ke sath uska index bhi chahiye hota hai."
+      },
+      {
+       "hi": "Aise mein enumerate function ekdam perfect tool hai Python mein.",
+       "en": "Aise mein enumerate function ekdam perfect tool hai Python mein."
+      },
+      {
+       "hi": "Ye index aur value dono ko ek sath return karta hai tuple mein.",
+       "en": "Ye index aur value dono ko ek sath return karta hai tuple mein."
+      },
+      {
+       "hi": "Humne index aur dish variables mein unhe unpack karke print kar liya.",
+       "en": "Humne index aur dish variables mein unhe unpack karke print kar liya."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Zip Function Usage",
+     "lang": "python",
+     "code": "names = [\"Amit\", \"Pooja\"]\nprices = [150, 250]\nfor name, price in zip(names, prices):\n    print(name, \"paid\", price)",
+     "output": "Amit paid 150\nPooja paid 250",
+     "say": [
+      {
+       "hi": "Agar tumhare paas do alag lists hain jinhe parallel iterate karna hai.",
+       "en": "Agar tumhare paas do alag lists hain jinhe parallel iterate karna hai."
+      },
+      {
+       "hi": "Jaise ek list mein names hain aur dusri mein unke Zomato bill amounts.",
+       "en": "Jaise ek list mein names hain aur dusri mein unke Zomato bill amounts."
+      },
+      {
+       "hi": "Zip function dono lists ko combine karke pairs bana deta hai.",
+       "en": "Zip function dono lists ko combine karke pairs bana deta hai."
+      },
+      {
+       "hi": "Fir for loop un pairs ko aasani se process kar leta hai.",
+       "en": "Fir for loop un pairs ko aasani se process kar leta hai."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "For Loop vs While Loop",
+     "left": {
+      "head": "For Loop",
+      "items": [
+       "Known iterations ke liye",
+       "Collections par iterate karta hai",
+       "Infinite loop ka risk nahi"
+      ]
+     },
+     "right": {
+      "head": "While Loop",
+      "items": [
+       "Condition based iterations",
+       "Unknown iterations ke liye",
+       "Infinite loop ka risk hota hai"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Interview mein aksar pucha jata hai ki for aur while mein kya antar hai.",
+       "en": "Interview mein aksar pucha jata hai ki for aur while mein kya antar hai."
+      },
+      {
+       "hi": "For loop wahan use karo jahan tumhe pata hai kitni baar loop chalana hai.",
+       "en": "For loop wahan use karo jahan tumhe pata hai kitni baar loop chalana hai."
+      },
+      {
+       "hi": "While loop wahan use karo jahan condition par dependency ho jaise user input.",
+       "en": "While loop wahan use karo jahan condition par dependency ho jaise user input."
+      },
+      {
+       "hi": "Hamesha dhyan rakho while loop mein variable update karna mat bhulna.",
+       "en": "Hamesha dhyan rakho while loop mein variable update karna mat bhulna."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### Control Flow: Loops aur Iterations\n\nLoops ka use repetitive tasks ko automate karne ke liye hota hai. Python mein hamare paas `for` aur `while` loops hote hain, sath hi kuch built-in functions jaise `range`, `enumerate`, aur `zip` iterate karne ko asan banate hain.\n\n### 1. For Loop aur Range\n`for` loop kisi collection (jaise list, tuple, string) ke har ek item par iterate karta hai.\n\n```python\nitems = [\"Biryani\", \"Pizza\", \"Burger\"]\nfor item in items:\n    print(item)\n\n# range(start, stop, step)\nfor i in range(1, 4):\n    print(i)\n```\n\n### 2. While Loop\n`while` loop tab tak chalta hai jab tak di gayi condition `True` rehti hai.\n\n```python\nattempts = 3\nwhile attempts > 0:\n    print(\"Attempts left:\", attempts)\n    attempts -= 1\nprint(\"Locked\")\n```\n\n### 3. Enumerate aur Zip\n- `enumerate()`: Index aur value dono deta hai loop ke andar.\n- `zip()`: Do ya do se zyada lists ko parallel iterate karne ke liye use hota hai.\n\n```python\ndishes = [\"Dosa\", \"Idli\", \"Vada\"]\nfor index, dish in enumerate(dishes):\n    print(index, dish)\n\nnames = [\"Amit\", \"Pooja\"]\nprices = [150, 250]\nfor name, price in zip(names, prices):\n    print(name, \"paid\", price)\n```\n\n### Common Galti\nWhile loop ke andar condition ko update na karna, jisse program infinite loop mein fas jata hai aur RAM crash ho sakti hai.\n\n### Interview Mein\nInterviewer puch sakta hai: \"Kab `for` loop use karoge aur kab `while`?\" \nJawab: Jab iterations ka count pehle se pata ho (jaise list ki length), tab `for` loop use karo. Jab execution kisi condition par dependent ho (jaise user jab tak 'quit' na bole), tab `while` loop use karo."
+  },
+  {
+   "point": "break/continue",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Control Flow me Loop control ka Kyun",
+     "bullets": [
+      "Loop ko beech me rokna padta hai",
+      "UPI PIN galat hone par exit karna",
+      "Ek specific item skip karna zaroori",
+      "Infinite loops se bachne ke liye"
+     ],
+     "say": [
+      {
+       "hi": "Jab hum loops chalate hain, to kai baar aisi situation aati hai jab hamein loop ko beech me hi rokna padta hai.",
+       "en": "Jab hum loops chalate hain, to kai baar aisi situation aati hai jab hamein loop ko beech me hi rokna padta hai."
+      },
+      {
+       "hi": "Jaise UPI payment me agar teen baar galat PIN dal diya, to loop ko turant break karna padta hai.",
+       "en": "Jaise UPI payment me agar teen baar galat PIN dal diya, to loop ko turant break karna padta hai."
+      },
+      {
+       "hi": "Ya fir agar ek specific item invalid hai, to use skip karke aage badhna padta hai.",
+       "en": "Ya fir agar ek specific item invalid hai, to use skip karke aage badhna padta hai."
+      },
+      {
+       "hi": "Isi problem ko solve karne ke liye Python me break aur continue keywords hote hain.",
+       "en": "Isi problem ko solve karne ke liye Python me break aur continue keywords hote hain."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "flow",
+     "title": "Break vs Continue Ka Flow",
+     "steps": [
+      "Loop Start",
+      "Condition Check",
+      "Break: Loop Exit",
+      "Continue: Next Iteration",
+      "Loop End"
+     ],
+     "say": [
+      {
+       "hi": "Is diagram ko dekho, ye break aur continue ka execution flow clear karta hai.",
+       "en": "Is diagram ko dekho, ye break aur continue ka execution flow clear karta hai."
+      },
+      {
+       "hi": "Jab loop chalta hai, condition check hoti hai, aur agar break milta hai to loop poori tarah khatam ho jata hai.",
+       "en": "Jab loop chalta hai, condition check hoti hai, aur agar break milta hai to loop poori tarah khatam ho jata hai."
+      },
+      {
+       "hi": "Wahi doosri taraf, agar continue milta hai, to current iteration wahin ruk jati hai aur loop agle round par chala jata hai.",
+       "en": "Wahi doosri taraf, agar continue milta hai, to current iteration wahin ruk jati hai aur loop agle round par chala jata hai."
+      },
+      {
+       "hi": "In dono ka use case bilkul alag hai aur real world AI pipelines me ye bohot use hote hain.",
+       "en": "In dono ka use case bilkul alag hai aur real world AI pipelines me ye bohot use hote hain."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Break Statement in UPI Retry",
+     "lang": "python",
+     "code": "attempts = 3\nfor i in range(1, 5):\n    pin = input(\"Enter PIN: \")\n    if pin == \"1234\":\n        print(\"Access Granted\")\n        break\n    print(\"Wrong PIN\")\nelse:\n    print(\"Blocked\")",
+     "output": "Enter PIN: 5555\nWrong PIN\nEnter PIN: 1234\nAccess Granted",
+     "say": [
+      {
+       "hi": "Yahan is code me humne UPI PIN validation ka ek chhota sa example banaya hai.",
+       "en": "Yahan is code me humne UPI PIN validation ka ek chhota sa example banaya hai."
+      },
+      {
+       "hi": "For loop ke andar user se PIN maanga ja raha hai aur condition check ho rahi hai.",
+       "en": "For loop ke andar user se PIN maanga ja raha hai aur condition check ho rahi hai."
+      },
+      {
+       "hi": "Jaise hi user sahi PIN daalta hai, break statement loop ko turant tod deta hai.",
+       "en": "Jaise hi user sahi PIN daalta hai, break statement loop ko turant tod deta hai."
+      },
+      {
+       "hi": "Aage ke attempts run nahi hote aur control loop ke bahar aa jata hai.",
+       "en": "Aage ke attempts run nahi hote aur control loop ke bahar aa jata hai."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Continue Statement in Zomato Orders",
+     "lang": "python",
+     "code": "orders = [101, -1, 103, 104]\nfor order in orders:\n    if order < 0:\n        print(\"Invalid ID\")\n        continue\n    print(f\"Processing {order}\")",
+     "output": "Processing 101\nInvalid ID\nProcessing 103\nProcessing 104",
+     "say": [
+      {
+       "hi": "Ab is doosre code ko dekho jisme Zomato ke order IDs process ho rahe hain.",
+       "en": "Ab is doosre code ko dekho jisme Zomato ke order IDs process ho rahe hain."
+      },
+      {
+       "hi": "Agar order ID negative hai, jo ki invalid hai, to continue statement chalta hai.",
+       "en": "Agar order ID negative hai, jo ki invalid hai, to continue statement chalta hai."
+      },
+      {
+       "hi": "Ye statement baaki ke code ko skip karta hai aur seedha agle order par chala jata hai.",
+       "en": "Ye statement baaki ke code ko skip karta hai aur seedha agle order par chala jata hai."
+      },
+      {
+       "hi": "Output me tum dekh sakte ho ki invalid ID ke liye processing skip ho gayi.",
+       "en": "Output me tum dekh sakte ho ki invalid ID ke liye processing skip ho gayi."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Break vs Continue Comparison",
+     "left": {
+      "head": "Break",
+      "items": [
+       "Terminates loop entirely",
+       "Stops further iterations",
+       "Used in search/exit"
+      ]
+     },
+     "right": {
+      "head": "Continue",
+      "items": [
+       "Skips current iteration",
+       "Moves to next loop",
+       "Used in filtering data"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Dono me main fark samajhna zaroori hai taakiinterview me confusion na ho.",
+       "en": "Dono me main fark samajhna zaroori hai taaki interview me confusion na ho."
+      },
+      {
+       "hi": "Break poore loop ko hi khatam kar deta hai, jabki continue sirf current round ko skip karta hai.",
+       "en": "Break poore loop ko hi khatam kar deta hai, jabki continue sirf current round ko skip karta hai."
+      },
+      {
+       "hi": "Break ka use search karne ya exit condition ke liye hota hai.",
+       "en": "Break ka use search karne ya exit condition ke liye hota hai."
+      },
+      {
+       "hi": "Continue ka use data filtering ke liye hota hai jahan kuch values ignore karni ho.",
+       "en": "Continue ka use data filtering ke liye hota hai jahan kuch values ignore karni ho."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "bullets",
+     "title": "Common Galti Aur Interview Sawaal",
+     "bullets": [
+      "Nested loops me break sirf andar todta hai",
+      "Infinite loop me continue se update miss",
+      "Interview: Break with Else block behavior",
+      "Interview: Performance impact of loops"
+     ],
+     "say": [
+      {
+       "hi": "Ab baat karte hain un galtiyo ki jo developers aksar break aur continue use karte waqt karte hain.",
+       "en": "Ab baat karte hain un galtiyo ki jo developers aksar break aur continue use karte waqt karte hain."
+      },
+      {
+       "hi": "Nested loops ke andar agar break use karoge, to wo sirf andar wale loop ko todta hai bahar wale ko nahi.",
+       "en": "Nested loops ke andar agar break use karoge, to wo sirf andar wale loop ko todta hai bahar wale ko nahi."
+      },
+      {
+       "hi": "Interview me aksar ye poocha jata hai ki agar loop break se band ho, to kya else block chalega?",
+       "en": "Interview me aksar ye poocha jata hai ki agar loop break se band ho, to kya else block chalega?"
+      },
+      {
+       "hi": "Iska jawab hai nahi, agar loop break se terminate ho to else block execute nahi hota.",
+       "en": "Iska jawab hai nahi, agar loop break se terminate ho to else block execute nahi hota."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### Week 1, Day 4: Control Flow - Break and Continue\n\n### 1. Kyun (Real Problem)\nJab hum bade datasets ya real-time systems (jaise UPI transactions ya Zomato order processing) par kaam karte hain, to hamein kai baar conditions ke basis par loops ko beech me rokna ya kuch specific steps ko skip karna padta hai. Bina break aur continue ke, code likhna complex aur inefficient ho jata hai.\n\n### 2. Kya (Definition + Diagram)\n- **Break**: Loop ke execution ko turant terminate kar deta hai, control loop ke bahar bhej deta hai.\n- **Continue**: Current iteration ko skip karke loop ke agle round par control transfer kar deta hai.\n\n```\n[Loop Start] -> [Condition] -> (True) -> [Break/Continue Check] -> [Next Iteration / Exit]\n```\n\n### 3. Kaise (Code)\n\n#### Break Example (UPI PIN)\n```python\nfor attempt in range(1, 4):\n    pin = input(\"Enter PIN: \")\n    if pin == \"1234\":\n        print(\"Payment Successful\")\n        break\n    print(\"Incorrect PIN\")\nelse:\n    print(\"Account Blocked\")\n```\n\n#### Continue Example (Zomato Orders)\n```python\norder_ids = [101, -1, 103, -99, 105]\nfor oid in order_ids:\n    if oid < 0:\n        continue\n    print(f\"Delivering order: {oid}\")\n```\n\n### 4. Common Galti\nNested loops me break ka use karte waqt ye dhyaan rakhein ki wo sirf innermost loop ko terminate karta hai, parent loop ko nahi. Agar poore nested loop se bahar aana ho, toh flags ya functions ka use karna padta hai.\n\n### 5. Interview Mein Kaise Poocha Jaata Hai\n**Q:** What happens to the `else` block in a loop if a `break` statement is executed?\n**Ans:** If the loop terminates due to a `break` statement, the `else` block associated with that loop is skipped completely."
+  },
+  {
+   "point": "functions, default args, *args, **kwargs",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Functions Basics",
+     "say": [
+      {
+       "hi": "Functions code ko reusable block mein todte hain, taaki baar baar code na likhna pade।",
+       "en": "Functions code ko reusable block mein todte hain, taaki baar baar code na likhna pade."
+      },
+      {
+       "hi": "Zomato ke order_food function ko tum alag alag items ke liye call kar sakte ho।",
+       "en": "Zomato ke order_food function ko tum alag alag items ke liye call kar sakte ho."
+      },
+      {
+       "hi": "Def keyword se function banta hai aur return statement output wapas deta hai।",
+       "en": "Def keyword se function banta hai aur return statement output wapas deta hai."
+      }
+     ],
+     "bullets": [
+      "Code reuse without repetition",
+      "Defined using def keyword",
+      "Returns output using return",
+      "Cleaner modular codebase"
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Basic Function Example",
+     "lang": "python",
+     "code": "def order_food(item, qty):\n    total = qty * 150\n    return f\"Ordered {qty} {item}, Total: {total}\"\n\nres = order_food(\"Biryani\", 2)\nprint(res)",
+     "output": "Ordered 2 Biryani, Total: 300",
+     "say": [
+      {
+       "hi": "Def keyword likh kar function ka naam dete hain aur parameters pass karte hain।",
+       "en": "Def keyword likh kar function ka naam dete hain aur parameters pass karte hain."
+      },
+      {
+       "hi": "Yahan item aur qty parameters hain jo function ke andar use hote hain।",
+       "en": "Yahan item aur qty parameters hain jo function ke andar use hote hain."
+      },
+      {
+       "hi": "Return statement calculations ke baad final result ko caller ko wapas bhejta hai।",
+       "en": "Return statement calculations ke baad final result ko caller ko wapas bhejta hai."
+      },
+      {
+       "hi": "Print command chalane par output string screen par neatly display ho jaati hai।",
+       "en": "Print command chalane par output string screen par neatly display ho jaati hai."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Default Arguments",
+     "say": [
+      {
+       "hi": "Default arguments tab kaam aate hain jab user value dena bhool jaye।",
+       "en": "Default arguments tab kaam aate hain jab user value dena bhool jaye."
+      },
+      {
+       "hi": "IRCTC ticket booking mein default seat class sleeper set kar sakte hain।",
+       "en": "IRCTC ticket booking mein default seat class sleeper set kar sakte hain."
+      },
+      {
+       "hi": "Hamesha default parameters ko non-default parameters ke baad hi define karna chahiye।",
+       "en": "Hamesha default parameters ko non-default parameters ke baad hi define karna chahiye."
+      }
+     ],
+     "bullets": [
+      "Fallback values for missing inputs",
+      "Defined with assignment operator",
+      "Must follow non-default parameters",
+      "Prevents TypeError exceptions"
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Default Args Example",
+     "lang": "python",
+     "code": "def book_ticket(train, seat=\"Sleeper\"):\n    return f\"Train {train}, Class: {seat}\"\n\nprint(book_ticket(\"Rajdhani\"))\nprint(book_ticket(\"Vande Bharat\", \"AC 1\"))",
+     "output": "Train Rajdhani, Class: Sleeper\nTrain Vande Bharat, Class: AC 1",
+     "say": [
+      {
+       "hi": "Seat parameter mein humne pehle se hi sleeper default value set kar di hai।",
+       "en": "Seat parameter mein humne pehle se hi sleeper default value set kar di hai."
+      },
+      {
+       "hi": "Jab pehla call hua toh sleeper automatically use ho gaya bina pass kiye।",
+       "en": "Jab pehla call hua toh sleeper automatically use ho gaya bina pass kiye."
+      },
+      {
+       "hi": "Dusre call mein humne AC 1 diya toh default value override ho gayi।",
+       "en": "Dusre call mein humne AC 1 diya toh default value override ho gayi."
+      },
+      {
+       "hi": "Ye approach API design mein bohot useful hoti hai configuration ke liye।",
+       "en": "Ye approach API design mein bohot useful hoti hai configuration ke liye."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Variable Length Args",
+     "say": [
+      {
+       "hi": "Jab arguments ki ginti fix na ho, tab hum *args ka use karte hain।",
+       "en": "Jab arguments ki ginti fix na ho, tab hum *args ka use karte hain."
+      },
+      {
+       "hi": "UPI payment mein multiple items ka cart total ek saath nikalna ho toh।",
+       "en": "UPI payment mein multiple items ka cart total ek saath nikalna ho toh."
+      },
+      {
+       "hi": "Ye sabhi extra positional values ko ek tuple ke andar pack kar deta hai।",
+       "en": "Ye sabhi extra positional values ko ek tuple ke andar pack kar deta hai."
+      }
+     ],
+     "bullets": [
+      "Handles variable positional arguments",
+      "Collects values into a tuple",
+      "Prefixed with a single asterisk",
+      "Extremely flexible function signatures"
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Args Example",
+     "lang": "python",
+     "code": "def calculate_bill(*prices):\n    total = sum(prices)\n    return f\"Total cart amount: {total}\"\n\nprint(calculate_bill(100, 250, 50))\nprint(calculate_bill(500, 1200))",
+     "output": "Total cart amount: 400\nTotal cart amount: 1700",
+     "say": [
+      {
+       "hi": "Star prices likhne se function kitne bhi numbers ko accept kar sakta hai।",
+       "en": "Star prices likhne se function kitne bhi numbers ko accept kar sakta hai."
+      },
+      {
+       "hi": "Python in sabhi numbers ko ek tuple ke andar collect kar leta hai।",
+       "en": "Python in sabhi numbers ko ek tuple ke andar collect kar leta hai."
+      },
+      {
+       "hi": "Sum function tuple ke saare elements ko add karke final total deta hai।",
+       "en": "Sum function tuple ke saare elements ko add karke final total deta hai."
+      },
+      {
+       "hi": "Hum bina kisi code change ke 2 ya 5 items pass kar sakte hain।",
+       "en": "Hum bina kisi code change ke 2 ya 5 items pass kar sakte hain."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Keyword Arguments kwargs",
+     "say": [
+      {
+       "hi": "Jab named arguments ki zaroorat ho, tab **kwargs ka use kiya jata hai।",
+       "en": "Jab named arguments ki zaroorat ho, tab **kwargs ka use kiya jata hai."
+      },
+      {
+       "hi": "Zomato user profile update mein name, address, phone jaise fields pass karne ke liye।",
+       "en": "Zomato user profile update mein name, address, phone jaise fields pass karne ke liye."
+      },
+      {
+       "hi": "Ye saare keyword arguments ko ek Python dictionary ke roop mein store karta hai।",
+       "en": "Ye sabhi keyword arguments ko ek Python dictionary ke roop mein store karta hai."
+      }
+     ],
+     "bullets": [
+      "Handles variable keyword arguments",
+      "Collects values into a dictionary",
+      "Prefixed with double asterisks",
+      "Great for dynamic API payloads"
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Kwargs Example",
+     "lang": "python",
+     "code": "def update_profile(**details):\n    for key, val in details.items():\n        print(f\"{key}: {val}\")\n\nupdate_profile(name=\"Rahul\", city=\"Delhi\", role=\"AI Dev\")",
+     "output": "name: Rahul\ncity: Delhi\nrole: AI Dev",
+     "say": [
+      {
+       "hi": "Double star details likhne se function key value pairs ko accept karta hai।",
+       "en": "Double star details likhne se function key value pairs ko accept karta hai."
+      },
+      {
+       "hi": "Ye dictionary ban jata hai jisme keys aur values easily iterate ho sakti hain।",
+       "en": "Ye dictionary ban jata hai jisme keys aur values easily iterate ho sakti hain."
+      },
+      {
+       "hi": "For loop se hum dictionary ke items method ko use karke print karte hain।",
+       "en": "For loop se hum dictionary ke items method ko use karke print karte hain."
+      },
+      {
+       "hi": "Aise functions AI agent tools mein parameters pass karne ke liye use hote hain।",
+       "en": "Aise functions AI agent tools mein parameters pass karne ke liye use hote hain."
+      }
+     ]
+    }
+   ],
+   "notes": "### Week 1: Python ki Neev - Day 4 (Functions, Default Args, *args, **kwargs)\n\nFunctions are fundamental building blocks in Python that allow code reuse, modularity, and clean structure. In this section, we cover standard function definitions, default parameter values, and advanced unpacking mechanisms.\n\n### 1. Basic Functions\nA function is defined using the `def` keyword, followed by a function name, parentheses, and a colon. Inside, we write the logic and return values using the `return` statement.\n```python\ndef order_food(item, qty):\n    total = qty * 150\n    return f\"Ordered {qty} {item}, Total: {total}\"\n```\n\n### 2. Default Arguments\nYou can assign default values to parameters. If the caller doesn't provide that argument, Python falls back to the default value.\n```python\ndef book_ticket(train, seat=\"Sleeper\"):\n    return f\"Train {train}, Class: {seat}\"\n```\n\n### 3. Variable Length Arguments (*args)\nWhen you do not know the exact number of positional arguments a function will receive, use `*args`. It packs inputs into a tuple.\n```python\ndef calculate_bill(*prices):\n    return sum(prices)\n```\n\n### 4. Keyword Arguments (**kwargs)\nWhen dealing with dynamic keyword arguments, `**kwargs` packs them into a dictionary.\n```python\ndef update_profile(**details):\n    for k, v in details.items():\n        print(f\"{k}: {v}\")\n```\n\n### Common Galti\nPlacing non-default arguments after default arguments in function definitions (e.g., `def func(a=1, b):`) will throw a SyntaxError in Python. Always put non-default parameters first.\n\n### Interview Mein\nQ: What is the difference between *args and **kwargs?\nA: *args collects extra positional arguments into a tuple, whereas **kwargs collects extra keyword arguments into a dictionary."
+  },
+  {
+   "point": "return multiple values",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Why Return Multiple Values",
+     "bullets": [
+      "Zomato order returns status and price",
+      "UPI payment gives ID and success code",
+      "Functions need multiple output variables",
+      "Python handles this using tuples automatically"
+     ],
+     "say": [
+      {
+       "hi": "Jab hum Zomato par order place karte hain, tab function ko sirf ek cheez nahi deni hoti.",
+       "en": "Jab hum Zomato par order place karte hain, tab function ko sirf ek cheez nahi deni hoti."
+      },
+      {
+       "hi": "Mujhe order status ke sath total price aur estimated delivery time bhi chahiye hota hai.",
+       "en": "Mujhe order status ke sath total price aur estimated delivery time bhi chahiye hota hai."
+      },
+      {
+       "hi": "Ek standard programming function sirf ek single return value de sakta hai normal languages mein.",
+       "en": "Ek standard programming function sirf ek single return value de sakta hai normal languages mein."
+      },
+      {
+       "hi": "Lekin Python mein hum multiple values ek sath return kar sakte hain bina kisi error ke.",
+       "en": "Lekin Python mein hum multiple values ek sath return kar sakte hain bina kisi error ke."
+      },
+      {
+       "hi": "Yeh feature AI pipelines mein bohat kaam aata hai jahan hume multiple metrics chahiye hote hain.",
+       "en": "Yeh feature AI pipelines mein bohat kaam aata hai jahan hume multiple metrics chahiye hote hain."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "flow",
+     "title": "Multiple Return Flow",
+     "steps": [
+      "Function Called",
+      "Compute Values",
+      "Pack Tuple",
+      "Unpack Variables"
+     ],
+     "say": [
+      {
+       "hi": "Process ko step by step samjho taaki backend execution clear ho.",
+       "en": "Process ko step by step samjho taaki backend execution clear ho."
+      },
+      {
+       "hi": "Pehle function call hota hai aur andar ka logic run hota hai.",
+       "en": "Pehle function call hota hai aur andar ka logic run hota hai."
+      },
+      {
+       "hi": "Uske baad Python sabhi return values ko ek tuple mein pack kar deta hai.",
+       "en": "Uske baad Python sabhi return values ko ek tuple mein pack kar deta hai."
+      },
+      {
+       "hi": "Last mein hum unhe alag alag variables mein unpacking ke zariye store kar lete hain.",
+       "en": "Last mein hum unhe alag alag variables mein unpacking ke zariye store kar lete hain."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "UPI Payment Status Code",
+     "lang": "python",
+     "code": "def process_upi(amount):\n    tx_id = \"TXN12345\"\n    status = \"SUCCESS\"\n    fee = amount * 0.01\n    return tx_id, status, fee\n\ntid, stat, charges = process_upi(500)\nprint(tid, stat, charges)",
+     "output": "TXN12345 SUCCESS 5.0",
+     "say": [
+      {
+       "hi": "Yahan code mein ek process_upi function banaya hai jo amount leta hai.",
+       "en": "Yahan code mein ek process_upi function banaya hai jo amount leta hai."
+      },
+      {
+       "hi": "Yeh function transaction ID, status, aur processing fee teenon ek sath return karta hai.",
+       "en": "Yeh function transaction ID, status, aur processing fee teenon ek sath return karta hai."
+      },
+      {
+       "hi": "Return keyword ke baad values ko comma se alag kiya gaya hai.",
+       "en": "Return keyword ke baad values ko comma se alag kiya gaya hai."
+      },
+      {
+       "hi": "Jab function call hota hai, toh hum tid, stat aur charges mein values unpack karte hain.",
+       "en": "Jab function call hota hai, toh hum tid, stat aur charges mein values unpack karte hain."
+      },
+      {
+       "hi": "Output mein dekho teenon values alag variables mein successfully assign ho gayi hain.",
+       "en": "Output mein dekho teenon values alag variables mein successfully assign ho gayi hain."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Single vs Multiple Return",
+     "left": {
+      "head": "Single Return",
+      "items": [
+       "Returns only one object",
+       "Requires manual dictionary packing",
+       "Harder to unpack directly"
+      ]
+     },
+     "right": {
+      "head": "Multiple Return",
+      "items": [
+       "Returns comma separated values",
+       "Internally creates a tuple",
+       "Easy variable unpacking"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Comparison dekho ki single return aur multiple return mein kya antar hai.",
+       "en": "Comparison dekho ki single return aur multiple return mein kya antar hai."
+      },
+      {
+       "hi": "Single return mein hume dictionary ya list banani padti hai agar zyaada data bhejna ho.",
+       "en": "Single return mein hume dictionary ya list banani padti hai agar zyaada data bhejna ho."
+      },
+      {
+       "hi": "Lekin Python ka multiple return feature automatically tuple bana deta hai background mein.",
+       "en": "Lekin Python ka multiple return feature automatically tuple bana deta hai background mein."
+      },
+      {
+       "hi": "Isse code likhna aur padhna dono aasan ho jata hai har developer ke liye.",
+       "en": "Isse code likhna aur padhna dono aasan ho jata hai har developer ke liye."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Tuple Packing Mechanism",
+     "lang": "python",
+     "code": "def get_location():\n    lat = 28.6139\n    lon = 77.2090\n    return lat, lon\n\nresult = get_location()\nprint(type(result))\nprint(result)",
+     "output": "<class 'tuple'>\n(28.6139, 77.209)",
+     "say": [
+      {
+       "hi": "Ab dekhte hain ki Python internal level par kaise kaam karta hai is case mein.",
+       "en": "Ab dekhte hain ki Python internal level par kaise kaam karta hai is case mein."
+      },
+      {
+       "hi": "Jab hum get_location function call karte hain, bina unpacking ke result variable mein store karte hain.",
+       "en": "Jab hum get_location function call karte hain, bina unpacking ke result variable mein store karte hain."
+      },
+      {
+       "hi": "Print type karke check karne par pata chalta hai ki yeh ek tuple object hai.",
+       "en": "Print type karke check karne par pata chalta hai ki yeh ek tuple object hai."
+      },
+      {
+       "hi": "Matlab Python ne comma separated values ko automatically tuple mein pack kar diya hai.",
+       "en": "Matlab Python ne comma separated values ko automatically tuple mein pack kar diya hai."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Common Mistakes",
+     "bullets": [
+      "Mismatched unpacking variable count error",
+      "Ignoring the returned tuple object",
+      "Assuming separate return statements work",
+      "Using mutable structures unnecessarily"
+     ],
+     "say": [
+      {
+       "hi": "Ab baat karte hain un galtiyon ki jo junior developers aksar kar dete hain.",
+       "en": "Ab baat karte hain un galtiyon ki jo junior developers aksar kar dete hain."
+      },
+      {
+       "hi": "Agar function teen values return kar raha hai, toh receiving side par bhi teen variables hone chahiye.",
+       "en": "Agar function teen values return kar raha hai, toh receiving side par bhi teen variables hone chahiye."
+      },
+      {
+       "hi": "Variable count match na hone par Python value error throw kar deta hai turant.",
+       "en": "Variable count match na hone par Python value error throw kar deta hai turant."
+      },
+      {
+       "hi": "Doosri galti yeh hoti hai ki developer multiple return statements likh deta hai soch kar ki sab chalega.",
+       "en": "Doosri galti yeh hoti hai ki developer multiple return statements likh deta hai soch kar ki sab chalega."
+      },
+      {
+       "hi": "Function hamesha pehle return statement par execute hona band ho jata hai.",
+       "en": "Function hamesha pehle return statement par execute hona band ho jata hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Handling Errors In Unpacking",
+     "lang": "python",
+     "code": "def get_user():\n    name = \"Aman\"\n    age = 25\n    return name, age\n\ntry:\n    a, b, c = get_user()\nexcept ValueError as e:\n    print(\"Error:\", e)",
+     "output": "Error: not enough values to unpack (expected 3, got 2)",
+     "say": [
+      {
+       "hi": "Is code snippet mein dekho kya hota hai jab hum galat tarike se unpack karte hain.",
+       "en": "Is code snippet mein dekho kya hota hai jab hum galat tarike se unpack karte hain."
+      },
+      {
+       "hi": "Function sirf do values return karta hai, name aur age.",
+       "en": "Function sirf do values return karta hai, name aur age."
+      },
+      {
+       "hi": "Lekin humne a, b, aur c teen variables mein receive karne ki koshish ki hai.",
+       "en": "Lekin humne a, b, aur c teen variables mein receive karne ki koshish ki hai."
+      },
+      {
+       "hi": "Terminal output mein saaf dikh raha hai ki value error aa gaya hai.",
+       "en": "Terminal output mein saaf dikh raha hai ki value error aa gaya hai."
+      },
+      {
+       "hi": "Interview mein aksar yeh pucha jata hai ki unpacking error se kaise bacha jaye.",
+       "en": "Interview mein aksar yeh pucha jata hai ki unpacking error se kaise bacha jaye."
+      }
+     ]
+    }
+   ],
+   "notes": "### Week 1: Python ki Neev - Day 4 (Control Flow aur Functions)\n\n### Returning Multiple Values in Python\n\nIn Python, functions are not restricted to returning only a single value. When you separate multiple return expressions with commas, Python automatically packs them into a single `tuple` object. This makes returning composite data clean and readable without explicitly constructing lists or dictionaries.\n\n### Code Example\n\n```python\ndef calculate_cart(items_count, price_per_item):\n    subtotal = items_count * price_per_item\n    tax = subtotal * 0.18\n    total = subtotal + tax\n    return subtotal, tax, total\n\nsub, tx, tot = calculate_cart(3, 1500)\nprint(f\"Subtotal: {sub}, Tax: {tx}, Total: {tot}\")\n```\n\n### Under the Hood\n\nWhen you write `return a, b, c`, Python executes tuple packing:\n\n```python\n# What you write\nreturn val1, val2\n\n# What Python actually does\nreturn (val1, val2)\n```\n\nYou can either capture the entire tuple into a single variable or unpack it directly into multiple variables matching the exact count of returned items.\n\n### Common Galti\n\nMismatching the number of variables during unpacking. If a function returns 2 values and you try to unpack into 3 variables, Python raises a `ValueError: not enough values to unpack`.\n\n```python\n# Wrong\nx, y, z = get_location()\n\n# Correct\nx, y = get_location()\n```\n\n### Interview Mein Kaise Poocha Jaata Hai\n\n**Q: How does Python return multiple values from a function under the hood?**\n\n**Ans:** Python does not technically return multiple separate objects. It packs multiple comma-separated values into a single `tuple` object and returns that tuple. On the receiving end, Python performs tuple unpacking to assign the elements to individual variables."
+  },
+  {
+   "point": "scope",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Scope of Variables",
+     "bullets": [
+      "Local scope inside functions",
+      "Global scope across module",
+      "LEGB rule resolution order",
+      "Modifying global using keyword"
+     ],
+     "say": [
+      {
+       "hi": "Python mein variable kahan tak accessible hai, ye uska scope decide karta hai।",
+       "en": "Python mein variable kahan tak accessible hai, ye uska scope decide karta hai."
+      },
+      {
+       "hi": "Agar variable function ke andar hai, toh wo sirf wahi use ho sakta hai।",
+       "en": "Agar variable function ke andar hai, toh wo sirf wahi use ho sakta hai."
+      },
+      {
+       "hi": "Isse hum variable pollution aur accidental overwriting se bachte hain production code mein।",
+       "en": "Isse hum variable pollution aur accidental overwriting se bachte hain production code mein."
+      },
+      {
+       "hi": "AI pipelines mein function ke andar states ko isolate rakhna bahut zaroori hota hai।",
+       "en": "AI pipelines mein function ke andar states ko isolate rakhna bahut zaroori hota hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "flow",
+     "title": "LEGB Scope Resolution Rule",
+     "steps": [
+      "Local scope check",
+      "Enclosing scope check",
+      "Global scope check",
+      "Built-in scope check"
+     ],
+     "say": [
+      {
+       "hi": "Python name lookup ke liye LEGB rule follow karta hai execution ke dauran।",
+       "en": "Python name lookup ke liye LEGB rule follow karta hai execution ke dauran."
+      },
+      {
+       "hi": "Pehle local function body mein variable dhoondha jata hai bilkul dhyan se।",
+       "en": "Pehle local function body mein variable dhoondha jata hai bilkul dhyan se."
+      },
+      {
+       "hi": "Agar wahan nahi mila, toh enclosing functions aur phir global scope check hota hai।",
+       "en": "Agar wahan nahi mila, toh enclosing functions aur phir global scope check hota hai."
+      },
+      {
+       "hi": "Aakhri mein Python built-in names ki list check karta hai error dene se pehle।",
+       "en": "Aakhri mein Python built-in names ki list check karta hai error dene se pehle."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Local vs Global Scope Demo",
+     "lang": "python",
+     "code": "def process_order(amount):\n    tax = 0.05\n    total = amount + (amount * tax)\n    return total\n\nprint(process_order(100))\n# print(tax) -> NameError",
+     "output": "105.0",
+     "say": [
+      {
+       "hi": "Is code mein amount, tax, aur total local variables hain process_order function ke।",
+       "en": "Is code mein amount, tax, aur total local variables hain process_order function ke."
+      },
+      {
+       "hi": "Function call khatam hote hi ye memory se completely delete ho jate hain bhai।",
+       "en": "Function call khatam hote hi ye memory se completely delete ho jate hain bhai."
+      },
+      {
+       "hi": "Agar tum function ke bahar tax print karoge, toh Python NameError throw karega।",
+       "en": "Agar tum function ke bahar tax print karoge, toh Python NameError throw karega."
+      },
+      {
+       "hi": "Kyunki wo variable us scope mein exist hi nahi karta hai runtime par.",
+       "en": "Kyunki wo variable us scope mein exist hi nahi karta hai runtime par."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Local Scope vs Global Scope",
+     "left": {
+      "head": "Local Scope",
+      "items": [
+       "Inside function definition",
+       "Temporary lifetime",
+       "Isolated execution state"
+      ]
+     },
+     "right": {
+      "head": "Global Scope",
+      "items": [
+       "Module level definition",
+       "Permanent lifetime in file",
+       "Shared across functions"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Local scope sirf function ke andar zinda rehta hai aur wahi access hota hai।",
+       "en": "Local scope sirf function ke andar zinda rehta hai aur wahi access hota hai."
+      },
+      {
+       "hi": "Global scope poori file ya module ke andar accessible hota hai bina kisi rok ke।",
+       "en": "Global scope poori file ya module ke andar accessible hota hai bina kisi rok ke."
+      },
+      {
+       "hi": "Production code likhte waqt global variables ka use kam se kam karna chahiye.",
+       "en": "Production code likhte waqt global variables ka use kam se kam karna chahiye."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Using Global Keyword",
+     "lang": "python",
+     "code": "api_calls = 0\n\ndef make_request():\n    global api_calls\n    api_calls += 1\n    return f\"Call {api_calls}\"\n\nprint(make_request())\nprint(make_request())",
+     "output": "Call 1\nCall 2",
+     "say": [
+      {
+       "hi": "Kabhi kabhi hume function ke andar global variable ki value ko modify karna padta hai।",
+       "en": "Kabhi kabhi hume function ke andar global variable ki value ko modify karna padta hai."
+      },
+      {
+       "hi": "Wahan humein global keyword use karna padta hai taaki Python ko permission mile।",
+       "en": "Wahan humein global keyword use karna padta hai taaki Python ko permission mile."
+      },
+      {
+       "hi": "Yahan api_calls ek global counter hai jo har function call par update hota hai।",
+       "en": "Yahan api_calls ek global counter hai jo har function call par update hota hai."
+      },
+      {
+       "hi": "Bina global keyword ke Python naya local variable bana deta aur error deta.",
+       "en": "Bina global keyword ke Python naya local variable bana deta aur error deta."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Best Practices for Scope",
+     "bullets": [
+      "Avoid modifying global variables directly",
+      "Pass parameters explicitly to functions",
+      "Use return values to pass data",
+      "Keep functions pure and predictable"
+     ],
+     "say": [
+      {
+       "hi": "AI applications banate waqt global mutable state bugs create kar sakta hai easily।",
+       "en": "AI applications banate waqt global mutable state bugs create kar sakta hai easily."
+      },
+      {
+       "hi": "Hamesha data ko function arguments ke through pass karo aur return lo function se।",
+       "en": "Hamesha data ko function arguments ke through pass karo aur return lo function se."
+      },
+      {
+       "hi": "Isse tumhara code testable banta hai aur debugging bhi asani se ho jati hai।",
+       "en": "Isse tumhara code testable banta hai aur debugging bhi asani se ho jati hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Testing Scope via Terminal",
+     "lang": "bash",
+     "code": "python3 -c \"\nx = 10\ndef test():\n    x = 20\n    print(x)\ntest()\nprint(x)\n\"",
+     "output": "20\n10",
+     "say": [
+      {
+       "hi": "Chalo terminal par ek chhota test run karke dekhte hain scope ka behavior।",
+       "en": "Chalo terminal par ek chhota test run karke dekhte hain scope ka behavior."
+      },
+      {
+       "hi": "Function ke andar x ki value 20 hai, jabki bahar x ki value 10 hi hai।",
+       "en": "Function ke andar x ki value 20 hai, jabki bahar x ki value 10 hi hai."
+      },
+      {
+       "hi": "Dono variables bilkul alag memory locations par store hain namespace rules ki wajah se।",
+       "en": "Dono variables bilkul alag memory locations par store hain namespace rules ki wajah se."
+      },
+      {
+       "hi": "Yahi shadow behavior kehlata hai jo interviews mein aksar pucha jata hai dosto.",
+       "en": "Yahi shadow behavior kehlata hai jo interviews mein aksar pucha jata hai dosto."
+      }
+     ]
+    }
+   ],
+   "notes": "### Week 1: Python ki Neev - Day 4: Scope of Variables\n\n### Kyun (Real Problem)\nJab hum bade AI workflows ya RAG pipelines likhte hain, toh kayi functions ek hi naam ke variables use kar sakte hain. Agar variable scope ki samajh na ho, toh ek function ki galti se dusre function ka data overwrite ho jata hai, jisse debugging karna namumkin ho jata hai.\n\n### Kya (Definition & Concept)\nVariable scope ka matlab hai wo area jahan par variable accessible hota hai. Python mein scope **LEGB** rule follow karta hai:\n1. **L (Local):** Function ke andar define kiye gaye variables.\n2. **E (Enclosing):** Nested functions ke bahar wale function ke variables.\n3. **G (Global):** Module ya file ke top-level par define variables.\n4. **B (Built-in):** Python ke apne reserved keywords aur functions.\n\n### Kaise (Code Implementation)\n```python\n# Local vs Global Scope Example\nconfig_retries = 3  # Global variable\n\ndef connect_db():\n    timeout = 30  # Local variable\n    print(f\"Connecting with timeout: {timeout}, retries: {config_retries}\")\n\nconnect_db()\n# print(timeout)  # This will throw NameError\n```\n\nModifying global state inside a function:\n```python\nrequest_count = 0\n\ndef track_api_call():\n    global request_count\n    request_count += 1\n    return request_count\n\nprint(track_api_call())  # Output: 1\nprint(track_api_call())  # Output: 2\n```\n\n### Setup Commands (Windows / Linux)\nTerminal mein interactive Python shell chala kar scope test karne ke liye:\n```bash\npython3\n```\nYa fir direct command line execution:\n```bash\npython3 -c \"x = 100; print(x)\"\n```\n\n### Common Galti\nFunction ke andar global variable ko bina `global` keyword ke modify karne ki koshish karna. Jaise `count = count + 1` likhna jab `count` global ho, jisse Python `UnboundLocalError` throw kar deta hai kyunki Python local variable ko modify karne ki sochta hai assignment se pehle.\n\n### Interview Mein Kaise Poocha Jaata hai\nInterviewer poochega: \"What is variable shadowing in Python and how does the LEGB rule resolve variable names?\" \nAapko batana hoga ki jab ek local variable ka naam global variable jaisa hota hai, toh local variable global ko 'shadow' kar deta hai, aur Python LEGB rule ke mutabiq sabse pehle local scope mein check karta hai."
+  },
+  {
+   "point": "lambda",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Lambda Function Problem",
+     "bullets": [
+      "Chote task ke liye def lamba padta",
+      "Ek line mein logic likhna padta hai",
+      "Zomato status check karna hai bar bar",
+      "Anonymous functions ki zaroorat padti hai"
+     ],
+     "say": [
+      {
+       "hi": "Jab tumhe ek chota sa function sirf ek hi baar use karna ho, toh def keyword likhna time waste lagta hai.",
+       "en": "Jab tumhe ek chota sa function sirf ek hi baar use karna ho, toh def keyword likhna time waste lagta hai."
+      },
+      {
+       "hi": "Zomato app mein order status check karne ke liye agar har baar naya function banayein, toh code bohot lamba ho jata hai.",
+       "en": "Zomato app mein order status check karne ke liye agar har baar naya function banayein, toh code bohot lamba ho jata hai."
+      },
+      {
+       "hi": "Isi problem ko solve karne ke liye Python mein lambda functions aate hain, jinhe anonymous functions bhi kehte hain.",
+       "en": "Isi problem ko solve karne ke liye Python mein lambda functions aate hain, jinhe anonymous functions bhi kehte hain."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "flow",
+     "title": "Lambda Execution Flow",
+     "steps": [
+      "lambda keyword",
+      "arguments do",
+      "colon lagao",
+      "expression likho",
+      "output return"
+     ],
+     "say": [
+      {
+       "hi": "Ab dekhte hain ki lambda function kaise kaam karta hai aur iska syntax kya hota hai.",
+       "en": "Ab dekhte hain ki lambda function kaise kaam karta hai aur iska syntax kya hota hai."
+      },
+      {
+       "hi": "Sabse pehle lambda keyword likho, fir apne arguments do, ek colon lagao, aur seedha expression likh do.",
+       "en": "Sabse pehle lambda keyword likho, fir apne arguments do, ek colon lagao, aur seedha expression likh do."
+      },
+      {
+       "hi": "Ismein return keyword likhne ki zaroorat nahi hoti, ye automatic result return kar deta hai.",
+       "en": "Ismein return keyword likhne ki zaroorat nahi hoti, ye automatic result return kar deta hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Lambda Zomato Example",
+     "lang": "python",
+     "code": "check = lambda x: \"Delivered\" if x == 1 else \"Pending\"\nprint(check(1))\nprint(check(0))",
+     "output": "Delivered\nPending",
+     "say": [
+      {
+       "hi": "Yahan maine check naam ka ek lambda function banaya hai jo Zomato order status batata hai.",
+       "en": "Yahan maine check naam ka ek lambda function banaya hai jo Zomato order status batata hai."
+      },
+      {
+       "hi": "Agar x ki value one hai, toh Delivered print hoga, nahi toh Pending return karega.",
+       "en": "Agar x ki value one hai, toh Delivered print hoga, nahi toh Pending return karega."
+      },
+      {
+       "hi": "Humne check function ko call kiya aur terminal par exact output mil gaya hai.",
+       "en": "Humne check function ko call kiya aur terminal par exact output mil gaya hai."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Def vs Lambda",
+     "left": {
+      "head": "Def Function",
+      "items": [
+       "Multiple lines allowed",
+       "Naam dena padta hai",
+       "Complex logic ke liye",
+       "Return keyword chahiye"
+      ]
+     },
+     "right": {
+      "head": "Lambda Function",
+      "items": [
+       "Sirf ek expression",
+       "Anonymous hota hai",
+       "Chote tasks ke liye",
+       "Auto return karta hai"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Chalo ab def aur lambda mein farak samajhte hain taaki interview mein confusion na ho.",
+       "en": "Chalo ab def aur lambda mein farak samajhte hain taaki interview mein confusion na ho."
+      },
+      {
+       "hi": "Def function bade aur complex logic ke liye hota hai jismein multiple lines aur return statement hoti hai.",
+       "en": "Def function bade aur complex logic ke liye hota hai jismein multiple lines aur return statement hoti hai."
+      },
+      {
+       "hi": "Wahi lambda sirf ek expression ke liye banta hai aur iska koi naam nahi hota.",
+       "en": "Wahi lambda sirf ek expression ke liye banta hai aur iska koi naam nahi hota."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Lambda with Map",
+     "lang": "python",
+     "code": "prices = [100, 200, 300]\ntaxed = list(map(lambda p: p * 1.18, prices))\nprint(taxed)",
+     "output": "[118.0, 236.0, 354.0]",
+     "say": [
+      {
+       "hi": "Lambda ka sabse bada use case map, filter aur sorted functions ke sath hota hai.",
+       "en": "Lambda ka sabse bada use case map, filter aur sorted functions ke sath hota hai."
+      },
+      {
+       "hi": "Yahan maine prices ki list par map lagaya hai aur lambda se har price par eighteen percent tax add kiya hai.",
+       "en": "Yahan maine prices ki list par map lagaya hai aur lambda se har price par eighteen percent tax add kiya hai."
+      },
+      {
+       "hi": "Result list mein saare updated prices aa chuke hain bina kisi bade function ke.",
+       "en": "Result list mein saare updated prices aa chuke hain bina kisi bade function ke."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Common Lambda Mistakes",
+     "bullets": [
+      "Multiple statements likhne ki koshish",
+      "Bina variable assignment ke bhool jana",
+      "Complex logic lambda mein dalna",
+      "Readability kharab kar dena"
+     ],
+     "say": [
+      {
+       "hi": "Junior developers aksar lambda functions ke sath kuch common galtiyan kar dete hain jinse bachna zaroori hai.",
+       "en": "Junior developers aksar lambda functions ke sath kuch common galtiyan kar dete hain jinse bachna zaroori hai."
+      },
+      {
+       "hi": "Pehli galti hai lambda ke andar multiple lines ya loops likhne ki koshish karna, jo python allow nahi karta.",
+       "en": "Pehli galti hai lambda ke andar multiple lines ya loops likhne ki koshish karna, jo python allow nahi karta."
+      },
+      {
+       "hi": "Dusri galti hai bohot bada logic lambda mein dal dena jisse code ki readability bilkul khatam ho jati hai.",
+       "en": "Dusri galti hai bohot bada logic lambda mein dal dena jisse code ki readability bilkul khatam ho jati hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Lambda Sorting",
+     "lang": "python",
+     "code": "users = [(\"Amit\", 25), (\"Ravi\", 22)]\nsorted_users = sorted(users, key=lambda x: x[1])\nprint(sorted_users)",
+     "output": "[('Ravi', 22), ('Amit', 25)]",
+     "say": [
+      {
+       "hi": "Ek aur real world example dekho jahan hum tuples ki list ko age ke hisaab se sort kar rahe hain.",
+       "en": "Ek aur real world example dekho jahan hum tuples ki list ko age ke hisaab se sort kar rahe hain."
+      },
+      {
+       "hi": "Key parameter mein lambda function pass kiya hai jo index one yaani age par sorting perform karega.",
+       "en": "Key parameter mein lambda function pass kiya hai jo index one yaani age par sorting perform karega."
+      },
+      {
+       "hi": "Terminal output mein users apni age ke ascending order mein sort ho kar print ho gaye hain.",
+       "en": "Terminal output mein users apni age ke ascending order mein sort ho kar print ho gaye hain."
+      }
+     ]
+    }
+   ],
+   "notes": "### Week 1: Python ki Neev - Day 4: Lambda Functions\n\n### Kyun (Real Problem)\nJab hamein kisi chote operation ke liye ek naye function ki zaroorat hoti hai, toh `def` keyword use karke poora function define karna code ko lamba aur complex bana deta hai.\n\n### Kya (Definition)\nLambda functions Python mein anonymous (bina naam ke) functions hote hain jo `lambda` keyword se banaye jaate hain. Ye sirf ek single expression accept karte hain aur automatically result return karte hain.\n\n### Kaise (Syntax & Code)\n```python\n# Zomato order status check\ncheck = lambda x: \"Delivered\" if x == 1 else \"Pending\"\nprint(check(1))\nprint(check(0))\n```\n\n### Setup Commands\nPython interpreter chalane ke liye terminal mein type karein:\n```bash\npython3\n```\n\n### Common Galti\nLambda ke andar `def` ki tarah multiple statements, loops, ya `return` keyword use karna. Lambda sirf ek single expression allow karta hai.\n\n### Interview Mein Kaise Poocha Jaata Hai\nInterviewer puch sakta hai: \"Difference kya hai def aur lambda mein? Kya lambda fast execute hota hai def se?\" Aapko batana hoga ki performance same hoti hai, par lambda sirf one-liner anonymous functions ke liye use hota hai."
+  }
+ ],
+ "recap": [],
+ "quiz": [
+  {
+   "q": "Python mein default arguments function define karte waqt kahan likhe jaate hain?",
+   "options": [
+    "Pehle, bina default wale arguments ke baad",
+    "Aakhri mein, non-default arguments ke baad",
+    "Kahin bhi likh sakte hain",
+    "Sirf *args ke baad"
+   ],
+   "answer": 1,
+   "why": "Non-default arguments ke baad hi default arguments likhe jaate hain, warna syntax error aata hai."
+  },
+  {
+   "q": "*args ka use function mein kab hota hai?",
+   "options": [
+    "Jab keyword arguments pass karne ho",
+    "Jab multiple positional arguments pass karne ho",
+    "Jab function se multiple values return karni ho",
+    "Jab recursion rokni ho"
+   ],
+   "answer": 1,
+   "why": "*args variable number of positional arguments ko tuple ke roop mein accept karta hai."
+  },
+  {
+   "q": "**kwargs function mein kya accept karta hai?",
+   "options": [
+    "List of integers",
+    "Dictionary of keyword arguments",
+    "Tuple of strings",
+    "Boolean flags"
+   ],
+   "answer": 1,
+   "why": "**kwargs named ya keyword arguments ko dictionary ke roop mein capture karta hai."
+  },
+  {
+   "q": "enumerate() function loop mein kya return karta hai?",
+   "options": [
+    "Sirf index",
+    "Sirf value",
+    "Index aur value ka pair (tuple)",
+    "Boolean value"
+   ],
+   "answer": 2,
+   "why": "enumerate() iterable par iterate karte waqt index aur item dono deta hai."
+  },
+  {
+   "q": "Lambda function ki kya khas baat hai?",
+   "options": [
+    "Yeh anonymous (naam-less) hota hai aur ek line mein likha jaata hai",
+    "Yeh kai lines ka ho sakta hai",
+    "Isme return keyword likhna zaroori hai",
+    "Yeh classes create karta hai"
+   ],
+   "answer": 0,
+   "why": "Lambda ek chhota anonymous function hai jo 'lambda' keyword se banta hai aur ek expression evaluate karta hai."
+  }
+ ],
+ "interview": [
+  {
+   "q": "Python mein *args aur **kwargs kya hote hain?",
+   "q_hi": "What are *args and kwargs?",
+   "a": "*args variable positional arguments ko tuple ke form mein leta hai, jabki **kwargs variable keyword arguments ko dictionary ke form mein leta hai. Inka use tab hota hai jab arguments ki exact count pehle se pata na ho."
+  },
+  {
+   "q": "Global scope aur local scope mein kya antar hai?",
+   "q_hi": "Difference between global and local scope?",
+   "a": "Local scope variable function ke andar banta hai aur wahi access hota hai. Global scope variable function ke baahar banta hai aur poori script mein accessible hota hai."
+  },
+  {
+   "q": "Function se multiple values kaise return kar sakte hain?",
+   "q_hi": "How to return multiple values from a function?",
+   "a": "Python mein return statement ke baad comma lagakar multiple values likh sakte hain, jo ek tuple ke roop mein return hoti hain aur unhe multiple variables mein unpack kiya ja sakta hai."
+  }
+ ],
+ "practice": "1. Ek function likho jo check kare ki diya gaya number prime number hai ya nahi.\n2. Ek doosra function likho jo FizzBuzz implement kare (1 se 100 tak print kare, 3 ke multiple par 'Fizz', 5 par 'Buzz', aur dono par 'FizzBuzz').\n3. Dono functions ko alag-alag inputs ke sath call karke test karo.",
+ "summary": "Control flow aur functions se code ka flow aur reuse badhta hai. *args, **kwargs aur scope coding ko powerful banate hain.",
+ "yt_title": "Python Control Flow & Functions: If/Else, Loops, *args, **kwargs",
+ "yt_hook": "Is video mein seekho Python control flow aur functions step-by-step. Janiye if/elif/else, loops, enumerate, zip, *args, **kwargs, aur lambda functions.",
+ "yt_learn": [
+  "If-elif-else conditionals",
+  "For aur while loops with break/continue",
+  "Enumerate aur zip functions ka use",
+  "Functions aur default arguments",
+  "Mastering *args aur **kwargs",
+  "Multiple values return karna aur scope",
+  "Lambda functions aur practice tasks"
+ ],
+ "yt_tags": [
+  "python control flow in hindi",
+  "python functions tutorial",
+  "python args and kwargs",
+  "python if else loops",
+  "python enumerate zip",
+  "python lambda function",
+  "learn python in hindi",
+  "python for beginners",
+  "devdhaaba python",
+  "python scope and return",
+  "python prime number function",
+  "python fizzbuzz",
+  "python functions in hindi",
+  "python programming course",
+  "python backend interview prep"
+ ]
+}
