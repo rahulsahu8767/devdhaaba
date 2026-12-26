@@ -1,0 +1,1295 @@
+{
+ "day": {
+  "day": 5,
+  "week": 1,
+  "week_title": "Java ki Neev: JVM se Arrays tak",
+  "phase": "Java Core",
+  "kind": "lesson",
+  "title": "Arrays gehraai se",
+  "points": [
+   "array memory mein kaise baithta hai",
+   "1D aur 2D arrays",
+   "Arrays class (sort, fill, copyOf, toString)",
+   "varargs",
+   "ArrayIndexOutOfBounds se bachna",
+   "common patterns: max/min, reverse, rotate"
+  ],
+  "practice": "matrix ka transpose aur spiral print",
+  "track": "java",
+  "slot": 5
+ },
+ "sections": [
+  {
+   "point": "array memory mein kaise baithta hai",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Kyun: Memory Allocation Problem",
+     "bullets": [
+      "Variables store individual data values",
+      "Multiple items need contiguous memory blocks",
+      "Random RAM locations slow down access",
+      "Index based jumping requires predictable layout"
+     ],
+     "say": [
+      {
+       "hi": "Jab hum ek Zomato order system banate hain, toh humein ek user ke kai saare cart items ko yaad rakhna padta hai.",
+       "en": "Jab hum ek Zomato order system banate hain, toh humein ek user ke kai saare cart items ko yaad rakhna padta hai."
+      },
+      {
+       "hi": "Agar hum alag variables banayein jaise item1, item2, item3, toh code manage karna impossible ho jaata hai.",
+       "en": "Agar hum alag variables banayein jaise item1, item2, item3, toh code manage karna impossible ho jaata hai."
+      },
+      {
+       "hi": "Kyunki RAM ke andar data random locations par baithta hai, isliye humein ek continuous block ki zaroorat padti hai.",
+       "en": "Kyunki RAM ke andar data random locations par baithta hai, isliye humein ek continuous block ki zaroorat padti hai."
+      },
+      {
+       "hi": "Yahi asli problem hai jise solve karne ke liye Java mein arrays ka use kiya jaata hai.",
+       "en": "Yahi asli problem hai jise solve karne ke liye Java mein arrays ka use kiya jaata hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "flow",
+     "title": "Kya: Array Memory Layout",
+     "steps": [
+      "RAM Allocation",
+      "Continuous Blocks",
+      "Base Address",
+      "Index Calculation"
+     ],
+     "say": [
+      {
+       "hi": "Ab samajhte hain ki array memory ke andar exactly kaise baithta hai aur kya iski definition hai.",
+       "en": "Ab samajhte hain ki array memory ke andar exactly kaise baithta hai aur kya iski definition hai."
+      },
+      {
+       "hi": "Array ek fixed-size data structure hai jo ek hi type ke multiple elements ko continuous memory locations par store karta hai.",
+       "en": "Array ek fixed-size data structure hai jo ek hi type ke multiple elements ko continuous memory locations par store karta hai."
+      },
+      {
+       "hi": "Jab aap array declare karte hain, toh OS RAM mein ek hi lamba block allocate karta hai.",
+       "en": "Jab aap array declare karte hain, toh OS RAM mein ek hi lamba block allocate karta hai."
+      },
+      {
+       "hi": "Pehle element ka address base address kehlata hai, aur baaki elements ishi ke aage baithte hain.",
+       "en": "Pehle element ka address base address kehlata hai, aur baaki elements ishi ke aage baithte hain."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Kaise: Array Memory Address Demo",
+     "lang": "java",
+     "code": "public class ArrayMemory {\n    public static void main(String[] args) {\n        int[] prices = {100, 250, 400};\n        System.out.println(prices[0]);\n        System.out.println(prices[1]);\n        System.out.println(prices[2]);\n    }\n}",
+     "output": "100\n250\n400",
+     "say": [
+      {
+       "hi": "Chaliye dekhte hain ki Java code mein array kaise likha jaata hai aur memory mein kaise access hota hai.",
+       "en": "Chaliye dekhte hain ki Java code mein array kaise likha jaata hai aur memory mein kaise access hota hai."
+      },
+      {
+       "hi": "Yahan humne 'prices' naam ka integer array banaya hai jismein teen items hain 100, 250 aur 400.",
+       "en": "Yahan humne 'prices' naam ka integer array banaya hai jismein teen items hain 100, 250 aur 400."
+      },
+      {
+       "hi": "prices zero print karega pehla element, prices one print karega doosra element, aur prices two teesra.",
+       "en": "prices zero print karega pehla element, prices one print karega doosra element, aur prices two teesra."
+      },
+      {
+       "hi": "JVM in sabhi ko RAM mein ek doosre ke bilkul paas consecutive addresses par rakhta hai.",
+       "en": "JVM in sabhi ko RAM mein ek doosre ke bilkul paas consecutive addresses par rakhta hai."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Primitive vs Reference Arrays",
+     "left": {
+      "head": "Primitive Array (int[])",
+      "items": [
+       "Direct values stored",
+       "Faster access time",
+       "Stored in Stack/Heap"
+      ]
+     },
+     "right": {
+      "head": "Object Array (String[])",
+      "items": [
+       "Memory addresses stored",
+       "Extra pointer hop",
+       "References in Heap"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Memory ko aur gehraai se samajhne ke liye humein primitive aur object arrays ka farq dekhna padega.",
+       "en": "Memory ko aur gehraai se samajhne ke liye humein primitive aur object arrays ka farq dekhna padega."
+      },
+      {
+       "hi": "Jab aap int array banate hain, toh har box ke andar direct value baithi hoti hai jaise 100 ya 250.",
+       "en": "Jab aap int array banate hain, toh har box ke andar direct value baithi hoti hai jaise 100 ya 250."
+      },
+      {
+       "hi": "Lekin jab aap String ya Object array banate hain, toh array ke andar sirf memory addresses yaani references baithte hain.",
+       "en": "Lekin jab aap String ya Object array banate hain, toh array ke andar sirf memory addresses yaani references baithte hain."
+      },
+      {
+       "hi": "Asli objects heap memory mein kisi aur kone mein rakhe hote hain.",
+       "en": "Asli objects heap memory mein kisi aur kone mein rakhe hote hain."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Kaise: Address Calculation Formula",
+     "lang": "java",
+     "code": "public class AddressCalc {\n    public static void main(String[] args) {\n        long[] ids = {10L, 20L, 30L};\n        System.out.println(\"Size of long: 8 bytes\");\n        System.out.println(\"Index 2 offset = 2 * 8\");\n    }\n}",
+     "output": "Size of long: 8 bytes\nIndex 2 offset = 2 * 8",
+     "say": [
+      {
+       "hi": "Ab dekhte hain ki JVM ko kaise pata chalta hai ki kisi bhi index ka address kya hoga.",
+       "en": "Ab dekhte hain ki JVM ko kaise pata chalta hai ki kisi bhi index ka address kya hoga."
+      },
+      {
+       "hi": "Formula simple hai: Base Address plus Index multiply by Size of Data Type.",
+       "en": "Formula simple hai: Base Address plus Index multiply by Size of Data Type."
+      },
+      {
+       "hi": "Jaise long data type 4 bytes ya 8 bytes leta hai architecture ke hisaab se, modern JVM 64-bit par 8 bytes leta hai.",
+       "en": "Jaise long data type 4 bytes ya 8 bytes leta hai architecture ke hisaab se, modern JVM 64-bit par 8 bytes leta hai."
+      },
+      {
+       "hi": "Toh index 2 ka address hoga base address plus do guna aath yaani sola bytes aage.",
+       "en": "Toh index 2 ka address hoga base address plus do guna aath yaani sola bytes aage."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Common Galti & Fix",
+     "bullets": [
+      "Index starts from 0 not 1",
+      "Accessing beyond length throws exception",
+      "ArrayIndexOutOfBoundsException crashes thread",
+      "Always check boundary conditions"
+     ],
+     "say": [
+      {
+       "hi": "Ek bahut common galti jo naye developers karte hain, woh hai index zero ki jagah one se shuru karna.",
+       "en": "Ek bahut common galti jo naye developers karte hain, woh hai index zero ki jagah one se shuru karna."
+      },
+      {
+       "hi": "Agar array ka size teen hai, toh valid indices zero, one aur two hain.",
+       "en": "Agar array ka size teen hai, toh valid indices zero, one aur two hain."
+      },
+      {
+       "hi": "Agar aapne index three access kiya, toh JVM ek ArrayIndexOutOfBoundsException fenk dega.",
+       "en": "Agar aapne index three access kiya, toh JVM ek ArrayIndexOutOfBoundsException fenk dega."
+      },
+      {
+       "hi": "Isse bachne ke liye hamesha array dot length property ka use karein loop chalate waqt.",
+       "en": "Isse bachne ke liye hamesha array dot length property ka use karein loop chalate waqt."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "bullets",
+     "title": "Interview Mein Kaise Poocha Jaata Hai",
+     "bullets": [
+      "Why arrays have fixed size",
+      "How O(1) access time works",
+      "Primitive vs object array memory diff",
+      "Continuous allocation importance"
+     ],
+     "say": [
+      {
+       "hi": "Interviews mein aksar yeh sawaal poocha jaata hai ki array ka size fixed kyun hota hai.",
+       "en": "Interviews mein aksar yeh sawaal poocha jaata hai ki array ka size fixed kyun hota hai."
+      },
+      {
+       "hi": "Aapko bolna hai ki RAM mein continuous memory allocate hoti hai, agar size badhana ho toh naya bada block lana padega.",
+       "en": "Aapko bolna hai ki RAM mein continuous memory allocate hoti hai, agar size badhana ho toh naya bada block lana padega."
+      },
+      {
+       "hi": "Doosra interview question yeh hota hai ki array element access time O(1) kyun hota hai.",
+       "en": "Doosra interview question yeh hota hai ki array element access time O(1) kyun hota hai."
+      },
+      {
+       "hi": "Jawab yeh hai ki mathematical formula se direct address calculate ho jaata hai, loop chalane ki zaroorat nahi padti.",
+       "en": "Jawab yeh hai ki mathematical formula se direct address calculate ho jaata hai, loop chalane ki zaroorat nahi padti."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### Week 1, Day 5: Arrays Gehraai Se - Memory Allocation\n\n### Kyun (Real Problem)\nJab hum backend systems (jaise Zomato ya UPI transaction history) banate hain, toh humein multiple items ko ek saath RAM mein rakhna padta hai. Alag-alag variables banana impossible hota hai jab items ki ginti zyada ho.\n\n### Kya (Definition & Memory Layout)\nArray ek data structure hai jo ek hi type ke elements ko **contiguous (continuous)** memory locations par store karta hai. Iska matlab RAM ke andar saare boxes ek ke baad ek judhe hote hain.\n\n### Kaise (Code & Explanation)\n```java\npublic class ArrayMemoryDemo {\n    public static void main(String[] args) {\n        int[] upiAmounts = {100, 500, 1000};\n        System.out.println(\"First element: \" + upiAmounts[0]);\n        System.out.println(\"Second element: \" + upiAmounts[1]);\n    }\n}\n```\n\n### Setup & Execution Commands (Windows / Linux)\n```bash\njavac ArrayMemoryDemo.java\njava ArrayMemoryDemo\n```\n\n### Common Galti\n- Array ka size 3 hone par `upiAmounts[3]` access karne ki koshish karna. Isse `ArrayIndexOutOfBoundsException` aata hai kyunki indices `0`, `1`, aur `2` hi valid hain.\n\n### Interview Mein Kaise Poocha Jaata Hai\n- **Q:** Array ka element access time O(1) constant kyun hota hai?\n- **Ans:** Kyunki continuous memory ki wajah se JVM direct formula (`Base Address + Index * Size`) laga kar exact memory location par jump kar jata hai."
+  },
+  {
+   "point": "1D aur 2D arrays",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "1D aur 2D Arrays Real Problem",
+     "bullets": [
+      "1D store karta hai linear data",
+      "Zomato items ek line mein",
+      "2D store karta hai grid data",
+      "Chess board ya restaurant seats"
+     ],
+     "say": [
+      {
+       "hi": "Zomato par jab tum ek restaurant ka menu dekhte ho, to items ek single line mein hote hain, jise hum 1D array bolte hain.",
+       "en": "Zomato par jab tum ek restaurant ka menu dekhte ho, to items ek single line mein hote hain, jise hum 1D array bolte hain."
+      },
+      {
+       "hi": "Lekin agar wahi restaurant table booking ka system banaye, jisme rows aur columns hain, tab 1D kaam nahi aayega.",
+       "en": "Lekin agar wahi restaurant table booking ka system banaye, jisme rows aur columns hain, tab 1D kaam nahi aayega."
+      },
+      {
+       "hi": "Wahan humein 2D array ki zaroorat padti hai, jisme data rows aur columns ke format mein store hota hai.",
+       "en": "Wahan humein 2D array ki zaroorat padti hai, jisme data rows aur columns ke format mein store hota hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "compare",
+     "title": "1D vs 2D Memory Structure",
+     "left": {
+      "head": "1D Array",
+      "items": [
+       "Single row of memory",
+       "One index for access",
+       "Example: Item prices list"
+      ]
+     },
+     "right": {
+      "head": "2D Array",
+      "items": [
+       "Grid of rows and cols",
+       "Two indices [row][col]",
+       "Example: Seat matrix"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Memory mein 1D array ek lambi line ki tarah hota hai jisme ek hi index hota hai data tak pahunchne ke liye.",
+       "en": "Memory mein 1D array ek lambi line ki tarah hota hai jisme ek hi index hota hai data tak pahunchne ke liye."
+      },
+      {
+       "hi": "Wahi 2D array ek matrix ya table ki tarah hota hai, jahan data ko access karne ke liye do index chahiye hote hain.",
+       "en": "Wahi 2D array ek matrix ya table ki tarah hota hai, jahan data ko access karne ke liye do index chahiye hote hain."
+      },
+      {
+       "hi": "Pehla index row batata hai aur dusra index column batata hai, bilkul Excel sheet ki tarah.",
+       "en": "Pehla index row batata hai aur dusra index column batata hai, bilkul Excel sheet ki tarah."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "1D Array Syntax and Code",
+     "lang": "java",
+     "code": "public class OneDArrayDemo {\n    public static void main(String[] args) {\n        double[] prices = {100.5, 250.0, 75.25};\n        System.out.println(prices[1]);\n    }\n}",
+     "output": "250.0",
+     "say": [
+      {
+       "hi": "Yahan humne double type ka ek 1D array banaya hai jisme teen items ke prices store kiye hain.",
+       "en": "Yahan humne double type ka ek 1D array banaya hai jisme teen items ke prices store kiye hain."
+      },
+      {
+       "hi": "prices bracket mein one likhne par humein index one ki value yani two fifty point zero milta hai.",
+       "en": "prices bracket mein one likhne par humein index one ki value yani two fifty point zero milta hai."
+      },
+      {
+       "hi": "Java mein array zero se shuru hota hai, isliye prices zero par hundred point five hai aur prices one par two fifty hai.",
+       "en": "Java mein array zero se shuru hota hai, isliye prices zero par hundred point five hai aur prices one par two fifty hai."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "2D Array Syntax and Code",
+     "lang": "java",
+     "code": "public class TwoDArrayDemo {\n    public static void main(String[] args) {\n        int[][] seats = {\n            {1, 0, 1},\n            {0, 1, 0}\n        };\n        System.out.println(seats[0][2]);\n    }\n}",
+     "output": "1",
+     "say": [
+      {
+       "hi": "Ab dekho 2D array kaise banta hai, yahan humne int double bracket use kiya hai seats ke liye.",
+       "en": "Ab dekho 2D array kaise banta hai, yahan humne int double bracket use kiya hai seats ke liye."
+      },
+      {
+       "hi": "Ye ek matrix hai jisme do rows aur teen columns hain, jo movie theater ki seats ko represent kar raha hai.",
+       "en": "Ye ek matrix hai jisme do rows aur teen columns hain, jo movie theater ki seats ko represent kar raha hai."
+      },
+      {
+       "hi": "Jab hum seats zero aur two print karte hain, to row zero aur column two ki value one output milti hai.",
+       "en": "Jab hum seats zero aur two print karte hain, to row zero aur column two ki value one output milti hai."
+      }
+     ]
+    },
+    {
+     "type": "flow",
+     "title": "Iterating 2D Array Flow",
+     "steps": [
+      "Outer loop row",
+      "Inner loop col",
+      "Access element",
+      "Print value"
+     ],
+     "say": [
+      {
+       "hi": "2D array ke har element ko print karne ke liye humein nested loops lagane padte hain, yaani loop ke andar loop.",
+       "en": "2D array ke har element ko print karne ke liye humein nested loops lagane padte hain, yaani loop ke andar loop."
+      },
+      {
+       "hi": "Pehle outer loop row par chalega aur har row ke andar inner loop saare columns par chalega.",
+       "en": "Pehle outer loop row par chalega aur har row ke andar inner loop saare columns par chalega."
+      },
+      {
+       "hi": "Is tarah hum grid ke har ek box ka data safely access kar paate hain bina kisi error ke.",
+       "en": "Is tarah hum grid ke har ek box ka data safely access kar paate hain bina kisi error ke."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Printing 2D Array via Nested Loops",
+     "lang": "java",
+     "code": "public class PrintGrid {\n    public static void main(String[] args) {\n        int[][] grid = {{1, 2}, {3, 4}};\n        for(int i=0; i<grid.length; i++) {\n            for(int j=0; j<grid[i].length; j++) {\n                System.out.print(grid[i][j] + \" \");\n            }\n            System.out.println();\n        }\n    }\n}",
+     "output": "1 2 \n3 4",
+     "say": [
+      {
+       "hi": "Is code mein outer loop variable i row ke liye hai aur inner loop variable j column ke liye hai.",
+       "en": "Is code mein outer loop variable i row ke liye hai aur inner loop variable j column ke liye hai."
+      },
+      {
+       "hi": "grid dot length humein total rows deta hai aur grid i dot length us specific row ke columns deta hai.",
+       "en": "grid dot length humein total rows deta hai aur grid i dot length us specific row ke columns deta hai."
+      },
+      {
+       "hi": "System dot out dot print use karke hum same line mein print karte hain aur baad mein new line dete hain.",
+       "en": "System dot out dot print use karke hum same line mein print karte hain aur baad mein new line dete hain."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Common Mistakes and Interview",
+     "bullets": [
+      "ArrayIndexOutOfBoundsException in 2D loops",
+      "Jagged arrays size mismatch",
+      "Interviews test matrix traversal logic",
+      "Memory allocation in heap"
+     ],
+     "say": [
+      {
+       "hi": "Sabse badi galti log ye karte hain ki loop ki condition mein less than equal to laga dete hain jisse exception aata hai.",
+       "en": "Sabse badi galti log ye karte hain ki loop ki condition mein less than equal to laga dete hain jisse exception aata hai."
+      },
+      {
+       "hi": "Interview mein aksar 2D array ki madad se matrix rotation ya spiral print karne kasawal pucha jata hai.",
+       "en": "Interview mein aksar 2D array ki madad se matrix rotation ya spiral print karne kasawal pucha jata hai."
+      },
+      {
+       "hi": "Isliye 1D aur 2D arrays ke indices ki samajh tumhari strong honi chahiye backend coding ke liye.",
+       "en": "Isliye 1D aur 2D arrays ke indices ki samajh tumhari strong honi chahiye backend coding ke liye."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### 1D aur 2D Arrays Gehraai Se\n\nIs lesson mein humne dekha ki linear data ke liye 1D array aur grid ya matrix data ke liye 2D array ka use kaise hota hai.\n\n### 1D Array Syntax\n```java\ndouble[] prices = {100.5, 250.0, 75.25};\nSystem.out.println(prices[1]); // Output: 250.0\n```\n\n### 2D Array Syntax (Matrix)\n```java\nint[][] seats = {\n    {1, 0, 1},\n    {0, 1, 0}\n};\nSystem.out.println(seats[0][2]); // Output: 1\n```\n\n### Traversing 2D Array (Nested Loop)\n```java\npublic class GridTraverse {\n    public static void main(String[] args) {\n        int[][] grid = {{1, 2}, {3, 4}};\n        for(int i=0; i<grid.length; i++) {\n            for(int j=0; j<grid[i].length; j++) {\n                System.out.print(grid[i][j] + \" \");\n            }\n            System.out.println();\n        }\n    }\n}\n```\n\n### Common Galti\n2D array mein loop chalate waqt agar `j <= grid[i].length` likh diya, toh `ArrayIndexOutOfBoundsException` aa jayegi kyunki index 0 se start hokar length -1 tak hi jaata hai.\n\n### Interview Mein Kaise Poocha Jaata Hai\nInterviewers aksar 2D arrays par based problems dete hain jaise 'Rotate Image by 90 degrees', 'Spiral Matrix', ya 'Search in a 2D Matrix'. Isme aapka index manipulation ka logic check kiya jata hai."
+  },
+  {
+   "point": "Arrays class (sort, fill, copyOf, toString)",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "java.util.Arrays Utility Class",
+     "bullets": [
+      "Built-in helper class in Java",
+      "Contains static methods for arrays",
+      "Belongs to java.util package",
+      "Simplifies sorting and searching operations"
+     ],
+     "say": [
+      {
+       "hi": "Java mein array ko manipulate karne ke liye ek utility class hoti hai jiska naam Arrays hai।",
+       "en": "Java mein array ko manipulate karne ke liye ek utility class hoti hai jiska naam Arrays hai."
+      },
+      {
+       "hi": "Ye class java.util package ke andar milti hai aur isme bohot saare static methods hain।",
+       "en": "Ye class java.util package ke andar milti hai aur isme bohot saare static methods hain."
+      },
+      {
+       "hi": "In methods ka use karke hum array ko sort, fill aur copy bohot aasaani se kar sakte hain।",
+       "en": "In methods ka use karke hum array ko sort, fill aur copy bohot aasaani se kar sakte hain."
+      },
+      {
+       "hi": "Humein khud se sorting algorithm likhne ki koi zaroorat nahi padti hai yahan par।",
+       "en": "Humein khud se sorting algorithm likhne ki koi zaroorat nahi padti hai yahan par."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Arrays.toString() and sort()",
+     "lang": "java",
+     "code": "import java.util.Arrays;\npublic class ArrayUtilDemo {\n    public static void main(String[] args) {\n        int[] upiAmounts = {500, 100, 1000, 50};\n        System.out.println(Arrays.toString(upiAmounts));\n        Arrays.sort(upiAmounts);\n        System.out.println(Arrays.toString(upiAmounts));\n    }\n}",
+     "output": "[500, 100, 1000, 50]\n[50, 100, 500, 1000]",
+     "say": [
+      {
+       "hi": "Sabse pehle dekhte hain ki array ko print kaise kiya jata hai bina loop ke java.util.Arrays ka use karke।",
+       "en": "Sabse pehle dekhte hain ki array ko print kaise kiya jata hai bina loop ke java.util.Arrays ka use karke."
+      },
+      {
+       "hi": "Yahan humne ek upiAmounts ka array banaya hai jisme alag-alag transaction amounts store kiye hain।",
+       "en": "Yahan humne ek upiAmounts ka array banaya hai jisme alag-alag transaction amounts store kiye hain."
+      },
+      {
+       "hi": "Arrays.toString() method array ke saare elements ko ek readable bracket format mein print kar deta hai।",
+       "en": "Arrays.toString() method array ke saare elements ko ek readable bracket format mein print kar deta hai."
+      },
+      {
+       "hi": "Phિર humne Arrays.sort() method chalaya jo ascending order mein saari values ko arrange kar deta hai।",
+       "en": "Phir humne Arrays.sort() method chalaya jo ascending order mein saari values ko arrange kar deta hai."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Arrays.fill() Method",
+     "bullets": [
+      "Assigns specified value to array",
+      "Fills entire array or range",
+      "Useful for initializing default states",
+      "Modifies original array directly"
+     ],
+     "say": [
+      {
+       "hi": "Kabhi-kabhi humein poore array mein ek hi default value set karni padti hai shuruat mein।",
+       "en": "Kabhi-kabhi humein poore array mein ek hi default value set karni padti hai shuruat mein."
+      },
+      {
+       "hi": "Jaise agar Zomato par 5 delivery slots hain aur sabko initially 0 status dena hai to fill use hoga।",
+       "en": "Jaise agar Zomato par 5 delivery slots hain aur sabko initially 0 status dena hai to fill use hoga."
+      },
+      {
+       "hi": "Arrays.fill() method poore array ke har ek index par wahi value daal deta hai jo hum dete hain।",
+       "en": "Arrays.fill() method poore array ke har ek index par wahi value daal deta hai jo hum dete hain."
+      },
+      {
+       "hi": "Ye method original array ko hi modify karta hai, koi naya array nahi banata hai memory mein।",
+       "en": "Ye method original array ko hi modify karta hai, koi naya array nahi banata hai memory mein."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Using Arrays.fill()",
+     "lang": "java",
+     "code": "import java.util.Arrays;\npublic class FillDemo {\n    public static void main(String[] args) {\n        int[] slotStatus = new int[5];\n        System.out.println(Arrays.toString(slotStatus));\n        Arrays.fill(slotStatus, 1);\n        System.out.println(Arrays.toString(slotStatus));\n    }\n}",
+     "output": "[0, 0, 0, 0, 0]\n[1, 1, 1, 1, 1]",
+     "say": [
+      {
+       "hi": "Is code mein humne 5 size ka ek int array banaya hai jiska default value zero hota hai initially।",
+       "en": "Is code mein humne 5 size ka ek int array banaya hai jiska default value zero hota hai initially."
+      },
+      {
+       "hi": "Pehle print karne par output mein paanch baar zero dikhayi deta hai terminal screen par।",
+       "en": "Pehle print karne par output mein paanch baar zero dikhayi deta hai terminal screen par."
+      },
+      {
+       "hi": "Uske baad humne Arrays.fill(slotStatus, 1) likha hai jo saari values ko one kar deta hai।",
+       "en": "Uske baad humne Arrays.fill(slotStatus, 1) likha hai jo saari values ko one kar deta hai."
+      },
+      {
+       "hi": "Dobara print karne par ab array ke andar paanch baar one print ho kar aata hai।",
+       "en": "Dobara print karne par ab array ke andar paanch baar one print ho kar aata hai."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Arrays.copyOf() Method",
+     "bullets": [
+      "Creates a new array copy",
+      "Copies specified number of elements",
+      "Handles resizing by truncating or padding",
+      "Returns completely new reference"
+     ],
+     "say": [
+      {
+       "hi": "Agar humein ek array ki copy banani hai aur uska size bhi badalna hai tab copyOf use hota hai।",
+       "en": "Agar humein ek array ki copy banani hai aur uska size bhi badalna hai tab copyOf use hota hai."
+      },
+      {
+       "hi": "Jaise IRCTC ki waiting list badh gayi hai aur humein naya bada array chahiye data ke liye।",
+       "en": "Jaise IRCTC ki waiting list badh gayi hai aur humein naya bada array chahiye data ke liye."
+      },
+      {
+       "hi": "Ye method ek naya array return karta hai jisme purane array ki values copy ho jaati hain।",
+       "en": "Ye method ek naya array return karta hai jisme purane array ki values copy ho jaati hain."
+      },
+      {
+       "hi": "Agar naya size bada hai to baaki indexes par default values jaise zero ya null aa jata hai।",
+       "en": "Agar naya size bada hai to baaki indexes par default values jaise zero ya null aa jata hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Using Arrays.copyOf()",
+     "lang": "java",
+     "code": "import java.util.Arrays;\npublic class CopyDemo {\n    public static void main(String[] args) {\n        int[] irctcTatkal = {101, 102, 103};\n        int[] updatedList = Arrays.copyOf(irctcTatkal, 5);\n        System.out.println(Arrays.toString(updatedList));\n    }\n}",
+     "output": "[101, 102, 103, 0, 0]",
+     "say": [
+      {
+       "hi": "Yahan humne irctcTatkal naam ka array banaya hai jisme teen seat numbers stored hain।",
+       "en": "Yahan humne irctcTatkal naam ka array banaya hai jisme teen seat numbers stored hain."
+      },
+      {
+       "hi": "Phિર humne Arrays.copyOf(irctcTatkal, 5) likha hai taaki size teen se badhakar paanch ho jaye।",
+       "en": "Phir humne Arrays.copyOf(irctcTatkal, 5) likha hai taaki size teen se badhakar paanch ho jaye."
+      },
+      {
+       "hi": "Naye array ka reference updatedList variable mein store ho jata hai jo print hota hai।",
+       "en": "Naye array ka reference updatedList variable mein store ho jata hai jo print hota hai."
+      },
+      {
+       "hi": "Output mein pehle teen elements purane hain aur baaki do elements automatic zero ho gaye hain।",
+       "en": "Output mein pehle teen elements purane hain aur baaki do elements automatic zero ho gaye hain."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "copyOf vs clone",
+     "left": {
+      "head": "Arrays.copyOf()",
+      "items": [
+       "Allows changing array size",
+       "Can specify exact length",
+       "Part of Arrays utility",
+       "Flexible copying"
+      ]
+     },
+     "right": {
+      "head": "array.clone()",
+      "items": [
+       "Keeps exact same size",
+       "Cannot change length",
+       "Built-in method on array",
+       "Copies entire array only"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Ab ek important comparison samajhte hain Arrays.copyOf() aur array.clone() method ke beech mein।",
+       "en": "Ab ek important comparison samajhte hain Arrays.copyOf() aur array.clone() method ke beech mein."
+      },
+      {
+       "hi": "copyOf ke andar hum naye array ka size chhota ya bada apni marzi se define kar sakte hain।",
+       "en": "copyOf ke andar hum naye array ka size chhota ya bada apni marzi se define kar sakte hain."
+      },
+      {
+       "hi": "Lekin clone method mein hum array ka size change nahi kar sakte, wo same size deta hai।",
+       "en": "Lekin clone method mein hum array ka size change nahi kar sakte, wo same size deta hai."
+      },
+      {
+       "hi": "Dono hi methods shallow copy create karte hain, matlab references copy hote hain andar objects ke।",
+       "en": "Dono hi methods shallow copy create karte hain, matlab references copy hote hain andar objects ke."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### Java Arrays Utility Class (java.util.Arrays)\n\nJava provides a built-in utility class called `java.util.Arrays` which contains static methods to manipulate arrays easily without writing manual loops.\n\n### Important Methods\n\n1. **Arrays.toString(array)**: Prints the contents of an array in a readable bracket format `[a, b, c]` instead of the memory hash.\n2. **Arrays.sort(array)**: Sorts primitive arrays in ascending order using Dual-Pivot Quicksort.\n3. **Arrays.fill(array, value)**: Assigns the specified value to every element of the array.\n4. **Arrays.copyOf(array, newLength)**: Copies the array, truncating or padding with zeros/nulls to obtain the specified length.\n\n### Code Example\n\n```java\nimport java.util.Arrays;\n\npublic class ArraysDemo {\n    public static void main(String[] args) {\n        int[] transactions = {400, 100, 300, 200};\n        \n        // Sort\n        Arrays.sort(transactions);\n        System.out.println(Arrays.toString(transactions)); // [100, 200, 300, 400]\n        \n        // Fill\n        int[] status = new int[3];\n        Arrays.fill(status, 99);\n        System.out.println(Arrays.toString(status)); // [99, 99, 99]\n        \n        // Copy\n        int[] resized = Arrays.copyOf(transactions, 6);\n        System.out.println(Arrays.toString(resized)); // [100, 200, 300, 400, 0, 0]\n    }\n}\n```\n\n### Setup Commands\n```bash\njavac ArraysDemo.java\njava ArraysDemo\n```\n\n### Common Galti\nBhool jaana ki `Arrays.sort()` original array ko hi modify karta hai. Ye naya sorted array return nahi karta, balki existing array ko badal deta hai.\n\n### Interview Mein\nInterview mein aksar pucha jata hai ki `Arrays.copyOf()` aur `.clone()` mein kya fark hai. Jawab ye hai ki `copyOf` se hum naye array ka size badal sakte hain, jabki `clone()` same size kaexact duplicate banata hai."
+  },
+  {
+   "point": "varargs",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Varargs Kyun Zaroori Hain",
+     "bullets": [
+      "Fixed arguments limit scalability problem",
+      "UPI batch payment amount handling",
+      "Overloading methods creates code duplication",
+      "Clean signature for dynamic inputs"
+     ],
+     "say": [
+      {
+       "hi": "UPI payment system mein jab tum ek sath kai amount pass karte ho, toh array banana padta hai.",
+       "en": "UPI payment system mein jab tum ek sath kai amount pass karte ho, toh array banana padta hai."
+      },
+      {
+       "hi": "Agar user dynamically ek, do ya dus amount de, toh method overload karna impossible ho jata hai.",
+       "en": "Agar user dynamically ek, do ya dus amount de, toh method overload karna impossible ho jata hai."
+      },
+      {
+       "hi": "Yahi asli problem solve karne ke liye Java mein varargs yaani variable arguments introduce kiye gaye.",
+       "en": "Yahi asli problem solve karne ke liye Java mein varargs yaani variable arguments introduce kiye gaye."
+      },
+      {
+       "hi": "Varargs se method ek hi rehta hai, par arguments kitne bhi pass kiye ja sakte hain bina array ke.",
+       "en": "Varargs se method ek hi rehta hai, par arguments kitne bhi pass kiye ja sakte hain bina array ke."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "flow",
+     "title": "Varargs Execution Flow",
+     "steps": [
+      "Method call with values",
+      "JVM wraps in array",
+      "Inside method array use",
+      "Garbage collection of array"
+     ],
+     "say": [
+      {
+       "hi": "Chaliye dekhte hain ki varargs internal level par kaise kaam karta hai jab tum code execute karte ho.",
+       "en": "Chaliye dekhte hain ki varargs internal level par kaise kaam karta hai jab tum code execute karte ho."
+      },
+      {
+       "hi": "Jab tum method ko alag alag values dete ho, JVM unhe chupchaap ek naye array mein pack kar deta hai.",
+       "en": "Jab tum method ko alag alag values dete ho, JVM unhe chupchaap ek naye array mein pack kar deta hai."
+      },
+      {
+       "hi": "Method ke andar woh parameter ek standard array ki tarah hi behave karta hai aur iterate hota hai.",
+       "en": "Method ke andar woh parameter ek standard array ki tarah hi behave karta hai aur iterate hota hai."
+      },
+      {
+       "hi": "Method execution khatam hone ke baad woh temporary array garbage collector ke dwara saaf kar diya jata hai.",
+       "en": "Method execution khatam hone ke baad woh temporary array garbage collector ke dwara saaf kar diya jata hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Varargs Syntax and Usage",
+     "lang": "java",
+     "code": "public class UpiService {\n  public static void sendMoney(\n    String... amounts\n  ) {\n    for(String amt : amounts) {\n      System.out.println(\n        \"Paid: \" + amt\n      );\n    }\n  }\n  public static void main(\n    String[] args\n  ) {\n    sendMoney(\n      \"100\", \"200\", \"500\"\n    );\n  }\n}",
+     "output": "Paid: 100\nPaid: 200\nPaid: 500",
+     "say": [
+      {
+       "hi": "Yahan code mein dekho, String type ke aage teen dots matlab ... lagaye gaye hain, yahi varargs syntax hai.",
+       "en": "Yahan code mein dekho, String type ke aage teen dots matlab ... lagaye gaye hain, yahi varargs syntax hai."
+      },
+      {
+       "hi": "Ye teen dots compiler ko batate hain ki yahan zero ya usse zyada arguments pass ho sakte hain.",
+       "en": "Ye teen dots compiler ko batate hain ki yahan zero ya usse zyada arguments pass ho sakte hain."
+      },
+      {
+       "hi": "Main method ke andar maine teen alag alag string values bina array brackets ke seedhe pass kar di hain.",
+       "en": "Main method ke andar maine teen alag alag string values bina array brackets ke seedhe pass kar di hain."
+      },
+      {
+       "hi": "Output screen par dekho, saare amounts ek ek karke loop ke through print ho gaye hain successfully.",
+       "en": "Output screen par dekho, saare amounts ek ek karke loop ke through print ho gaye hain successfully."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Array vs Varargs Comparison",
+     "left": {
+      "head": "Normal Array Parameter",
+      "items": [
+       "Explicit array creation required",
+       "Cannot pass comma separated values",
+       "More boilerplate code needed",
+       "Caller must handle new keyword"
+      ]
+     },
+     "right": {
+      "head": "Varargs Parameter",
+      "items": [
+       "Implicit array creation by JVM",
+       "Comma separated values allowed",
+       "Cleaner and concise syntax",
+       "Caller writes less boilerplate"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Ab comparison dekho normal array parameter aur varargs parameter ke beech mein kya exact difference hota hai.",
+       "en": "Ab comparison dekho normal array parameter aur varargs parameter ke beech mein kya exact difference hota hai."
+      },
+      {
+       "hi": "Normal array mein tumhe caller side par hamesha new keyword likh kar array instance banana padta hai.",
+       "en": "Normal array mein tumhe caller side par hamesha new keyword likh kar array instance banana padta hai."
+      },
+      {
+       "hi": "Lekin varargs use karne par Java compiler tumhare liye khud background mein array creation ka kaam karta hai.",
+       "en": "Lekin varargs use karne par Java compiler tumhare liye khud background mein array creation ka kaam karta hai."
+      },
+      {
+       "hi": "Isse tumhara code bohot zyada readable ban jata hai aur extra boilerplate code likhne ki zaroorat nahi padti.",
+       "en": "Isse tumhara code bohot zyada readable ban jata hai aur extra boilerplate code likhne ki zaroorat nahi padti."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Varargs Rules and Constraints",
+     "lang": "java",
+     "code": "public class RuleCheck {\n  public static void process(\n    int id,\n    String... names\n  ) {\n    System.out.println(\n      id + \" : \" + names.length\n    );\n  }\n  public static void main(\n    String[] args\n  ) {\n    process(1, \"Amit\", \"Rahul\");\n  }\n}",
+     "output": "1 : 2",
+     "say": [
+      {
+       "hi": "Varargs use karte waqt kuch important rules follow karne padte hain warna compiler error de dega.",
+       "en": "Varargs use karte waqt kuch important rules follow karne padte hain warna compiler error de dega."
+      },
+      {
+       "hi": "Phla rule ye hai ki varargs parameter hamesha method signature ke andhar last argument hona chahiye.",
+       "en": "Phla rule ye hai ki varargs parameter hamesha method signature ke andhar last argument hona chahiye."
+      },
+      {
+       "hi": "Yahan code mein id pehle hai aur names varargs baad mein hai, jo ki ek bilkul valid tarika hai.",
+       "en": "Yahan code mein id pehle hai aur names varargs baad mein hai, jo ki ek bilkul valid tarika hai."
+      },
+      {
+       "hi": "Output dekho, id 1 print hua aur names array ki length 2 print hui kyunki do naam pass kiye the.",
+       "en": "Output dekho, id 1 print hua aur names array ki length 2 print hui kyunki do naam pass kiye the."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Common Mistakes in Varargs",
+     "bullets": [
+      "Putting varargs before normal parameters",
+      "Using multiple varargs in one method",
+      "Ambiguity in overloaded varargs methods",
+      "Performance hit from frequent array creation"
+     ],
+     "say": [
+      {
+       "hi": "Developers aksar kuch aam galtiyan karte hain varargs ke sath kaam karte waqt jinhe avoid karna chahiye.",
+       "en": "Developers aksar kuch aam galtiyan karte hain varargs ke sath kaam karte waqt jinhe avoid karna chahiye."
+      },
+      {
+       "hi": "Sabse badi galti ye hai ki log varargs ko method ke beech mein ya shuruat mein rakh dete hain.",
+       "en": "Sabse badi galti ye hai ki log varargs ko method ke beech mein ya shuruat mein rakh dete hain."
+      },
+      {
+       "hi": "Dusri galti ek hi method ke andar ek se zyada varargs parameter define karne ki koshish karna hai.",
+       "en": "Dusri galti ek hi method ke andar ek se zyada varargs parameter define karne ki koshish karna hai."
+      },
+      {
+       "hi": "Dono hi cases mein Java compiler seedha syntax error throw kar dega aur code compile nahi hoga.",
+       "en": "Dono hi cases mein Java compiler seedha syntax error throw kar dega aur code compile nahi hoga."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Invalid Varargs Declaration",
+     "lang": "java",
+     "code": "public class BadVarargs {\n  // Compile time error below\n  /*\n  public static void invalid(\n    String... names,\n    int id\n  ) {\n    // Compiler Error:\n    // Vararg parameter must be\n    // the last in the list\n  }\n  */\n  public static void main(\n    String[] args\n  ) {\n    System.out.println(\n      \"Rule verified\"\n    );\n  }\n}",
+     "output": "Rule verified",
+     "say": [
+      {
+       "hi": "Yahan code mein maine comment ke andar ek invalid method likha hai jo compiler error dega.",
+       "en": "Yahan code mein maine comment ke andar ek invalid method likha hai jo compiler error dega."
+      },
+      {
+       "hi": "Kyunki varargs parameter String... names ko pehle rakha hai aur normal parameter int id ko baad mein.",
+       "en": "Kyunki varargs parameter String... names ko pehle rakha hai aur normal parameter int id ko baad mein."
+      },
+      {
+       "hi": "Compiler ko samajh nahi aayega ki kitne arguments names mein jayenge aur kitne id mein, isliye ye illegal hai.",
+       "en": "Compiler ko samajh nahi aayega ki kitne arguments names mein jayenge aur kitne id mein, isliye ye illegal hai."
+      },
+      {
+       "hi": "Hamesha dhyan rakho, varargs hamesha parameter list ke bilkul ant mein yani last position par hi aayega.",
+       "en": "Hamesha dhyan rakho, varargs hamesha parameter list ke bilkul ant mein yani last position par hi aayega."
+      }
+     ]
+    }
+   ],
+   "notes": "### Varargs Gehraai Se\n\nVarargs (Variable Arguments) Java 5 mein introduce kiya gaya tha taaki methods ko dynamic number of arguments pass kiye ja saken bina har baar explicit array banaye.\n\n### Syntax & Rules\n- Varargs ko declare karne ke liye data type ke baad teen dots `...` lagaye jaate hain.\n- Example: `public void printData(String... values)`\n- **Rule 1:** Varargs parameter hamesha method signature ke andhar **last parameter** hona chahiye.\n- **Rule 2:** Ek method ke andar sirf **ek hi** varargs parameter ho sakta hai.\n\n### Code Example\n```java\npublic class UpiService {\n  public static void sendMoney(String... amounts) {\n    for(String amt : amounts) {\n      System.out.println(\"Paid: \" + amt);\n    }\n  }\n  public static void main(String[] args) {\n    sendMoney(\"100\", \"200\", \"500\");\n  }\n}\n```\n\n### Internal Working\nJab tum varargs method call karte ho, JVM background mein ek naya array create karta hai, saare passed arguments ko usme daalta hai, aur fir method ko call karta hai. Execution ke baad woh array garbage collector ke liye eligible ho jata hai.\n\n### Common galti\nVarargs parameter ke baad koi aur parameter rakhna jaise `void method(String... names, int id)` - ye compiler error dega kyunki varargs hamesha last mein hona chahiye.\n\n### Interview mein kaise poocha jaata hai\nInterviewer pooch sakta hai: \"Kya hum ek method mein do varargs use kar sakte hain?\" Jawab hoga nahi, kyunki compiler confuse ho jayega ki kitne arguments kis varargs ko assign karne hain. Ek method mein sirf ek varargs ho sakta hai aur woh bhi end mein."
+  },
+  {
+   "point": "ArrayIndexOutOfBounds se bachna",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Kyun: Real Problem in Zomato Order",
+     "bullets": [
+      "Zomato cart array size is fixed",
+      "Adding 6th item crashes the app",
+      "ArrayIndexOutOfBoundsException stops payment execution",
+      "App crashes destroy user experience completely"
+     ],
+     "say": [
+      {
+       "hi": "Zomato ke cart mein agar paanch item ki limit hai, aur user chhathha item daal de, toh kya hoga?",
+       "en": "Zomato ke cart mein agar paanch item ki limit hai, aur user chhathha item daal de, toh kya hoga?"
+      },
+      {
+       "hi": "Java mein ArrayIndexOutOfBoundsException aayegi aur poora application crash ho jayega.",
+       "en": "Java mein ArrayIndexOutOfBoundsException aayegi aur poora application crash ho jayega."
+      },
+      {
+       "hi": "Production environment mein aisi exception se user ka payment beech mein ruk sakta hai.",
+       "en": "Production environment mein aisi exception se user ka payment beech mein ruk sakta hai."
+      },
+      {
+       "hi": "Isliye is exception ko samajhna aur isse bachna ek senior developer ke liye zaroori hai.",
+       "en": "Isliye is exception ko samajhna aur isse bachna ek senior developer ke liye zaroori hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "flow",
+     "title": "Kya: Exception Lifecycle",
+     "steps": [
+      "Access Invalid Index",
+      "JVM Throws Exception",
+      "Thread Terminates Abruptly",
+      "Log Error Trace"
+     ],
+     "say": [
+      {
+       "hi": "Ab dekhte hain ki ye exception JVM ke andar kaise trigger hoti hai.",
+       "en": "Ab dekhte hain ki ye exception JVM ke andar kaise trigger hoti hai."
+      },
+      {
+       "hi": "Jab tum array ke bounds ke bahar access karte ho, toh JVM turant error fek deta hai.",
+       "en": "Jab tum array ke bounds ke bahar access karte ho, toh JVM turant error fek deta hai."
+      },
+      {
+       "hi": "Yeh exception unchecked hoti hai, matlab runtime par hi pata chalti hai.",
+       "en": "Yeh exception unchecked hoti hai, matlab runtime par hi pata chalti hai."
+      },
+      {
+       "hi": "Isse hamara current thread terminate ho jata hai aur user ko error screen dikhti hai.",
+       "en": "Isse hamara current thread terminate ho jata hai aur user ko error screen dikhti hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Kaise: Triggering the Exception",
+     "lang": "java",
+     "code": "public class CartCrash {\n    public static void main(String[] args) {\n        String[] cart = new String[2];\n        cart[0] = \"Pizza\";\n        cart[1] = \"Burger\";\n        cart[2] = \"Coke\";\n    }\n}",
+     "output": "Exception in thread \"main\" java.lang.ArrayIndexOutOfBoundsException: Index 2 out of bounds for length 2\n\tat CartCrash.main(CartCrash.java:6)",
+     "say": [
+      {
+       "hi": "Is code mein maine ek array banaya hai jiska size two hai.",
+       "en": "Is code mein maine ek array banaya hai jiska size two hai."
+      },
+      {
+       "hi": "Index zero aur one par values dalne ke baad, maine index two par value daali.",
+       "en": "Index zero aur one par values dalne ke baad, maine index two par value daali."
+      },
+      {
+       "hi": "Jaise hi yeh line execute hoti hai, JVM ArrayIndexOutOfBoundsException throw kar deta hai.",
+       "en": "Jaise hi yeh line execute hoti hai, JVM ArrayIndexOutOfBoundsException throw kar deta hai."
+      },
+      {
+       "hi": "Terminal output mein saaf dikhta hai ki index 2 out of bounds hai.",
+       "en": "Terminal output mein saaf dikhta hai ki index 2 out of bounds hai."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Kaise: Safe Array Access using length",
+     "lang": "java",
+     "code": "public class SafeCart {\n    public static void main(String[] args) {\n        String[] cart = {\"Pizza\", \"Burger\"};\n        int targetIndex = 2;\n        if (targetIndex < cart.length) {\n            System.out.println(cart[targetIndex]);\n        } else {\n            System.out.println(\"Invalid index!\");\n        }\n    }\n}",
+     "output": "Invalid index!",
+     "say": [
+      {
+       "hi": "Isse bachne ka sabse pehla aur asaan tareeqa hai length property ka use karna.",
+       "en": "Isse bachne ka sabse pehla aur asaan tareeqa hai length property ka use karna."
+      },
+      {
+       "hi": "Hum array ko access karne se pehle ek if condition lagate hain.",
+       "en": "Hum array ko access karne se pehle ek if condition lagate hain."
+      },
+      {
+       "hi": "Agar targetIndex cart.length se chhota hai, tabhi access karo warna error message do.",
+       "en": "Agar targetIndex cart.length se chhota hai, tabhi access karo warna error message do."
+      },
+      {
+       "hi": "Isse hamara program crash nahi hota aur gracefully handle ho jata hai.",
+       "en": "Isse hamara program crash nahi hota aur gracefully handle ho jata hai."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Comparison: Unsafe vs Safe Loops",
+     "left": {
+      "head": "Unsafe Loop",
+      "items": [
+       "Uses hardcoded max limit",
+       "Throws runtime exception",
+       "Crashes backend services",
+       "Poor coding standard"
+      ]
+     },
+     "right": {
+      "head": "Safe Loop",
+      "items": [
+       "Uses array.length dynamically",
+       "Prevents out of bounds",
+       "Handles errors gracefully",
+       "Production ready code"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Loops likhte waqt developers aksar hardcoded numbers use karte hain jo ki galat hai.",
+       "en": "Loops likhte waqt developers aksar hardcoded numbers use karte hain jo ki galat hai."
+      },
+      {
+       "hi": "Left side par unsafe loop hai jo hardcoded limit ki wajah se crash ho sakta hai.",
+       "en": "Left side par unsafe loop hai jo hardcoded limit ki wajah se crash ho sakta hai."
+      },
+      {
+       "hi": "Right side par safe loop hai jo array.length use karta hai aur bilkul safe hai.",
+       "en": "Right side par safe loop hai jo array.length use karta hai aur bilkul safe hai."
+      },
+      {
+       "hi": "Production code mein hamesha dynamic length check ka hi use karna chahiye.",
+       "en": "Production code mein hamesha dynamic length check ka hi use karna chahiye."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Kaise: Safe For-Each Loop",
+     "lang": "java",
+     "code": "public class ForEachDemo {\n    public static void main(String[] args) {\n        double[] prices = {199.99, 299.50, 499.00};\n        for (double price : prices) {\n            System.out.println(\"Price: \" + price);\n        }\n    }\n}",
+     "output": "Price: 199.99\nPrice: 299.50\nPrice: 499.00",
+     "say": [
+      {
+       "hi": "ArrayIndexOutOfBoundsException se bachne ka sabse behtareen tareeqa hai for-each loop.",
+       "en": "ArrayIndexOutOfBoundsException se bachne ka sabse behtareen tareeqa hai for-each loop."
+      },
+      {
+       "hi": "Isme humein index mention hi nahi karna padta, toh error ka chance hi khatam.",
+       "en": "Isme humein index mention hi nahi karna padta, toh error ka chance hi khatam."
+      },
+      {
+       "hi": "Java runtime khud sare elements ko ek ek karke iterate kar deta hai.",
+       "en": "Java runtime khud sare elements ko ek ek karke iterate kar deta hai."
+      },
+      {
+       "hi": "Output mein saare prices bina kisi exception ke print ho gaye hain.",
+       "en": "Output mein saare prices bina kisi exception ke print ho gaye hain."
+      }
+     ]
+    }
+   ],
+   "notes": "### ArrayIndexOutOfBounds se bachna\n\n#### Kyun (Real Problem)\nJab aap Zomato ya UPI payment jaisi real-world applications banate hain, toh arrays ke size fixed hote hain. Agar user limit se zyada data insert karne ki koshish kare ya galat index access kare, toh Java runtime `ArrayIndexOutOfBoundsException` throw karta hai, jisse poora thread crash ho jata hai.\n\n#### Kya (Definition)\n`ArrayIndexOutOfBoundsException` ek unchecked runtime exception hai jo tab aati hai jab aap kisi array ko negative index par ya uske length ke barabar ya usse bade index par access karne ki koshish karte hain.\n\n```\n[ Index 0 ] -> Valid\n[ Index 1 ] -> Valid\n[ Index 2 ] -> OUT OF BOUNDS (Exception!)\n```\n\n#### Kaise (Implementation & Setup)\nSetup karne ke liye bash mein compilation aur execution commands run karein:\n```bash\njavac SafeCart.java\njava SafeCart\n```\n\nCode Example:\n```java\npublic class SafeCart {\n    public static void main(String[] args) {\n        String[] cart = {\"Pizza\", \"Burger\"};\n        int targetIndex = 2;\n        if (targetIndex < cart.length) {\n            System.out.println(cart[targetIndex]);\n        } else {\n            System.out.println(\"Invalid index!\");\n        }\n    }\n}\n```\n\n#### Common Galti\nDevelopers aksar loop condition mein `i <= array.length` likh dete hain, jabki sahi condition `i < array.length` hoti hai kyunki array indexing zero se shuru hoti hai.\n\n#### Interview Mein Kaise Poocha Jaata Hai\nInterviewer pooch sakta hai: \"How will you prevent ArrayIndexOutOfBoundsException in legacy code where loops use hardcoded bounds?\" Iska jawab hai ki hume hardcoded numbers ko hata kar `array.length` use karna chahiye ya phir enhanced for-loop (for-each) par migrate karna chahiye."
+  },
+  {
+   "point": "common patterns: max/min, reverse, rotate",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Common Array Patterns",
+     "say": [
+      {
+       "hi": "Arrays ke andar common patterns jaise max, min, reverse aur rotate bahut important hain.",
+       "en": "Arrays ke andar common patterns jaise max, min, reverse aur rotate bahut important hain."
+      },
+      {
+       "hi": "Real-life application mein jaise Zomato par highest delivery time nikalna ho, tab yehi logic use hota hai.",
+       "en": "Real-life application mein jaise Zomato par highest delivery time nikalna ho, tab yehi logic use hota hai."
+      },
+      {
+       "hi": "Hum in sabhi patterns ko step by step code ke zariye samajhenge.",
+       "en": "Hum in sabhi patterns ko step by step code ke zariye samajhenge."
+      }
+     ],
+     "bullets": [
+      "Max and Min finding logic",
+      "Array reversal technique",
+      "Array rotation implementation",
+      "Real-world usage in apps"
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Finding Max and Min",
+     "lang": "java",
+     "code": "public class MinMax {\n    public static void main(String[] args) {\n        int[] prices = {120, 45, 300, 99};\n        int max = prices[0];\n        int min = prices[0];\n        for(int i = 1; i < prices.length; i++) {\n            if(prices[i] > max) max = prices[i];\n            if(prices[i] < min) min = prices[i];\n        }\n        System.out.println(\"Max: \" + max);\n        System.out.println(\"Min: \" + min);\n    }\n}",
+     "output": "Max: 300\nMin: 45",
+     "say": [
+      {
+       "hi": "Sabse pehle max aur min element nikalne ka code dekho, jisme hum pehle element ko base mante hain.",
+       "en": "Sabse pehle max aur min element nikalne ka code dekho, jisme hum pehle element ko base mante hain."
+      },
+      {
+       "hi": "Loop ke zariye baki elements se compare karte hain aur agar bada ya chhota mile toh update kar dete hain.",
+       "en": "Loop ke zariye baki elements se compare karte hain aur agar bada ya chhota mile toh update kar dete hain."
+      },
+      {
+       "hi": "Terminal par output mein humein max 300 aur min 45 milta hai.",
+       "en": "Terminal par output mein humein max 300 aur min 45 milta hai."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Array Reversal",
+     "lang": "java",
+     "code": "public class ReverseArray {\n    public static void main(String[] args) {\n        int[] arr = {1, 2, 3, 4, 5};\n        int start = 0, end = arr.length - 1;\n        while(start < end) {\n            int temp = arr[start];\n            arr[start] = arr[end];\n            arr[end] = temp;\n            start++;\n            end--;\n        }\n        for(int n : arr) System.out.print(n + \" \");\n    }\n}",
+     "output": "5 4 3 2 1",
+     "say": [
+      {
+       "hi": "Ab array ko reverse karne ka tarika dekhte hain jisme do pointers start aur end use hote hain.",
+       "en": "Ab array ko reverse karne ka tarika dekhte hain jisme do pointers start aur end use hote hain."
+      },
+      {
+       "hi": "Start aur end elements ko aapas mein swap karte hain aur pointers ko beech ki taraf move karte hain.",
+       "en": "Start aur end elements ko aapas mein swap karte hain aur pointers ko beech ki taraf move karte hain."
+      },
+      {
+       "hi": "Code run karne par array ulta ho jata hai aur output 5 4 3 2 1 aata hai.",
+       "en": "Code run karne par array ulta ho jata hai aur output 5 4 3 2 1 aata hai."
+      }
+     ]
+    },
+    {
+     "type": "flow",
+     "title": "Reversal Algorithm Steps",
+     "steps": [
+      "Initialize start and end",
+      "Swap elements at pointers",
+      "Increment start pointer",
+      "Decrement end pointer",
+      "Stop when they meet"
+     ],
+     "say": [
+      {
+       "hi": "Is flow diagram mein dekho kaise pointers aage aur peeche se move karte hain.",
+       "en": "Is flow diagram mein dekho kaise pointers aage aur peeche se move karte hain."
+      },
+      {
+       "hi": "Jab tak start chhota hai end se, hum values ko temp variable ki madad se badal dete hain.",
+       "en": "Jab tak start chhota hai end se, hum values ko temp variable ki madad se badal dete hain."
+      },
+      {
+       "hi": "Yeh in-place reversal hai, isme kisi extra array ki zarurat nahi padti.",
+       "en": "Yeh in-place reversal hai, isme kisi extra array ki zarurat nahi padti."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Array Rotation by One",
+     "lang": "java",
+     "code": "public class RotateArray {\n    public static void main(String[] args) {\n        int[] arr = {10, 20, 30, 40};\n        int last = arr[arr.length - 1];\n        for(int i = arr.length - 1; i > 0; i--) {\n            arr[i] = arr[i - 1];\n        }\n        arr[0] = last;\n        for(int n : arr) System.out.print(n + \" \");\n    }\n}",
+     "output": "40 10 20 30",
+     "say": [
+      {
+       "hi": "Ab array ko ek position right rotate karne ka code dekho jo Zomato queue management mein kaam aata hai.",
+       "en": "Ab array ko ek position right rotate karne ka code dekho jo Zomato queue management mein kaam aata hai."
+      },
+      {
+       "hi": "Sabse pehle last element ko store kar lete hain taaki wo gum na ho jaye.",
+       "en": "Sabse pehle last element ko store kar lete hain taaki wo gum na ho jaye."
+      },
+      {
+       "hi": "Phir loop chala kar sabhi elements ko ek position aage shift kar dete hain aur first position par last element rakh dete hain.",
+       "en": "Phir loop chala kar sabhi elements ko ek position aage shift kar dete hain aur first position par last element rakh dete hain."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "In-place vs Extra Space",
+     "left": {
+      "head": "In-Place Modification",
+      "items": [
+       "Uses same memory",
+       "O(1) Auxiliary Space",
+       "Slightly complex logic",
+       "Faster execution"
+      ]
+     },
+     "right": {
+      "head": "Extra Array Approach",
+      "items": [
+       "Uses new array",
+       "O(N) Auxiliary Space",
+       "Simple logic",
+       "Extra memory overhead"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Array operations karte waqt humein memory ka dhyan rakhna padta hai.",
+       "en": "Array operations karte waqt humein memory ka dhyan rakhna padta hai."
+      },
+      {
+       "hi": "In-place approach mein extra memory use nahi hoti, jabki extra array approach mein nayi memory allocate hoti hai.",
+       "en": "In-place approach mein extra memory use nahi hoti, jabki extra array approach mein nayi memory allocate hoti hai."
+      },
+      {
+       "hi": "Production environments mein humesha in-place algorithms ko priority di jati hai.",
+       "en": "Production environments mein humesha in-place algorithms ko priority di jati hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "bullets",
+     "title": "Summary of Patterns",
+     "say": [
+      {
+       "hi": "Toh aaj humne max/min nikalna, array reverse karna aur rotate karna acche se seekh liya hai.",
+       "en": "Toh aaj humne max/min nikalna, array reverse karna aur rotate karna acche se seekh liya hai."
+      },
+      {
+       "hi": "Inhi patterns par base interview mein kayi sawal puche jaate hain.",
+       "en": "Inhi patterns par base interview mein kayi sawal puche jaate hain."
+      },
+      {
+       "hi": "Agle session mein hum multi-dimensional arrays yani 2D arrays ki taraf badhenge.",
+       "en": "Agle session mein hum multi-dimensional arrays yani 2D arrays ki taraf badhenge."
+      }
+     ],
+     "bullets": [
+      "Mastered max and min finding",
+      "Understood in-place array reversal",
+      "Implemented single rotation logic",
+      "Ready for multi-dimensional arrays"
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### Common Patterns in Arrays: Max/Min, Reverse, Rotate\n\nWelcome to the detailed notes for Week 1, Day 5, Part 6 of the Java Full-Stack + AI Developer roadmap.\n\n### 1. Finding Max and Min\nTo find the maximum or minimum element in an array, we initialize a variable with the first element of the array and iterate through the rest of the elements, updating the variable whenever a larger or smaller element is encountered.\n\n```java\npublic class MinMax {\n    public static void main(String[] args) {\n        int[] prices = {120, 45, 300, 99};\n        int max = prices[0];\n        int min = prices[0];\n        for(int i = 1; i < prices.length; i++) {\n            if(prices[i] > max) max = prices[i];\n            if(prices[i] < min) min = prices[i];\n        }\n        System.out.println(\"Max: \" + max);\n        System.out.println(\"Min: \" + min);\n    }\n}\n```\n\n### 2. Array Reversal\nReversing an array in-place requires two pointers (`start` and `end`). We swap the elements at these pointers and move them towards each other until they meet in the middle.\n\n```java\npublic class ReverseArray {\n    public static void main(String[] args) {\n        int[] arr = {1, 2, 3, 4, 5};\n        int start = 0, end = arr.length - 1;\n        while(start < end) {\n            int temp = arr[start];\n            arr[start] = arr[end];\n            arr[end] = temp;\n            start++;\n            end--;\n        }\n        for(int n : arr) System.out.print(n + \" \");\n    }\n}\n```\n\n### 3. Array Rotation\nRotating an array by one position to the right involves storing the last element temporarily, shifting all other elements to the right by one index, and placing the stored element at the first index.\n\n```java\npublic class RotateArray {\n    public static void main(String[] args) {\n        int[] arr = {10, 20, 30, 40};\n        int last = arr[arr.length - 1];\n        for(int i = arr.length - 1; i > 0; i--) {\n            arr[i] = arr[i - 1];\n        }\n        arr[0] = last;\n        for(int n : arr) System.out.print(n + \" \");\n    }\n}\n```\n\n### Common Galti\nMax/min initialization ko `0` se shuru karna agar array mein saare negative numbers ho toh bug create kar sakta hai. Hamesha pehle element se initialize karein.\n\n### Interview Mein\nQ: Array ko reverse karne ke liye extra space ki zarurat kyu nahi padti? \nA: Kyunki hum in-place two-pointer approach ka use karke same memory location par elements ko swap kar lete hain."
+  }
+ ],
+ "recap": [],
+ "quiz": [
+  {
+   "q": "Java mein array ki memory allocation kis tarah hoti hai?",
+   "options": [
+    "Non-contiguous blocks mein heap par",
+    "Contiguous memory locations par heap par",
+    "Stack memory mein hamesha",
+    "Random disk memory par"
+   ],
+   "answer": 1,
+   "why": "Java mein arrays objects hote hain aur ye heap memory mein contiguous (lagataar) blocks mein store hote hain."
+  },
+  {
+   "q": "java.util.Arrays.toString() method kya return karta hai?",
+   "options": [
+    "Array ka memory address",
+    "Array ke elements ka string representation jaise [1, 2, 3]",
+    "Array ka size integer format mein",
+    "Sorted array ka object"
+   ],
+   "answer": 1,
+   "why": "Arrays.toString() array ke contents ko readable format mein brackets ke sath string banakar deta hai."
+  },
+  {
+   "q": "Varargs (...) parameter method signature mein kahan likha ja sakta hai?",
+   "options": [
+    "Kisi bhi position par",
+    "Hamesha parameter list ke shuru mein",
+    "Hamesha parameter list ke aakhri (last) position par",
+    "Method ke naam se pehle"
+   ],
+   "answer": 2,
+   "why": "Java rules ke mutabiq, varargs parameter hamesha method ke parameters ki list mein sabse aakhri hona chahiye."
+  },
+  {
+   "q": "ArrayIndexOutOfBoundsException kab aati hai?",
+   "options": [
+    "Jab array mein null value store ho",
+    "Jab aap negative index ya array.length se bade index ko access karein",
+    "Jab array full ho jaye",
+    "Jab array sort na ho"
+   ],
+   "answer": 1,
+   "why": "Ye exception tab aati hai jab index 0 se chhota ya array.length se bada/barabar ho."
+  },
+  {
+   "q": "2D array Java mein asal mein kya hota hai?",
+   "options": [
+    "Ek single continuous 2D block",
+    "Array of arrays (matlab arrays ka array)",
+    "Matrix class ka object",
+    "Primitive 2D grid"
+   ],
+   "answer": 1,
+   "why": "Java mein 2D arrays 'array of arrays' hote hain, jahan har row ek independent 1D array object hoti hai."
+  }
+ ],
+ "interview": [
+  {
+   "q": "Java mein 2D array aur C/C++ ke 2D array mein kya fark hota hai?",
+   "a": "C/C++ mein 2D array ek single continuous memory block hota hai. Lekin Java mein 2D array 'array of arrays' hota hai, jiska matlab hai ki har row heap mein alag memory location par ho sakti hai aur unki length bhi alag ho sakti hai (jagged arrays)."
+  },
+  {
+   "q": "Arrays.toString() aur array.toString() call karne par kya output aayega?",
+   "a": "Arrays.toString(arr) array ke elements [1, 2, 3] print karega. Jabki arr.toString() default Object class ka implementation chalayega aur [I@hashcode jaisa memory reference print karega."
+  },
+  {
+   "q": "Varargs ke use karte waqt method overloading mein ambiguity error kyun aa sakti hai?",
+   "a": "Jab aap ek method banate hain jo varargs leta hai aur ek exact match wala method hota hai, toh compiler confuse ho jata hai ki kaun sa method call kare, jisse compile-time ambiguity error aati hai."
+  }
+ ],
+ "practice": "Practice task ko complete karne ke liye ye 3 steps follow karo:\n1. **Transpose Matrix**: Ek 2D array (matrix) lo. Uski rows ko columns aur columns ko rows mein convert karne ke liye nested loops chalao jahan `matrix[i][j]` ko `matrix[j][i]` se swap karo.\n2. **Spiral Print**: Matrix ke boundaries ke liye 4 pointers (top, bottom, left, right) define karo. Ek loop chalao jo matrix ke elements ko clockwise direction (left-to-right, top-to-bottom, right-to-left, bottom-to-top) mein print kare.\n3. **Test and Verify**: Dono programs ko alag-alag test cases (jaise 3x3 aur 4x3 matrices) ke sath run karke check karo ki edge cases handle ho rahe hain ya nahi.",
+ "summary": "Aaj humne arrays ki memory mechanics, 1D/2D arrays, Arrays utility methods, aur varargs ko gehraai se samjha. Saath hi matrix transpose aur spiral print ke complex pattern problems solve kiye.",
+ "yt_title": "Java Arrays in Depth: Memory, 2D Arrays & Patterns (Hindi)",
+ "yt_hook": "Java arrays memory mein kaise baithte hain? Seekho 1D/2D arrays, Arrays class methods, varargs aur matrix transpose/spiral patterns detail mein.",
+ "yt_learn": [
+  "Array memory representation aur contiguous allocation",
+  "1D aur 2D arrays ki deep dive working",
+  "java.util.Arrays class methods (sort, fill, copyOf)",
+  "Varargs (...) ka syntax aur internal working",
+  "ArrayIndexOutOfBoundsException se bachne ke tareeqe",
+  "Max/min, reverse, aur rotate array patterns",
+  "Matrix transpose aur spiral print implementation"
+ ],
+ "yt_tags": [
+  "java arrays in hindi",
+  "arrays in java backend",
+  "2d arrays java",
+  "java arrays memory representation",
+  "java varargs tutorial",
+  "java arrays utility class",
+  "matrix transpose java",
+  "spiral matrix java",
+  "devdhaaba java",
+  "java dsa course",
+  "array interview questions java",
+  "java programming in hindi",
+  "arrays class methods java",
+  "backend developer course java",
+  "java arrays deep dive"
+ ]
+}
