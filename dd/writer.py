@@ -20,7 +20,10 @@ import requests
 log = logging.getLogger("writer")
 CF_MODELS = ["@cf/meta/llama-3.3-70b-instruct-fp8-fast", "@cf/meta/llama-4-scout-17b-16e-instruct",
              "@cf/mistralai/mistral-small-3.1-24b-instruct"]
-GEMINI_MODELS = ["gemini-2.5-flash", "gemini-flash-latest", "gemini-2.0-flash"]
+# Each model has its own free daily quota, so a lesson that runs one dry moves to the next.
+GEMINI_MODELS = ["gemini-2.5-flash", "gemini-flash-latest", "gemini-2.5-flash-lite", "gemini-flash-lite-latest",
+                 "gemini-2.0-flash", "gemini-2.0-flash-lite", "gemma-3-27b-it"]
+SPENT: set = set()  # models out of quota (or missing) for the rest of this run
 
 STYLE = """Tum "DevDhaaba" YouTube channel ke teacher ho: ek senior Indian {who} jo ek fresher
 (English mein kamzor) ko job-ready bana raha hai. Ek PROFESSIONAL teacher ki tarah padhao: har cheez detail mein,
@@ -96,21 +99,30 @@ def ask(prompt: str, max_tokens: int = 7000) -> dict:
     """Returns parsed JSON from the first provider that answers with valid JSON."""
     errors = []
     key = os.environ.get("GEMINI_API_KEY")
-    for model in GEMINI_MODELS if key else []:
-        for attempt in range(2):
+    for model in [m for m in GEMINI_MODELS if m not in SPENT] if key else []:
+        cfg = {"temperature": 0.7, "maxOutputTokens": max_tokens + 4000}
+        if not model.startswith("gemma"):
+            cfg["responseMimeType"] = "application/json"  # gemma has no JSON mode; _json() still parses it
+        for attempt in range(3):
             try:
                 r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
-                                  params={"key": key}, timeout=240, json={
-                                      "contents": [{"parts": [{"text": prompt}]}],
-                                      "generationConfig": {"temperature": 0.7, "maxOutputTokens": max_tokens + 4000,
-                                                           "responseMimeType": "application/json"}})
+                                  params={"key": key}, timeout=300,
+                                  json={"contents": [{"parts": [{"text": prompt}]}], "generationConfig": cfg})
+                if r.status_code == 429 and ("PerDay" in r.text or "per day" in r.text.lower() or attempt == 2):
+                    SPENT.add(model)
+                    log.warning("%s: daily quota used up, next model", model)
+                    break
                 if r.status_code == 429:
-                    time.sleep(30)
+                    time.sleep(35)  # per-minute limit
                     continue
+                if r.status_code == 404:
+                    SPENT.add(model)
+                    break
                 r.raise_for_status()
                 return _json(r.json()["candidates"][0]["content"]["parts"][0]["text"])
-            except Exception as exc:  # noqa: BLE001 - try next model/provider
+            except Exception as exc:  # noqa: BLE001 - try again / next model
                 errors.append(f"{model}: {type(exc).__name__}")
+                time.sleep(3)
     acc, tok = os.environ.get("CLOUDFLARE_ACCOUNT_ID"), os.environ.get("CLOUDFLARE_API_TOKEN")
     for model in CF_MODELS if acc and tok else []:
         for attempt in range(2):

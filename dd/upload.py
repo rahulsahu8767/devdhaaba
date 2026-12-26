@@ -97,7 +97,26 @@ def upload_one(yt, rel: dict, state: dict) -> None:
     print("uploaded", rel["tag_name"], f"https://youtu.be/{vid}")
 
 
+def channel_lessons(yt) -> dict:
+    """lesson code -> [video ids, oldest first] read from the channel's own uploads (descriptions carry
+    'Lesson code: java-day001'), so a lost state file can never cause a second upload."""
+    import re
+    ch = yt.channels().list(part="contentDetails", mine=True).execute()["items"][0]
+    uploads, found, token = ch["contentDetails"]["relatedPlaylists"]["uploads"], {}, None
+    for _ in range(10):
+        resp = yt.playlistItems().list(part="snippet", playlistId=uploads, maxResults=50, pageToken=token).execute()
+        for it in resp.get("items", []):
+            m = re.search(r"Lesson code: (\w+-day\d+)", it["snippet"].get("description", ""))
+            if m:
+                found.setdefault(m.group(1), []).append((it["snippet"]["publishedAt"], it["snippet"]["resourceId"]["videoId"]))
+        token = resp.get("nextPageToken")
+        if not token:
+            break
+    return {k: sorted(x) for k, x in found.items()}  # code -> [(publishedAt, id)], oldest first
+
+
 def main() -> None:
+    STATE.parent.mkdir(parents=True, exist_ok=True)
     raw = json.loads(STATE.read_text()) if STATE.exists() else {}
     state = {"done": raw if isinstance(raw, list) else raw.get("done", []),
              "playlists": {} if isinstance(raw, list) else raw.get("playlists", {}),
@@ -129,6 +148,30 @@ def main() -> None:
         return
     yt = yt_client()
     failed = False
+    try:
+        on_channel = channel_lessons(yt)
+    except Exception as exc:  # noqa: BLE001 - never upload blind: that is how duplicates happen
+        sys.exit(f"could not read channel uploads: {type(exc).__name__} {str(exc)[:200]}")
+    if on_channel is not None:
+        vids = json.loads(VIDEOS.read_text()) if VIDEOS.exists() else {}
+        for code, ids in on_channel.items():
+            if code not in state["done"]:
+                state["done"].append(code)
+            t, d = code.split("-day")
+            vids[f"{t}-{int(d)}"] = ids[0][1]
+            ist = (dt.datetime.fromisoformat(ids[0][0].replace("Z", "+00:00")) + dt.timedelta(hours=5, minutes=30)).date().isoformat()
+            if int(d) > 0 and ist == today:
+                state["last"][t] = today
+            for _, extra in ids[1:]:  # same lesson uploaded twice: keep the first copy
+                if os.environ.get("DEDUPE") == "1":
+                    yt.videos().delete(id=extra).execute()
+                    print("deleted duplicate", code, extra)
+                else:
+                    print("duplicate found (not deleted)", code, extra)
+        VIDEOS.write_text(json.dumps(vids))
+        STATE.write_text(json.dumps(state, indent=1))
+        picks = [r for r in picks if r["tag_name"] not in on_channel
+                 and (r["tag_name"].endswith("-day000") or state["last"].get(r["tag_name"].split("-day")[0]) != today)]
     try:
         for rel in picks:
             try:
