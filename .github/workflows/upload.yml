@@ -25,7 +25,7 @@ jobs:
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           GITHUB_TOKEN: ${{ github.token }}
-          DEDUPE: "0"   # 1 = delete extra copies of the same lesson (keeps the first)
+          DEDUPE: "1"   # delete extra copies of the same lesson (keeps the first upload)
         run: python -m dd.upload
       - if: always()
         run: |
