@@ -1,0 +1,1386 @@
+{
+ "day": {
+  "day": 3,
+  "week": 1,
+  "week_title": "Java ki Neev: JVM se Arrays tak",
+  "phase": "Java Core",
+  "kind": "lesson",
+  "title": "Strings ki asli kahani",
+  "points": [
+   "String immutable kyun",
+   "String pool aur new String() ka farak",
+   "== vs equals()",
+   "StringBuilder vs StringBuffer",
+   "common methods (substring, split, indexOf, chars)",
+   "performance: loop mein + se string jodna"
+  ],
+  "practice": "palindrome check + word counter StringBuilder ke saath",
+  "track": "java",
+  "slot": 3
+ },
+ "sections": [
+  {
+   "point": "String immutable kyun",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Real Problem: UPI Payment Safety",
+     "bullets": [
+      "Multiple users send money concurrently",
+      "Shared state can corrupt data",
+      "Strings are widely used for IDs",
+      "Immutability protects critical transaction data"
+     ],
+     "say": [
+      {
+       "hi": "Jab tum Google Pay ya PhonePe par UPI payment karte ho, to transaction ID ek String hoti hai.",
+       "en": "Jab tum Google Pay ya PhonePe par UPI payment karte ho, to transaction ID ek String hoti hai."
+      },
+      {
+       "hi": "Socho agar ek hi transaction ID ko do alag threads modify karne ki koshish karein tab kya hoga?",
+       "en": "Socho agar ek hi transaction ID ko do alag threads modify karne ki koshish karein tab kya hoga?"
+      },
+      {
+       "hi": "Paisa galat account mein ja sakta hai kyunki data safe nahi rahega.",
+       "en": "Paisa galat account mein ja sakta hai kyunki data safe nahi rahega."
+      },
+      {
+       "hi": "Isi data corruption ki real-world problem ko solve karne ke liye Java mein Strings ko immutable banaya gaya hai.",
+       "en": "Isi data corruption ki real-world problem ko solve karne ke liye Java mein Strings ko immutable banaya gaya hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "flow",
+     "title": "String Mutability Risk",
+     "steps": [
+      "Thread A reads ID",
+      "Thread B changes ID",
+      "Thread A processes wrong ID",
+      "Financial data corrupted"
+     ],
+     "say": [
+      {
+       "hi": "Is flow diagram ko dekho, ye batata hai ki mutable objects ke sath multithreading mein kya disaster ho sakta hai.",
+       "en": "Is flow diagram ko dekho, ye batata hai ki mutable objects ke sath multithreading mein kya disaster ho sakta hai."
+      },
+      {
+       "hi": "Thread A ne ek String object read kiya, aur uske turant baad Thread B ne usme change kar diya.",
+       "en": "Thread A ne ek String object read kiya, aur uske turant baad Thread B ne usme change kar diya."
+      },
+      {
+       "hi": "Ab Thread A purane reference ke basis par galat operation perform kar dega.",
+       "en": "Ab Thread A purane reference ke basis par galat operation perform kar dega."
+      },
+      {
+       "hi": "Banking applications mein ye bilkul bhi accept nahi kiya ja sakta.",
+       "en": "Banking applications mein ye bilkul bhi accept nahi kiya ja sakta."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "bullets",
+     "title": "What is Immutability?",
+     "bullets": [
+      "State cannot change after creation",
+      "Any modification creates a new object",
+      "Final keyword makes variables unassignable",
+      "String class is marked as final"
+     ],
+     "say": [
+      {
+       "hi": "Immutability ka matlab hai ki ek baar object ban gaya, to uske andar ki value ko tum badal nahi sakte.",
+       "en": "Immutability ka matlab hai ki ek baar object ban gaya, to uske andar ki value ko tum badal nahi sakte."
+      },
+      {
+       "hi": "Agar tum String mein kuch bhi jodna chahte ho, jaise concat karna, to Java original object ko change nahi karta.",
+       "en": "Agar tum String mein kuch bhi jodna chahte ho, jaise concat karna, to Java original object ko change nahi karta."
+      },
+      {
+       "hi": "Java memory mein ek bilkul naya String object bana deta hai.",
+       "en": "Java memory mein ek bilkul naya String object bana deta hai."
+      },
+      {
+       "hi": "Yahiimmutable behavior Java applications ko highly secure aur thread-safe banata hai.",
+       "en": "Yahi immutable behavior Java applications ko highly secure aur thread-safe banata hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Proving String Immutability in Java",
+     "lang": "java",
+     "code": "public class StringDemo {\n    public static void main(String[] args) {\n        String upi = \"TXN123\";\n        upi.concat(\"_SECURE\");\n        System.out.println(upi);\n    }\n}",
+     "output": "TXN123",
+     "say": [
+      {
+       "hi": "Ab is code ko dhyan se dekho aur samjho ki ye kaise kaam kar raha hai.",
+       "en": "Ab is code ko dhyan se dekho aur samjho ki ye kaise kaam kar raha hai."
+      },
+      {
+       "hi": "Humne ek variable banaya upi jisme 'TXN123' store kiya.",
+       "en": "Humne ek variable banaya upi jisme 'TXN123' store kiya."
+      },
+      {
+       "hi": "Agli line mein humne upi.concat('_SECURE') likha, lekin variable ko dubara assign nahi kiya.",
+       "en": "Agli line mein humne upi.concat('_SECURE') likha, lekin variable ko dubara assign nahi kiya."
+      },
+      {
+       "hi": "Jab print karwayenge, to output sirf TXN123 aayega, jo prove karta hai ki original String change nahi hui.",
+       "en": "Jab print karwayenge, to output sirf TXN123 aayega, jo prove karta hai ki original String change nahi hui."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Mutable vs Immutable",
+     "left": {
+      "head": "StringBuilder (Mutable)",
+      "items": [
+       "Can modify existing object",
+       "Faster for heavy concatenations",
+       "Not thread-safe by default"
+      ]
+     },
+     "right": {
+      "head": "String (Immutable)",
+      "items": [
+       "Cannot modify existing object",
+       "Slower if modified frequently",
+       "Thread-safe and secure"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Yahan comparison dekho StringBuilder aur String ke beech ka.",
+       "en": "Yahan comparison dekho StringBuilder aur String ke beech ka."
+      },
+      {
+       "hi": "StringBuilder mutable hota hai, matlab wahi object modify ho sakta hai bina naya object banaye.",
+       "en": "StringBuilder mutable hota hai, matlab wahi object modify ho sakta hai bina naya object banaye."
+      },
+      {
+       "hi": "Lekin String immutable hai, jo security aur caching ke liye best hai.",
+       "en": "Lekin String immutable hai, jo security aur caching ke liye best hai."
+      },
+      {
+       "hi": "Performance aur safety ke beech ka ye balance Java ko powerful banata hai.",
+       "en": "Performance aur safety ke beech ka ye balance Java ko powerful banata hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "bullets",
+     "title": "Why Immutability Matters for Security",
+     "bullets": [
+      "Database connections use String credentials",
+      "Classloader uses String class names",
+      "Prevents malicious value swapping",
+      "Ensures constant hashcode values"
+     ],
+     "say": [
+      {
+       "hi": "Security ke perspective se String immutability bahut critical role play karti hai.",
+       "en": "Security ke perspective se String immutability bahut critical role play karti hai."
+      },
+      {
+       "hi": "Socho agar database username aur password mutable hote, toh koi bhi hacker reference access karke unhe runtime par badal deta.",
+       "en": "Socho agar database username aur password mutable hote, toh koi bhi hacker reference access karke unhe runtime par badal deta."
+      },
+      {
+       "hi": "Kyunki Strings immutable hain, ek baar pass ki gayi credentials bilkul safe rehti hain.",
+       "en": "Kyunki Strings immutable hain, ek baar pass ki gayi credentials bilkul safe rehti hain."
+      },
+      {
+       "hi": "Hashcode bhi constant rehta hai, jisse HashMap mein searching fast hoti hai.",
+       "en": "Hashcode bhi constant rehta hai, jisse HashMap mein searching fast hoti hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Compiling and Running Java Code",
+     "lang": "bash",
+     "code": "javac StringDemo.java\njava StringDemo",
+     "output": "TXN123",
+     "say": [
+      {
+       "hi": "Apne terminal ya command prompt par yeh commands run karo execution ke liye.",
+       "en": "Apne terminal ya command prompt par yeh commands run karo execution ke liye."
+      },
+      {
+       "hi": "Pehle javac command se source code ko bytecode mein compile karo.",
+       "en": "Pehle javac command se source code ko bytecode mein compile karo."
+      },
+      {
+       "hi": "Uske baad java command use karke program ko JVM par run karo.",
+       "en": "Uske baad java command use karke program ko JVM par run karo."
+      },
+      {
+       "hi": "Terminal par output TXN123 print ho jayega.",
+       "en": "Terminal par output TXN123 print ho jayega."
+      }
+     ]
+    }
+   ],
+   "notes": "### Week 1: Java ki Neev - Day 3: Strings ki Asli Kahani\n\n### String Immutable Kyun Hoti Hai?\nJava mein `String` object immutable hote hain, yaani ek baar banne ke baad unki value ko heap memory mein change nahi kiya ja sakta. Agar aap `concat()` ya `replace()` jese methods use karte hain, toh Java original object ko mutate nahi karta, balki memory mein ek naya String object create karta hai.\n\n### Real-World Problem & Solution\n- **Problem:** Multithreaded applications (jaise UPI payment gateway ya IRCTC booking) mein agar multiple threads ek hi String object ko modify karne lagein, toh data corruption ho sakta hai.\n- **Solution:** Immutability ensure karti hai ki ek thread dwara read kiya gaya data dusra thread modify na kar sake, jisse application fully thread-safe ho jaati hai.\n\n### Setup Commands\nWindows / Linux (JDK 17+):\n```bash\njavac StringDemo.java\njava StringDemo\n```\n\n### Common Galti\nDevelopers aksar yeh sochte hain ki `str.concat(\"world\");` likhne se original `str` variable update ho jata hai. Jab tak aap naye object ko wapas `str = str.concat(\"world\");` assign nahi karte, original string change nahi hogi.\n\n### Interview Mein Kaise Poocha Jaata Hai\nQ: Why are Strings immutable in Java?\nA: Strings are immutable primarily for security, thread safety, synchronization, and caching (String Pool). Since they are widely used for sensitive data like usernames, passwords, and URL paths, immutability prevents unauthorized modifications by malicious code."
+  },
+  {
+   "point": "String pool aur new String() ka farak",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "String Pool Kya Hai",
+     "bullets": [
+      "Memory bachane ki special heap memory area",
+      "Duplicate string objects ko avoid karta hai",
+      "Java 7 ke baad heap space mein",
+      "Immutable nature ki wajah se possible hai"
+     ],
+     "say": [
+      {
+       "hi": "Java mein String ek bohot hi important aur unique data type hai.",
+       "en": "Java mein String ek bohot hi important aur unique data type hai."
+      },
+      {
+       "hi": "Jab hum Zomato ya UPI app banate hain, toh bohot saare text messages create hote hain.",
+       "en": "Jab hum Zomato ya UPI app banate hain, toh bohot saare text messages create hote hain."
+      },
+      {
+       "hi": "Memory barabar waste na ho, isliye Java ek special memory area use karta hai.",
+       "en": "Memory barabar waste na ho, isliye Java ek special memory area use karta hai."
+      },
+      {
+       "hi": "Isi special area ko hum String Pool kehte hain.",
+       "en": "Isi special area ko hum String Pool kehte hain."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "flow",
+     "title": "String Pool Working Flow",
+     "steps": [
+      "String Literal Likho",
+      "Pool Me Search Karo",
+      "Match Mila Toh Reuse",
+      "Nahi Mila Toh Create"
+     ],
+     "say": [
+      {
+       "hi": "Ab dekhte hain ki ye String Pool background mein kaam kaise karta hai.",
+       "en": "Ab dekhte hain ki ye String Pool background mein kaam kaise karta hai."
+      },
+      {
+       "hi": "Jab bhi tum double quotes ke andar koi string literal likhte ho, JVM active ho jata hai.",
+       "en": "Jab bhi tum double quotes ke andar koi string literal likhte ho, JVM active ho jata hai."
+      },
+      {
+       "hi": "JVM sabse pehle String Pool ke andar check karta hai ki kya ye text pehle se hai.",
+       "en": "JVM sabse pehle String Pool ke andar check karta hai ki kya ye text pehle se hai."
+      },
+      {
+       "hi": "Agar wo text mil gaya, toh naya object nahi banta, purana reference mil jata hai.",
+       "en": "Agar wo text mil gaya, toh naya object nahi banta, purana reference mil jata hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "String Literal Example",
+     "lang": "java",
+     "code": "public class StringPoolDemo {\n    public static void main(String[] args) {\n        String s1 = \"UPI\";\n        String s2 = \"UPI\";\n        System.out.println(s1 == s2);\n    }\n}",
+     "output": "true",
+     "say": [
+      {
+       "hi": "Is code ko dhyan se dekho, yahan humne do variables banaye hain.",
+       "en": "Is code ko dhyan se dekho, yahan humne do variables banaye hain."
+      },
+      {
+       "hi": "Pehle variable s1 mein value rakhi UPI, aur s2 mein bhi UPI rakhi.",
+       "en": "Pehle variable s1 mein value rakhi UPI, aur s2 mein bhi UPI rakhi."
+      },
+      {
+       "hi": "Jab hum s1 == s2 print karte hain, toh output true aata hai.",
+       "en": "Jab hum s1 == s2 print karte hain, toh output true aata hai."
+      },
+      {
+       "hi": "Iska matlab hai ki dono variables bilkul same memory location ko point kar rahe hain.",
+       "en": "Iska matlab hai ki dono variables bilkul same memory location ko point kar rahe hain."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "new String Keyword Ka Asar",
+     "bullets": [
+      "Heap memory mein naya object banta hai",
+      "String pool ke rules bypass hote hain",
+      "Garbage collector ka load badhta hai",
+      "Exact duplicate objects create ho sakte hain"
+     ],
+     "say": [
+      {
+       "hi": "Lekin agar tum new keyword ka use karoge, toh game poori tarah badal jayegi.",
+       "en": "Lekin agar tum new keyword ka use karoge, toh game poori tarah badal jayegi."
+      },
+      {
+       "hi": "Jab tum new String likhte ho, JVM pool ko ignore kar deta hai.",
+       "en": "Jab tum new String likhte ho, JVM pool ko ignore kar deta hai."
+      },
+      {
+       "hi": "Wo seedha normal heap memory ke andar ek bilkul naya object allocate karta hai.",
+       "en": "Wo seedha normal heap memory ke andar ek bilkul naya object allocate karta hai."
+      },
+      {
+       "hi": "Chaliye iska practical code dekh kar isko aur acche se samajhte hain.",
+       "en": "Chaliye iska practical code dekh kar isko aur acche se samajhte hain."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "New String Keyword Example",
+     "lang": "java",
+     "code": "public class NewStringDemo {\n    public static void main(String[] args) {\n        String s1 = new String(\"UPI\");\n        String s2 = new String(\"UPI\");\n        System.out.println(s1 == s2);\n    }\n}",
+     "output": "false",
+     "say": [
+      {
+       "hi": "Yahan code mein humne new String keyword ka use kiya hai.",
+       "en": "Yahan code mein humne new String keyword ka use kiya hai."
+      },
+      {
+       "hi": "s1 ke liye heap mein ek naya object bana, aur s2 ke liye ek aur naya object bana.",
+       "en": "s1 ke liye heap mein ek naya object bana, aur s2 ke liye ek aur naya object bana."
+      },
+      {
+       "hi": "Jab hum s1 == s2 check karte hain, toh is baar output false aata hai.",
+       "en": "Jab hum s1 == s2 check karte hain, toh is baar output false aata hai."
+      },
+      {
+       "hi": "Kyunki operator memory address compare karta hai, aur dono ke addresses alag hain.",
+       "en": "Kyunki operator memory address compare karta hai, aur dono ke addresses alag hain."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Literal vs New Keyword Comparison",
+     "left": {
+      "head": "String Literal",
+      "items": [
+       "Stored in String Pool",
+       "Reuses existing objects",
+       "Memory efficient approach",
+       "s1 == s2 returns true"
+      ]
+     },
+     "right": {
+      "head": "new String()",
+      "items": [
+       "Stored in normal Heap",
+       "Creates new object always",
+       "Wastes memory if duplicated",
+       "s1 == s2 returns false"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Dono approaches ke beech ka ye comparison apne dimaag mein baitha lo.",
+       "en": "Dono approaches ke beech ka ye comparison apne dimaag mein baitha lo."
+      },
+      {
+       "hi": "String literal hamesha memory bachata hai aur pool se value uthata hai.",
+       "en": "String literal hamesha memory bachata hai aur pool se value uthata hai."
+      },
+      {
+       "hi": "Wahin new keyword hamesha heap memory mein ek naya object khada kar deta hai.",
+       "en": "Wahin new keyword hamesha heap memory mein ek naya object khada kar deta hai."
+      },
+      {
+       "hi": "Isliye production grade code mein humesha string literals ko hi priority di jati hai.",
+       "en": "Isliye production grade code mein humesha string literals ko hi priority di jati hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "bullets",
+     "title": "Intern Method Magic",
+     "bullets": [
+      "intern() method runtime par call hota hai",
+      "Pool mein string object add karta hai",
+      "Agar pehle se hai toh reference return karta hai",
+      "Memory optimization ke liye bohot useful hai"
+     ],
+     "say": [
+      {
+       "hi": "Ab ek aakhri important concept samajh lo jiska naam intern method hai.",
+       "en": "Ab ek aakhri important concept samajh lo jiska naam intern method hai."
+      },
+      {
+       "hi": "Agar tumne new keyword se string banayi hai, par use pool mein dalna chahte ho.",
+       "en": "Agar tumne new keyword se string banayi hai, par use pool mein dalna chahte ho."
+      },
+      {
+       "hi": "Toh tum .intern() method ka use kar sakte ho.",
+       "en": "Toh tum .intern() method ka use kar sakte ho."
+      },
+      {
+       "hi": "Ye method string ko pool mein check karke uska pool reference return kar deta hai.",
+       "en": "Ye method string ko pool mein check karke uska pool reference return kar deta hai."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### String Pool aur new String() ka Farak\n\nJava mein strings ko memory mein store karne ke do alag tareeqe hain. Inhi tareeqon ki wajah se String Pool aur `new String()` keyword ka concept aata hai.\n\n### 1. String Pool Kya Hai?\nString Pool heap memory ke andar ek special area hota hai jahan Java string literals ko store karta hai. Ye memory optimization ke liye design kiya gaya hai taaki duplicate strings bar bar memory na gherein.\n\n- **Mechanism**: Jab aap `String s = \"UPI\";` likhte hain, JVM pehle pool mein dekhta hai ki kya \"UPI\" pehle se mojood hai. Agar hai, toh naya object nahi banta, purana reference hi mil jata hai.\n\n### 2. new String() Keyword\nJab aap `new` keyword ka use karte hain, jaise `String s = new String(\"UPI\");`, toh Java String Pool ke rules ko bypass kar deta hai.\n\n- **Mechanism**: JVM heap memory mein ek bilkul naya object create karta hai, chahe waisi string pehle se pool mein kyun na padi ho.\n\n### Code Example\n```java\npublic class ComparisonDemo {\n    public static void main(String[] args) {\n        String s1 = \"Zomato\";\n        String s2 = new String(\n            \"Zomato\"\n        );\n        System.out.println(s1 == s2); // false\n        System.out.println(\n            s1.equals(s2)\n        ); // true\n    }\n}\n```\n\n### Setup Commands (Windows / Linux)\n```bash\njavac ComparisonDemo.java\njava ComparisonDemo\n```\n\n### Common Galti\nStrings ko compare karne ke liye `==` operator ka use karna. `==` hamesha memory address (reference) compare karta hai, content nahi. Content compare karne ke liye hamesha `.equals()` method ka use karein.\n\n### Interview Mein Kaise Poocha Jaata Hai\nInterviewer aksah poochta hai: \"`String s = new String(\"Hello\");` likhne par memory mein kitne objects create hote hain?\" \n*Sahi jawab*: Do objects create hote hain. Ek String Pool ke andar (literal ki wajah se) aur ek normal heap memory ke andar (`new` keyword ki wajah se), baaki agar pool mein pehle se ho toh sirf ek heap mein banta hai."
+  },
+  {
+   "point": "== vs equals()",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Real Problem: UPI Payment Reference",
+     "bullets": [
+      "Two transaction objects with same ID",
+      "UPI amount and status are identical",
+      "Do they point to same memory?",
+      "Checking identity vs checking value data"
+     ],
+     "say": [
+      {
+       "hi": "Zomato par jab do alag users same UPI ID se payment karte hain.",
+       "en": "Zomato par jab do alag users same UPI ID se payment karte hain."
+      },
+      {
+       "hi": "Dono objects ke andar data bilkul same hota hai, amount aur status.",
+       "en": "Dono objects ke andar data bilkul same hota hai, amount aur status."
+      },
+      {
+       "hi": "Par kya dono objects memory mein ek hi address par baithe hain?",
+       "en": "Par kya dono objects memory mein ek hi address par baithe hain?"
+      },
+      {
+       "hi": "Yahi farak samajhna zaroori hai == operator aur equals method ke beech mein.",
+       "en": "Yahi farak samajhna zaroori hai == operator aur equals method ke beech mein."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "compare",
+     "title": "== vs equals() Concept",
+     "left": {
+      "head": "== Operator",
+      "items": [
+       "Checks memory address reference",
+       "Fast pointer comparison",
+       "Used for primitive data types",
+       "Returns true if same box"
+      ]
+     },
+     "right": {
+      "head": "equals() Method",
+      "items": [
+       "Checks actual content value",
+       "Deep character matching",
+       "Defined in Object class",
+       "Overridden by String class"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Left side par dekho, yeh == operator hai jo memory address check karta hai.",
+       "en": "Left side par dekho, yeh == operator hai jo memory address check karta hai."
+      },
+      {
+       "hi": "Right side par equals method hai jo andar rakhe character values ko compare karta hai.",
+       "en": "Right side par equals method hai jo andar rakhe character values ko compare karta hai."
+      },
+      {
+       "hi": "Primitives ke liye hamesha == chalta hai kyunki unke paas sirf value hoti hai.",
+       "en": "Primitives ke liye hamesha == chalta hai kyunki unke paas sirf value hoti hai."
+      },
+      {
+       "hi": "Objects ke case mein == reference match karega aur equals content match karega.",
+       "en": "Objects ke case mein == reference match karega aur equals content match karega."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "flow",
+     "title": "String Comparison Flow",
+     "steps": [
+      "Create String Objects",
+      "Check with == Operator",
+      "Compare Memory Reference",
+      "Check with equals Method",
+      "Compare Content Characters"
+     ],
+     "say": [
+      {
+       "hi": "Ab dekho execution ka flow kaise kaam karta hai jab tum comparison likhte ho.",
+       "en": "Ab dekho execution ka flow kaise kaam karta hai jab tum comparison likhte ho."
+      },
+      {
+       "hi": "Pehle String objects memory mein create hote hain alag alag tareeqon se.",
+       "en": "Pehle String objects memory mein create hote hain alag alag tareeqon se."
+      },
+      {
+       "hi": "Jab tum == lagate ho, JVM sirf memory address dekhta hai ki box same hai ya nahi.",
+       "en": "Jab tum == lagate ho, JVM sirf memory address dekhta hai ki box same hai ya nahi."
+      },
+      {
+       "hi": "Jab tum equals method chalate ho, JVM ek ek karke saare characters match karta hai.",
+       "en": "Jab tum equals method chalate ho, JVM ek ek karke saare characters match karta hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "StringComparison.java",
+     "lang": "java",
+     "code": "public class StringComparison {\n    public static void main(String[] args) {\n        String s1 = \"UPI\";\n        String s2 = new String(\"UPI\");\n        System.out.println(s1 == s2);\n        System.out.println(s1.equals(s2));\n    }\n}",
+     "output": "false\ntrue",
+     "say": [
+      {
+       "hi": "Is code ko dhyan se dekho, yahan maine do string banayi hain.",
+       "en": "Is code ko dhyan se dekho, yahan maine do string banayi hain."
+      },
+      {
+       "hi": "Pehli string literal pool se aayi hai, doosri new keyword se heap mein bani hai.",
+       "en": "Pehli string literal pool se aayi hai, doosri new keyword se heap mein bani hai."
+      },
+      {
+       "hi": "System.out.println mein jab s1 == s2 kiya toh output false aaya kyunki address alag hain.",
+       "en": "System.out.println mein jab s1 == s2 kiya toh output false aaya kyunki address alag hain."
+      },
+      {
+       "hi": "Lekin s1.equals(s2) ne true diya kyunki dono ke andar letters U, P, aur I same hain.",
+       "en": "Lekin s1.equals(s2) ne true diya kyunki dono ke andar letters U, P, aur I same hain."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Terminal Execution Commands",
+     "bullets": [
+      "Compile: javac StringComparison.java",
+      "Run: java StringComparison",
+      "Verify output in terminal window",
+      "Check exact boolean values printed"
+     ],
+     "say": [
+      {
+       "hi": "Ab terminal ya command prompt par is code ko compile aur run karte hain.",
+       "en": "Ab terminal ya command prompt par is code ko compile aur run karte hain."
+      },
+      {
+       "hi": "Pehle javac command se bytecode generate karo bina kisi error ke.",
+       "en": "Pehle javac command se bytecode generate karo bina kisi error ke."
+      },
+      {
+       "hi": "Phir java command se class file chalao aur terminal ka output dekho.",
+       "en": "Phir java command se class file chalao aur terminal ka output dekho."
+      },
+      {
+       "hi": "Output mein pehli line false aur doosri line true print hogi.",
+       "en": "Output mein pehli line false aur doosri line true print hogi."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "bullets",
+     "title": "Common Galti in Industry",
+     "bullets": [
+      "Using == for password string matching",
+      "Assuming pool and heap are identical",
+      "Forgetting case sensitivity in equals",
+      "Ignoring null pointer exceptions"
+     ],
+     "say": [
+      {
+       "hi": "Fresher log sabse badi galti yeh karte hain ki passwords check karne ke liye == use karte hain.",
+       "en": "Fresher log sabse badi galti yeh karte hain ki passwords check karne ke liye == use karte hain."
+      },
+      {
+       "hi": "Agar password alag memory location par bana, toh == false de dega aur login fail ho jayega.",
+       "en": "Agar password alag memory location par bana, toh == false de dega aur login fail ho jayega."
+      },
+      {
+       "hi": "Hamesha yaad rakho, object content compare karna hai toh equals method hi chalana padega.",
+       "en": "Hamesha yaad rakho, object content compare karna hai toh equals method hi chalana padega."
+      },
+      {
+       "hi": "Null check bhi zaroori hai warna NullPointerException aa sakti hai production mein.",
+       "en": "Null check bhi zaroori hai warna NullPointerException aa sakti hai production mein."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "bullets",
+     "title": "Interview Question Handling",
+     "bullets": [
+      "Explain memory reference vs content value",
+      "Demonstrate pool vs heap allocation",
+      "Write safe comparison with literal first",
+      "Mention equalsIgnoreCase for case issues"
+     ],
+     "say": [
+      {
+       "hi": "Interview mein jab yeh sawal aaye, toh confidence ke sath memory aur content ka farak batao.",
+       "en": "Interview mein jab yeh sawal aaye, toh confidence ke sath memory aur content ka farak batao."
+      },
+      {
+       "hi": "Interviewer ko code likh kar dikhao ki kaise == false deta hai aur equals true deta hai.",
+       "en": "Interviewer ko code likh kar dikhao ki kaise == false deta hai aur equals true deta hai."
+      },
+      {
+       "hi": "Best practice batao ki null pointer se bachne ke liye safe string literal pehle rakho.",
+       "en": "Best practice batao ki null pointer se bachne ke liye safe string literal pehle rakho."
+      },
+      {
+       "hi": "Yeh choti details tumhara selection ek senior developer role ke liye pakka kar dengi.",
+       "en": "Yeh choti details tumhara selection ek senior developer role ke liye pakka kar dengi."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### Week 1 - Day 3: Strings ki Asli Kahani (== vs equals())\n\n### Kyun Zaroori Hai?\nJab hum backend development mein Zomato ya UPI payment gateways ke liye code likhte hain, toh humein user input (jaise UPI ID ya password) ko database ya stored values se compare karna padta hai. Agar hum galat comparison operator use karenge, toh valid user bhi reject ho jayega.\n\n### Kya Hai Farak?\n1. **== Operator**: Yeh memory reference (address) ko compare karta hai. Yeh dekhta hai ki kya dono variables heap ke same exact box ko point kar rahe hain.\n2. **equals() Method**: Yeh memory address nahi balki andar ke actual character content ko compare karta hai.\n\n### Kaise Karein (Code Example)\n```java\npublic class StringComparison {\n    public static void main(String[] args) {\n        String s1 = \"UPI\";\n        String s2 = new String(\"UPI\");\n        System.out.println(s1 == s2); // false (different memory address)\n        System.out.println(s1.equals(s2)); // true (same character content)\n    }\n}\n```\n\n### Setup & Execution Commands (Windows / Linux)\n```bash\n# Compile the java file\njavac StringComparison.java\n\n# Run the compiled bytecode\njava StringComparison\n```\n\n### Terminal Output\n```text\nfalse\ntrue\n```\n\n### Common Galti\nDevelopers aksar string content match karne ke liye `==` operator ka use karte hain. Java mein `==` sirf reference check karta hai, isliye agar ek string pool mein hai aur doosri heap mein new keyword se bani hai, toh `==` false return karega bhale hi spelling bilkul same ho.\n\n### Interview Mein Kaise Poocha Jaata Hai\nInterviewer poochega: \"What is the difference between == and equals() for Strings in Java?\"\nAnswer: Explain that `==` checks reference equality (memory location), whereas `.equals()` checks value equality (character sequence). Always give the `new String()` example to prove your deep understanding of JVM memory architecture."
+  },
+  {
+   "point": "StringBuilder vs StringBuffer",
+   "scenes": [
+    {
+     "type": "compare",
+     "title": "StringBuilder vs StringBuffer",
+     "left": {
+      "head": "StringBuilder",
+      "items": [
+       "Java 1.5 mein introduce hua",
+       "Non-synchronized, fast performance",
+       "Single-threaded environment ke liye best"
+      ]
+     },
+     "right": {
+      "head": "StringBuffer",
+      "items": [
+       "Java 1.0 se legacy class",
+       "Synchronized, thread-safe",
+       "Multi-threaded environment ke liye safe"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Strings ki immutable nature ki wajah se hume mutable alternatives ki zarurat padti hai.",
+       "en": "Strings ki immutable nature ki wajah se hume mutable alternatives ki zarurat padti hai."
+      },
+      {
+       "hi": "Java mein mutable strings ke liye do classes milti hain: StringBuilder aur StringBuffer.",
+       "en": "Java mein mutable strings ke liye do classes milti hain: StringBuilder aur StringBuffer."
+      },
+      {
+       "hi": "StringBuilder fast hota hai kyunki yeh thread-safe nahi hota hai.",
+       "en": "StringBuilder fast hota hai kyunki yeh thread-safe nahi hota hai."
+      },
+      {
+       "hi": "StringBuffer thread-safe hota hai lekin locking ki wajah se slow kaam karta hai.",
+       "en": "StringBuffer thread-safe hota hai lekin locking ki wajah se slow kaam karta hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "flow",
+     "title": "Thread Safety Mechanism",
+     "steps": [
+      "Multiple Threads",
+      "StringBuffer Lock",
+      "Safe Modification",
+      "Release Lock"
+     ],
+     "say": [
+      {
+       "hi": "Jab multiple threads ek hi string object ko access karte hain to data corruption ho sakta hai.",
+       "en": "Jab multiple threads ek hi string object ko access karte hain to data corruption ho sakta hai."
+      },
+      {
+       "hi": "StringBuffer ke methods synchronized hote hain jo ek time par ek hi thread allow karte hain.",
+       "en": "StringBuffer ke methods synchronized hote hain jo ek time par ek hi thread allow karte hain."
+      },
+      {
+       "hi": "Is synchronized mechanism ko monitor lock kehte hain jo thoda overhead add karta hai.",
+       "en": "Is synchronized mechanism ko monitor lock kehte hain jo thoda overhead add karta hai."
+      },
+      {
+       "hi": "Single threaded backend applications mein yeh overhead unnecessary delay paida karta hai.",
+       "en": "Single threaded backend applications mein yeh overhead unnecessary delay paida karta hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "StringBuilder Demo",
+     "lang": "java",
+     "code": "public class BuilderDemo {\n    public static void main(String[] args) {\n        StringBuilder sb = new StringBuilder(\"Zomato\");\n        sb.append(\" Order\");\n        sb.append(\" #102\");\n        System.out.println(sb.toString());\n    }\n}",
+     "output": "Zomato Order #102",
+     "say": [
+      {
+       "hi": "Yahan humne StringBuilder ka object banaya hai Zomato order string ke liye.",
+       "en": "Yahan humne StringBuilder ka object banaya hai Zomato order string ke liye."
+      },
+      {
+       "hi": "Append method memory mein nayi string banaye bina existing buffer ko modify karta hai.",
+       "en": "Append method memory mein nayi string banaye bina existing buffer ko modify karta hai."
+      },
+      {
+       "hi": "Yeh approach heap memory mein unnecessary object creation ko poori tarah rok deti hai.",
+       "en": "Yeh approach heap memory mein unnecessary object creation ko poori tarah rok deti hai."
+      },
+      {
+       "hi": "Program run hone par terminal par exact output print hota hai Zomato Order #102.",
+       "en": "Program run hone par terminal par exact output print hota hai Zomato Order #102."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "StringBuffer Demo",
+     "lang": "java",
+     "code": "public class BufferDemo {\n    public static void main(String[] args) {\n        StringBuffer sb = new StringBuffer(\"UPI\");\n        sb.append(\" Payment\");\n        sb.insert(4, \"Safe \");\n        System.out.println(sb.toString());\n    }\n}",
+     "output": "UPI Safe Payment",
+     "say": [
+      {
+       "hi": "StringBuffer ka syntax bilkul same hota hai kyunki yeh dono same methods implement karte hain.",
+       "en": "StringBuffer ka syntax bilkul same hota hai kyunki yeh dono same methods implement karte hain."
+      },
+      {
+       "hi": "Yahan insert method ka use karke humne index 4 par Safe word add kiya hai.",
+       "en": "Yahan insert method ka use karke humne index 4 par Safe word add kiya hai."
+      },
+      {
+       "hi": "Internal array ki capacity automatically badal jati hai jab size exceed hota hai.",
+       "en": "Internal array ki capacity automatically badal jati hai jab size exceed hota hai."
+      },
+      {
+       "hi": "Multi-threaded environment mein yeh class bina kisi data loss ke safe rehti hai.",
+       "en": "Multi-threaded environment mein yeh class bina kisi data loss ke safe rehti hai."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Performance Comparison",
+     "bullets": [
+      "StringBuilder is not thread safe",
+      "StringBuffer uses synchronized methods",
+      "StringBuilder is significantly faster",
+      "Use StringBuffer only for shared threads"
+     ],
+     "say": [
+      {
+       "hi": "Performance benchmark ke mutabiq StringBuilder StringBuffer se kafi tezi se kaam karta hai.",
+       "en": "Performance benchmark ke mutabiq StringBuilder StringBuffer se kafi tezi se kaam karta hai."
+      },
+      {
+       "hi": "Synchronized keyword ki vajah se StringBuffer thread execution ko block kar deta hai.",
+       "en": "Synchronized keyword ki vajah se StringBuffer thread execution ko block kar deta hai."
+      },
+      {
+       "hi": "Spring Boot controllers ke andar har request alag thread mein handle hoti hai.",
+       "en": "Spring Boot controllers ke andar har request alag thread mein handle hoti hai."
+      },
+      {
+       "hi": "Isliye web applications mein hamesha StringBuilder ka hi use karna behtar hota hai.",
+       "en": "Isliye web applications mein hamesha StringBuilder ka hi use karna behtar hota hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Internal Capacity",
+     "lang": "java",
+     "code": "public class CapacityDemo {\n    public static void main(String[] args) {\n        StringBuilder sb = new StringBuilder();\n        System.out.println(sb.capacity());\n        sb.append(\"DevDhaabaBackend\");\n        System.out.println(sb.capacity());\n    }\n}",
+     "output": "16\n34",
+     "say": [
+      {
+       "hi": "StringBuilder aur StringBuffer dono ki default internal array capacity 16 characters ki hoti hai.",
+       "en": "StringBuilder aur StringBuffer dono ki default internal array capacity 16 characters ki hoti hai."
+      },
+      {
+       "hi": "Jab capacity exceed hoti hai to formula (oldCapacity * 2) + 2 ke mutabiq nayi array banti hai.",
+       "en": "Jab capacity exceed hoti hai to formula (oldCapacity * 2) + 2 ke mutabiq nayi array banti hai."
+      },
+      {
+       "hi": "Yahan output mein pehle 16 print hota hai aur string add hone ke baad 34 ho jata hai.",
+       "en": "Yahan output mein pehle 16 print hota hai aur string add hone ke baad 34 ho jata hai."
+      },
+      {
+       "hi": "Agar tumhe pehle se size pata ho to constructor mein capacity pass karna best practice hai.",
+       "en": "Agar tumhe pehle se size pata ho to constructor mein capacity pass karna best practice hai."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Best Practices",
+     "bullets": [
+      "Default capacity 16 chars hoti hai",
+      "Pre-allocate size for large strings",
+      "Avoid StringBuffer in normal controllers",
+      "Use String for final constants only"
+     ],
+     "say": [
+      {
+       "hi": "Backend development mein memory allocation ko optimize karna bahut zaroori hota hai.",
+       "en": "Backend development mein memory allocation ko optimize karna bahut zaroori hota hai."
+      },
+      {
+       "hi": "Bar bar internal array resizing hone se garbage collector par pressure padta hai.",
+       "en": "Bar bar internal array resizing hone se garbage collector par pressure padta hai."
+      },
+      {
+       "hi": "Sahi class choose karne se server latency minimize ho jati hai aur throughput badhta hai.",
+       "en": "Sahi class choose karne se server latency minimize ho jati hai aur throughput badhta hai."
+      },
+      {
+       "hi": "Agli video mein hum string pool aur memory management ke deep concepts par baat karenge.",
+       "en": "Agli video mein hum string pool aur memory management ke deep concepts par baat karenge."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### StringBuilder vs StringBuffer\n\n#### Kyun (Real Problem)\nJava mein jab hum loops ke andar ya high-throughput backend services (jaise Zomato order processing ya UPI transaction logs) mein strings ko jodte hain, toh `String` class immutable hone ki wajah se har baar heap memory mein ek naya object bana deti hai. Isse memory bloat hota hai aur Garbage Collector par heavy load padta hai.\n\n#### Kya (Definition)\nMutable strings ko handle karne ke liye Java do classes deta hai:\n1. **StringBuilder**: Non-synchronized, fast, single-threaded operations ke liye best.\n2. **StringBuffer**: Synchronized, thread-safe, legacy code ya multi-threaded shared access ke liye.\n\n#### Kaise (Code Implementation)\n```java\npublic class StringBuilderDemo {\n    public static void main(String[] args) {\n        StringBuilder sb = new StringBuilder(\"Zomato\");\n        sb.append(\" Order\");\n        sb.append(\" #102\");\n        System.out.println(sb.toString());\n    }\n}\n```\n\n#### Common Galti\nFreshers aksar har jagah bina soche `StringBuffer` use karte hain yeh soch kar ki yeh \"safe\" hai, jabki single-threaded Spring Boot controllers mein iski synchronization locking ki wajah se unnecessary performance bottleneck create hota hai.\n\n#### Interview Mein Kaise Poocha Jaata Hai\nQ: \"StringBuilder aur StringBuffer mein kya antar hai aur kaun sa kahan use karna chahiye?\"\nAns: \"Dono mutable strings provide karte hain lekin StringBuilder non-synchronized aur fast hai jabki StringBuffer synchronized aur thread-safe hai. Modern web applications mein jahan threads independent requests handle karte hain, wahan StringBuilder ka use kiya jata hai.\""
+  },
+  {
+   "point": "common methods (substring, split, indexOf, chars)",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Common Methods Ki Zarurat",
+     "bullets": [
+      "Zomato order ID parsing zaroori hai",
+      "UPI transaction string ko todna padta hai",
+      "Manual manipulation code ko complex banata hai",
+      "Built-in methods performance optimize karte hain"
+     ],
+     "say": [
+      {
+       "hi": "Zomato ya UPI transaction mein strings ke sath daily kaam karna padta hai.",
+       "en": "Zomato ya UPI transaction mein strings ke sath daily kaam karna padta hai."
+      },
+      {
+       "hi": "Agar hum manually character check karenge, toh code bahut lamba ho jayega.",
+       "en": "Agar hum manually character check karenge, toh code bahut lamba ho jayega."
+      },
+      {
+       "hi": "Isliye Java hamein kuch powerful built-in methods provide karta hai.",
+       "en": "Isliye Java hamein kuch powerful built-in methods provide karta hai."
+      },
+      {
+       "hi": "Aaj hum substring, split, indexOf aur chars methods ko detail mein samjhenge.",
+       "en": "Aaj hum substring, split, indexOf aur chars methods ko detail mein samjhenge."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Substring Method Example",
+     "lang": "java",
+     "code": "public class SubstringDemo {\n    public static void main(String[] args) {\n        String upi = \"UPI-987654321-PAYTM\";\n        String txn = upi.substring(4, 13);\n        System.out.println(txn);\n        String bank = upi.substring(14);\n        System.out.println(bank);\n    }\n}",
+     "output": "987654321\nPAYTM",
+     "say": [
+      {
+       "hi": "Pehle dekhte hain substring method, jo ek chhota part nikalne ke kaam aata hai.",
+       "en": "Pehle dekhte hain substring method, jo ek chhota part nikalne ke kaam aata hai."
+      },
+      {
+       "hi": "Yahan UPI string mein se humein transaction ID alag karni hai.",
+       "en": "Yahan UPI string mein se humein transaction ID alag karni hai."
+      },
+      {
+       "hi": "substring(4, 13) ka matlab hai index 4 se 13 ke pehle tak ka text.",
+       "en": "substring(4, 13) ka matlab hai index 4 se 13 ke pehle tak ka text."
+      },
+      {
+       "hi": "Agar sirf ek parameter doge jaise 14, toh woh aage ka sara text de dega.",
+       "en": "Agar sirf ek parameter doge jaise 14, toh woh aage ka sara text de dega."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Split Method Example",
+     "lang": "java",
+     "code": "public class SplitDemo {\n    public static void main(String[] args) {\n        String order = \"PIZZA,BURGER,FRIES\";\n        String[] items = order.split(\",\");\n        for(String item : items) {\n            System.out.println(item);\n        }\n    }\n}",
+     "output": "PIZZA\nBURGER\nFRIES",
+     "say": [
+      {
+       "hi": "Ab dekhte hain split method, jo delimiter ke hisaab se string todta hai.",
+       "en": "Ab dekhte hain split method, jo delimiter ke hisaab se string todta hai."
+      },
+      {
+       "hi": "Zomato order mein items comma separated aate hain database se.",
+       "en": "Zomato order mein items comma separated aate hain database se."
+      },
+      {
+       "hi": "split comma ka use karke ek String array return karta hai.",
+       "en": "split comma ka use karke ek String array return karta hai."
+      },
+      {
+       "hi": "For-each loop se humne saare items ko alag alag print kar liya hai.",
+       "en": "For-each loop se humne saare items ko alag alag print kar liya hai."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "IndexOf Method Example",
+     "lang": "java",
+     "code": "public class IndexOfDemo {\n    public static void main(String[] args) {\n        String email = \"support@devdhaaba.com\";\n        int atIndex = email.indexOf(\"@\");\n        System.out.println(atIndex);\n        \n        int dotIndex = email.lastIndexOf(\".\");\n        System.out.println(dotIndex);\n    }\n}",
+     "output": "7\n15",
+     "say": [
+      {
+       "hi": "Agla method hai indexOf, jo kisi character ya substring ki position dhoondhta hai.",
+       "en": "Agla method hai indexOf, jo kisi character ya substring ki position dhoondhta hai."
+      },
+      {
+       "hi": "Email validation mein '@' ka index pata karna bahut zaroori hota hai.",
+       "en": "Email validation mein '@' ka index pata karna bahut zaroori hota hai."
+      },
+      {
+       "hi": "indexOf '@' ki pehli occurrence ka index integer mein deta hai.",
+       "en": "indexOf '@' ki pehli occurrence ka index integer mein deta hai."
+      },
+      {
+       "hi": "lastIndexOf use karke hum string ke end se bhi search kar sakte hain.",
+       "en": "lastIndexOf use karke hum string ke end se bhi search kar sakte hain."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Chars Stream Example",
+     "lang": "java",
+     "code": "public class CharsDemo {\n    public static void main(String[] args) {\n        String code = \"JAVA\";\n        code.chars()\n            .forEach(c -> System.out.print((char)c + \" \"));\n    }\n}",
+     "output": "J A V A ",
+     "say": [
+      {
+       "hi": "Java 8 mein chars method introduce hua tha jo characters ka stream deta hai.",
+       "en": "Java 8 mein chars method introduce hua tha jo characters ka stream देता hai."
+      },
+      {
+       "hi": "Ye method har character ko integer ASCII value mein badal deta hai.",
+       "en": "Ye method har character ko integer ASCII value mein badal deta hai."
+      },
+      {
+       "hi": "Lambda expression ka use karke hum wapas usko char mein cast karte hain.",
+       "en": "Lambda expression ka use karke hum wapas usko char mein cast karte hain."
+      },
+      {
+       "hi": "Ye advanced string processing aur functional programming mein bahut kaam aata hai.",
+       "en": "Ye advanced string processing aur functional programming mein bahut kaam aata hai."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Substring vs Split",
+     "left": {
+      "head": "Substring",
+      "items": [
+       "Index range deta hai",
+       "Single part extract karta hai",
+       "Fast execution hota hai"
+      ]
+     },
+     "right": {
+      "head": "Split",
+      "items": [
+       "Delimiter par todta hai",
+       "Multiple parts return karta hai",
+       "Array allocation ki wajah se heavy"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Chaliye substring aur split mein antar samajhte hain taaki sahi jagah use ho.",
+       "en": "Chaliye substring aur split mein antar samajhte hain taaki sahi jagah use ho."
+      },
+      {
+       "hi": "Substring tab use karo jab tumhe exact position pata ho aur ek tukda chahiye.",
+       "en": "Substring tab use karo jab tumhe exact position pata ho aur ek tukda chahiye."
+      },
+      {
+       "hi": "Split tab use karo jab kisi separator jaise comma ya space ke basis par array banana ho.",
+       "en": "Split tab use karo jab kisi separator jaise comma ya space ke basis par array banana ho."
+      },
+      {
+       "hi": "Galat method chunne se performance issues aa sakte hain production systems mein.",
+       "en": "Galat method chunne se performance issues aa sakte hain production systems mein."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "flow",
+     "title": "String Processing Flow",
+     "steps": [
+      "Input Raw String",
+      "Find Index",
+      "Extract Substring",
+      "Split/Process Stream"
+     ],
+     "say": [
+      {
+       "hi": "Ye dekho complete flow jo backend mein string processing ke liye follow hota hai.",
+       "en": "Ye dekho complete flow jo backend mein string processing ke liye follow hota hai."
+      },
+      {
+       "hi": "Pehle raw input string aati hai API request ya database se.",
+       "en": "Pehle raw input string aati hai API request ya database se."
+      },
+      {
+       "hi": "Fir indexOf se positions check karke validation kiya jata hai.",
+       "en": "Fir indexOf se positions check karke validation kiya jata hai."
+      },
+      {
+       "hi": "Aakhir mein substring ya split lagakar required data extract kiya jata hai.",
+       "en": "Aakhir mein substring ya split lagakar required data extract kiya jata hai."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### Common String Methods in Java\n\nIn Java backend development, processing text data like UPI IDs, Zomato order strings, and JSON payloads requires robust String methods. Let's cover the most frequently used methods in detail.\n\n### 1. substring()\nUsed to extract a portion of a string based on index boundaries.\n- `substring(int beginIndex)`: Returns substring from beginIndex to the end.\n- `substring(int beginIndex, int endIndex)`: Returns substring from beginIndex up to endIndex - 1.\n\n```java\nString upi = \"UPI-987654321-PAYTM\";\nString txn = upi.substring(4, 13); // \"987654321\"\n```\n\n### 2. split()\nSplits the string around matches of a given regular expression.\n\n```java\nString order = \"PIZZA,BURGER,FRIES\";\nString[] items = order.split(\",\");\n```\n\n### 3. indexOf() and lastIndexOf()\nFinds the index of the first or last occurrence of a character or substring.\n\n```java\nString email = \"support@devdhaaba.com\";\nint at = email.indexOf(\"@\"); // 7\n```\n\n### 4. chars()\nIntroduced in Java 8, returns an IntStream of integer ASCII values corresponding to the characters in the string.\n\n```java\nString code = \"JAVA\";\ncode.chars().forEach(c -> System.out.print((char)c));\n```\n\n### Common Galti\nUsing `split()` with special regex characters like `.` or `|` without escaping them. For example, `str.split(\".\")` will return an empty array because `.` means any character in regex. Use `str.split(\"\\\\.\")` instead.\n\n### Interview Mein\nQ: How does `substring()` affect memory in older versions of Java versus modern Java?\nA: In Java 6 and older, `substring()` created a new String object sharing the same char array reference, which caused memory leaks if the original large string was kept in memory. From Java 7u6 onwards, `substring()` creates a brand new char array for the extracted part, preventing memory leaks."
+  },
+  {
+   "point": "performance: loop mein + se string jodna",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Loop Mein + Operator Ki Asli Problem",
+     "bullets": [
+      "String immutable hoti hai Java mein",
+      "Har + operation naya object banata hai",
+      "Memory mein garbage collection badh jata hai",
+      "Performance drastically slow ho jati hai"
+     ],
+     "say": [
+      {
+       "hi": "Jab tum loop ke andar plus operator se string jodte ho, to performance slow ho jati hai。",
+       "en": "Jab tum loop ke andar plus operator se string jodte ho, to performance slow ho jati hai."
+      },
+      {
+       "hi": "Kyunki har baar ek naya String object heap memory mein allocate hota hai。",
+       "en": "Kyunki har baar ek naya String object heap memory mein allocate hota hai."
+      },
+      {
+       "hi": "Puraane objects bekar ho jate hain aur JVM par extra load padta hai。",
+       "en": "Puraane objects bekar ho jate hain aur JVM par extra load padta hai."
+      },
+      {
+       "hi": "Ye ek bahut common backend mistake hai jo bade systems ko crash kar sakti hai。",
+       "en": "Ye ek bahut common backend mistake hai jo bade systems ko crash kar sakti hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Galat Tarika: Loop Mein String Plus Operator",
+     "lang": "java",
+     "code": "public class BadStringLoop {\n    public static void main(String[] args) {\n        String result = \"\";\n        for (int i = 0; i < 3; i++) {\n            result = result + i;\n        }\n        System.out.println(result);\n    }\n}",
+     "output": "012",
+     "say": [
+      {
+       "hi": "Yaha maine ek class banayi hai jisme loop ke andar plus operator use kiya hai。",
+       "en": "Yaha maine ek class banayi hai jisme loop ke andar plus operator use kiya hai."
+      },
+      {
+       "hi": "Pehle iteration mein ek empty string ke sath i judta hai。",
+       "en": "Pehle iteration mein ek empty string ke sath i judta hai."
+      },
+      {
+       "hi": "Dusre iteration mein naya object banta hai, aur pehla wala garbage ban jata hai。",
+       "en": "Dusre iteration mein naya object banta hai, aur pehla wala garbage ban jata hai."
+      },
+      {
+       "hi": "Ye chote loop ke liye thik lagta hai, par hazaaron records par ye fail ho jata hai。",
+       "en": "Ye chote loop ke liye thik lagta hai, par hazaaron records par ye fail ho jata hai."
+      }
+     ]
+    },
+    {
+     "type": "flow",
+     "title": "Memory Allocation Inside Loop",
+     "steps": [
+      "Empty String Created",
+      "New Object for 0",
+      "New Object for 1",
+      "New Object for 2"
+     ],
+     "say": [
+      {
+       "hi": "Is flow diagram ko dhyan se dekho aur samjho ki memory mein kya ho raha hai。",
+       "en": "Is flow diagram ko dhyan se dekho aur samjho ki memory mein kya ho raha hai."
+      },
+      {
+       "hi": "Har step par ek naya memory block allocate kiya ja raha hai heap area mein。",
+       "en": "Har step par ek naya memory block allocate kiya ja raha hai heap area mein."
+      },
+      {
+       "hi": "Agar loop 1000 baar chalega, to 1000 naye objects create honge memory mein。",
+       "en": "Agar loop 1000 baar chalega, to 1000 naye objects create honge memory mein."
+      },
+      {
+       "hi": "Isi wajah se application ka response time badh jata hai aur CPU busy ho jata hai。",
+       "en": "Isi wajah se application ka response time badh jata hai aur CPU busy ho jata hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "compare",
+     "title": "String vs StringBuilder in Loop",
+     "left": {
+      "head": "String Operator",
+      "items": [
+       "Immutable objects",
+       "High memory overhead",
+       "Slow execution speed",
+       "Garbage collector pressure"
+      ]
+     },
+     "right": {
+      "head": "StringBuilder",
+      "items": [
+       "Mutable buffer",
+       "Low memory usage",
+       "Fast execution speed",
+       "Zero extra objects"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Ab hum compare karte hain standard String operator ko StringBuilder ke sath。",
+       "en": "Ab hum compare karte hain standard String operator ko StringBuilder ke sath."
+      },
+      {
+       "hi": "Left side mein String har baar naya object banata hai jo ki inefficient hai。",
+       "en": "Left side mein String har baar naya object banata hai jo ki inefficient hai."
+      },
+      {
+       "hi": "Right side mein StringBuilder ek hi mutable buffer ko modify karta rehta hai。",
+       "en": "Right side mein StringBuilder ek hi mutable buffer ko modify karta rehta hai."
+      },
+      {
+       "hi": "Isliye loops ke andar humesha StringBuilder ka hi use karna chahiye production code mein。",
+       "en": "Isliye loops ke andar humesha StringBuilder ka hi use karna chahiye production code mein."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Sahi Tarika: StringBuilder in Loop",
+     "lang": "java",
+     "code": "public class GoodStringLoop {\n    public static void main(String[] args) {\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < 3; i++) {\n            sb.append(i);\n        }\n        String result = sb.toString();\n        System.out.println(result);\n    }\n}",
+     "output": "012",
+     "say": [
+      {
+       "hi": "Yaha humne StringBuilder ka object loop ke bahar initialize kiya hai。",
+       "en": "Yaha humne StringBuilder ka object loop ke bahar initialize kiya hai."
+      },
+      {
+       "hi": "Loop ke andar hum append method ka use karke value add kar rahe hain。",
+       "en": "Loop ke andar hum append method ka use karke value add kar rahe hain."
+      },
+      {
+       "hi": "Isme koi naya object nahi banta, same internal array resize hota hai jab zarurat ho。",
+       "en": "Isme koi naya object nahi banta, same internal array resize hota hai jab zarurat ho."
+      },
+      {
+       "hi": "Last mein toString method call karke final string banate hain jo ki best practice hai。",
+       "en": "Last mein toString method call karke final string banate hain jo ki best practice hai."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Real-World UPI Transaction Log Example",
+     "bullets": [
+      "UPI logs mein hazaron transactions hain",
+      "String concatenation se server hang ho sakta hai",
+      "StringBuilder batch processing ko fast banata hai",
+      "Memory leak aur OOM errors se bachata hai"
+     ],
+     "say": [
+      {
+       "hi": "Socho agar tum ek UPI payment gateway ke backend logs generate kar rahe ho。",
+       "en": "Socho agar tum ek UPI payment gateway ke backend logs generate kar rahe ho."
+      },
+      {
+       "hi": "Waha hazaron transactions ek sath process hoti hain ek hi loop ke andar。",
+       "en": "Waha hazaron transactions ek sath process hoti hain ek hi loop ke andar."
+      },
+      {
+       "hi": "Agar waha plus operator use kiya, to server out of memory error de dega。",
+       "en": "Agar waha plus operator use kiya, to server out of memory error de dega."
+      },
+      {
+       "hi": "Isliye enterprise applications mein hamesha StringBuilder ya StringBuffer use hota hai。",
+       "en": "Isliye enterprise applications mein hamesha StringBuilder ya StringBuffer use hota hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Compilation and Execution Command",
+     "lang": "bash",
+     "code": "javac GoodStringLoop.java\njava GoodStringLoop",
+     "output": "012",
+     "say": [
+      {
+       "hi": "Chalo is code ko terminal par run karke dekhte hain ki ye kaise execute hota hai。",
+       "en": "Chalo is code ko terminal par run karke dekhte hain ki ye kaise execute hota hai."
+      },
+      {
+       "hi": "Pehle javac command se source code ko bytecode mein compile karte hain。",
+       "en": "Pehle javac command se source code ko bytecode mein compile karte hain."
+      },
+      {
+       "hi": "Uske baad java command se class file ko JVM ke andar run karte hain。",
+       "en": "Uske baad java command se class file ko JVM ke andar run karte hain."
+      },
+      {
+       "hi": "Output screen par 012 print ho jata hai bina kisi extra memory overhead ke。",
+       "en": "Output screen par 012 print ho jata hai bina kisi extra memory overhead ke."
+      }
+     ]
+    }
+   ],
+   "notes": "### Performance: Loop Mein Plus Se String Jodna\n\nJab bhi hum Java mein kisi loop ke andar `+` operator ka use karke strings ko jodte hain, toh performance bahut slow ho jati hai. Iska mukhya karan yeh hai ki `String` immutable hota hai. Har baar jab `+` operator execute hota hai, JVM ek naya String object heap memory mein banata hai.\n\n### Kyun Yeh Problem Hai?\n1. **Memory Allocation:** Har iteration mein naya object banta hai.\n2. **Garbage Collection:** Purane objects useless ho jate hain, jisse GC par load padta hai.\n3. **CPU Overhead:** Bar-bar memory copy hone se execution time badh jata hai.\n\n### Sahi Tarika: StringBuilder\nLoops ke andar string manipulation ke liye humesha `StringBuilder` ka use karna chahiye kyunki yeh mutable hota hai aur ek hi buffer ko modify karta hai.\n\n```java\npublic class GoodStringLoop {\n    public static void main(String[] args) {\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < 3; i++) {\n            sb.append(i);\n        }\n        String result = sb.toString();\n        System.out.println(result);\n    }\n}\n```\n\n### Setup and Execution\nWindows aur Linux dono par Java compiler aur runtime standard tarike se kaam karte hain:\n\n```bash\njavac GoodStringLoop.java\njava GoodStringLoop\n```\n\n### Common Galti\nDevelopers aksar chote loops (jaise 3-4 iterations) mein bhi `+` operator ko ignore karte hain, jo chote scale par thik lagta hai lekin bade enterprise loops mein OutOfMemoryError ka karan banta hai.\n\n### Interview Mein Kaise Poocha Jaata Hai\nInterviewer aksar poochta hai: \"Why should we avoid using '+' operator inside loops for String concatenation?\" Iska jawab dena hai ki String immutability ki wajah se har baar naya object heap mein banta hai, isliye performance optimize karne ke liye `StringBuilder` use karna chahiye."
+  }
+ ],
+ "recap": [],
+ "quiz": [
+  {
+   "q": "Java mein String immutable kyun banayi gayi hai?",
+   "options": [
+    "Kyunki ye fast hoti hai",
+    "Security, String Pool caching aur thread safety ke liye",
+    "Kyunki ye heap memory use nahi karti",
+    "Kyunki isme methods kam hote hain"
+   ],
+   "answer": 1,
+   "why": "Strings immutable hone ki wajah se String pool mein cache ho sakti hain, threads ke beech safe hoti hain aur security sensitive data (jaise passwords) ke liye best hain."
+  },
+  {
+   "q": "String s = new String(\"DevDhaaba\"); likhne par kitne objects memory mein bante hain agar pool mein pehle se kuch na ho?",
+   "options": [
+    "Sirf 1 object heap mein",
+    "Sirf 1 object String pool mein",
+    "2 objects: ek String pool mein aur ek heap mein",
+    "0 objects"
+   ],
+   "answer": 2,
+   "why": "'new' keyword heap mein naya object banata hai aur literal string pool mein entry create karta hai agar wo wahan pehle se na ho."
+  },
+  {
+   "q": "'==' operator aur '.equals()' method mein kya mukhya antar hai?",
+   "options": [
+    "'==' memory address (reference) compare karta hai aur '.equals()' content (value) compare karta hai",
+    "Dono same kaam karte hain",
+    "'.equals()' reference compare karta hai aur '==' value",
+    "'==' sirf numbers ke liye hota hai"
+   ],
+   "answer": 0,
+   "why": "Java mein '==' object references check karta hai ki wo same memory location ko point kar rahe hain ya nahi, jabki equals() unke andar ke text ko match karta hai."
+  },
+  {
+   "q": "Loops ke andar bahut saari strings ko jodte waqt '+' operator ki jagah kiska use karna chahiye?",
+   "options": [
+    "String class",
+    "StringBuilder",
+    "Scanner",
+    "Arrays class"
+   ],
+   "answer": 1,
+   "why": "StringBuilder mutable hota hai isliye wo loop mein naye objects create kiye bina memory ko efficiently modify karta hai."
+  },
+  {
+   "q": "StringBuffer aur StringBuilder mein main antar kya hai?",
+   "options": [
+    "StringBuffer synchronized (thread-safe) hai aur StringBuilder nahi",
+    "StringBuilder thread-safe hai",
+    "Dono mein koi farak nahi hai",
+    "StringBuffer deprecated nahi hai balki slow hai"
+   ],
+   "answer": 0,
+   "why": "StringBuffer ke methods synchronized hote hain jo multi-threading environment mein safe banate hain, par single thread mein StringBuilder zyada fast hota hai."
+  }
+ ],
+ "interview": [
+  {
+   "q": "Java mein Strings immutable kyun hoti hain? Interviewer ko technical reason do.",
+   "a": "Strings immutable isliye hoti hain taaki String Pool properly kaam kar sake aur memory reuse ho sake. Security ke liye ye zaroori hai kyunki network connections, file paths aur database URLs strings mein store hote hain. Saath hi ye automatically thread-safe hoti hain."
+  },
+  {
+   "q": "String s1 = \"Hello\"; aur String s2 = new String(\"Hello\"); mein memory allocation ka kya fark hai?",
+   "a": "'Hello' literal String Pool (Heap ka special area) mein jata hai. Jab aap 'new String()' use karte hain, to Java heap memory mein ek naya object banata hai chahe wo pool mein pehle se ho ya na ho."
+  },
+  {
+   "q": "StringBuilder kyon fast hai jabki String slow hai?",
+   "a": "String immutable hone ki wajah se har modification par naya object heap mein banta hai, jisse Garbage Collector par load padta hai. StringBuilder ek mutable char array buffer use karta hai, jisme in-place modifications hoti hain aur naye objects bar-bar create nahi hote."
+  }
+ ],
+ "practice": "1. **Palindrome Check**: Ek String input lo (jaise 'madam'). Usse StringBuilder ki `.reverse()` method ka use karke ulta karo aur `.toString()` se original string ke sath `.equals()` karke check karo ki palindrome hai ya nahi.\n2. **Word Counter**: Ek lamba sentence input lo, usko `.split(\" \")` method se words array mein todo, aur array ki length (`length`) nikal kar total words print karo.\n3. **Validation**: Check karo ki string null ya empty (`isEmpty()`) toh nahi hai, uske baad hi logic execute karo taaki NullPointerException na aaye.",
+ "summary": "Strings Java mein immutable hoti hain taaki memory optimization aur security mil sake. Performance ke liye loops mein hamesha StringBuilder ka use karein aur comparison ke liye '==' ki jagah .equals() apnayein.",
+ "yt_title": "Java Strings Immutable Kyun Hain? String Pool & StringBuilder",
+ "yt_hook": "Java mein Strings immutable kyun hoti hain? Seekhiye String Pool, == vs equals, aur StringBuilder vs StringBuffer ka asli logic ek senior developer ke sath.",
+ "yt_learn": [
+  "Strings immutable hone ka real technical reason",
+  "String Pool aur new String() ka memory difference",
+  "== operator vs equals() method ka sahi istemal",
+  "StringBuilder aur StringBuffer mein performance farak",
+  "Common String methods: substring, split, indexOf",
+  "Loops mein '+' operator avoid karke performance bachana",
+  "Palindrome check aur word counter ka practical code"
+ ],
+ "yt_tags": [
+  "java strings in hindi",
+  "string immutable in java",
+  "string pool java",
+  "stringbuffer vs stringbuilder",
+  "java interview questions strings",
+  "== vs equals in java",
+  "java backend tutorial",
+  "devdhaaba java",
+  "java for beginners in hinglish",
+  "string methods in java",
+  "java memory management strings",
+  "how strings are stored in java",
+  "java string performance",
+  "palindrome program in java",
+  "java placement course"
+ ]
+}
