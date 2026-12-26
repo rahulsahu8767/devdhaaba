@@ -1,0 +1,557 @@
+<!DOCTYPE html><html lang="hi"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spring Boot + React revision</title>
+<meta name="claude:search" content="A beginner-friendly mobile revision sheet for building a small Spring Boot REST API with JPA, H2 persistence, validation, error handling, tests and a React UI, using a library books example. Hinglish explanations, layered architecture and annotation cheat sheets, full tested code with imports and technical comments in copyable code blocks, a common-errors table and a checklist.">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@800&family=Red+Hat+Text:wght@400;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1433);--ink:light-dark(#0b1433,#eef1ff);--card:light-dark(#f1f3fb,#131d45);--acc:#e8452c;--h:light-dark(#3b4fd8,#8fa0ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 'Red Hat Text',system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:64px}
+header{background:#0b1433;color:#eef1ff;padding:28px 16px 22px}
+header div,main{max-width:860px;margin:auto}
+h1{font:800 clamp(30px,7vw,46px)/1.05 'Red Hat Display',sans-serif;margin:0 0 10px}
+header p{margin:0;color:#c7cdf0;max-width:62ch}
+.warn{margin-top:14px;background:#e8452c;color:#fff;padding:10px 14px;border-radius:10px;font-weight:600}
+.scroll{display:flex;gap:8px;padding:10px 16px;white-space:nowrap;background:var(--card)}
+.scroll a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;padding:8px 12px;border-radius:99px;background:var(--bg)}
+@media(min-width:900px){.scroll{position:sticky;top:0;z-index:2;justify-content:center;flex-wrap:wrap}}
+main{padding:8px 16px 60px}
+h2{font:800 24px/1.15 'Red Hat Display',sans-serif;margin:38px 0 8px;color:var(--h)}
+.code{margin:12px 0;border-radius:12px;overflow:hidden;background:#0d1230}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 10px;color:#a9b2d6;font-size:13px;background:#1a2356}
+.cp{flex:none;font:600 14px 'Red Hat Text';background:#4fc1c6;color:#0b1433;border:0;border-radius:8px;padding:8px 14px;min-height:40px}
+pre{margin:0;padding:14px;color:#eef1ff;font:13.5px/1.55 'JetBrains Mono',monospace}
+p code,li code,td code{background:var(--card);padding:1px 6px;border-radius:6px;font-size:.9em}
+table{border-collapse:collapse;margin-top:10px;width:100%}td,th{border-bottom:1px solid color-mix(in srgb,var(--ink) 18%,transparent);padding:7px 10px;text-align:left;vertical-align:top}
+.tip{background:color-mix(in srgb,#f7e463 30%,var(--bg));border-radius:10px;padding:10px 14px}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0}
+.flow span{background:#3b4fd8;color:#fff;border-radius:10px;padding:8px 12px;font-weight:600;text-align:center}
+.flow small{display:block;font-weight:400;font-size:13px;opacity:.85}
+.flow b{color:var(--acc);font-size:20px}
+.check li{margin:8px 0}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}.stack td{border:0;padding:2px 0}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style></head><body>
+<header><div><h1>Spring Boot + React: assessment se pehle revision</h1>
+<p>Library ki Books ka example. Har file poori hai (imports ke saath) aur test ho chuki hai: Spring Boot 4.2.1, 5/5 tests pass. Upar se neeche padho, phir khud likho.</p>
+<div class="warn">Assessment mein AI allowed nahi: ye sirf revision hai, solution nahi.</div></div></header>
+<nav class="scroll"><a href="#verified">Verified</a><a href="#picture">Architecture</a><a href="#annot">Annotations</a><a href="#setup">Setup</a><a href="#structure">Packages</a><a href="#persist">Properties</a><a href="#entity">Entity</a><a href="#repo">Repository</a><a href="#dto">DTO</a><a href="#service">Service</a><a href="#det">Deterministic</a><a href="#controller">Controller</a><a href="#errors">Exception handling</a><a href="#curl">curl</a><a href="#cors">CORS</a><a href="#seed">Seed data</a><a href="#tests">Tests</a><a href="#react">React</a><a href="#fix">Common errors</a><a href="#readme">README</a><a href="#check">Checklist</a></nav>
+<main><section id="verified"><h2>Ye code test ho chuka hai</h2><p>Is page ka har code ek asli project mein chala kar check kiya gaya hai:</p>
+<ul>
+<li><b>Spring Boot 4.2.1</b> (start.spring.io ka current default), Java 17 target, H2 2.5</li>
+<li><code>./mvnw test</code>: <b>5 tests run, 0 failures</b></li>
+<li>curl se saare endpoints: 201, 400, 404, 200, 409 sahi aaye, aur CORS header bhi</li>
+<li>Restart ke baad data persist hua (H2 file database)</li>
+<li>React (Vite 8, React 19): <code>vite build</code> bina error ke pass</li>
+</ul>
+<p>Har section mein: technical term + Hinglish mein uska matlab. Code ke comments mein wahi words hain jo docs aur interviews mein use hote hain.</p></section><section id="picture"><h2>Layered architecture: request ka flow</h2><div class="flow"><span>React UI<small>client</small></span><b>→ HTTP/JSON →</b><span>Controller<small>web layer</small></span><b>→</b><span>Service<small>business logic</small></span><b>→</b><span>Repository<small>data access</small></span><b>→</b><span>Database<small>H2 via JPA</small></span></div>
+<table class="stack"><thead><tr><th>Layer / term</th><th>Kaam</th></tr></thead><tbody>
+<tr><td><b>Controller</b> (<code>@RestController</code>)</td><td>HTTP request receive karta hai, Service call karta hai, response JSON mein bhejta hai. Isme business logic nahi.</td></tr>
+<tr><td><b>Service</b> (<code>@Service</code>)</td><td>Business logic aur rules. Rule toote toh exception throw karta hai.</td></tr>
+<tr><td><b>Repository</b> (<code>JpaRepository</code>)</td><td>Database se CRUD (Create, Read, Update, Delete). SQL Spring Data JPA khud banata hai.</td></tr>
+<tr><td><b>Entity</b> (<code>@Entity</code>)</td><td>Java class jo ek DB table se map hoti hai. Har field = ek column. (ORM = Object-Relational Mapping, Hibernate karta hai)</td></tr>
+<tr><td><b>DTO</b> (Data Transfer Object)</td><td>Request body ka shape + validation rules. Entity ko seedha client ke input se nahi bharte.</td></tr>
+<tr><td><b>Bean</b></td><td>Wo object jo Spring khud banata aur manage karta hai (<code>@Service</code>, <code>@Component</code>, <code>@RestController</code> wali classes).</td></tr>
+<tr><td><b>Dependency Injection</b> (constructor injection)</td><td>Constructor mein jo dependency maango (jaise <code>BookRepository</code>), Spring uska bean khud pass karta hai. <code>new</code> nahi likhte.</td></tr>
+</tbody></table>
+<p>Coding order: <b>Entity → Repository → DTO → Service → Controller → ErrorHandler → Tests → UI</b>.</p></section><section id="annot"><h2>Annotations cheat sheet</h2><table class="stack"><thead><tr><th>Annotation</th><th>Matlab</th></tr></thead><tbody>
+<tr><td><code>@Entity</code></td><td>JPA entity: is class ka table banega</td></tr>
+<tr><td><code>@Id</code></td><td>primary key</td></tr>
+<tr><td><code>@GeneratedValue(strategy = GenerationType.IDENTITY)</code></td><td>auto-increment id</td></tr>
+<tr><td><code>@Enumerated(EnumType.STRING)</code></td><td>enum ko text ki tarah store karo</td></tr>
+<tr><td><code>@Service</code> / <code>@Component</code></td><td>Spring bean banao</td></tr>
+<tr><td><code>@Configuration</code></td><td>configuration class (startup par load)</td></tr>
+<tr><td><code>@RestController</code></td><td><code>@Controller</code> + <code>@ResponseBody</code>: return value JSON banega</td></tr>
+<tr><td><code>@RequestMapping("/api/books")</code></td><td>class ke saare endpoints ka base path</td></tr>
+<tr><td><code>@GetMapping</code> / <code>@PostMapping</code> / <code>@PutMapping</code> / <code>@DeleteMapping</code></td><td>HTTP method ke hisaab se handler</td></tr>
+<tr><td><code>@PathVariable</code></td><td>URL path se value: <code>/api/books/{id}</code></td></tr>
+<tr><td><code>@RequestParam</code></td><td>query string se value: <code>/api/books?status=ISSUED</code></td></tr>
+<tr><td><code>@RequestBody</code></td><td>JSON body ko Java object mein deserialize karo</td></tr>
+<tr><td><code>@Valid</code></td><td>Bean Validation chalao (<code>@NotBlank</code>, <code>@Min</code>...)</td></tr>
+<tr><td><code>@ResponseStatus(HttpStatus.CREATED)</code></td><td>response ka HTTP status code set karo</td></tr>
+<tr><td><code>@RestControllerAdvice</code></td><td>global exception handler</td></tr>
+<tr><td><code>@ExceptionHandler(X.class)</code></td><td>exception X aaye toh ye method chalao</td></tr>
+<tr><td><code>@SpringBootTest</code></td><td>test mein poora application context load karo</td></tr>
+<tr><td><code>@AutoConfigureMockMvc</code></td><td>MockMvc bean do (HTTP request bina real server)</td></tr>
+<tr><td><code>@Test</code></td><td>JUnit 5 test method</td></tr>
+</tbody></table></section><section id="setup"><h2>0. Project setup (start.spring.io)</h2><ul><li>Project: <b>Maven</b>, Language: <b>Java</b>, Spring Boot: default (abhi <b>4.2.1</b>), Java: <b>17</b> (ya jo tumhare laptop par hai: <code>java -version</code>)</li>
+<li>Group: <code>com.example</code>, Artifact: <code>library</code>, Packaging: Jar</li>
+<li>Dependencies: <b>Spring Web</b>, <b>Spring Data JPA</b>, <b>Validation</b>, <b>H2 Database</b></li></ul>
+<p>Generate → unzip → IntelliJ mein open. Maven wrapper (<code>mvnw</code>) saath aata hai, Maven alag install nahi karna.</p><div class="code"><div class="bar"><span>terminal</span><button class="cp">Copy</button></div><pre><code>./mvnw spring-boot:run      # app start (Windows CMD: mvnw spring-boot:run)
+./mvnw test                 # saare tests</code></pre></div><p>Log mein <code>Tomcat started on port 8080</code> = backend chal gaya.</p><p class="tip"><b>Yaad rakho:</b> Spring Boot 4 mein test dependencies alag starters hain (<code>spring-boot-starter-webmvc-test</code> etc.). start.spring.io khud add kar deta hai, pom.xml chhedna nahi.</p></section><section id="structure"><h2>1. Package structure</h2><p><code>src/main/java/com/example/library/</code> ke andar ye packages. Har file ki pehli line <code>package ...;</code> hoti hai.</p><div class="code"><div class="bar"><span>structure</span><button class="cp">Copy</button></div><pre><code>src/main/java/com/example/library/
+ ├─ LibraryApplication.java       (@SpringBootApplication, main method)
+ ├─ Seeder.java                   (CommandLineRunner: seed data)
+ ├─ model/Book.java               (Entity)
+ ├─ repo/BookRepository.java      (Repository)
+ ├─ dto/NewBook.java              (DTO + validation)
+ ├─ service/BookService.java      (business logic)
+ ├─ service/NotFoundException.java
+ └─ web/BookController.java       (REST endpoints)
+    web/ErrorHandler.java         (@RestControllerAdvice)
+    web/Cors.java                 (CORS config)
+src/main/resources/
+ ├─ application.properties
+ └─ seed.json
+src/test/java/com/example/library/
+ ├─ BookServiceTest.java          (unit test, Mockito)
+ └─ BookApiTest.java              (integration test, MockMvc)</code></pre></div><p class="tip"><b>Yaad rakho:</b> Sub-packages main class (<code>LibraryApplication</code>) wale package ke <b>andar</b> hone chahiye, warna component scanning unhe nahi dhoondhegi.</p></section><section id="persist"><h2>2. application.properties (persistence)</h2><p><code>jdbc:h2:file:</code> = file-based database, data <code>./data/</code> folder mein disk par save hota hai, restart ke baad bhi rehta hai. (<code>jdbc:h2:mem:</code> = in-memory, restart par data khatam.)</p><div class="code"><div class="bar"><span>src/main/resources/application.properties</span><button class="cp">Copy</button></div><pre><code>spring.application.name=library
+spring.datasource.url=jdbc:h2:file:./data/librarydb
+spring.jpa.hibernate.ddl-auto=update
+spring.h2.console.enabled=true</code></pre></div><ul><li><code>ddl-auto=update</code>: Hibernate entity dekh kar table create/update karta hai, data delete nahi karta.</li>
+<li><code>h2.console.enabled</code>: browser mein <code>localhost:8080/h2-console</code>, JDBC URL wahi daalo jo upar hai.</li></ul></section><section id="entity"><h2>3. Entity</h2><div class="code"><div class="bar"><span>model/Book.java</span><button class="cp">Copy</button></div><pre><code>package com.example.library.model;
+
+import jakarta.persistence.*;
+import java.time.Instant;
+
+@Entity                                  // JPA entity: Hibernate creates a table for this class
+public class Book {
+
+    @Id                                                   // primary key
+    @GeneratedValue(strategy = GenerationType.IDENTITY)   // auto-increment id (1, 2, 3...)
+    private Long id;
+
+    private String title;
+    private String author;
+    private int copies;
+
+    @Enumerated(EnumType.STRING)         // store enum as text (&quot;AVAILABLE&quot;), not as a number
+    private Status status = Status.AVAILABLE;   // default value
+
+    private Instant createdAt = Instant.now();  // creation timestamp
+
+    public enum Status { AVAILABLE, ISSUED }
+
+    // Getters + setters (IntelliJ: Alt+Insert -&gt; Getter and Setter)
+    // Jackson uses getters to convert the object to JSON.
+    public Long getId() { return id; }
+    public String getTitle() { return title; }
+    public void setTitle(String title) { this.title = title; }
+    public String getAuthor() { return author; }
+    public void setAuthor(String author) { this.author = author; }
+    public int getCopies() { return copies; }
+    public void setCopies(int copies) { this.copies = copies; }
+    public Status getStatus() { return status; }
+    public void setStatus(Status status) { this.status = status; }
+    public Instant getCreatedAt() { return createdAt; }
+}</code></pre></div><p class="tip"><b>Yaad rakho:</b> Getters zaroori hain: Jackson (JSON serializer) getters se hi JSON banata hai. Getters nahi toh response <code>{}</code>. JPA ko no-args constructor bhi chahiye (koi constructor na likho toh default mil jaata hai).</p></section><section id="repo"><h2>4. Repository</h2><div class="code"><div class="bar"><span>repo/BookRepository.java</span><button class="cp">Copy</button></div><pre><code>package com.example.library.repo;
+
+import com.example.library.model.Book;
+import org.springframework.data.jpa.repository.JpaRepository;
+import java.util.List;
+
+// JpaRepository&lt;EntityType, IdType&gt; gives save, findById, findAll, deleteById, count for free
+public interface BookRepository extends JpaRepository&lt;Book, Long&gt; {
+
+    // Derived query method: Spring generates the SQL from the method name
+    List&lt;Book&gt; findByStatus(Book.Status status);
+}</code></pre></div><p class="tip"><b>Yaad rakho:</b> Derived query naming: <code>findBy</code> + FieldName (+ <code>And</code>/<code>OrderBy</code>). Jaise <code>findByAuthorOrderByCreatedAtAsc(String author)</code>.</p></section><section id="dto"><h2>5. DTO + Bean Validation</h2><div class="code"><div class="bar"><span>dto/NewBook.java</span><button class="cp">Copy</button></div><pre><code>package com.example.library.dto;
+
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+
+// DTO (Data Transfer Object) for the request body, with Bean Validation constraints.
+// A record auto-generates the constructor and accessors: in.title(), in.author(), in.copies()
+public record NewBook(
+    @NotBlank String title,     // must not be null or empty
+    @NotBlank String author,
+    @Min(1) int copies          // must be &gt;= 1
+) {}</code></pre></div><p>Valid request body: <code>{"title":"Clean Code","author":"Robert Martin","copies":3}</code></p>
+<p>Aur constraints: <code>@NotNull</code>, <code>@Size(max = 100)</code>, <code>@Email</code>, <code>@Positive</code>, <code>@Max(5)</code>.</p></section><section id="service"><h2>6. Service (business logic)</h2><div class="code"><div class="bar"><span>service/NotFoundException.java</span><button class="cp">Copy</button></div><pre><code>package com.example.library.service;
+
+// Custom unchecked exception, mapped to HTTP 404 in ErrorHandler
+public class NotFoundException extends RuntimeException {
+    public NotFoundException(String message) { super(message); }
+}</code></pre></div><div class="code"><div class="bar"><span>service/BookService.java</span><button class="cp">Copy</button></div><pre><code>package com.example.library.service;
+
+import com.example.library.dto.NewBook;
+import com.example.library.model.Book;
+import com.example.library.repo.BookRepository;
+import org.springframework.stereotype.Service;
+import java.util.Comparator;
+import java.util.List;
+
+@Service                                  // business logic layer (a Spring bean)
+public class BookService {
+
+    private final BookRepository repo;
+
+    // Constructor injection: Spring passes the BookRepository bean automatically
+    public BookService(BookRepository repo) { this.repo = repo; }
+
+    // Deterministic order: most copies first; tie -&gt; older first; tie -&gt; lower id first
+    public List&lt;Book&gt; all() {
+        List&lt;Book&gt; books = repo.findAll();
+        books.sort(Comparator
+            .comparing(Book::getCopies).reversed()
+            .thenComparing(Book::getCreatedAt)
+            .thenComparing(Book::getId));
+        return books;
+    }
+
+    // Map DTO -&gt; entity, then persist
+    public Book create(NewBook in) {
+        Book b = new Book();
+        b.setTitle(in.title());
+        b.setAuthor(in.author());
+        b.setCopies(in.copies());
+        return repo.save(b);              // returns the saved entity with its generated id
+    }
+
+    // findById returns Optional&lt;Book&gt;; throw if empty
+    public Book get(Long id) {
+        return repo.findById(id)
+            .orElseThrow(() -&gt; new NotFoundException(&quot;Book &quot; + id + &quot; not found&quot;));
+    }
+
+    // State transition AVAILABLE -&gt; ISSUED; invalid state -&gt; exception (HTTP 409)
+    public Book issue(Long id) {
+        Book b = get(id);
+        if (b.getStatus() == Book.Status.ISSUED) {
+            throw new IllegalStateException(&quot;Book &quot; + id + &quot; is already issued&quot;);
+        }
+        b.setStatus(Book.Status.ISSUED);
+        return repo.save(b);
+    }
+}</code></pre></div><p class="tip"><b>Yaad rakho:</b> Har action ka pattern: <b>fetch → validate state → mutate → save</b>. Galat state par exception throw karo; HTTP code ErrorHandler decide karega.</p></section><section id="det"><h2>Deterministic logic</h2><p><b>Deterministic</b> = same input par hamesha same output. Har run mein, har machine par.</p>
+<ul><li><code>Random</code>, current time pe based decisions, ya <code>HashMap</code>/<code>HashSet</code> ka iteration order use mat karo (wo guaranteed nahi hai).</li>
+<li>Sorting mein <b>tie-breaker</b> do, taaki equal values ka order bhi fixed rahe. Last tie-breaker hamesha unique field (id) ho.</li>
+<li>Rule README mein document karo.</li></ul>
+<p>Upar <code>BookService.all()</code> mein ye already hai:</p><div class="code"><div class="bar"><span>Comparator chain</span><button class="cp">Copy</button></div><pre><code>books.sort(Comparator
+    .comparing(Book::getCopies).reversed()   // primary key: copies DESC
+    .thenComparing(Book::getCreatedAt)       // tie-breaker 1: createdAt ASC
+    .thenComparing(Book::getId));            // tie-breaker 2: id ASC (unique)</code></pre></div><p class="tip"><b>Yaad rakho:</b> <code>.reversed()</code> us waqt tak ke poore comparator ko reverse karta hai. Isliye use pehle key ke turant baad lagao.</p></section><section id="controller"><h2>7. REST Controller</h2><div class="code"><div class="bar"><span>web/BookController.java</span><button class="cp">Copy</button></div><pre><code>package com.example.library.web;
+
+import com.example.library.dto.NewBook;
+import com.example.library.model.Book;
+import com.example.library.service.BookService;
+import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.*;
+import java.util.List;
+
+@RestController                    // @Controller + @ResponseBody: return values become JSON
+@RequestMapping(&quot;/api/books&quot;)      // base path for every endpoint in this class
+public class BookController {
+
+    private final BookService service;
+    public BookController(BookService service) { this.service = service; }
+
+    @GetMapping                                  // GET /api/books
+    public List&lt;Book&gt; all() {
+        return service.all();
+    }
+
+    @GetMapping(&quot;/{id}&quot;)                         // GET /api/books/5
+    public Book one(@PathVariable Long id) {
+        return service.get(id);
+    }
+
+    @PostMapping                                 // POST /api/books  (JSON body)
+    @ResponseStatus(HttpStatus.CREATED)          // 201 Created
+    public Book create(@Valid @RequestBody NewBook in) {
+        return service.create(in);
+    }
+
+    @PostMapping(&quot;/{id}/issue&quot;)                  // POST /api/books/5/issue
+    public Book issue(@PathVariable Long id) {
+        return service.issue(id);
+    }
+}</code></pre></div><table><thead><tr><th>Status</th><th>Kab</th></tr></thead><tbody>
+<tr><td>200 OK</td><td>success (GET, action)</td></tr><tr><td>201 Created</td><td>naya resource create hua</td></tr>
+<tr><td>204 No Content</td><td>success, body nahi (DELETE)</td></tr><tr><td>400 Bad Request</td><td>validation fail</td></tr>
+<tr><td>404 Not Found</td><td>resource nahi mila</td></tr><tr><td>409 Conflict</td><td>current state mein action allowed nahi</td></tr></tbody></table></section><section id="errors"><h2>8. Global exception handler</h2><div class="code"><div class="bar"><span>web/ErrorHandler.java</span><button class="cp">Copy</button></div><pre><code>package com.example.library.web;
+
+import com.example.library.service.NotFoundException;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.bind.annotation.*;
+import java.util.Map;
+
+@RestControllerAdvice              // global exception handler for all controllers
+public class ErrorHandler {
+
+    @ExceptionHandler(NotFoundException.class)              // -&gt; 404 Not Found
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    public Map&lt;String, String&gt; notFound(NotFoundException e) {
+        return Map.of(&quot;error&quot;, e.getMessage());
+    }
+
+    @ExceptionHandler(IllegalStateException.class)          // -&gt; 409 Conflict
+    @ResponseStatus(HttpStatus.CONFLICT)
+    public Map&lt;String, String&gt; conflict(IllegalStateException e) {
+        return Map.of(&quot;error&quot;, e.getMessage());
+    }
+
+    @ExceptionHandler(MethodArgumentNotValidException.class) // @Valid failed -&gt; 400 Bad Request
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public Map&lt;String, String&gt; badRequest(MethodArgumentNotValidException e) {
+        var fieldError = e.getBindingResult().getFieldErrors().get(0);
+        return Map.of(&quot;error&quot;, fieldError.getField() + &quot; &quot; + fieldError.getDefaultMessage());
+    }
+}</code></pre></div><p class="tip"><b>Yaad rakho:</b> Pattern: <code>@ExceptionHandler(XException.class)</code> + <code>@ResponseStatus(HttpStatus.Y)</code>. Har naye error type ke liye ek method.</p></section><section id="curl"><h2>Endpoints test karo (curl), asli output</h2><p>Ye asli output hai jo is code ne diya:</p><div class="code"><div class="bar"><span>terminal</span><button class="cp">Copy</button></div><pre><code>curl -X POST localhost:8080/api/books -H &quot;Content-Type: application/json&quot; -d &#x27;{&quot;title&quot;:&quot;Clean Code&quot;,&quot;author&quot;:&quot;Robert Martin&quot;,&quot;copies&quot;:3}&#x27;
+→ 201  {&quot;author&quot;:&quot;Robert Martin&quot;,&quot;copies&quot;:3,&quot;createdAt&quot;:&quot;...&quot;,&quot;id&quot;:3,&quot;status&quot;:&quot;AVAILABLE&quot;,&quot;title&quot;:&quot;Clean Code&quot;}
+
+curl -X POST localhost:8080/api/books -H &quot;Content-Type: application/json&quot; -d &#x27;{&quot;title&quot;:&quot;&quot;,&quot;author&quot;:&quot;A&quot;,&quot;copies&quot;:1}&#x27;
+→ 400  {&quot;error&quot;:&quot;title must not be blank&quot;}
+
+curl localhost:8080/api/books/99
+→ 404  {&quot;error&quot;:&quot;Book 99 not found&quot;}
+
+curl -X POST localhost:8080/api/books/1/issue
+→ 200  {... &quot;id&quot;:1, &quot;status&quot;:&quot;ISSUED&quot; ...}
+
+curl -X POST localhost:8080/api/books/1/issue      (dobara)
+→ 409  {&quot;error&quot;:&quot;Book 1 is already issued&quot;}</code></pre></div><p class="tip"><b>Yaad rakho:</b> Windows CMD mein single quotes kaam nahi karte; Git Bash use karo, ya Postman. <code>-i</code> lagao toh status line bhi dikhegi.</p></section><section id="cors"><h2>9. CORS configuration</h2><p><b>CORS</b> (Cross-Origin Resource Sharing): React dev server <code>localhost:5173</code> aur API <code>localhost:8080</code> alag <b>origin</b> hain. Browser tab tak block karta hai jab tak server allow na kare.</p><div class="code"><div class="bar"><span>web/Cors.java</span><button class="cp">Copy</button></div><pre><code>package com.example.library.web;
+
+import org.springframework.context.annotation.Configuration;
+import org.springframework.web.servlet.config.annotation.CorsRegistry;
+import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
+
+@Configuration                     // configuration class, loaded at startup
+public class Cors implements WebMvcConfigurer {
+
+    @Override
+    public void addCorsMappings(CorsRegistry registry) {
+        registry.addMapping(&quot;/api/**&quot;)                       // which URLs
+                .allowedOrigins(&quot;http://localhost:5173&quot;)     // the React dev server (Vite)
+                .allowedMethods(&quot;GET&quot;, &quot;POST&quot;, &quot;PUT&quot;, &quot;PATCH&quot;, &quot;DELETE&quot;);
+    }
+}</code></pre></div></section><section id="seed"><h2>10. Seed data (JSON → DB at startup)</h2><p><code>CommandLineRunner.run()</code> application start hone ke baad ek baar chalta hai. JSON field names = entity field names.</p><div class="code"><div class="bar"><span>src/main/resources/seed.json</span><button class="cp">Copy</button></div><pre><code>[
+  {&quot;title&quot;: &quot;Wings of Fire&quot;, &quot;author&quot;: &quot;A. P. J. Abdul Kalam&quot;, &quot;copies&quot;: 2},
+  {&quot;title&quot;: &quot;Godan&quot;, &quot;author&quot;: &quot;Premchand&quot;, &quot;copies&quot;: 1}
+]</code></pre></div><div class="code"><div class="bar"><span>Seeder.java</span><button class="cp">Copy</button></div><pre><code>package com.example.library;
+
+import com.example.library.model.Book;
+import com.example.library.repo.BookRepository;
+import org.springframework.boot.CommandLineRunner;
+import org.springframework.core.io.ClassPathResource;
+import org.springframework.stereotype.Component;
+import tools.jackson.core.type.TypeReference;     // Jackson 3 (Spring Boot 4)
+import tools.jackson.databind.ObjectMapper;
+import java.io.InputStream;
+import java.util.List;
+
+@Component                                         // Spring bean
+public class Seeder implements CommandLineRunner { // run() executes once after startup
+
+    private final BookRepository repo;
+    private final ObjectMapper mapper;             // JSON &lt;-&gt; Java (Jackson)
+
+    public Seeder(BookRepository repo, ObjectMapper mapper) {
+        this.repo = repo;
+        this.mapper = mapper;
+    }
+
+    @Override
+    public void run(String... args) throws Exception {
+        if (repo.count() &gt; 0) return;              // already seeded -&gt; skip (idempotent)
+        InputStream in = new ClassPathResource(&quot;seed.json&quot;).getInputStream();  // src/main/resources
+        List&lt;Book&gt; books = mapper.readValue(in, new TypeReference&lt;List&lt;Book&gt;&gt;() {});
+        repo.saveAll(books);
+    }
+}</code></pre></div><p class="tip"><b>Yaad rakho:</b> Spring Boot 4 = <b>Jackson 3</b>: import <code>tools.jackson.databind.ObjectMapper</code> aur <code>tools.jackson.core.type.TypeReference</code>. (Boot 3 mein <code>com.fasterxml.jackson...</code> tha.)</p></section><section id="tests"><h2>11. Tests (JUnit 5 + Mockito + MockMvc)</h2><ul><li><b>Unit test</b>: ek class akeli test, dependencies <b>mock</b> (Mockito). Fast.</li>
+<li><b>Integration test</b>: <code>@SpringBootTest</code> poora context load karta hai; <b>MockMvc</b> se HTTP request bhejte hain.</li>
+<li>Structure: <b>Arrange → Act → Assert</b>.</li>
+<li><b>Focused tests</b> = core logic ke 3-5 meaningful tests: happy path, edge case, error case.</li></ul><div class="code"><div class="bar"><span>src/test/java/.../BookServiceTest.java</span><button class="cp">Copy</button></div><pre><code>package com.example.library;
+
+import com.example.library.model.Book;
+import com.example.library.repo.BookRepository;
+import com.example.library.service.BookService;
+import com.example.library.service.NotFoundException;
+import org.junit.jupiter.api.Test;
+import org.mockito.Mockito;
+import java.util.Optional;
+import static org.junit.jupiter.api.Assertions.*;
+
+// Unit test: tests BookService alone, repository is mocked (no database)
+class BookServiceTest {
+
+    BookRepository repo = Mockito.mock(BookRepository.class);
+    BookService service = new BookService(repo);
+
+    @Test
+    void issueTwiceFails() {
+        // Arrange
+        Book b = new Book();
+        b.setStatus(Book.Status.ISSUED);
+        Mockito.when(repo.findById(1L)).thenReturn(Optional.of(b));
+
+        // Act + Assert
+        assertThrows(IllegalStateException.class, () -&gt; service.issue(1L));
+    }
+
+    @Test
+    void unknownIdThrowsNotFound() {
+        Mockito.when(repo.findById(99L)).thenReturn(Optional.empty());
+        assertThrows(NotFoundException.class, () -&gt; service.get(99L));
+    }
+}</code></pre></div><div class="code"><div class="bar"><span>src/test/java/.../BookApiTest.java</span><button class="cp">Copy</button></div><pre><code>package com.example.library;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;  // Spring Boot 4 package
+import org.springframework.test.web.servlet.MockMvc;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
+// Integration test: full Spring context + MockMvc (HTTP requests without a real server)
+@SpringBootTest
+@AutoConfigureMockMvc
+class BookApiTest {
+
+    @Autowired MockMvc mvc;
+
+    @Test
+    void createReturns201() throws Exception {
+        mvc.perform(post(&quot;/api/books&quot;)
+                .contentType(&quot;application/json&quot;)
+                .content(&quot;{\&quot;title\&quot;:\&quot;Clean Code\&quot;,\&quot;author\&quot;:\&quot;Robert Martin\&quot;,\&quot;copies\&quot;:1}&quot;))
+           .andExpect(status().isCreated())
+           .andExpect(jsonPath(&quot;$.status&quot;).value(&quot;AVAILABLE&quot;));
+    }
+
+    @Test
+    void blankTitleReturns400() throws Exception {
+        mvc.perform(post(&quot;/api/books&quot;)
+                .contentType(&quot;application/json&quot;)
+                .content(&quot;{\&quot;title\&quot;:\&quot;\&quot;,\&quot;author\&quot;:\&quot;A\&quot;,\&quot;copies\&quot;:1}&quot;))
+           .andExpect(status().isBadRequest());
+    }
+}</code></pre></div><p>Asli result: <code>Tests run: 2 (BookApiTest), 2 (BookServiceTest), 1 (LibraryApplicationTests) — Failures: 0, Errors: 0</code></p><p class="tip"><b>Yaad rakho:</b> Spring Boot 4 mein <code>AutoConfigureMockMvc</code> ka package: <code>org.springframework.boot.webmvc.test.autoconfigure</code>. (Boot 3: <code>org.springframework.boot.test.autoconfigure.web.servlet</code>.) Galat import par IDE ka Alt+Enter sahi wala suggest karega.</p></section><section id="react"><h2>12. React UI (Vite)</h2><ul><li><b>Component</b>: function jo JSX return karta hai.</li>
+<li><b>State</b> (<code>useState</code>): value badli → component <b>re-render</b>.</li>
+<li><b>Effect</b> (<code>useEffect(fn, [])</code>): side effect (jaise data fetch), empty dependency array = sirf pehle render ke baad ek baar.</li>
+<li><b>fetch</b>: HTTP request. <code>res.ok</code> = status 200-299.</li>
+<li><b>Controlled input</b>, <b>conditional rendering</b> (<code>&amp;&amp;</code>), <b>list rendering</b> (<code>map</code> + <code>key</code>).</li></ul><div class="code"><div class="bar"><span>terminal</span><button class="cp">Copy</button></div><pre><code>npm create vite@latest ui -- --template react
+cd ui
+npm install
+npm run dev            # http://localhost:5173</code></pre></div><div class="code"><div class="bar"><span>ui/src/App.jsx</span><button class="cp">Copy</button></div><pre><code>import { useEffect, useState } from &quot;react&quot;;
+
+const API = &quot;http://localhost:8080/api/books&quot;;
+
+export default function App() {
+  // State: value changes -&gt; component re-renders
+  const [books, setBooks] = useState([]);
+  const [title, setTitle] = useState(&quot;&quot;);
+  const [error, setError] = useState(&quot;&quot;);
+
+  // GET the list from the backend
+  async function load() {
+    const res = await fetch(API);
+    const data = await res.json();
+    setBooks(data);
+  }
+
+  // Runs once after the first render (empty dependency array [])
+  useEffect(() =&gt; {
+    load();
+  }, []);
+
+  // Form submit -&gt; POST /api/books
+  async function add(e) {
+    e.preventDefault();                       // stop the browser&#x27;s default page reload
+    const res = await fetch(API, {
+      method: &quot;POST&quot;,
+      headers: { &quot;Content-Type&quot;: &quot;application/json&quot; },
+      body: JSON.stringify({ title: title, author: &quot;Unknown&quot;, copies: 1 }),
+    });
+    if (!res.ok) {                            // 4xx/5xx -&gt; show the API&#x27;s error message
+      const err = await res.json();
+      setError(err.error);
+      return;
+    }
+    setTitle(&quot;&quot;);
+    setError(&quot;&quot;);
+    load();                                   // refresh the list
+  }
+
+  // Button click -&gt; POST /api/books/{id}/issue
+  async function issue(id) {
+    const res = await fetch(`${API}/${id}/issue`, { method: &quot;POST&quot; });
+    if (!res.ok) {
+      const err = await res.json();
+      setError(err.error);
+    }
+    load();
+  }
+
+  return (
+    &lt;div style={{ maxWidth: 600, margin: &quot;auto&quot;, fontFamily: &quot;sans-serif&quot; }}&gt;
+      &lt;h1&gt;Library&lt;/h1&gt;
+
+      {/* Controlled input: value comes from state, onChange updates state */}
+      &lt;form onSubmit={add}&gt;
+        &lt;input value={title} onChange={(e) =&gt; setTitle(e.target.value)} placeholder=&quot;Title&quot; /&gt;
+        &lt;button type=&quot;submit&quot;&gt;Add&lt;/button&gt;
+      &lt;/form&gt;
+
+      {/* Conditional rendering */}
+      {error &amp;&amp; &lt;p style={{ color: &quot;red&quot; }}&gt;{error}&lt;/p&gt;}
+      {books.length === 0 &amp;&amp; &lt;p&gt;No books yet&lt;/p&gt;}
+
+      &lt;table&gt;
+        &lt;tbody&gt;
+          {/* List rendering: map() + a unique key */}
+          {books.map((b) =&gt; (
+            &lt;tr key={b.id}&gt;
+              &lt;td&gt;{b.title}&lt;/td&gt;
+              &lt;td&gt;{b.status}&lt;/td&gt;
+              &lt;td&gt;
+                &lt;button disabled={b.status === &quot;ISSUED&quot;} onClick={() =&gt; issue(b.id)}&gt;
+                  Issue
+                &lt;/button&gt;
+              &lt;/td&gt;
+            &lt;/tr&gt;
+          ))}
+        &lt;/tbody&gt;
+      &lt;/table&gt;
+    &lt;/div&gt;
+  );
+}</code></pre></div><p class="tip"><b>Yaad rakho:</b> JSX mein <code>class</code> nahi <code>className</code>; inline style object hai: <code>style={{ color: "red" }}</code>. List items ko unique <code>key</code> do.</p></section><section id="fix"><h2>Common errors aur fix</h2><table class="stack"><thead><tr><th>Error</th><th>Fix</th></tr></thead><tbody>
+<tr><td><code>Port 8080 was already in use</code></td><td>purana process band karo (Ctrl+C)</td></tr>
+<tr><td>Response <code>{}</code></td><td>Entity mein getters nahi hain</td></tr>
+<tr><td>415 Unsupported Media Type</td><td>header <code>Content-Type: application/json</code></td></tr>
+<tr><td>Browser: blocked by CORS policy</td><td><code>allowedOrigins</code> mein exact origin (<code>http://localhost:5173</code>)</td></tr>
+<tr><td><code>cannot find symbol</code></td><td>import missing / spelling (IntelliJ: Alt+Enter)</td></tr>
+<tr><td><code>package com.fasterxml.jackson.databind does not exist</code></td><td>Boot 4 hai: <code>tools.jackson.databind</code> use karo</td></tr>
+<tr><td>Restart par data gayab</td><td>URL <code>jdbc:h2:file:</code> hai, <code>mem:</code> nahi</td></tr>
+<tr><td>Validation nahi chal rahi</td><td>controller parameter par <code>@Valid</code></td></tr>
+<tr><td>Bean nahi mila (<code>NoSuchBeanDefinitionException</code>)</td><td>class par <code>@Service</code>/<code>@Component</code>, aur package main class ke andar</td></tr>
+<tr><td>React mein data nahi</td><td>F12 → Console + Network tab; backend chal raha hai?</td></tr>
+</tbody></table></section><section id="readme"><h2>13. README.md</h2><p>Reviewer sabse pehle README padhta hai.</p><div class="code"><div class="bar"><span>README.md</span><button class="cp">Copy</button></div><pre><code># Library API
+
+## Run
+- Backend: ./mvnw spring-boot:run   (http://localhost:8080)
+- Frontend: cd ui &amp;&amp; npm install &amp;&amp; npm run dev   (http://localhost:5173)
+- Tests: ./mvnw test
+
+## API
+| Method | Path                   | Description        | Codes         |
+|--------|------------------------|--------------------|---------------|
+| GET    | /api/books             | list (sorted)      | 200           |
+| GET    | /api/books/{id}        | one book           | 200, 404      |
+| POST   | /api/books             | create             | 201, 400      |
+| POST   | /api/books/{id}/issue  | issue a book       | 200, 404, 409 |
+
+## Ordering rule (deterministic)
+copies DESC, then createdAt ASC, then id ASC.
+
+## Design decisions
+- Layered: controller / service / repository
+- H2 file database for persistence without setup
+- Errors returned as {&quot;error&quot;: &quot;...&quot;} with proper status codes
+
+## Trade-offs / next steps
+- Honest list of what is missing</code></pre></div></section><section id="check"><h2>14. Assessment day checklist</h2><ol class="check">
+<li>Subah 30-40 min: ye project <b>bina dekhe</b> khud likho aur chalao. Atko toh hi page dekho.</li>
+<li>PDF 2 baar padho. Har <b>must-have</b> requirement ki list banao.</li>
+<li>Time: 30 min plan → 2.5 ghante backend + UI → 45 min tests → 30 min README + final check.</li>
+<li>Order: Entity → Repository → DTO → Service → Controller → curl → ErrorHandler → Tests → UI.</li>
+<li>Restart karke persistence check karo.</li>
+<li>README likho (run steps, API, rule, decisions, trade-offs).</li>
+<li>GitHub repo <b>public</b>; incognito mein link khol ke check karo.</li>
+<li><b>No AI tools.</b> Sirf official docs: docs.spring.io, react.dev, ye notes.</li></ol></section></main>
+<script>{for(const b of document.querySelectorAll('.cp'))b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.closest('.code').querySelector('code').textContent);b.textContent='Copied'}catch(e){b.textContent='Select karke copy karo'}setTimeout(()=>b.textContent='Copy',1800)})}</script>
+</body></html>
