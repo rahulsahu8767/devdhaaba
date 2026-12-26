@@ -1,0 +1,1630 @@
+{
+ "day": {
+  "day": 2,
+  "week": 1,
+  "week_title": "Python ki Neev",
+  "phase": "Python",
+  "kind": "lesson",
+  "title": "Variables, data types aur strings",
+  "points": [
+   "int, float, str, bool, None",
+   "dynamic typing",
+   "type() aur casting",
+   "f-strings",
+   "string methods (split, strip, replace, join)",
+   "slicing",
+   "input()"
+  ],
+  "practice": "ek bill calculator jo GST jode",
+  "track": "ai",
+  "slot": 2
+ },
+ "sections": [
+  {
+   "point": "int, float, str, bool, None",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Python Built-in Data Types Overview",
+     "bullets": [
+      "Memory mein data store karna padta hai",
+      "int store karta hai whole numbers",
+      "float handle karta hai decimal numbers",
+      "str store karta hai text data",
+      "bool true ya false rakhta hai"
+     ],
+     "say": [
+      {
+       "hi": "Jab hum AI application banate hain, jaise ek Zomato order system, to humein alag-alag tarah ka data store karna padta hai.",
+       "en": "Jab hum AI application banate hain, jaise ek Zomato order system, to humein alag-alag tarah ka data store karna padta hai."
+      },
+      {
+       "hi": "Jaise order ki quantity ek whole number hai, price decimal mein hai, aur customer ka naam ek text string hai.",
+       "en": "Jaise order ki quantity ek whole number hai, price decimal mein hai, aur customer ka naam ek text string hai."
+      },
+      {
+       "hi": "Python mein in sabhi values ko handle karne ke liye pehle se built-in data types diye gaye hain.",
+       "en": "Python mein in sabhi values ko handle karne ke liye pehle se built-in data types diye gaye hain."
+      },
+      {
+       "hi": "Inhe hum primitive data types bhi kehte hain, jo memory ke andar seedha value store karte hain.",
+       "en": "Inhe hum primitive data types bhi kehte hain, jo memory ke andar seedha value store karte hain."
+      },
+      {
+       "hi": "Aao dekhte hain ki ye paanchon data types Python mein memory mein kaise allocate hote hain.",
+       "en": "Aao dekhte hain ki ye paanchon data types Python mein memory mein kaise allocate hote hain."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "flow",
+     "title": "Data Type Identification Flow",
+     "steps": [
+      "Value assign karo",
+      "Python type check",
+      "Memory allocation",
+      "Datatype ready"
+     ],
+     "say": [
+      {
+       "hi": "Jab bhi tum Python mein koi value likhte ho, interpreter apne aap uska data type pehchan leta hai.",
+       "en": "Jab bhi tum Python mein koi value likhte ho, interpreter apne aap uska data type pehchan leta hai."
+      },
+      {
+       "hi": "Tumhe alag se define nahi karna padta ki ye int hai ya str, Python khud samajh jata hai.",
+       "en": "Tumhe alag se define nahi karna padta ki ye int hai ya str, Python khud samajh jata hai."
+      },
+      {
+       "hi": "Is flow mein tum dekh sakte ho ki value likhte hi Python memory mein space allocate karta hai.",
+       "en": "Is flow mein tum dekh sakte ho ki value likhte hi Python memory mein space allocate karta hai."
+      },
+      {
+       "hi": "Ye dynamic typing kehlati hai jo Python ko baaki languages se alag aur fast banati hai.",
+       "en": "Ye dynamic typing kehlati hai jo Python ko baaki languages se alag aur fast banati hai."
+      },
+      {
+       "hi": "Chalo ab code likh kar dekhte hain ki inka real implementation kaise hota hai.",
+       "en": "Chalo ab code likh kar dekhte hain ki inka real implementation kaise hota hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Integer and Float Setup",
+     "lang": "python",
+     "code": "qty = 2\nprice = 149.50\ntotal = qty * price\nprint(type(qty))\nprint(type(price))\nprint(total)",
+     "output": "<class 'int'>\n<class 'float'>\n299.0",
+     "say": [
+      {
+       "hi": "Yahan pehle code mein humne Zomato order ki quantity 2 rakhi hai jo ek integer hai.",
+       "en": "Yahan pehle code mein humne Zomato order ki quantity 2 rakhi hai jo ek integer hai."
+      },
+      {
+       "hi": "Price ko humne 149.50 rakhi hai, jo point ke sath hai, isliye uska type float hai.",
+       "en": "Price ko humne 149.50 rakhi hai, jo point ke sath hai, isliye uska type float hai."
+      },
+      {
+       "hi": "Jab tum qty ko price se multiply karte ho, to Python automatically result float mein badal deta hai.",
+       "en": "Jab tum qty ko price se multiply karte ho, to Python automatically result float mein badal deta hai."
+      },
+      {
+       "hi": "Output mein dekho, total 299.0 aaya hai kyunki float ke sath calculation hamesha float deti hai.",
+       "en": "Output mein dekho, total 299.0 aaya hai kyunki float ke sath calculation hamesha float deti hai."
+      },
+      {
+       "hi": "Type function se hum kisi bhi variable ka data type terminal par check kar sakte hain.",
+       "en": "Type function se hum kisi bhi variable ka data type terminal par check kar sakte hain."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "String and Boolean Usage",
+     "lang": "python",
+     "code": "name = \"Rahul\"\nis_paid = True\nprint(type(name))\nprint(type(is_paid))\nprint(name + \" paid: \" + str(is_paid))",
+     "output": "<class 'str'>\n<class 'bool'>\nRahul paid: True",
+     "say": [
+      {
+       "hi": "Ab baat karte hain strings aur booleans ki, jo har AI application mein use hote hain.",
+       "en": "Ab baat karte hain strings aur booleans ki, jo har AI application mein use hote hain."
+      },
+      {
+       "hi": "Name variable ke andar humne double quotes mein 'Rahul' rakha hai jo ek string hai.",
+       "en": "Name variable ke andar humne double quotes mein 'Rahul' rakha hai jo ek string hai."
+      },
+      {
+       "hi": "Is_paid variable True rakha hai, yaad rakhna Python mein boolean ka T capital hota hai.",
+       "en": "Is_paid variable True rakha hai, yaad rakhna Python mein boolean ka T capital hota hai."
+      },
+      {
+       "hi": "Agar tum string aur boolean ko seedha jodoge toh error aayega, isliye str function use kiya hai.",
+       "en": "Agar tum string aur boolean ko seedha jodoge toh error aayega, isliye str function use kiya hai."
+      },
+      {
+       "hi": "Output screen par dekho, Rahul paid: True print ho gaya hai bina kisi error ke.",
+       "en": "Output screen par dekho, Rahul paid: True print ho gaya hai bina kisi error ke."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Integer vs Float Precision",
+     "left": {
+      "head": "Integer (int)",
+      "items": [
+       "Whole numbers only",
+       "Infinite precision in Python 3",
+       "No decimal points allowed"
+      ]
+     },
+     "right": {
+      "head": "Float (float)",
+      "items": [
+       "Decimal numbers allowed",
+       "Approximate binary precision",
+       "Uses 64-bit double precision"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Comparison screen par dekho, int aur float ke beech ka main fark unki precision ka hai.",
+       "en": "Comparison screen par dekho, int aur float ke beech ka main fark unki precision ka hai."
+      },
+      {
+       "hi": "Python 3 mein integers ki koi limit nahi hai, kitna bhi bada number store kar sakte ho.",
+       "en": "Python 3 mein integers ki koi limit nahi hai, kitna bhi bada number store kar sakte ho."
+      },
+      {
+       "hi": "Par floats ke sath hardware level par rounding errors aa sakte hain calculation mein.",
+       "en": "Par floats ke sath hardware level par rounding errors aa sakte hain calculation mein."
+      },
+      {
+       "hi": "Jab tum AI models ke weights ya prices handle karo, toh float ki limit ko dhyaan mein rakho.",
+       "en": "Jab tum AI models ke weights ya prices handle karo, toh float ki limit ko dhyaan mein rakho."
+      },
+      {
+       "hi": "Isiliye financial apps mein kai baar decimals ko integer mein convert karke manage kiya jata hai.",
+       "en": "Isiliye financial apps mein kai baar decimals ko integer mein convert karke manage kiya jata hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "NoneType Special Value",
+     "lang": "python",
+     "code": "delivery_partner = None\nprint(delivery_partner)\nprint(type(delivery_partner))\nif delivery_partner is None:\n    print(\"Searching agent...\")",
+     "output": "None\n<class 'NoneType'>\nSearching agent...",
+     "say": [
+      {
+       "hi": "Ab dekhte hain sabse alag data type jo Python mein hai, aur uska naam hai None.",
+       "en": "Ab dekhte hain sabse alag data type jo Python mein hai, aur uska naam hai None."
+      },
+      {
+       "hi": "Jab Zomato par order place hota hai, shuru mein koi delivery partner assign nahi hota.",
+       "en": "Jab Zomato par order place hota hai, shuru mein koi delivery partner assign nahi hota."
+      },
+      {
+       "hi": "Wahan hum variable ki value None set karte hain, jiska matlab hai absence of a value.",
+       "en": "Wahan hum variable ki value None set karte hain, jiska matlab hai absence of a value."
+      },
+      {
+       "hi": "Iska data type NoneType hota hai, aur check karne ke liye hamesha 'is None' use karte hain.",
+       "en": "Iska data type NoneType hota hai, aur check karne ke liye hamesha 'is None' use karte hain."
+      },
+      {
+       "hi": "Terminal output mein dekho, jab variable None hai tab condition true hokar message print hua.",
+       "en": "Terminal output mein dekho, jab variable None hai tab condition true hokar message print hua."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Summary of Python Primitives",
+     "bullets": [
+      "int: Poore numbers jaise quantity ya count",
+      "float: Decimal values jaise prices aur rates",
+      "str: Text data jaise naam aur messages",
+      "bool: True ya False states ke liye",
+      "None: Khali ya unassigned values ke liye"
+     ],
+     "say": [
+      {
+       "hi": "Toh ab tak humne paanch main built-in data types acche se samajh liye hain.",
+       "en": "Toh ab tak humne paanch main built-in data types acche se samajh liye hain."
+      },
+      {
+       "hi": "Int numbers ke liye, float decimals ke liye, aur str text ke liye use hota hai.",
+       "en": "Int numbers ke liye, float decimals ke liye, aur str text ke liye use hota hai."
+      },
+      {
+       "hi": "Bool conditions check karne ke liye aur None missing data handle karne ke liye zaroori hai.",
+       "en": "Bool conditions check karne ke liye aur None missing data handle karne ke liye zaroori hai."
+      },
+      {
+       "hi": "Jab tum LLM prompt engineering ya RAG pipeline likhoge, ye sabhi types daily use honge.",
+       "en": "Jab tum LLM prompt engineering ya RAG pipeline likhoge, ye sabhi types daily use honge."
+      },
+      {
+       "hi": "Ab iske notes padho aur practice karo taaki ye concepts tumhare dimaag mein baith jayein.",
+       "en": "Ab iske notes padho aur practice karo taaki ye concepts tumhare dimaag mein baith jayein."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### Week 1: Python ki Neev - Day 2 (Variables, Data Types - Part 1)\n\nIs lesson mein humne Python ke core built-in data types (`int`, `float`, `str`, `bool`, `None`) ko detail mein samjha hai.\n\n### Setup Commands\nPython run karne ke liye terminal mein ye command use karein:\n```bash\npython --version\n```\nInteractive shell kholne ke liye:\n```bash\npython\n```\n\n### Code Example\n```python\nqty = 2\nprice = 149.50\nname = \"Rahul\"\nis_paid = True\ndelivery_partner = None\n\nprint(type(qty))\nprint(type(price))\nprint(type(name))\nprint(type(is_paid))\nprint(type(delivery_partner))\n```\n\n### Common Galti\n1. Boolean values likhte waqt `true` ya `false` (lowercase mein) likh dena. Python mein hamesha `True` aur `False` (capital first letter) likhna padta hai.\n2. String aur integer ko bina `str()` convert kiye aapas mein concatenate (`+`) karne ki koshish karna, jisse `TypeError` aata hai.\n\n### Interview Mein Kaise Poocha Jaata Hai\nQ: What is the difference between `None`, an empty string `\"\"`, and `0` in Python?\nA: `None` represents the absence of a value or a null object. An empty string `\"\"` is a valid string object with zero length. `0` is an integer value representing a numeric zero. All three evaluate to `False` in a boolean context, but their types and memory behaviors are completely different."
+  },
+  {
+   "point": "dynamic typing",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Dynamic Typing Problem",
+     "bullets": [
+      "Python me type declare nahi hota",
+      "Variables pointers ki tarah kaam karte hain",
+      "Runtime pe type badal sakta hai",
+      "Bugs aane ka risk badhta hai"
+     ],
+     "say": [
+      {
+       "hi": "Pichle hisse mein humne dekha ki Python mein integers, floats aur strings kaise kaam karte hain.",
+       "en": "Pichle hisse mein humne dekha ki Python mein integers, floats aur strings kaise kaam karte hain."
+      },
+      {
+       "hi": "Lekin ek bahut bada sawal yeh hai ki jab hum variable banate hain, to type kyun nahi batana padta?",
+       "en": "Lekin ek bahut bada sawal yeh hai ki jab hum variable banate hain, to type kyun nahi batana padta?"
+      },
+      {
+       "hi": "Java ya C plus plus mein hume 'int x = 10' likhna padta hai, par Python mein sirf 'x = 10' likhte hain.",
+       "en": "Java ya C plus plus mein hume 'int x = 10' likhna padta hai, par Python mein sirf 'x = 10' likhte hain."
+      },
+      {
+       "hi": "Isi feature ko hum dynamic typing kehte hain, jahan interpreter khud type decide karta hai.",
+       "en": "Isi feature ko hum dynamic typing kehte hain, jahan interpreter khud type decide karta hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "flow",
+     "title": "Dynamic Typing Flow",
+     "steps": [
+      "Variable create karo",
+      "Value assign karo",
+      "Type detect hota hai",
+      "Runtime check hota hai"
+     ],
+     "say": [
+      {
+       "hi": "Aao dekhte hain ki jab hum code chalate hain, to memory mein actually kya hota hai.",
+       "en": "Aao dekhte hain ki jab hum code chalate hain, to memory mein actually kya hota hai."
+      },
+      {
+       "hi": "Sabse pehle tum variable banate ho aur usko koi value assign karte ho.",
+       "en": "Sabse pehle tum variable banate ho aur usko koi value assign karte ho."
+      },
+      {
+       "hi": "Python interpreter value ka type dekhta hai aur variable ko us object ka reference de deta hai.",
+       "en": "Python interpreter value ka type dekhta hai aur variable ko us object ka reference de deta hai."
+      },
+      {
+       "hi": "Yeh sab kuch runtime par hota hai, compile time par nahi hota.",
+       "en": "Yeh sab kuch runtime par hota hai, compile time par nahi hota."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Dynamic Typing Code Example",
+     "lang": "python",
+     "code": "amount = 499\nprint(type(amount))\namount = \"Four Ninety Nine\"\nprint(type(amount))",
+     "output": "<class 'int'>\n<class 'str'>\n",
+     "say": [
+      {
+       "hi": "Is code mein humne ek real-life UPI payment ka example liya hai jahan amount integer tha.",
+       "en": "Is code mein humne ek real-life UPI payment ka example liya hai jahan amount integer tha."
+      },
+      {
+       "hi": "Pehle line mein 'amount = 499' likha, jiska type int aaya jab type function chalaya.",
+       "en": "Pehle line mein 'amount = 499' likha, jiska type int aaya jab type function chalaya."
+      },
+      {
+       "hi": "Dusri line mein humne usi variable ko string value assign kar di.",
+       "en": "Dusri line mein humne usi variable ko string value assign kar di."
+      },
+      {
+       "hi": "Terminal output dekho, type badal kar class str ho gaya bina kisi error ke.",
+       "en": "Terminal output dekho, type badal kar class str ho gaya bina kisi error ke."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Static vs Dynamic Typing",
+     "left": {
+      "head": "Static Typing (Java)",
+      "items": [
+       "Type pehle define hota hai",
+       "Compile time error check",
+       "Type safety milti hai"
+      ]
+     },
+     "right": {
+      "head": "Dynamic Typing (Python)",
+      "items": [
+       "Type baad mein banta hai",
+       "Runtime error check",
+       "Fast development speed"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Static typing aur dynamic typing mein yeh sabse bada fark hota hai jo interview mein puchte hain.",
+       "en": "Static typing aur dynamic typing mein yeh sabse bada fark hota hai jo interview mein puchte hain."
+      },
+      {
+       "hi": "Java jaisi languages mein compile time par hi pata chal jata hai agar type galat ho.",
+       "en": "Java jaisi languages mein compile time par hi pata chal jata hai agar type galat ho."
+      },
+      {
+       "hi": "Lekin Python mein yeh flexibility milti hai ki tum variable ka type program chalte waqt badal sakte ho.",
+       "en": "Lekin Python mein yeh flexibility milti hai ki tum variable ka type program chalte waqt badal sakte ho."
+      },
+      {
+       "hi": "Isse code jaldi banta hai, par bade projects mein bugs aane ka khatra bhi rehta hai.",
+       "en": "Isse code jaldi banta hai, par bade projects mein bugs aane ka khatra bhi rehta hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "bullets",
+     "title": "Memory Reference Concept",
+     "bullets": [
+      "Variables are object references",
+      "Objects have types, not variables",
+      "Multiple variables point same object",
+      "Garbage collection frees memory"
+     ],
+     "say": [
+      {
+       "hi": "Yaad rakho, Python mein variable khud koi data box nahi hota, woh sirf ek label ya pointer hota hai.",
+       "en": "Yaad rakho, Python mein variable khud koi data box nahi hota, woh sirf ek label ya pointer hota hai."
+      },
+      {
+       "hi": "Asli data memory mein ek object hota hai, aur type us object ka hota hai, variable ka nahi.",
+       "en": "Asli data memory mein ek object hota hai, aur type us object ka hota hai, variable ka nahi."
+      },
+      {
+       "hi": "Jab tum variable ko doosri value dete ho, toh woh purane object ko chhod kar naye object par lag jata hai.",
+       "en": "Jab tum variable ko doosri value dete ho, toh woh purane object ko chhod kar naye object par lag jata hai."
+      },
+      {
+       "hi": "Agar purane object ko koi aur variable point nahi kar raha, toh Python ka garbage collector usko hata deta hai.",
+       "en": "Agar purane object ko koi aur variable point nahi kar raha, toh Python ka garbage collector usko hata deta hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Checking Memory IDs",
+     "lang": "python",
+     "code": "status = 200\nprint(id(status))\nstatus = \"Success\"\nprint(id(status))",
+     "output": "140715912345678\n140715919876543\n",
+     "say": [
+      {
+       "hi": "Is concept ko verify karne ke liye hum id function ka use karte hain jo memory address deta hai.",
+       "en": "Is concept ko verify karne ke liye hum id function ka use karte hain jo memory address deta hai."
+      },
+      {
+       "hi": "Pehle status mein integer 200 rakha, jiska memory id pehle print hota hai.",
+       "en": "Pehle status mein integer 200 rakha, jiska memory id pehle print hota hai."
+      },
+      {
+       "hi": "Jab humne usme string 'Success' dala, toh id bilkul badal gayi.",
+       "en": "Jab humne usme string 'Success' dala, toh id bilkul badal gayi."
+      },
+      {
+       "hi": "Yeh prove karta hai ki variable ne naye memory object ko point karna shuru kar diya hai.",
+       "en": "Yeh prove karta hai ki variable ne naye memory object ko point karna shuru kar diya hai."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Type Hints in Python",
+     "bullets": [
+      "Python 3.5+ introduced type hints",
+      "Optional annotations for variables",
+      "Helps IDEs and linters",
+      "Does not stop dynamic execution"
+     ],
+     "say": [
+      {
+       "hi": "Kyunki dynamic typing se bade projects mein galti ho sakti hai, Python ne type hints introduce kiye.",
+       "en": "Kyunki dynamic typing se bade projects mein galti ho sakti hai, Python ne type hints introduce kiye."
+      },
+      {
+       "hi": "Type hints ki madad se hum bata sakte hain ki variable kis type ka hona chahiye.",
+       "en": "Type hints ki madad se hum bata sakte hain ki variable kis type ka hona chahiye."
+      },
+      {
+       "hi": "Lekin yeh yaad rakho ki yeh sirf hints hain, Python runtime par type force nahi karta.",
+       "en": "Lekin yeh yaad rakho ki yeh sirf hints hain, Python runtime par type force nahi karta."
+      },
+      {
+       "hi": "Isse VS Code jaise editors hume pehle hi warning de dete hain agar hum galat data pass karein.",
+       "en": "Isse VS Code jaise editors hume pehle hi warning de dete hain agar hum galat data pass karein."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Using Type Hints",
+     "lang": "python",
+     "code": "item_count: int = 5\nitem_count = \"Five\"\nprint(item_count)",
+     "output": "Five\n",
+     "say": [
+      {
+       "hi": "Yahan code mein humne item_count ke sath colon int likh kar type hint diya hai.",
+       "en": "Yahan code mein humne item_count ke sath colon int likh kar type hint diya hai."
+      },
+      {
+       "hi": "Fir bhi humne usme string 'Five' assign kar di, aur code bina error ke run ho gaya.",
+       "en": "Fir bhi humne usme string 'Five' assign kar di, aur code bina error ke run ho gaya."
+      },
+      {
+       "hi": "Output mein 'Five' print ho gaya kyunki Python abhi bhi dynamic typing follow karta hai.",
+       "en": "Output mein 'Five' print ho gaya kyunki Python abhi bhi dynamic typing follow karta hai."
+      },
+      {
+       "hi": "Isliye type hints sirf documentation aur tool support ke liye hote hain, restriction ke liye nahi.",
+       "en": "Isse type hints ka asli maqsad samajh aata hai jo sirf developer experience behtar karta hai."
+      }
+     ]
+    }
+   ],
+   "notes": "### Week 1: Python ki Neev - Day 2: Dynamic Typing\n\n### Kyun (Real Problem)\nStatic languages jaise Java mein har variable ka type pehle se define karna padta hai. Agar hume ek e-commerce cart mein pehle item ka count (integer) rakhna ho aur baad mein usme koi message ya object dalna ho, toh static languages error de deti hain. Python mein humein yeh rigidity nahi chahiye hoti jab hum fast prototyping ya LLM applications bana rahe hote hain.\n\n### Kya (Definition)\nPython ek **dynamically typed language** hai. Iska matlab yeh hai ki variable ka type code likhte waqt define nahi hota, balki Python interpreter **runtime** par khud detect karta hai ki variable kis object ko point kar raha hai.\n\n### Kaise (Code Setup & Execution)\nWindows ya Linux par terminal kholen aur Python interactive mode ya script run karein:\n```bash\npython3 --version\npython3\n```\n\nExample script (`dynamic_demo.py`):\n```python\n# UPI Payment Amount Example\namount = 499\nprint(type(amount))  # Output: <class 'int'>\n\namount = \"Four Ninety Nine\"\nprint(type(amount))  # Output: <class 'str'>\n```\n\nRun command:\n```bash\npython dynamic_demo.py\n```\n\n### Common Galti\nDevelopers yeh samajh lete hain ki agar humne `x: int = 10` likh diya, toh Python ab integer ke alawa kuch aur assign nahi karne dega. Yeh galat hai; Python mein type hints sirf IDE aur linter ke liye hote hain, runtime par Python type enforce nahi karta.\n\n### Interview Mein Kaise Poocha Jaata Hai\n**Interviewer:** \"Is Python dynamically typed or statically typed? What does that mean for memory?\"\n**Answer:** \"Python is dynamically typed. Variables are not storage boxes; they are references to objects in memory. The object has a type, not the variable. This allows high flexibility during runtime, though type hints can be used for static analysis tools like mypy.\""
+  },
+  {
+   "point": "type() aur casting",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Kyun Zaroori Hai Type Check Karna?",
+     "bullets": [
+      "Runtime crashes rokne ke liye",
+      "UPI amount string nahi hona chahiye",
+      "Data pipeline data types tod deti hai",
+      "Bugs early catch karne ke liye"
+     ],
+     "say": [
+      {
+       "hi": "Jab hum Zomato ya UPI payment app banate hain, to amount hamesha float ya integer hona chahiye.",
+       "en": "Jab hum Zomato ya UPI payment app banate hain, to amount hamesha float ya integer hona chahiye."
+      },
+      {
+       "hi": "Agar user ne amount galti se string mein bhej diya, to backend calculation crash ho jayegi.",
+       "en": "Agar user ne amount galti se string mein bhej diya, to backend calculation crash ho jayegi."
+      },
+      {
+       "hi": "Isiliye humein runtime par data type check karna padta hai.",
+       "en": "Isiliye humein runtime par data type check karna padta hai."
+      },
+      {
+       "hi": "Python mein type() function se hum kisi bhi variable ka exact type jaan sakte hain.",
+       "en": "Python mein type() function se hum kisi bhi variable ka exact type jaan sakte hain."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "type() Function Usage",
+     "lang": "python",
+     "code": "upi_amount = \"499.50\"\nprint(type(upi_amount))\nactual_amount = float(upi_amount)\nprint(type(actual_amount))",
+     "output": "<class 'str'>\n<class 'float'>",
+     "say": [
+      {
+       "hi": "Yahan pehla variable upi_amount ek string hai kyunki ye quotes ke andar hai.",
+       "en": "Yahan pehla variable upi_amount ek string hai kyunki ye quotes ke andar hai."
+      },
+      {
+       "hi": "Jab hum print(type(upi_amount)) chalate hain, to Python output deta hai class str.",
+       "en": "Jab hum print(type(upi_amount)) chalate hain, to Python output deta hai class str."
+      },
+      {
+       "hi": "Uske baad hum float() function use karke usko float type mein convert kar dete hain.",
+       "en": "Uske baad hum float() function use karke usko float type mein convert kar dete hain."
+      },
+      {
+       "hi": "Ab naya variable actual_amount class float ban chuka hai.",
+       "en": "Ab naya variable actual_amount class float ban chuka hai."
+      }
+     ]
+    },
+    {
+     "type": "flow",
+     "title": "Type Casting Process",
+     "steps": [
+      "Input Data",
+      "Check type()",
+      "Convert using int()",
+      "Final Variable"
+     ],
+     "say": [
+      {
+       "hi": "Type casting ka matlab hai ek data type ko dusre data type mein badalna.",
+       "en": "Type casting ka matlab hai ek data type ko dusre data type mein badalna."
+      },
+      {
+       "hi": "Process shuru hota hai input data se jo kisi bhi form mein aa sakta hai.",
+       "en": "Process shuru hota hai input data se jo kisi bhi form mein aa sakta hai."
+      },
+      {
+       "hi": "Hum type() check karte hain ki data string hai ya kuch aur.",
+       "en": "Hum type() check karte hain ki data string hai ya kuch aur."
+      },
+      {
+       "hi": "Phir int() ya float() function laga kar usko required type mein cast kar dete hain.",
+       "en": "Phir int() ya float() function laga kar usko required type mein cast kar dete hain."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "IRCTC Ticket Count Casting",
+     "lang": "python",
+     "code": "seats_booked = \"3\"\nprint(type(seats_booked))\ntotal_seats = int(seats_booked)\nprint(total_seats + 2)",
+     "output": "<class 'str'>\n5",
+     "say": [
+      {
+       "hi": "Maan lo IRCTC ki ek booking API se seats_booked string format mein milta hai.",
+       "en": "Maan lo IRCTC ki ek booking API se seats_booked string format mein milta hai."
+      },
+      {
+       "hi": "Agar hum ismein 2 add karenge bina casting ke, to Python error dega.",
+       "en": "Agar hum ismein 2 add karenge bina casting ke, to Python error dega."
+      },
+      {
+       "hi": "int(seats_booked) likhte hi string integer mein convert ho jati hai.",
+       "en": "int(seats_booked) likhte hi string integer mein convert ho jati hai."
+      },
+      {
+       "hi": "Ab 3 plus 2 mathematical addition hoke output 5 dega.",
+       "en": "Ab 3 plus 2 mathematical addition hoke output 5 dega."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Implicit vs Explicit Casting",
+     "left": {
+      "head": "Implicit Casting",
+      "items": [
+       "Python khud karta hai",
+       "Data loss nahi hota",
+       "Example: int + float"
+      ]
+     },
+     "right": {
+      "head": "Explicit Casting",
+      "items": [
+       "Developer force karta hai",
+       "Functions use hote hain",
+       "Example: int(), str()"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Casting do tarah ki hoti hai, implicit aur explicit.",
+       "en": "Casting do tarah ki hoti hai, implicit aur explicit."
+      },
+      {
+       "hi": "Implicit casting mein Python khud automatically data type upgrade kar deta hai.",
+       "en": "Implicit casting mein Python khud automatically data type upgrade kar deta hai."
+      },
+      {
+       "hi": "Explicit casting mein humein int(), float(), ya str() functions explicitly call karne padte hain.",
+       "en": "Explicit casting mein humein int(), float(), ya str() functions explicitly call karne padte hain."
+      },
+      {
+       "hi": "Production code mein hamesha explicit casting use ki jati hai safety ke liye.",
+       "en": "Production code mein hamesha explicit casting use ki jati hai safety ke liye."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Invalid Casting Error Handling",
+     "lang": "python",
+     "code": "user_input = \"Zomato123\"\ntry:\n    price = int(user_input)\nexcept ValueError:\n    print(\"Invalid number format\")",
+     "output": "Invalid number format",
+     "say": [
+      {
+       "hi": "Agar tum kisi aisi string ko int() mein convert karoge jisme alphabets hain.",
+       "en": "Agar tum kisi aisi string ko int() mein convert karoge jisme alphabets hain."
+      },
+      {
+       "hi": "Jaise Zomato123, to Python ValueError exception throw karega.",
+       "en": "Jaise Zomato123, to Python ValueError exception throw karega."
+      },
+      {
+       "hi": "Isliye try aur except block lagana zaroori hota hai real world applications mein.",
+       "en": "Isliye try aur except block lagana zaroori hota hai real world applications mein."
+      },
+      {
+       "hi": "Ye code crash hone se bachata hai aur proper message print karta hai.",
+       "en": "Ye code crash hone se bachata hai aur proper message print karta hai."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Common Galti & Interview Tips",
+     "bullets": [
+      "String ko direct number mat samjho",
+      "ValueError handle karna mat bhoolo",
+      "Interview mein type() vs isinstance() poocha jata hai",
+      "Always validate external API data types"
+     ],
+     "say": [
+      {
+       "hi": "Sabse badi galti ye hoti hai ki developers API response ko bina check kiye use karte hain.",
+       "en": "Sabse badi galti ye hoti hai ki developers API response ko bina check kiye use karte hain."
+      },
+      {
+       "hi": "Hamesha type() ya isinstance() function se data verify karna chahiye.",
+       "en": "Hamesha type() ya isinstance() function se data verify karna chahiye."
+      },
+      {
+       "hi": "Interview mein aksar pucha jata hai ki type() aur isinstance() mein kya fark hai.",
+       "en": "Interview mein aksar pucha jata hai ki type() aur isinstance() mein kya fark hai."
+      },
+      {
+       "hi": "Isinstance() subclassing ko bhi support karta hai, jabki type() exact class check karta hai.",
+       "en": "Isinstance() subclassing ko bhi support karta hai, jabki type() exact class check karta hai."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### Week 1: Python ki Neev - Day 2 (Type Checking aur Casting)\n\nIs lesson mein humne seekha ki Python mein variables ka data type kaise check kiya jata hai aur unhe zaroorat padne par dusre type mein kaise convert (cast) kiya jata hai.\n\n### 1. Kyun Zaroori Hai type()\nJab hum backend APIs (jaise Zomato ya UPI gateway) ke sath kaam karte hain, toh data aksar JSON ya strings ke form mein milta hai. Agar hum string amount ko integer ke sath add karenge, toh Python `TypeError` dega. Isiliye runtime par data type verify karna aur use cast karna zaroori hai.\n\n### 2. type() Function\nKisi bhi variable ka data type check karne ke liye `type()` function use hota hai:\n```python\nupi_amount = \"499.50\"\nprint(type(upi_amount))  # Output: <class 'str'>\n```\n\n### 3. Type Casting Functions\nPython mein built-in functions hote hain data conversion ke liye:\n- `int()`: String ya float ko integer mein badalta hai.\n- `float()`: Integer ya string ko decimal number mein badalta hai.\n- `str()`: Kisi bhi number ko string mein badalta hai.\n\n```python\nseats = \"3\"\nactual_seats = int(seats)\nprint(actual_seats + 2)  # Output: 5\n```\n\n### 4. Common Galti\n- **Galti**: Non-numeric string ko `int()` mein convert karna.\n- **Sahi Tarika**: Hamesha `try-except` block use karein jab user input ya external API data parse kar rahe hon.\n```python\nuser_input = \"Zomato123\"\ntry:\n    val = int(user_input)\nexcept ValueError:\n    print(\"Invalid number format\")\n```\n\n### 5. Interview Mein Kaise Poocha Jaata Hai\n**Q: type() aur isinstance() mein kya antar hai?**\n- `type(obj) == int` exact match check karta hai aur inheritance ko ignore karta hai.\n- `isinstance(obj, int)` inheritance ko bhi consider karta hai (agar koi class int se inherit hui hai toh true dega). Best practice ke roop mein `isinstance()` recommend kiya jata hai."
+  },
+  {
+   "point": "f-strings",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "f-strings Kyun Zaroori Hain",
+     "bullets": [
+      "Purane concatenation mein plus sign lagta hai",
+      "Code padhne mein mushkil hota hai",
+      "Variables ko direct string mein daalo",
+      "Python mein f-strings sabse best hain"
+     ],
+     "say": [
+      {
+       "hi": "Jab hum Zomato app mein user ko welcome message dikhate hain, toh hume name aur amount variable se join karna padta hai.",
+       "en": "Jab hum Zomato app mein user ko welcome message dikhate hain, toh hume name aur amount variable se join karna padta hai."
+      },
+      {
+       "hi": "Pehle developers plus operator use karte the jo ki bahut ganda lagta hai aur errors deta hai.",
+       "en": "Pehle developers plus operator use karte the jo ki bahut ganda lagta hai aur errors deta hai."
+      },
+      {
+       "hi": "Isi problem ko solve karne ke liye Python mein f-strings introduce ki gayi hain.",
+       "en": "Isi problem ko solve karne ke liye Python mein f-strings introduce ki gayi hain."
+      },
+      {
+       "hi": "Ye code ko clean banati hain aur execution speed bhi fast hoti hai.",
+       "en": "Ye code ko clean banati hain aur execution speed bhi fast hoti hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "flow",
+     "title": "f-string Execution Flow",
+     "steps": [
+      "String ke aage f lagao",
+      "Curly braces {} open karo",
+      "Variable name andar rakho",
+      "Python value se replace karega"
+     ],
+     "say": [
+      {
+       "hi": "Ab dekhte hain ki f-string background mein kaise kaam karti hai step by step.",
+       "en": "Ab dekhte hain ki f-string background mein kaise kaam karti hai step by step."
+      },
+      {
+       "hi": "Sabse pehle string ke starting mein lowercase f ya uppercase F lagana padta hai.",
+       "en": "Sabse pehle string ke starting mein lowercase f ya uppercase F lagana padta hai."
+      },
+      {
+       "hi": "Uske baad jahan variable chahiye, wahan curly braces yani ki brackets lagate hain.",
+       "en": "Uske baad jahan variable chahiye, wahan curly braces yani ki brackets lagate hain."
+      },
+      {
+       "hi": "Python interpreter run time par in braces ko variable ki actual value se replace kar deta hai.",
+       "en": "Python interpreter run time par in braces ko variable ki actual value se replace kar deta hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Zomato Order Message with f-string",
+     "lang": "python",
+     "code": "name = \"Rahul\"\nitem = \"Biryani\"\nprice = 299\n\nmsg = f\"Hello {name}, your {item} worth Rs.{price} is on the way!\"\nprint(msg)",
+     "output": "Hello Rahul, your Biryani worth Rs.299 is on the way!",
+     "say": [
+      {
+       "hi": "Yahan screen par dekho, humne ek Zomato order message ka real code likha hai.",
+       "en": "Yahan screen par dekho, humne ek Zomato order message ka real code likha hai."
+      },
+      {
+       "hi": "Name, item aur price teen alag variables hain jinko humne string ke andar inject kiya hai.",
+       "en": "Name, item aur price teen alag variables hain jinko humne string ke andar inject kiya hai."
+      },
+      {
+       "hi": "Dekho string ke shuru mein f likha hai aur curly braces ke andar variable ke naam hain.",
+       "en": "Dekho string ke shuru mein f likha hai aur curly braces ke andar variable ke naam hain."
+      },
+      {
+       "hi": "Jab hum isko print karte hain, toh terminal par exact formatted output milta hai.",
+       "en": "Jab hum isko print karte hain, toh terminal par exact formatted output milta hai."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Old Concatenation vs f-strings",
+     "left": {
+      "head": "Purana Tarika (+ sign)",
+      "items": [
+       "msg = \"Hello \" + name",
+       "Typecasting zaroori hai",
+       "Bahut saare quotes lagte hain"
+      ]
+     },
+     "right": {
+      "head": "Naya Tarika (f-string)",
+      "items": [
+       "msg = f\"Hello {name}\"",
+       "Auto type conversion",
+       "Padhne mein bilkul aasan"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Ab comparison dekho ki purane tarike mein aur f-string mein kya fark hai.",
+       "en": "Ab comparison dekho ki purane tarike mein aur f-string mein kya fark hai."
+      },
+      {
+       "hi": "Purane tarike mein plus sign use hota hai aur agar integer ho toh str() function lagana padta hai.",
+       "en": "Purane tarike mein plus sign use hota hai aur agar integer ho toh str() function lagana padta hai."
+      },
+      {
+       "hi": "Wahi f-string ke andar tum direct integers ya floats rakh sakte ho bina kisi tension ke.",
+       "en": "Wahi f-string ke andar tum direct integers ya floats rakh sakte ho bina kisi tension ke."
+      },
+      {
+       "hi": "Isliye industry mein hamesha f-strings hi use ki jaati hain AI aur backend development mein.",
+       "en": "Isliye industry mein hamesha f-strings hi use ki jaati hain AI aur backend development mein."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Expressions inside f-strings",
+     "lang": "python",
+     "code": "qty = 2\nrate = 150\n\nbill = f\"Total bill: Rs.{qty * rate}\"\nprint(bill)",
+     "output": "Total bill: Rs.300",
+     "say": [
+      {
+       "hi": "Sirf variables hi nahi, tum f-strings ke curly braces ke andar math expressions bhi chala sakte ho.",
+       "en": "Sirf variables hi nahi, tum f-strings ke curly braces ke andar math expressions bhi chala sakte ho."
+      },
+      {
+       "hi": "Yahan humne qty ko rate se multiply kiya hai braces ke andar hi.",
+       "en": "Yahan humne qty ko rate se multiply kiya hai braces ke andar hi."
+      },
+      {
+       "hi": "Python pehle calculation karega aur phir result ko string mein convert karke print kar dega.",
+       "en": "Python pehle calculation karega aur phir result ko string mein convert karke print kar dega."
+      },
+      {
+       "hi": "Ye feature AI prompts generate karte waqt bahut kaam aata hai.",
+       "en": "Ye feature AI prompts generate karte waqt bahut kaam aata hai."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "String Formatting and Decimal Places",
+     "lang": "python",
+     "code": "pi_val = 3.14159265\n\nformatted = f\"Value of Pi: {pi_val:.2f}\"\nprint(formatted)",
+     "output": "Value of Pi: 3.14",
+     "say": [
+      {
+       "hi": "Kabhi kabhi hume float values ko round off karke dikhana padta hai jaise ki currency ya percentage.",
+       "en": "Kabhi kabhi hume float values ko round off karke dikhana padta hai jaise ki currency ya percentage."
+      },
+      {
+       "hi": "Colon ke baad point two f likhne se value sirf do decimal places tak hi print hoti hai.",
+       "en": "Colon ke baad point two f likhne se value sirf do decimal places tak hi print hoti hai."
+      },
+      {
+       "hi": "Ye professional reports aur AI analytics dashboard banane ke liye bohot zaroori syntax hai.",
+       "en": "Ye professional reports aur AI analytics dashboard banane ke liye bohot zaroori syntax hai."
+      },
+      {
+       "hi": "Isko dhyan se yaad rakhna kyunki interview mein ispar question poochha ja sakta hai.",
+       "en": "Isko dhyan se yaad rakhna kyunki interview mein ispar question poochha ja sakta hai."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "f-strings Summary & Best Practices",
+     "bullets": [
+      "Always prefix string with f or F",
+      "Use curly braces for variables",
+      "Direct math inside braces allowed",
+      "Fastest string formatting method in Python"
+     ],
+     "say": [
+      {
+       "hi": "Toh f-strings ke baare mein ye saari baatein bilkul clear honi chahiye tumhare dimag mein.",
+       "en": "Toh f-strings ke baare mein ye saari baatein bilkul clear honi chahiye tumhare dimag mein."
+      },
+      {
+       "hi": "Hamesha yaad rakho ki f ya F lagana mat bhoolna warna variable as a text print ho jayega.",
+       "en": "Hamesha yaad rakho ki f ya F lagana mat bhoolna warna variable as a text print ho jayega."
+      },
+      {
+       "hi": "Ye Python ka sabse fast aur readable tarika hai strings ko format karne ka.",
+       "en": "Ye Python ka sabse fast aur readable tarika hai strings ko format karne ka."
+      },
+      {
+       "hi": "Ab hum agle topic ki taraf badhte hain jo ki AI apps mein input lene ke liye kaam aata hai.",
+       "en": "Ab hum agle topic ki taraf badhte hain jo ki AI apps mein input lene ke liye kaam aata hai."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### Week 1, Day 2: f-strings in Python\n\n#### Kyun (Real Problem)\nJab hum AI applications (jaise RAG apps ya LLM prompt builders) banate hain, toh hume dynamic data ko text prompts ke andar insert karna padta hai. Purane tarike jaise `+` operator ya `.format()` method code ko complex aur slow banate the.\n\n#### Kya (Definition)\nf-strings (Formatted string literals) Python 3.6 mein introduce ki gayi thi. Ye expressions ko strings ke andar embed karne ka sabse clean aur fast tarika deti hain.\n\n#### Kaise (Code Example)\n```python\nname = \"Rahul\"\nitem = \"Biryani\"\nprice = 299\n\nmsg = f\"Hello {name}, your {item} worth Rs.{price} is on the way!\"\nprint(msg)\n```\n\n#### Output\n```text\nHello Rahul, your Biryani worth Rs.299 is on the way!\n```\n\n### Advanced Usage: Float Formatting\n```python\naccuracy = 0.89542\nprint(f\"Model Accuracy: {accuracy:.2%}\")\n```\nOutput: `Model Accuracy: 89.54%`\n\n#### Common Galti\nString ke aage `f` likhna bhool jana. Agar tum `f` nahi likhoge, toh Python curly braces `{}` ko evaluate nahi karega aur as it is print kar dega.\n\n#### Interview Mein\nInterviewer pooch sakta hai: \"What is the performance difference between `%` formatting, `.format()`, and `f-strings`?\" \nAnswer: f-strings are evaluated at runtime and are significantly faster than older formatting methods because they are optimized at the bytecode level in modern Python versions."
+  },
+  {
+   "point": "string methods (split, strip, replace, join)",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "String Methods Introduction",
+     "say": [
+      {
+       "hi": "Strings ke andar data ko manipulate karne ke liye built-in methods ki zaroorat padti hai.",
+       "en": "Strings ke andar data ko manipulate karne ke liye built-in methods ki zaroorat padti hai."
+      },
+      {
+       "hi": "Jab user Zomato par dish search karta hai, to extra spaces ya capital letters hote hain.",
+       "en": "Jab user Zomato par dish search karta hai, to extra spaces ya capital letters hote hain."
+      },
+      {
+       "hi": "In problems ko solve karne ke liye split, strip, replace aur join methods use hote hain.",
+       "en": "In problems ko solve karne ke liye split, strip, replace aur join methods use hote hain."
+      },
+      {
+       "hi": "Ye sabhi methods original string ko nahi badalte, balki ek nayi string return karte hain.",
+       "en": "Ye sabhi methods original string ko nahi badalte, balki ek nayi string return karte hain."
+      }
+     ],
+     "bullets": [
+      "Data manipulation built-in methods",
+      "Cleaning messy user inputs",
+      "Split, strip, replace, join",
+      "Strings are immutable"
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Strip Method Code",
+     "lang": "python",
+     "code": "dish = \"   Paneer Tikka   \"\nprint(f\"Original: '{dish}'\")\ncleaned = dish.strip()\nprint(f\"Cleaned: '{cleaned}'\")",
+     "output": "Original: '   Paneer Tikka   '\nCleaned: 'Paneer Tikka'",
+     "say": [
+      {
+       "hi": "Pehle strip method dekhte hain jo unwanted spaces ko remove karta hai.",
+       "en": "Pehle strip method dekhte hain jo unwanted spaces ko remove karta hai."
+      },
+      {
+       "hi": "Zomato search box mein user galti se aage ya peeche space de deta hai.",
+       "en": "Zomato search box mein user galti se aage ya peeche space de deta hai."
+      },
+      {
+       "hi": "Strip function shuru aur ant ke saare extra spaces ko hata deta hai.",
+       "en": "Strip function shuru aur ant ke saare extra spaces ko hata deta hai."
+      },
+      {
+       "hi": "Output mein dekho ki single quotes ke beech ab koi extra space nahi bacha hai.",
+       "en": "Output mein dekho ki single quotes ke beech ab koi extra space nahi bacha hai."
+      }
+     ]
+    },
+    {
+     "type": "flow",
+     "title": "Strip Method Process",
+     "steps": [
+      "Get raw input string",
+      "Scan start and end",
+      "Remove whitespace characters",
+      "Return clean new string"
+     ],
+     "say": [
+      {
+       "hi": "Ab samajhte hain ki strip method andar kaise kaam karta hai step by step.",
+       "en": "Ab samajhte hain ki strip method andar kaise kaam karta hai step by step."
+      },
+      {
+       "hi": "Pehle Python raw input string ko memory mein read karta hai.",
+       "en": "Pehle Python raw input string ko memory mein read karta hai."
+      },
+      {
+       "hi": "Fir yeh starting aur ending positions par whitespace ko scan karta hai.",
+       "en": "Fir yeh starting aur ending positions par whitespace ko scan karta hai."
+      },
+      {
+       "hi": "Spaces hatane ke baad ek bilkul nayi clean string return kar deta hai.",
+       "en": "Spaces hatane ke baad ek bilkul nayi clean string return kar deta hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Split Method Code",
+     "lang": "python",
+     "code": "order = \"burger,fries,cola\"\nitems = order.split(\",\")\nprint(items)\nprint(\"First item:\", items[0])",
+     "output": "['burger', 'fries', 'cola']\nFirst item: burger",
+     "say": [
+      {
+       "hi": "Dusra important method split hai jo ek string ko list mein tod deta hai.",
+       "en": "Dusra important method split hai jo ek string ko list mein tod deta hai."
+      },
+      {
+       "hi": "Maano Zomato order mein multiple items comma separated aaye hain.",
+       "en": "Maano Zomato order mein multiple items comma separated aaye hain."
+      },
+      {
+       "hi": "Split method comma separator ke basis par saare items ko alag kar deta hai.",
+       "en": "Split method comma separator ke basis par saare items ko alag kar deta hai."
+      },
+      {
+       "hi": "Resulting output ek Python list banta hai jisse hum pehla item access karte hain.",
+       "en": "Resulting output ek Python list banta hai jisse hum pehla item access karte hain."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Split vs Join",
+     "left": {
+      "head": "Split Method",
+      "items": [
+       "Converts string to list",
+       "Takes delimiter as argument",
+       "Used for parsing text"
+      ]
+     },
+     "right": {
+      "head": "Join Method",
+      "items": [
+       "Converts list to string",
+       "Called on delimiter string",
+       "Used for combining text"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Ab split aur join methods ka antar achhe se samajh lo.",
+       "en": "Ab split aur join methods ka antar achhe se samajh lo."
+      },
+      {
+       "hi": "Split method string ko list mein convert karta hai delimiter ke hisaab se.",
+       "en": "Split method string ko list mein convert karta hai delimiter ke hisaab se."
+      },
+      {
+       "hi": "Wahin join method list ke elements koapas jod kar string banata hai.",
+       "en": "Wahin join method list ke elements koapas jod kar string banata hai."
+      },
+      {
+       "hi": "Dono ek dusre ke opposite kaam karte hain data processing pipelines mein.",
+       "en": "Dono ek dusre ke opposite kaam karte hain data processing pipelines mein."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Replace Method Code",
+     "lang": "python",
+     "code": "msg = \"Payment failed via UPI\"\nnew_msg = msg.replace(\"failed\", \"success\")\nprint(new_msg)\nprint(msg)",
+     "output": "Payment success via UPI\nPayment failed via UPI",
+     "say": [
+      {
+       "hi": "Teesra method replace hai jo kisi word ko doosre word se badalta hai.",
+       "en": "Teesra method replace hai jo kisi word ko doosre word se badalta hai."
+      },
+      {
+       "hi": "Jaise UPI payment status failed se success update karna ho.",
+       "en": "Jaise UPI payment status failed se success update karna ho."
+      },
+      {
+       "hi": "Replace method 'failed' ko dhoondh kar 'success' se replace kar deta hai.",
+       "en": "Replace method 'failed' ko dhoondh kar 'success' se replace kar deta hai."
+      },
+      {
+       "hi": "Dhyan do ki original msg variable change nahi hua hai kyunki strings immutable hain.",
+       "en": "Dhyan do ki original msg variable change nahi hua hai kyunki strings immutable hain."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Join Method Code",
+     "lang": "python",
+     "code": "words = [\"Dev\", \"Dhaaba\", \"AI\"]\nresult = \" \".join(words)\nprint(result)\npath = \"/\".join([\"home\", \"user\", \"docs\"])\nprint(path)",
+     "output": "Dev Dhaaba AI\nhome/user/docs",
+     "say": [
+      {
+       "hi": "Ab aakhri method join dekhte hain jo list of strings ko jodta hai.",
+       "en": "Ab aakhri method join dekhte hain jo list of strings ko jodta hai."
+      },
+      {
+       "hi": "Yahan space string par join method call kiya gaya hai list elements ke beech.",
+       "en": "Yahan space string par join method call kiya gaya hai list elements ke beech."
+      },
+      {
+       "hi": "Dusre example mein slash separator use karke file path banaya gaya hai.",
+       "en": "Dusre example mein slash separator use karke file path banaya gaya hai."
+      },
+      {
+       "hi": "Ye methods real-world backend applications mein data cleaning ke liye bahut zaroori hain.",
+       "en": "Ye methods real-world backend applications mein data cleaning ke liye bahut zaroori hain."
+      }
+     ]
+    }
+   ],
+   "notes": "### Week 1: Python ki Neev - Day 2: String Methods (split, strip, replace, join)\n\n#### 1. Kyun Zaroori Hai? (Real Problem)\nJab user Zomato ya UPI app par input deta hai, toh data mein extra spaces, galat delimiters ya unwanted words ho sakte hain. Backend par clean processing ke liye string methods anivarya hain.\n\n#### 2. Kya Hai? (Definition)\nString methods Python ke built-in functions hain jo string data ko analyze aur transform karne mein madad karte hain. Yaad rakhein, strings **immutable** hoti hain, yani har method ek **nayi string** return karta hai.\n\n#### 3. Kaise Karein? (Code & Commands)\n\nSetup command (Terminal):\n```bash\npython3 --version\n```\n\nCode Example:\n```python\n# 1. strip()\nuserInput = \"   Chicken Biryani   \"\ncleanInput = userInput.strip()\nprint(cleanInput)  # Output: Chicken Biryani\n\n# 2. split()\ncsvData = \"item1,item2,item3\"\nitems = csvData.split(\",\")\nprint(items)  # Output: ['item1', 'item2', 'item3']\n\n# 3. replace()\nstatus = \"Transaction failed\"\nupdatedStatus = status.replace(\"failed\", \"successful\")\nprint(updatedStatus)  # Output: Transaction successful\n\n# 4. join()\nwordsList = [\"Python\", \"AI\", \"Engineer\"]\nsentence = \" \".join(wordsList)\nprint(sentence)  # Output: Python AI Engineer\n```\n\n#### 4. Common Galti\n- Galti: `text.strip()` likhne ke baad sochna ki original `text` variable change ho gaya.\n- Sahi: Strings immutable hain, isliye hamesha nayi string ko naye variable mein store karein: `new_text = text.strip()`.\n\n#### 5. Interview Mein Kaise Poocha Jaata Hai?\n- Q: Kya string methods original string ko modify karte hain?\n- Ans: Nahi, Python mein strings immutable hoti hain, isliye string methods hamesha ek nayi modified string return karte hain."
+  },
+  {
+   "point": "slicing",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Slicing Ka Matlab",
+     "bullets": [
+      "String ka bada hissa kaatna",
+      "Start, stop aur step dena",
+      "Original string safe rehti hai"
+     ],
+     "say": [
+      {
+       "hi": "Strings mein slicing ka matlab hai ek bade string se chhota tukda alag karna.",
+       "en": "Strings mein slicing ka matlab hai ek bade string se chhota tukda alag karna."
+      },
+      {
+       "hi": "Jab tumhe Zomato order ID ka sirf pehla ya aakhiri hissa chahiye ho.",
+       "en": "Jab tumhe Zomato order ID ka sirf pehla ya aakhiri hissa chahiye ho."
+      },
+      {
+       "hi": "Hum start index, stop index aur step size ka use karte hain.",
+       "en": "Hum start index, stop index aur step size ka use karte hain."
+      },
+      {
+       "hi": "Yeh original string ko badalta nahi hai, ek naya string return karta hai.",
+       "en": "Yeh original string ko badalta nahi hai, ek naya string return karta hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Basic Slicing Syntax",
+     "lang": "python",
+     "code": "order_id = \"ZOMATO12345\"\nsub_id = order_id[0:6]\nprint(sub_id)\nlast_digits = order_id[6:]\nprint(last_digits)",
+     "output": "ZOMATO\n12345",
+     "say": [
+      {
+       "hi": "Yahan code mein humne order_id variable banaya hai ZOMATO12345 value ke sath.",
+       "en": "Yahan code mein humne order_id variable banaya hai ZOMATO12345 value ke sath."
+      },
+      {
+       "hi": "order_id square brackets ke andar 0 colon 6 likhne se index zero se paanch tak cut hota hai.",
+       "en": "order_id square brackets ke andar 0 colon 6 likhne se index zero se paanch tak cut hota hai."
+      },
+      {
+       "hi": "Stop index hamesha exclusive hota hai, matlab index six include nahi hoga.",
+       "en": "Stop index hamesha exclusive hota hai, matlab index six include nahi hoga."
+      },
+      {
+       "hi": "Aakhiri line mein colon ke baad kuch nahi likha, iska matlab end tak chalo.",
+       "en": "Aakhiri line mein colon ke baad kuch nahi likha, iska matlab end tak chalo."
+      }
+     ]
+    },
+    {
+     "type": "flow",
+     "title": "Slicing Index Process",
+     "steps": [
+      "String memory mein store",
+      "Start index dhundho",
+      "Stop index tak jao",
+      "Tukda bahar nikalo"
+     ],
+     "say": [
+      {
+       "hi": "Slicing background mein kaise kaam karti hai, is flow chart ko dekho.",
+       "en": "Slicing background mein kaise kaam karti hai, is flow chart ko dekho."
+      },
+      {
+       "hi": "Pehle poora string memory mein indexes ke sath store hota hai.",
+       "en": "Pehle poora string memory mein indexes ke sath store hota hai."
+      },
+      {
+       "hi": "Python tumhare diye start index par apni position set karta hai.",
+       "en": "Python tumhare diye start index par apni position set karta hai."
+      },
+      {
+       "hi": "Wahan se stop index ke pehle wale character tak data extract hota hai.",
+       "en": "Wahan se stop index ke pehle wale character tak data extract hota hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "compare",
+     "title": "Positive vs Negative Indexing",
+     "left": {
+      "head": "Positive Slicing",
+      "items": [
+       "Left se shuru hoti hai",
+       "Index 0 se start",
+       "Aage ki taraf badhti hai"
+      ]
+     },
+     "right": {
+      "head": "Negative Slicing",
+      "items": [
+       "Right se shuru hoti hai",
+       "Index -1 se start",
+       "Peeche ki taraf badhti hai"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Ab samajhte hain positive aur negative indexing mein kya fark hota hai.",
+       "en": "Ab samajhte hain positive aur negative indexing mein kya fark hota hai."
+      },
+      {
+       "hi": "Positive slicing left side se shuru hoti hai aur zero se count karti hai.",
+       "en": "Positive slicing left side se shuru hoti hai aur zero se count karti hai."
+      },
+      {
+       "hi": "Negative slicing right side yani aakhiri character se start hoti hai.",
+       "en": "Negative slicing right side yani aakhiri character se start hoti hai."
+      },
+      {
+       "hi": "Agar aakhiri ke kuch characters chahiye, toh negative indexing best hoti hai.",
+       "en": "Agar aakhiri ke kuch characters chahiye, toh negative indexing best hoti hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Negative Slicing Code",
+     "lang": "python",
+     "code": "pnr = \"IRCTC987654\"\nprint(pnr[-6:])\nprint(pnr[:-6])\nprint(pnr[::-1])",
+     "output": "987654\nIRCTC\n456789CTCRI",
+     "say": [
+      {
+       "hi": "Is code mein humne IRCTC ticket ka PNR number liya hai variable pnr ke andar.",
+       "en": "Is code mein humne IRCTC ticket ka PNR number liya hai variable pnr ke andar."
+      },
+      {
+       "hi": "pr minus six colon likhne se peeche ke chhe digits mil jaate hain.",
+       "en": "pnr minus six colon likhne se peeche ke chhe digits mil jaate hain."
+      },
+      {
+       "hi": "pnr colon minus six likhne se aage ka station code alag ho jata hai.",
+       "en": "pnr colon minus six likhne se aage ka station code alag ho jata hai."
+      },
+      {
+       "hi": "Aakhiri line mein do baar colon aur minus one likhne se string reverse ho jati hai.",
+       "en": "Aakhiri line mein do baar colon aur minus one likhne se string reverse ho jati hai."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Step Size Ka Role",
+     "bullets": [
+      "Characters ko skip karna",
+      "Default step size one hoti hai",
+      "Negative step reverse karta hai"
+     ],
+     "say": [
+      {
+       "hi": "Slicing mein teesri cheez hoti hai step size, jo characters ko skip karti hai.",
+       "en": "Slicing mein teesri cheez hoti hai step size, jo characters ko skip karti hai."
+      },
+      {
+       "hi": "Agar step two doge, toh ek character chhod kar agla character aayega.",
+       "en": "Agar step two doge, toh ek character chhod kar agla character aayega."
+      },
+      {
+       "hi": "By default step ki value one hoti hai, matlab koi skip nahi hoga.",
+       "en": "By default step ki value one hoti hai, matlab koi skip nahi hoga."
+      },
+      {
+       "hi": "Negative step dene par string ulte direction mein read honi shuru hoti hai.",
+       "en": "Negative step dene par string ulte direction mein read honi shuru hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Step Size Example",
+     "lang": "python",
+     "code": "code_str = \"AI_ENGINEER\"\nprint(code_str[0:10:2])\nprint(code_str[::2])",
+     "output": "A_EGE\nA_EGE",
+     "say": [
+      {
+       "hi": "Yahan code_str variable mein AI_ENGINEER store kiya gaya hai.",
+       "en": "Yahan code_str variable mein AI_ENGINEER store kiya gaya hai."
+      },
+      {
+       "hi": "Pehli print statement mein humne zero se ten tak range di hai aur step two rakha hai.",
+       "en": "Pehli print statement mein humne zero se ten tak range di hai aur step two rakha hai."
+      },
+      {
+       "hi": "Isse har doosra character print hota hai aur output A underscore E G E aata hai.",
+       "en": "Isse har doosra character print hota hai aur output A underscore E G E aata hai."
+      },
+      {
+       "hi": "Doosri line mein start aur stop khali chhod kar sirf step two diya hai.",
+       "en": "Doosri line mein start aur stop khali chhod kar sirf step two diya hai."
+      }
+     ]
+    }
+   ],
+   "notes": "### Week 1: Python ki Neev - Day 2 (Slicing)\n\nSlicing Python mein strings ka ek bohot powerful feature hai. Iska use karke hum ek bade string ka koi bhi chhota sa tukda (substring) extract kar sakte hain bina original string ko badle.\n\n### Syntax\n```python\nstring_name[start : stop : step]\n```\n- **start**: Yeh index inclusive hota hai (yahan se shuru hoga).\n- **stop**: Yeh index exclusive hota hai (yahan tak chalega par ise include nahi karega).\n- **step**: Kitne characters aage ya peeche jump karna hai.\n\n### Code Examples\n\n#### 1. Basic Slicing\n```python\norder_id = \"ZOMATO12345\"\nsub_id = order_id[0:6]\nprint(sub_id) # Output: ZOMATO\nlast_digits = order_id[6:]\nprint(last_digits) # Output: 12345\n```\n\n#### 2. Negative Slicing aur Reverse\n```python\npnr = \"IRCTC987654\"\nprint(pnr[-6:]) # Output: 987654\nprint(pnr[:-6]) # Output: IRCTC\nprint(pnr[::-1]) # Output: 456789CTCRI\n```\n\n#### 3. Step Size\n```python\ncode_str = \"AI_ENGINEER\"\nprint(code_str[0:10:2]) # Output: A_EGE\n```\n\n### Common Galti\n1. Stop index ko inclusive samajh lena: Agar tumhe index 5 tak characters chahiye, toh stop index 6 dena padega kyunki stop index hamesha exclusive hota hai.\n2. Out of bounds error expect karna: Python slicing mein agar index limit se bahar chala jaye, toh error nahi aata, balki wahan tak ka available string mil jata hai.\n\n### Interview Mein Kaise Poocha Jaata Hai\nInterviewer aksar poochte hain: \"Kya Python mein string slicing error deti hai agar index array length se bada ho?\" \nSahi jawab: \"Nahi, Python mein string slicing out-of-bounds error nahi deti, woh available characters tak hi slice return karti hai. Sath hi, `string[::-1]` ka use karke string reverse karne ka interview mein sabse zyada pucha jata hai.\""
+  },
+  {
+   "point": "input()",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Kyun Zaroori Hai input()?",
+     "bullets": [
+      "Hardcoded values production mein kaam nahi",
+      "User se dynamic data lena padta",
+      "Zomato par item search karne ke liye",
+      "Python mein input() function use hota"
+     ],
+     "say": [
+      {
+       "hi": "Production system mein values ko code ke andar hardcode nahi kiya jata hai.",
+       "en": "Production system mein values ko code ke andar hardcode nahi kiya jata hai."
+      },
+      {
+       "hi": "Agar user Zomato par dish search kare, to runtime par input lena padta hai.",
+       "en": "Agar user Zomato par dish search kare, to runtime par input lena padta hai."
+      },
+      {
+       "hi": "Python mein user se data lene ke liye hum input function use karte hain.",
+       "en": "Python mein user se data lene ke liye hum input function use karte hain."
+      },
+      {
+       "hi": "Ye terminal se string format mein data read karta hai.",
+       "en": "Ye terminal se string format mein data read karta hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "flow",
+     "title": "input() Execution Flow",
+     "steps": [
+      "Prompt display",
+      "User types text",
+      "Enter pressed",
+      "String returned"
+     ],
+     "say": [
+      {
+       "hi": "Jab input function chalta hai, sabse pehle prompt screen par dikhta hai.",
+       "en": "Jab input function chalta hai, sabse pehle prompt screen par dikhta hai."
+      },
+      {
+       "hi": "User apne keyboard se kuch type karta hai aur enter press karta hai.",
+       "en": "User apne keyboard se kuch type karta hai aur enter press karta hai."
+      },
+      {
+       "hi": "Python us typed data ko memory mein string ke roop mein store karta hai.",
+       "en": "Python us typed data ko memory mein string ke roop mein store karta hai."
+      },
+      {
+       "hi": "Fir aage ke code mein hum is variable ko use kar sakte hain.",
+       "en": "Fir aage ke code mein hum is variable ko use kar sakte hain."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Basic input() Example",
+     "lang": "python",
+     "code": "name = input(\"Enter your name: \")\nprint(\"Hello\", name)\nprint(type(name))",
+     "output": "Enter your name: Rahul\nHello Rahul\n<class 'str'>",
+     "say": [
+      {
+       "hi": "Pehle line mein input function ke andar ek prompt string pass ki gayi hai.",
+       "en": "Pehle line mein input function ke andar ek prompt string pass ki gayi hai."
+      },
+      {
+       "hi": "Jab program run hoga, terminal par Enter your name: print hoga.",
+       "en": "Jab program run hoga, terminal par Enter your name: print hoga."
+      },
+      {
+       "hi": "User Rahul type karega, jo name variable mein string ban kar save hoga.",
+       "en": "User Rahul type karega, jo name variable mein string ban kar save hoga."
+      },
+      {
+       "hi": "Type check karne par pata chalega ki input hamesha str return karta hai.",
+       "en": "Type check karne par pata chalega ki input hamesha str return karta hai."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Critical Rule: String Return Type",
+     "bullets": [
+      "input() always returns a string type",
+      "Number enter karne par bhi string milegi",
+      "Maths operations ke liye type casting",
+      "int() ya float() function use karein"
+     ],
+     "say": [
+      {
+       "hi": "Ek bahut badi baat yaad rakhni hai, input function hamesha string deta hai.",
+       "en": "Ek bahut badi baat yaad rakhni hai, input function hamesha string deta hai."
+      },
+      {
+       "hi": "Agar user number 10 bhi enter kare, to wo string 10 banega.",
+       "en": "Agar user number 10 bhi enter kare, to wo string 10 banega."
+      },
+      {
+       "hi": "Agar us par maths operation karna hai toh type casting karni padegi.",
+       "en": "Agar us par maths operation karna hai toh type casting karni padegi."
+      },
+      {
+       "hi": "Hum int ya float function ka use karke string ko number banate hain.",
+       "en": "Hum int ya float function ka use karke string ko number banate hain."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Type Casting with input()",
+     "lang": "python",
+     "code": "age_str = input(\"Enter age: \")\nage = int(age_str)\nnext_year = age + 1\nprint(\"Next year:\", next_year)",
+     "output": "Enter age: 25\nNext year: 26",
+     "say": [
+      {
+       "hi": "Is code mein pehle user se age string format mein li gayi hai.",
+       "en": "Is code mein pehle user se age string format mein li gayi hai."
+      },
+      {
+       "hi": "Fir int function use karke us string ko integer number mein convert kiya.",
+       "en": "Fir int function use karke us string ko integer number mein convert kiya."
+      },
+      {
+       "hi": "Ab hum isme 1 add kar sakte hain bina kisi error ke.",
+       "en": "Ab hum isme 1 add kar sakte hain bina kisi error ke."
+      },
+      {
+       "hi": "Agar int me badle bina add karte, toh Python TypeError throw karta.",
+       "en": "Agar int me badle bina add karte, toh Python TypeError throw karta."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Without Casting vs With Casting",
+     "left": {
+      "head": "Without Casting",
+      "items": [
+       "input() returns str",
+       "5 + 5 gives 55",
+       "String concatenation happens",
+       "Logic breaks completely"
+      ]
+     },
+     "right": {
+      "head": "With Casting",
+      "items": [
+       "int(input()) converts",
+       "5 + 5 gives 10",
+       "Arithmetic addition happens",
+       "Correct logic executed"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Left side dekho, agar bina cast kiye input add karoge toh error nahi aayegi.",
+       "en": "Left side dekho, agar bina cast kiye input add karoge toh error nahi aayegi."
+      },
+      {
+       "hi": "Lekin 5 aur 5 milkar 10 nahi balki 55 ban jayenge.",
+       "en": "Lekin 5 aur 5 milkar 10 nahi balki 55 ban jayenge."
+      },
+      {
+       "hi": "Right side par humne int casting ki hai jisse sahi math calculation ho.",
+       "en": "Right side par humne int casting ki hai jisse sahi math calculation ho."
+      },
+      {
+       "hi": "AI apps mein user age ya price lete waqt ye galti bilkul nahi karni.",
+       "en": "AI apps mein user age ya price lete waqt ye galti bilkul nahi karni."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Zomato Bill Calculation Example",
+     "lang": "python",
+     "code": "price = float(input(\"Enter price: \"))\nqty = int(input(\"Enter quantity: \"))\ntotal = price * qty\nprint(\"Total bill: Rs.\", total)",
+     "output": "Enter price: 249.50\nEnter quantity: 2\nTotal bill: Rs. 499.0",
+     "say": [
+      {
+       "hi": "Ek chhota real life Zomato bill calculation ka example dekhte hain.",
+       "en": "Ek chhota real life Zomato bill calculation ka example dekhte hain."
+      },
+      {
+       "hi": "Price decimal mein ho sakta hai isliye float input use kiya hai.",
+       "en": "Price decimal mein ho sakta hai isliye float input use kiya hai."
+      },
+      {
+       "hi": "Quantity hamesha whole number hogi isliye int use kiya hai.",
+       "en": "Quantity hamesha whole number hogi isliye int use kiya hai."
+      },
+      {
+       "hi": "Dono ko multiply karke final bill terminal par print kar diya.",
+       "en": "Dono ko multiply karke final bill terminal par print kar diya."
+      }
+     ]
+    }
+   ],
+   "notes": "### Python input() Function\n\nUser se runtime par data lene ke liye `input()` function ka use kiya jata hai. Ye terminal ya console par prompt show karta hai aur user ke type kiye hue data ko **hamesha string (`str`)** ke format mein return karta hai.\n\n### Syntax\n```python\nvariable_name = input(\"Prompt message: \")\n```\n\n### Key Concepts\n- **String Return Type**: `input()` function ka output hamesha string hota hai, chahe user number hi kyu na enter kare.\n- **Type Casting**: Numbers par mathematical operations perform karne ke liye `int()` ya `float()` function se input ko convert karna zaroori hai.\n\n### Code Example\n```python\n# Zomato item order quantity calculation\nitem_price = float(input(\"Enter item price: \"))\nquantity = int(input(\"Enter quantity: \"))\n\ntotal_amount = item_price * quantity\nprint(\"Total Payable Amount:\", total_amount)\n```\n\n### Common Galti\n`input()` ke output ko direct integer ya float samajh kar arithmetic operations (`+`, `-`) perform karna, jisse string concatenation (`5 + 5 = 55`) ya `TypeError` ho jata hai.\n\n### Interview Mein\nInterviewer puch sakta hai: \"Python mein user input ka data type kya hota hai aur agar hume age leni ho toh code kaise likhenge?\" \nAnswer: \"Input function hamesha string return karta hai, isliye age ke liye hume `int(input())` use karke type cast karna padta hai taaki numerical operations ho sakein.\""
+  }
+ ],
+ "recap": [],
+ "quiz": [
+  {
+   "q": "Python mein dynamic typing ka matlab kya hota hai?",
+   "options": [
+    "Variable ko pehle type batana padta hai",
+    "Variable ka type run-time par value ke hisaab se decide hota hai",
+    "Variables ka type kabhi change nahi ho sakta",
+    "Sirf integers hi store ho sakte hain"
+   ],
+   "answer": 1,
+   "why": "Python ek dynamically typed language hai jisme variable ko explicitly type declare kiye bina value assign ki ja sakti hai aur type run-time par detect hota hai."
+  },
+  {
+   "q": "Agar x = '10' hai, toh type(x) kya return karega?",
+   "options": [
+    "int",
+    "float",
+    "str",
+    "bool"
+   ],
+   "answer": 2,
+   "why": "Double quotes ke andar likhi gayi koi bhi value string (str) hoti hai, chahe uske andar numbers hi kyun na ho."
+  },
+  {
+   "q": "String slicing mein 'Python'[1:4] ka output kya hoga?",
+   "options": [
+    "Pyt",
+    "yth",
+    "ytho",
+    "ython"
+   ],
+   "answer": 1,
+   "why": "Index 1 par 'y' hai aur index 4 exclusive hota hai, isliye index 1, 2, aur 3 ('y', 't', 'h') print honge."
+  },
+  {
+   "q": "input() function Python mein by default kis data type ki value return karta hai?",
+   "options": [
+    "int",
+    "float",
+    "str",
+    "bool"
+   ],
+   "answer": 2,
+   "why": "input() function hamesha user se input ko string (str) format mein hi leta hai."
+  },
+  {
+   "q": "Inmein se kaun sa string method string ke aage aur peeche ke whitespaces ko hataata hai?",
+   "options": [
+    "split()",
+    "strip()",
+    "replace()",
+    "join()"
+   ],
+   "answer": 1,
+   "why": "strip() method string ke start aur end ke extra spaces ko remove karne ke liye use hota hai."
+  }
+ ],
+ "interview": [
+  {
+   "q": "What is the difference between dynamic typing and static typing?",
+   "a": "In static typing (like Java/C++), variable types must be declared explicitly before compilation. In dynamic typing (like Python), types are determined automatically at runtime based on the assigned value."
+  },
+  {
+   "q": "Why are strings immutable in Python?",
+   "a": "Strings are immutable because once created, their contents cannot be changed in-place in memory. Any modification creates a new string object, which helps in memory optimization and security (like hashing)."
+  },
+  {
+   "q": "How does input() function handle data types?",
+   "a": "The input() function always reads the input from the console as a string data type. If numerical operations are needed, explicit type casting using int() or float() must be performed."
+  }
+ ],
+ "practice": "1. Ek Python script file banao jiska naam `bill_calculator.py` ho.\n2. User se `input()` function ka use karke item ka base price aur GST percentage maango.\n3. User ke input ko `float()` ya `int()` mein type cast karo taaki mathematical calculations ho sakein.\n4. Formula use karke total bill calculate karo: `total = base_price + (base_price * gst_percentage / 100)`.\n5. f-string ka use karke ek clean aur formatted output print karo jo base price, GST aur final total dikhaye.",
+ "summary": "Aaj humne variables, data types, type casting, f-strings, aur string methods ko detail mein seekha. Yeh fundamentals AI aur RAG apps ke data preprocessing ke liye base banate hain.",
+ "yt_title": "Variables & Data Types in Python: Zero se Advanced (Hindi)",
+ "yt_hook": "Python mein variables aur data types kaise kaam karte hain? Seekho int, float, str, casting, aur f-strings ekdum detail mein real examples ke saath.",
+ "yt_learn": [
+  "Variables aur memory allocation ka concept",
+  "int, float, str, bool aur None data types",
+  "Dynamic typing aur type() function ka use",
+  "Explicit type casting (int se str, str se int)",
+  "f-strings ke zariye string formatting",
+  "Important string methods (split, strip, replace)",
+  "String slicing aur input() function ka use"
+ ],
+ "yt_tags": [
+  "python variables in hindi",
+  "python data types tutorial",
+  "python strings in hindi",
+  "type casting in python",
+  "f strings python",
+  "string methods python",
+  "python input function",
+  "python for beginners in hindi",
+  "learn python programming",
+  "devdhaaba python",
+  "python dynamic typing",
+  "python string slicing",
+  "python interview questions variables",
+  "python basics in hindi",
+  "python bill calculator project"
+ ]
+}
