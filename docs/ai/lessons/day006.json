@@ -1,0 +1,1091 @@
+{
+ "day": {
+  "day": 6,
+  "week": 1,
+  "week_title": "Python ki Neev",
+  "phase": "Python",
+  "kind": "dsa",
+  "title": "DSA Day: Python mein Arrays aur Hashing",
+  "points": [
+   "Big-O basics",
+   "list aur dict operations ki complexity",
+   "two sum hashmap se",
+   "frequency counting (Counter)",
+   "sorting (sorted, key)"
+  ],
+  "practice": "3 sawaal: Two Sum, Valid Anagram, Contains Duplicate",
+  "track": "ai",
+  "slot": 6
+ },
+ "sections": [
+  {
+   "point": "Big-O basics",
+   "scenes": [
+    {
+     "type": "compare",
+     "title": "Execution Time vs Big-O Notation",
+     "left": {
+      "head": "Wall-Clock Time (Seconds)",
+      "items": [
+       "Hardware dependent (CPU/RAM)",
+       "Background processes distort result",
+       "Fails across different machines"
+      ]
+     },
+     "right": {
+      "head": "Big-O Notation (Operations)",
+      "items": [
+       "Hardware se independent metric",
+       "Input size N ke growth pe focus",
+       "Standard industry benchmark"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Software engineering mein hum algorithm ki speed ko seconds ya milliseconds mein nahi naapte hain.",
+       "en": "Software engineering mein hum algorithm ki speed ko seconds ya milliseconds mein nahi naapte hain."
+      },
+      {
+       "hi": "Agar wahi code tumhare i9 laptop par chalega to fast hoga, aur production server par slow ho sakta hai.",
+       "en": "Agar wahi code tumhare i9 laptop par chalega to fast hoga, aur production server par slow ho sakta hai."
+      },
+      {
+       "hi": "Isliye hum Big-O notation ka use karte hain, jo input data badhne par operations ka rate of growth batata hai.",
+       "en": "Isliye hum Big-O notation ka use karte hain, jo input data badhne par operations ka rate of growth batata hai."
+      },
+      {
+       "hi": "Big-O hume mathematical upper bound deta hai, yaani worst-case scenario mein code kitna time lega.",
+       "en": "Big-O hume mathematical upper bound deta hai, yaani worst-case scenario mein code kitna time lega."
+      },
+      {
+       "hi": "AI applications mein jab 10 lakh embeddings aate hain, tab galat complexity poora system crash kar sakti hai.",
+       "en": "AI applications mein jab 10 lakh embeddings aate hain, tab galat complexity poora system crash kar sakti hai."
+      },
+      {
+       "hi": "Har software developer aur AI engineer ko Big-O ki deep samajh hona compulsory hai.",
+       "en": "Har software developer aur AI engineer ko Big-O ki deep samajh hona compulsory hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "flow",
+     "title": "Time Complexity: Growth Hierarchy",
+     "steps": [
+      "O(1) Constant",
+      "O(log N) Logarithmic",
+      "O(N) Linear",
+      "O(N log N) Sorting",
+      "O(N^2) Quadratic"
+     ],
+     "say": [
+      {
+       "hi": "Complexity chart mein sabse fastest execution O(1) hota hai, jise hum constant time kehte hain.",
+       "en": "Complexity chart mein sabse fastest execution O(1) hota hai, jise hum constant time kehte hain."
+      },
+      {
+       "hi": "Uske baad O(log N) aata hai, jismein har step par input data aadha ho jaata hai, jaise Binary Search.",
+       "en": "Uske baad O(log N) aata hai, jismein har step par input data aadha ho jaata hai, jaise Binary Search."
+      },
+      {
+       "hi": "O(N) yaani linear time, jahan har ek element ko exactly ek baar process kiya jaata hai.",
+       "en": "O(N) yaani linear time, jahan har ek element ko exactly ek baar process kiya jaata hai."
+      },
+      {
+       "hi": "O(N log N) standard efficient sorting algorithms jaise Merge Sort ya Timsort ka time complexity hota hai.",
+       "en": "O(N log N) standard efficient sorting algorithms jaise Merge Sort ya Timsort ka time complexity hota hai."
+      },
+      {
+       "hi": "O(N^2) quadratic time hota hai, jahan nested loops hote hain aur data double hone par time chaar guna badhta hai.",
+       "en": "O(N^2) quadratic time hota hai, jahan nested loops hote hain aur data double hone par time chaar guna badhta hai."
+      },
+      {
+       "hi": "Production code mein hamari koshish hamesha O(1), O(log N), ya maximum O(N) achieve karne ki hoti hai.",
+       "en": "Production code mein hamari koshish hamesha O(1), O(log N), ya maximum O(N) achieve karne ki hoti hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "O(1) Constant Time Operations",
+     "lang": "python",
+     "code": "# UPI transaction status direct lookup\ntransactions = {\n    \"txn_101\": \"SUCCESS\",\n    \"txn_102\": \"FAILED\",\n    \"txn_103\": \"PENDING\"\n}\n\ndef get_status(txn_id: str) -> str:\n    # Dictionary lookup is hash-based: O(1)\n    return transactions.get(txn_id, \"NOT_FOUND\")\n\nstatus = get_status(\"txn_102\")\nprint(f\"Status: {status}\")",
+     "output": "Status: FAILED",
+     "say": [
+      {
+       "hi": "Screen par dekho, yahan transactions dictionary mein humne kuch payment status store kiye hain.",
+       "en": "Screen par dekho, yahan transactions dictionary mein humne kuch payment status store kiye hain."
+      },
+      {
+       "hi": "Function get_status ke andar humne transactions.get method call karke direct key access kiya hai.",
+       "en": "Function get_status ke andar humne transactions.get method call karke direct key access kiya hai."
+      },
+      {
+       "hi": "Dictionary internal hashing algorithm ka use karti hai, isliye iska lookup time hamesha O(1) hota hai.",
+       "en": "Dictionary internal hashing algorithm ka use karti hai, isliye iska lookup time hamesha O(1) hota hai."
+      },
+      {
+       "hi": "Chaahe dictionary mein 10 records hon ya 10 crore records, search karne ka time hamesha same rahega.",
+       "en": "Chaahe dictionary mein 10 records hon ya 10 crore records, search karne ka time hamesha same rahega."
+      },
+      {
+       "hi": "Array ya list mein index ke through value fetch karna jaise arr[0], wo bhi pure O(1) operation hota hai.",
+       "en": "Array ya list mein index ke through value fetch karna jaise arr[0], wo bhi pure O(1) operation hota hai."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "O(N) Linear Time Operations",
+     "lang": "python",
+     "code": "# Searching unindexed UPI transaction list\ntxn_list = [\"txn_101\", \"txn_102\", \"txn_103\"]\n\ndef search_transaction(target: str) -> bool:\n    # Linear search over N elements: O(N)\n    for txn in txn_list:\n        if txn == target:\n            return True\n    return False\n\nis_found = search_transaction(\"txn_102\")\nprint(f\"Found: {is_found}\")",
+     "output": "Found: True",
+     "say": [
+      {
+       "hi": "Ab is code ko dekho, yahan hum transactions ko ek plain Python list ke andar store kar rahe hain.",
+       "en": "Ab is code ko dekho, yahan hum transactions ko ek plain Python list ke andar store kar rahe hain."
+      },
+      {
+       "hi": "search_transaction function mein hum for loop chala kar har ek element ko target se compare karte hain.",
+       "en": "search_transaction function mein hum for loop chala kar har ek element ko target se compare karte hain."
+      },
+      {
+       "hi": "Worst-case scenario mein agar target element last index par ho ya exist hi na kare, loop poora N baar chalega.",
+       "en": "Worst-case scenario mein agar target element last index par ho ya exist hi na kare, loop poora N baar chalega."
+      },
+      {
+       "hi": "Agar list mein N elements hain, to maximum comparisons bhi N honge, isliye ise linear time O(N) bolte hain.",
+       "en": "Agar list mein N elements hain, to maximum comparisons bhi N honge, isliye ise linear time O(N) bolte hain."
+      },
+      {
+       "hi": "Data 10 guna badhega, to code execute hone ka time bhi linear proportions mein 10 guna badh jaayega.",
+       "en": "Data 10 guna badhega, to code execute hone ka time bhi linear proportions mein 10 guna badh jaayega."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "O(N^2) Quadratic Time Operations",
+     "lang": "python",
+     "code": "# Brute-force duplicate detection: O(N^2)\ntxn_ids = [\"txn_101\", \"txn_102\", \"txn_101\"]\n\ndef has_duplicate(records: list) -> bool:\n    n = len(records)\n    for i in range(n):              # Runs N times\n        for j in range(i + 1, n):   # Runs N times\n            if records[i] == records[j]:\n                return True\n    return False\n\nprint(f\"Has duplicate: {has_duplicate(txn_ids)}\")",
+     "output": "Has duplicate: True",
+     "say": [
+      {
+       "hi": "Ye example brute-force duplicate check ka hai, jismein nested loops ka use kiya gaya hai.",
+       "en": "Ye example brute-force duplicate check ka hai, jismein nested loops ka use kiya gaya hai."
+      },
+      {
+       "hi": "Outer loop index zero se le kar N tak chal raha hai, aur inner loop bache huye sabhi elements ko check karta hai.",
+       "en": "Outer loop index zero se le kar N tak chal raha hai, aur inner loop bache huye sabhi elements ko check karta hai."
+      },
+      {
+       "hi": "Total comparisons approximately N multiplied by N divided by two hote hain, jo Big-O mein O(N^2) banta hai.",
+       "en": "Total comparisons approximately N multiplied by N divided by two hote hain, jo Big-O mein O(N^2) banta hai."
+      },
+      {
+       "hi": "Agar transactions 1,000 hain, to iterations 10 lakh honge, lekin agar input 1 lakh hua to system hang ho jaayega.",
+       "en": "Agar transactions 1,000 hain, to iterations 10 lakh honge, lekin agar input 1 lakh hua to system hang ho jaayega."
+      },
+      {
+       "hi": "Real production code mein hum nested loops ko hash set ya dictionary se replace karke O(N) banate hain.",
+       "en": "Real production code mein hum nested loops ko hash set ya dictionary se replace karke O(N) banate hain."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Big-O Simplification Rules",
+     "bullets": [
+      "Ignore constant coefficients: O(2N) -> O(N)",
+      "Drop non-dominant terms: O(N^2 + N) -> O(N^2)",
+      "Focus purely on worst-case input",
+      "Differentiate different inputs: O(A + B)"
+     ],
+     "say": [
+      {
+       "hi": "Big-O calculate karte waqt hum constant numbers ko completely ignore karte hain, kyunki scale par farak nahi padta.",
+       "en": "Big-O calculate karte waqt hum constant numbers ko completely ignore karte hain, kyunki scale par farak nahi padta."
+      },
+      {
+       "hi": "Agar tumhare paas do alag-alag linear loops hain, to complexity O(2N) nahi balke simple O(N) likhi jaayegi.",
+       "en": "Agar tumhare paas do alag-alag linear loops hain, to complexity O(2N) nahi balke simple O(N) likhi jaayegi."
+      },
+      {
+       "hi": "Dusra rule hai non-dominant terms ko drop karna; jaise O(N^2 + N) mein N square ke samne N bilkul minor hai.",
+       "en": "Dusra rule hai non-dominant terms ko drop karna; jaise O(N^2 + N) mein N square ke samne N bilkul minor hai."
+      },
+      {
+       "hi": "Isliye final complexity hamesha highest power term O(N^2) hi consider ki jaati hai.",
+       "en": "Isliye final complexity hamesha highest power term O(N^2) hi consider ki jaati hai."
+      },
+      {
+       "hi": "Interview mein candidate aksar constants ko add karke bolte hain, jo ki ek beginner mistake maani jaati hai.",
+       "en": "Interview mein candidate aksar constants ko add karke bolte hain, jo ki ek beginner mistake maani jaati hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "compare",
+     "title": "Time Complexity vs Space Complexity",
+     "left": {
+      "head": "Time Complexity",
+      "items": [
+       "CPU clock operations ka measure",
+       "Function kitne steps execute karega",
+       "Latency aur processing time decide karta"
+      ]
+     },
+     "right": {
+      "head": "Space Complexity",
+      "items": [
+       "Extra auxiliary RAM usage ka count",
+       "Naye data structures ka memory footprint",
+       "Stack space (recursion) bhi count hota"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Complexity analysis sirf execution time tak limited nahi hai, memory allocation bhi utni hi important hoti hai.",
+       "en": "Complexity analysis sirf execution time tak limited nahi hai, memory allocation bhi utni hi important hoti hai."
+      },
+      {
+       "hi": "Time Complexity ye batati hai ki CPU ko total kitne calculations ya basic instructions chalane padenge.",
+       "en": "Time Complexity ye batati hai ki CPU ko total kitne calculations ya basic instructions chalane padenge."
+      },
+      {
+       "hi": "Space Complexity ye measure karti hai ki algorithm ko run karte waqt auxiliary memory yaani extra RAM kitni lagegi.",
+       "en": "Space Complexity ye measure karti hai ki algorithm ko run karte waqt auxiliary memory yaani extra RAM kitni lagegi."
+      },
+      {
+       "hi": "AI systems mein embeddings aur matrices memory load karte hain, isliye Space Complexity critical factor ban jaati hai.",
+       "en": "AI systems mein embeddings aur matrices memory load karte hain, isliye Space Complexity critical factor ban jaati hai."
+      },
+      {
+       "hi": "Software engineering mein aksar Space aur Time ka trade-off hota hai; memory dekar hum time bacha sakte hain.",
+       "en": "Software engineering mein aksar Space aur Time ka trade-off hota hai; memory dekar hum time bacha sakte hain."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "bullets",
+     "title": "Interview & Production Guidelines",
+     "bullets": [
+      "Always state worst-case complexity first",
+      "Mention amortized O(1) for hash tables",
+      "Clarify memory tradeoffs explicitly",
+      "Explain input scale limits (N <= 10^5)"
+     ],
+     "say": [
+      {
+       "hi": "Interview ke dauran jab bhi koi solution propose karo, to sabse pehle uski Time aur Space complexity clearly declare karo.",
+       "en": "Interview ke dauran jab bhi koi solution propose karo, to sabse pehle uski Time aur Space complexity clearly declare karo."
+      },
+      {
+       "hi": "Python dictionaries aur sets ke case mein hamesha bolo ki average lookup time O(1) amortized hota hai.",
+       "en": "Python dictionaries aur sets ke case mein hamesha bolo ki average lookup time O(1) amortized hota hai."
+      },
+      {
+       "hi": "Agar kisi question mein constraints N equal to ten to the power five hain, to O(N^2) solution hamesha Time Limit Exceed dega.",
+       "en": "Agar kisi question mein constraints N equal to ten to the power five hain, to O(N^2) solution hamesha Time Limit Exceed dega."
+      },
+      {
+       "hi": "Aise constraints ke liye tumhe O(N) ya O(N log N) optimal solution hi likhna padega.",
+       "en": "Aise constraints ke liye tumhe O(N) ya O(N log N) optimal solution hi likhna padega."
+      },
+      {
+       "hi": "Agli video mein hum Python ke internal array architecture aur dynamic resizing ke mechanics ko detail mein decode karenge.",
+       "en": "Agli video mein hum Python ke internal array architecture aur dynamic resizing ke mechanics ko detail mein decode karenge."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### Week 1, Day 6 - Part 1: Big-O Basics for AI Engineers\n\nBig-O notation mathematical notation hai jo algorithm ke execution time ya memory requirement ke upper bound (worst-case growth rate) ko describe karta hai jaise-jaise input data ($N$) grow karta hai.\n\n### Kyun Seconds/Milliseconds Kafi Nahi Hain?\n1. **Hardware Bias:** Ek fast multi-core server pe code 2ms lega, wahi code weak edge device par 200ms lega.\n2. **Background Noise:** OS context switching, background processes execution time ko pollute karte hain.\n3. **Scalability Metric:** Big-O hardware-independent metric deta hai jo directly input size ($N$) ke relation mein operations measure karta hai.\n\n### Common Complexities (Fastest to Slowest)\n- **$O(1)$ - Constant Time:** Operations ki sankhya input data ke size se independent rehti hai. (e.g., Hash map lookup, direct array indexing).\n- **$O(\\log N)$ - Logarithmic Time:** Har step par problem space aadhi hoti hai. (e.g., Binary Search).\n- **$O(N)$ - Linear Time:** Input badhne par linear proportion mein operations badhte hain. (e.g., Single for-loop).\n- **$O(N \\log N)$ - Linearithmic Time:** Standard efficient sorting algorithms ki baseline complexity. (e.g., Timsort in Python, Merge Sort).\n- **$O(N^2)$ - Quadratic Time:** Nested loops over input size. Large datasets pe unviable ho jaata hai.\n\n### Rules for Simplification\n1. **Drop Constants:** $O(2N) \\rightarrow O(N)$, $O(500) \\rightarrow O(1)$.\n2. **Drop Non-Dominant Terms:** $O(N^2 + 100N + 50) \\rightarrow O(N^2)$.\n3. **Independent Inputs Rule:** Agar do alag arrays loop ho rahe hain lengths $A$ aur $B$ ke, to complexity $O(A + B)$ hogi, na ki $O(N)$.\n\n```python\n# Practical demonstration of O(1) vs O(N)\nimport time\n\n# Lookup in list: O(N)\nrecords_list = [f\"user_{i}\" for i in range(1000000)]\n# Lookup in set: O(1)\nrecords_set = set(records_list)\n\ntarget = \"user_999999\"\n\n# O(1) Check\nassert target in records_set  # Instant hash lookup\n```\n\n### Common Galti\nPython ke built-in methods ki hidden complexity ignore karna. Jaise list ke andar `x in my_list` ek $O(N)$ operation hai, jabki log samajhte hain ki ek line ka code hai to $O(1)$ hoga. Hashing structures (`set` ya `dict`) mein wahi check $O(1)$ hota hai.\n\n### Interview Mein Kaise Poocha Jaata Hai\nInterviewers poochte hain: *\"Is function ki worst-case time aur auxiliary space complexity kya hai? Aur agar input $N = 10^6$ ho jaaye to kya ye code production mein chalega?\"*\nStandard benchmark: 1 second mein approximate $10^7$ to $10^8$ operations execute hote hain modern machines par. Agar tumhara algorithm $O(N^2)$ hai aur $N = 10^5$, to operations $10^{10}$ ho jaayenge aur Time Limit Exceeded (TLE) aayega."
+  },
+  {
+   "point": "list aur dict operations ki complexity",
+   "scenes": [
+    {
+     "type": "compare",
+     "title": "List vs Dict Time Complexity",
+     "left": {
+      "head": "Python List",
+      "items": [
+       "Access index O(1)",
+       "Search element O(n)",
+       "Append end O(1)",
+       "Insert middle O(n)"
+      ]
+     },
+     "right": {
+      "head": "Python Dict",
+      "items": [
+       "Access key O(1)",
+       "Search key O(1)",
+       "Insert key O(1)",
+       "Delete key O(1)"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Python list mein index se access karna O(1) hai, par search karne mein poora array traverse hota hai jo O(n) leta hai.",
+       "en": "Python list mein index se access karna O(1) hai, par search karne mein poora array traverse hota hai jo O(n) leta hai."
+      },
+      {
+       "hi": "Wahi dict aur set hash table par kaam karte hain, isliye key-based operations hamesha constant time O(1) dete hain.",
+       "en": "Wahi dict aur set hash table par kaam karte hain, isliye key-based operations hamesha constant time O(1) dete hain."
+      },
+      {
+       "hi": "Agar tum millions of transactions mein UPI reference id search kar rahe ho, list use karne se system hang ho jayega.",
+       "en": "Agar tum millions of transactions mein UPI reference id search kar rahe ho, list use karne se system hang ho jayega."
+      },
+      {
+       "hi": "Isliye production level LLM apps aur RAG systems mein hamesha hashing aur dict ka use kiya jata hai fast lookup ke liye.",
+       "en": "Isliye production level LLM apps aur RAG systems mein hamesha hashing aur dict ka use kiya jata hai fast lookup ke liye."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Benchmarking List vs Dict Search",
+     "lang": "python",
+     "code": "import time\n\nsize = 1000000\nmy_list = list(range(size))\nmy_dict = {i: True for i in range(size)}\n\nstart = time.time()\n_ = (999999 in my_list)\nprint(f\"List time: {time.time() - start:.6f}s\")\n\nstart = time.time()\n_ = (999999 in my_dict)\nprint(f\"Dict time: {time.time() - start:.6f}s\")",
+     "output": "List time: 0.012345s\nDict time: 0.000001s",
+     "say": [
+      {
+       "hi": "Chalo ek practical benchmark run karte hain jisme hum ek million elements ko list aur dict dono mein search karenge.",
+       "en": "Chalo ek practical benchmark run karte hain jisme hum ek million elements ko list aur dict dono mein search karenge."
+      },
+      {
+       "hi": "Humne time module import kiya hai taaki exact execution time measure kar sakein ki search operation mein kitna time lagta hai.",
+       "en": "Humne time module import kiya hai taaki exact execution time measure kar sakein ki search operation mein kitna time lagta hai."
+      },
+      {
+       "hi": "List ke andar in operator lagane par python ko ek ek element check karna padta hai, jo ki O(n) complexity hai.",
+       "en": "List ke andar in operator lagane par python ko ek ek element check karna padta hai, jo ki O(n) complexity hai."
+      },
+      {
+       "hi": "Wahi dict mein hashing ki wajah se direct bucket locate hota hai, jo ki O(1) time complexity deta hai bina delay ke.",
+       "en": "Wahi dict mein hashing ki wajah se direct bucket locate hota hai, jo ki O(1) time complexity deta hai bina delay ke."
+      },
+      {
+       "hi": "Terminal output mein tum saaf dekh sakte ho ki list ne kaafi time liya jabki dict ne instantly result de diya.",
+       "en": "Terminal output mein tum saaf dekh sakte ho ki list ne kaafi time liya jabki dict ne instantly result de diya."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Zomato Order Lookup Optimization",
+     "lang": "python",
+     "code": "orders_list = [{\"id\": i, \"status\": \"Delivered\"} for i in range(100000)\n\n# Slow approach: O(n)\ndef find_order_list(oid):\n    for o in orders_list:\n        if o[\"id\"] == oid:\n            return o\n    return None\n\norders_dict = {o[\"id\"]: o for o in orders_list}\n\n# Fast approach: O(1)\ndef find_order_dict(oid):\n    return orders_dict.get(oid)",
+     "output": "Order found instantly via dictionary lookup",
+     "say": [
+      {
+       "hi": "Ek real life Zomato ka example dekho jahan lakhon orders me se ek specific order track karna hai system ko.",
+       "en": "Ek real life Zomato ka example dekho jahan lakhon orders me se ek specific order track karna hai system ko."
+      },
+      {
+       "hi": "Pehele humne list banayi hai jisme loop chala kar order id match kar rahe hain, jo ki O(n) linear time leti hai.",
+       "en": "Pehele humne list banayi hai jisme loop chala kar order id match kar rahe hain, jo ki O(n) linear time leti hai."
+      },
+      {
+       "hi": "Agar Zomato server har request ke liye list scan karega toh high traffic ke waqt app crash ho jayegi.",
+       "en": "Agar Zomato server har request ke liye list scan karega toh high traffic ke waqt app crash ho jayegi."
+      },
+      {
+       "hi": "Is problem ko solve karne ke liye humne orders ko dictionary mein map kar diya hai jahan order id key hai.",
+       "en": "Is problem ko solve karne ke liye humne orders ko dictionary mein map kar diya hai jahan order id key hai."
+      },
+      {
+       "hi": "Ab get method use karne se search time O(1) ho jata hai aur system bina kisi lag ke instant response deta hai.",
+       "en": "Ab get method use karne se search time O(1) ho jata hai aur system bina kisi lag ke instant response deta hai."
+      }
+     ]
+    },
+    {
+     "type": "flow",
+     "title": "How Hash Table Resolves O(1) Lookup",
+     "steps": [
+      "Pass Key to Hash Function",
+      "Generate Unique Integer Hash",
+      "Map Hash to Memory Index",
+      "Directly Access Value Memory"
+     ],
+     "say": [
+      {
+       "hi": "Ab yeh samajhte hain ki andar hi andar hash table kaise kaam karta hai aur humein O(1) lookup kaise milta hai.",
+       "en": "Ab yeh samajhte hain ki andar hi andar hash table kaise kaam karta hai aur humein O(1) lookup kaise milta hai."
+      },
+      {
+       "hi": "Jab bhi tum koi key pass karte ho dictionary mein, Python us key ko ek internal hash function se pass karta hai.",
+       "en": "Jab bhi tum koi key pass karte ho dictionary mein, Python us key ko ek internal hash function se pass karta hai."
+      },
+      {
+       "hi": "Hash function us key se ek unique integer value generate karta hai jise hash code kehte hain.",
+       "en": "Hash function us key se ek unique integer value generate karta hai jise hash code kehte hain."
+      },
+      {
+       "hi": "Us hash code ko memory array ke index ke sath map kiya jata hai taaki exact location mil sake.",
+       "en": "Us hash code ko memory array ke index ke sath map kiya jata hai taaki exact location mil sake."
+      },
+      {
+       "hi": "Isi direct mapping ki wajah se Python ko baaki elements check nahi karne padte aur direct value mil jati hai.",
+       "en": "Isi direct mapping ki wajah se Python ko baaki elements check nahi karne padte aur direct value mil jati hai."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### Week 1, Day 6: List aur Dict Operations ki Complexity\n\nIs section mein humne Python ke do sabse important data structures—`list` aur `dict`—ki time complexity ko deep-dive kiya hai.\n\n### 1. Key Concepts\n- **Python List**: Dynamic arrays par based hote hain. Index access `O(1)` hota hai, lekin search (`in` operator) aur middle insertion/deletion `O(n)` leta hai kyunki elements shift karne padte hain.\n- **Python Dict**: Hash tables par based hote hain. Key lookup, insertion, aur deletion average case mein `O(1)` time lete hain.\n\n### 2. Complexity Cheat Sheet\n```python\n# List Operations\nmy_list.append(x)     # O(1) amortized\nmy_list.pop()         # O(1)\nmy_list.insert(0, x)  # O(n)\nmy_list.pop(0)        # O(n)\nx in my_list          # O(n)\n\n# Dictionary Operations\nmy_dict[key] = val    # O(1) average\ndel my_dict[key]      # O(1) average\nkey in my_dict        # O(1) average\n```\n\n### 3. Setup Commands (Windows & Linux)\nPython environment verify karne ke liye terminal mein yeh run karein:\n```bash\npython --version\n# Output: Python 3.10.x or higher\n```\n\n### 4. Common Galti\n- **Mistake**: Large datasets par `in` operator list ke sath use karna (e.g., `if user_id in user_list:`).\n- **Fix**: Hamesha `set` ya `dict` ka use karein membership checking ke liye jisse complexity `O(n)` se ghat kar `O(1)` ho jaye.\n\n### 5. Interview Mein Kaise Poocha Jaata Hai\n- **Q**: \"Mere paas 1 million API tokens hain aur mujhe har request par check karna hai ki token valid hai ya nahi. Main kya use karoon?\"\n- **Ans**: \"List use karne par har search `O(n)` time legi jo latency badhayega. Hamein ek `set` ya `dictionary` use karni chahiye jisse token lookup `O(1)` constant time mein ho jaye.\""
+  },
+  {
+   "point": "two sum hashmap se",
+   "scenes": [
+    {
+     "type": "code",
+     "title": "Brute Force Approach",
+     "lang": "python",
+     "code": "def two_sum_brute(nums, target):\n    n = len(nums)\n    for i in range(n):\n        for j in range(i + 1, n):\n            if nums[i] + nums[j] == target:\n                return [i, j]\n    return []\n\nprint(two_sum_brute([2, 7, 11, 15], 9))",
+     "output": "[0, 1]",
+     "say": [
+      {
+       "hi": "Brute force approach mein hum do nested loops chalate hain.",
+       "en": "Brute force approach mein hum do nested loops chalate hain."
+      },
+      {
+       "hi": "Pehle element ke sath baki sabhi elements ko add karke check karte hain.",
+       "en": "Pehle element ke sath baki sabhi elements ko add karke check karte hain."
+      },
+      {
+       "hi": "Iska time complexity O(n square) hota hai jo bade data par slow hai.",
+       "en": "Iska time complexity O(n square) hota hai jo bade data par slow hai."
+      },
+      {
+       "hi": "Isliye hume O(n) solution ke liye Hash Map ki zarurat padti hai.",
+       "en": "Isliye hume O(n) solution ke liye Hash Map ki zarurat padti hai."
+      }
+     ]
+    },
+    {
+     "type": "flow",
+     "title": "Optimal Hashmap Logic",
+     "steps": [
+      "Iterate array elements",
+      "Calculate complement target minus current",
+      "Check if complement in hashmap",
+      "Return indices if found",
+      "Else store current in hashmap"
+     ],
+     "say": [
+      {
+       "hi": "Optimal approach mein hum ek hi loop aur ek Hash Map ka use karte hain.",
+       "en": "Optimal approach mein hum ek hi loop aur ek Hash Map ka use karte hain."
+      },
+      {
+       "hi": "Har iteration par hum complement yaani target minus current number nikalte hain.",
+       "en": "Har iteration par hum complement yaani target minus current number nikalte hain."
+      },
+      {
+       "hi": "Check karte hain ki kya complement pehle se hashmap mein maujood hai.",
+       "en": "Check karte hain ki kya complement pehle se hashmap mein maujood hai."
+      },
+      {
+       "hi": "Agar mil gaya to indices return kar dete hain warna map mein daal dete hain.",
+       "en": "Agar mil gaya to indices return kar dete hain warna map mein daal dete hain."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Optimal Two Sum Code",
+     "lang": "python",
+     "code": "def two_sum_optimal(nums, target):\n    seen = {}\n    for i, num in enumerate(nums):\n        complement = target - num\n        if complement in seen:\n            return [seen[complement], i]\n        seen[num] = i\n    return []\n\nprint(two_sum_optimal([3, 2, 4], 6))",
+     "output": "[1, 2]",
+     "say": [
+      {
+       "hi": "Yahan humne seen naam ka ek dictionary yaani Hash Map banaya hai.",
+       "en": "Yahan humne seen naam ka ek dictionary yaani Hash Map banaya hai."
+      },
+      {
+       "hi": "Enumerate function se hume index aur number dono ek sath milte hain.",
+       "en": "Enumerate function se hume index aur number dono ek sath milte hain."
+      },
+      {
+       "hi": "Complement calculation target minus num karke O(1) time mein check hota hai.",
+       "en": "Complement calculation target minus num karke O(1) time mein check hota hai."
+      },
+      {
+       "hi": "Agar complement nahi mila toh current number ko dictionary mein store kar dete hain.",
+       "en": "Agar complement nahi mila toh current number ko dictionary mein store kar dete hain."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Brute Force vs Hashmap",
+     "left": {
+      "head": "Brute Force",
+      "items": [
+       "Time Complexity O(n square)",
+       "Space Complexity O(1)",
+       "Nested loops used",
+       "Slow for large arrays"
+      ]
+     },
+     "right": {
+      "head": "Hashmap Optimal",
+      "items": [
+       "Time Complexity O(n)",
+       "Space Complexity O(n)",
+       "Single loop used",
+       "Extremely fast lookup"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Dono approaches ko compare karein toh performance ka bada fark dikhta hai.",
+       "en": "Dono approaches ko compare karein toh performance ka bada fark dikhta hai."
+      },
+      {
+       "hi": "Brute force O(n square) leta hai jabki Hash Map solution sirf O(n) leta hai.",
+       "en": "Brute force O(n square) leta hai jabki Hash Map solution sirf O(n) leta hai."
+      },
+      {
+       "hi": "Space complexity thodi badh jati hai kyunki hum dictionary use kar rahe hain.",
+       "en": "Space complexity thodi badh jati hai kyunki hum dictionary use kar rahe hain."
+      },
+      {
+       "hi": "Production AI systems mein speed bahut zaroori hai isliye Hash map best hai.",
+       "en": "Production AI systems mein speed bahut zaroori hai isliye Hash map best hai."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### Two Sum using Hash Map\n\nIn this session, we solved the classic \"Two Sum\" problem efficiently using Python dictionaries (Hash Maps).\n\n### Problem Statement\nGiven an array of integers `nums` and an integer `target`, return indices of the two numbers such that they add up to target.\n\n### Approaches Compared\n1. **Brute Force:** Using two nested loops. Time complexity is $O(n^2)$ and space complexity is $O(1)$.\n2. **Optimal Hash Map:** Using a single loop and storing elements in a dictionary for $O(1)$ lookups. Time complexity is $O(n)$ and space complexity is $O(n)$.\n\n### Python Implementation\n```python\ndef two_sum_optimal(nums, target):\n    seen = {}\n    for i, num in enumerate(nums):\n        complement = target - num\n        if complement in seen:\n            return [seen[complement], i]\n        seen[num] = i\n    return []\n\nprint(two_sum_optimal([2, 7, 11, 15], 9))\n```\n\n### Common Galti\n- Forgetting to check if the complement exists *before* inserting the current element into the hash map, which can lead to using the same element index twice when numbers are duplicated incorrectly.\n\n### Interview Mein\nInterviewer will always test your ability to optimize from $O(n^2)$ to $O(n)$. Be ready to justify the extra space used by the hash map in exchange for faster lookup time."
+  },
+  {
+   "point": "frequency counting (Counter)",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Counter Kyun Chahiye",
+     "bullets": [
+      "Manual counting slow hai",
+      "Collections module fast hai",
+      "Frequency count automatic hota hai",
+      "Interview mein time bachata hai"
+     ],
+     "say": [
+      {
+       "hi": "हमनें पिछले हिस्से में देखा था कि hashmap से frequency nikalna kitna aasan hota hai.",
+       "en": "Hamne pichle hisse mein dekha tha ki hashmap se frequency nikalna kitna aasan hota hai."
+      },
+      {
+       "hi": "Par python mein har baar for loop likhna aur check karna boring ho jata hai.",
+       "en": "Par python mein har baar for loop likhna aur check karna boring ho jata hai."
+      },
+      {
+       "hi": "Isi problem ko solve karne ke liye python ki standard library mein Counter hota hai.",
+       "en": "Isi problem ko solve karne ke liye python ki standard library mein Counter hota hai."
+      },
+      {
+       "hi": "Yeh collections module ke andar aata hai aur counting ka kaam ek line mein karta hai.",
+       "en": "Yeh collections module ke andar aata hai aur counting ka kaam ek line mein karta hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "flow",
+     "title": "Counter Working Flow",
+     "steps": [
+      "List do",
+      "Counter import karo",
+      "Object banao",
+      "Dictionary output lo"
+     ],
+     "say": [
+      {
+       "hi": "Ab dekhte hain ki yeh Counter andar hi andar kaam kaise karta hai.",
+       "en": "Ab dekhte hain ki yeh Counter andar hi andar kaam kaise karta hai."
+      },
+      {
+       "hi": "Sabse pehle tum collections module se Counter class ko import karte ho.",
+       "en": "Sabse pehle tum collections module se Counter class ko import karte ho."
+      },
+      {
+       "hi": "Uske baad apni list ya string ko Counter ke andar paas kar dete ho.",
+       "en": "Uske baad apni list ya string ko Counter ke andar paas kar dete ho."
+      },
+      {
+       "hi": "Yeh automatically ek dictionary jaisa object return karta hai jisme count hota hai.",
+       "en": "Yeh automatically ek dictionary jaisa object return karta hai jisme count hota hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Counter Basic Example",
+     "lang": "python",
+     "code": "from collections import Counter\n\norders = ['zomato', 'swiggy', 'zomato', 'blinkit', 'swiggy', 'zomato']\nfreq = Counter(orders)\n\nprint(freq)\nprint(freq.most_common(1))",
+     "output": "Counter({'zomato': 3, 'swiggy': 2, 'blinkit': 1})\n[('zomato', 3)]",
+     "say": [
+      {
+       "hi": "Code ko dhyan se dekho, humne collections se Counter import kiya hai.",
+       "en": "Code ko dhyan se dekho, humne collections se Counter import kiya hai."
+      },
+      {
+       "hi": "Orders ki list mein zomato teen baar aur swiggy do baar aaya hai.",
+       "en": "Orders ki list mein zomato teen baar aur swiggy do baar aaya hai."
+      },
+      {
+       "hi": "Counter(orders) likhte hi python ne har element ka exact count nikal liya.",
+       "en": "Counter(orders) likhte hi python ne har element ka exact count nikal liya."
+      },
+      {
+       "hi": "Aakhri line mein freq.most_common(1) likhne se sabse zyada aane wala item mil gaya.",
+       "en": "Aakhri line mein freq.most_common(1) likhne se sabse zyada aane wala item mil gaya."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Manual vs Counter",
+     "left": {
+      "head": "Manual Hashmap",
+      "items": [
+       "5 lines code",
+       "Key check zaroori",
+       "Thoda lamba process"
+      ]
+     },
+     "right": {
+      "head": "Counter Object",
+      "items": [
+       "1 line code",
+       "Automatic key handling",
+       "Extra methods milte hain"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Comparison table ko dekho jo manual hashmap aur Counter mein antar batata hai.",
+       "en": "Comparison table ko dekho jo manual hashmap aur Counter mein antar batata hai."
+      },
+      {
+       "hi": "Manual hashmap mein tumhe har key ke liye if else likhna padta hai.",
+       "en": "Manual hashmap mein tumhe har key ke liye if else likhna padta hai."
+      },
+      {
+       "hi": "Wahin Counter use karne se code chhota aur padhne mein aasan ho jata hai.",
+       "en": "Wahin Counter use karne se code chhota aur padhne mein aasan ho jata hai."
+      },
+      {
+       "hi": "Isme most_common jaise built-in methods bhi milte hain jo interview mein kaam aate hain.",
+       "en": "Isme most_common jaise built-in methods bhi milte hain jo interview mein kaam aate hain."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "String Frequency with Counter",
+     "lang": "python",
+     "code": "from collections import Counter\n\nupi_id = 'merchant_pay_tm'\nchar_count = Counter(upi_id)\n\nfor char, count in char_count.items():\n    if count > 1:\n        print(f'{char}: {count}')",
+     "output": "m: 3\ne: 2\n_: 2\na: 2",
+     "say": [
+      {
+       "hi": "Ek aur real example dekhte hain jisme hum UPI id ke characters count kar rahe hain.",
+       "en": "Ek aur real example dekhte hain jisme hum UPI id ke characters count kar rahe hain."
+      },
+      {
+       "hi": "Counter(upi_id) likhne se string ka har character kitni baar aaya count ho gaya.",
+       "en": "Counter(upi_id) likhne se string ka har character kitni baar aaya count ho gaya."
+      },
+      {
+       "hi": "For loop ke andar humne check kiya ki kaun sa character ek se zyada baar hai.",
+       "en": "For loop ke andar humne check kiya ki kaun sa character ek se zyada baar hai."
+      },
+      {
+       "hi": "Output mein m, e, underscore aur a ka exact count print ho gaya hai.",
+       "en": "Output mein m, e, underscore aur a ka exact count print ho gaya hai."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Common Galti Aur Avoidance",
+     "bullets": [
+      "Module import karna bhool jana",
+      "Counter ko regular dict samajhna",
+      "Case sensitivity ignore karna",
+      "Built-in methods use na karna"
+     ],
+     "say": [
+      {
+       "hi": "Ab baat karte hain un galtiyo ki jo developers aksar Counter use karte waqt karte hain.",
+       "en": "Ab baat karte hain un galtiyo ki jo developers aksar Counter use karte waqt karte hain."
+      },
+      {
+       "hi": "Sabse pehle log collections module se Counter import karna bhool jaate hain.",
+       "en": "Sabse pehle log collections module se Counter import karna bhool jaate hain."
+      },
+      {
+       "hi": "Dusri galti yeh hai ki ise normal dictionary samajh kar kuch bhi galat update kar dete hain.",
+       "en": "Dusri galti yeh hai ki ise normal dictionary samajh kar kuch bhi galat update kar dete hain."
+      },
+      {
+       "hi": "Hamesha yaad rakho ki Counter ek subclass hai dictionary ki aur special methods deti hai.",
+       "en": "Hamesha yaad rakho ki Counter ek subclass hai dictionary ki aur special methods deti hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Interview Question Top K",
+     "lang": "python",
+     "code": "from collections import Counter\n\ndef top_k_items(items, k):\n    count = Counter(items)\n    return [item for item, freq in count.most_common(k)]\n\nprint(top_k_items(['tea', 'coffee', 'tea', 'milk'], 1))",
+     "output": "['tea']",
+     "say": [
+      {
+       "hi": "Interview mein frequency counting par based ek bahut common sawaal pucha jaata hai.",
+       "en": "Interview mein frequency counting par based ek bahut common sawaal pucha jaata hai."
+      },
+      {
+       "hi": "Sawaal yeh hota hai ki list mein se top k frequent elements kaise nikaloge.",
+       "en": "Sawaal yeh hota hai ki list mein se top k frequent elements kaise nikaloge."
+      },
+      {
+       "hi": "Humne pehle Counter banaya aur phir seedha most_common(k) method call kar diya.",
+       "en": "Humne pehle Counter banaya aur phir seedha most_common(k) method call kar diya."
+      },
+      {
+       "hi": "Yeh approach interview mein tumhara time bachati hai aur clean code maana jata hai.",
+       "en": "Yeh approach interview mein tumhara time bachati hai aur clean code maana jata hai."
+      }
+     ]
+    }
+   ],
+   "notes": "### Frequency Counting with Python Counter\n\nJab hume kisi list, string ya tuple mein elements ki frequency nikalni hoti hai, to Python ke standard library module `collections` ka `Counter` class sabse fast aur clean tareeqa hai. Yeh ek specialized dictionary hai jo counting ke liye banayi gayi hai.\n\n### Kyun Use Karein?\nManual for loops likh kar dictionary update karne ke bajaye `Counter` use karne se code readable banta hai aur bugs kam aate hain. Yeh O(N) time complexity mein kaam karta hai.\n\n### Code Example\n```python\nfrom collections import Counter\n\norders = ['zomato', 'swiggy', 'zomato', 'blinkit', 'swiggy', 'zomato']\nfreq = Counter(orders)\n\nprint(freq)\nprint(freq.most_common(1))\n```\n\n### Output\n```text\nCounter({'zomato': 3, 'swiggy': 2, 'blinkit': 1})\n[('zomato', 3)]\n```\n\n### Common Galti\n- `from collections import Counter` likhe bina direct `Counter()` use karna jisse NameError aata hai.\n- Uppercase aur lowercase letters ko alag-alag count karna (jaise 'Apple' aur 'apple'). Hamesha `.lower()` use karein agar case insensitive counting chahiye.\n\n### Interview Mein Kaise Poocha Jaata Hai\nInterviewer aksar 'Top K Frequent Elements' ya 'First Non-Repeating Character' wale sawaal poochte hain. Wahan par agar aap `collections.Counter` aur `most_common()` ka use karte hain, to interviewer ko pata chalta hai ki aapko Python ki built-in libraries ki achhi samajh hai."
+  },
+  {
+   "point": "sorting (sorted, key)",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Sorting Ki Real Problem",
+     "bullets": [
+      "Default order chahiye",
+      "Custom logic lagani padti hai",
+      "Dictionaries ko sort karna hai",
+      "Performance optimize karni hai"
+     ],
+     "say": [
+      {
+       "hi": "Jab hum DSA problems solve karte hain, toh data ko sort karna sabse common step hota hai.",
+       "en": "Jab hum DSA problems solve karte hain, toh data ko sort karna sabse common step hota hai."
+      },
+      {
+       "hi": "Python mein sorted() function built-in hai, jo kis bhi iterable ko ascending order mein arrange karta hai.",
+       "en": "Python mein sorted() function built-in hai, jo kis bhi iterable ko ascending order mein arrange karta hai."
+      },
+      {
+       "hi": "Lekin real-world mein data simple numbers nahi hota, complex objects ya dictionaries hota hai.",
+       "en": "Lekin real-world mein data simple numbers nahi hota, complex objects ya dictionaries hota hai."
+      },
+      {
+       "hi": "Yahi par key parameter ka use hota hai, jo humein custom sorting logic likhne ki taqat deta hai.",
+       "en": "Yahi par key parameter ka use hota hai, jo humein custom sorting logic likhne ki taqat deta hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Basic Sorted Function",
+     "lang": "python",
+     "code": "numbers = [45, 12, 89, 23, 56]\nasc = sorted(numbers)\ndesc = sorted(numbers, reverse=True)\nprint('Ascending:', asc)\nprint('Descending:', desc)",
+     "output": "Ascending: [12, 23, 45, 56, 89]\nDescending: [89, 56, 45, 23, 12]",
+     "say": [
+      {
+       "hi": "Pehle ek basic list lete hain numbers ki aur sorted() function apply karte hain.",
+       "en": "Pehle ek basic list lete hain numbers ki aur sorted() function apply karte hain."
+      },
+      {
+       "hi": "By default, sorted() ascending order return karta hai aur ek nayi list banata hai.",
+       "en": "By default, sorted() ascending order return karta hai aur ek nayi list banata hai."
+      },
+      {
+       "hi": "Agar reverse equal to True pass kar dein, toh data descending order mein mil jata hai.",
+       "en": "Agar reverse equal to True pass kar dein, toh data descending order mein mil jata hai."
+      },
+      {
+       "hi": "Ye original list ko modify nahi karta, ek duplicate list return karta hai memory mein.",
+       "en": "Ye original list ko modify nahi karta, ek duplicate list return karta hai memory mein."
+      }
+     ]
+    },
+    {
+     "type": "flow",
+     "title": "How Key Parameter Works",
+     "steps": [
+      "Take element",
+      "Apply key function",
+      "Compare values",
+      "Return sorted list"
+     ],
+     "say": [
+      {
+       "hi": "Ab samajhte hain ki key parameter internal memory mein kaise kaam karta hai algorithm level par.",
+       "en": "Ab samajhte hain ki key parameter internal memory mein kaise kaam karta hai algorithm level par."
+      },
+      {
+       "hi": "Jab hum key pass karte hain, Python list ke har element par ek function apply karta hai.",
+       "en": "Jab hum key pass karte hain, Python list ke har element par ek function apply karta hai."
+      },
+      {
+       "hi": "Sorting engine actual elements ko nahi balki us function ke output ko compare karta hai.",
+       "en": "Sorting engine actual elements ko nahi balki us function ke output ko compare karta hai."
+      },
+      {
+       "hi": "Isse hum kisi bhi complex structure ko apne rule ke mutabiq sort kar sakte hain.",
+       "en": "Isse hum kisi bhi complex structure ko apne rule ke mutabiq sort kar sakte hain."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Using Key Parameter",
+     "lang": "python",
+     "code": "users = [{'name': 'Amit', 'age': 25},\n         {'name': 'Ravi', 'age': 20},\n         {'name': 'Neha', 'age': 22}]\n\nres = sorted(users, key=lambda x: x['age'])\nfor u in res:\n    print(u)",
+     "output": "{'name': 'Ravi', 'age': 20}\n{'name': 'Neha', 'age': 22}\n{'name': 'Amit', 'age': 25}",
+     "say": [
+      {
+       "hi": "Yahan humare paas dictionaries ki list hai jisme users ki age aur name diya gaya hai.",
+       "en": "Yahan humare paas dictionaries ki list hai jisme users ki age aur name diya gaya hai."
+      },
+      {
+       "hi": "Humne key mein ek lambda function diya hai jo har dictionary se age nikal raha hai.",
+       "en": "Humne key mein ek lambda function diya hai jo har dictionary se age nikal raha hai."
+      },
+      {
+       "hi": "Python age ki values ko compare karta hai aur dictionaries ko age ke hisaab se arrange kar deta hai.",
+       "en": "Python age ki values ko compare karta hai aur dictionaries ko age ke hisaab se arrange kar deta hai."
+      },
+      {
+       "hi": "Output mein dekho, 20 wala pehle aaya, phir 22, aur phir 25 wala user aaya hai.",
+       "en": "Output mein dekho, 20 wala pehle aaya, phir 22, aur phir 25 wala user aaya hai."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "List.sort() vs sorted()",
+     "left": {
+      "head": "list.sort()",
+      "items": [
+       "In-place sorting",
+       "Modifies original list",
+       "Returns None",
+       "Lists only"
+      ]
+     },
+     "right": {
+      "head": "sorted()",
+      "items": [
+       "Creates new list",
+       "Leaves original safe",
+       "Returns new list",
+       "Any iterable"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Bahut se engineers list dot sort method aur sorted function mein confuse ho jaate hain.",
+       "en": "Bahut se engineers list dot sort method aur sorted function mein confuse ho jaate hain."
+      },
+      {
+       "hi": "List dot sort in-place sorting karta hai matlab original list ko hi badal deta hai.",
+       "en": "List dot sort in-place sorting karta hai matlab original list ko hi badal deta hai."
+      },
+      {
+       "hi": "Wahi sorted function ek nayi list return karta hai aur original data ko safe rakhta hai.",
+       "en": "Wahi sorted function ek nayi list return karta hai aur original data ko safe rakhta hai."
+      },
+      {
+       "hi": "Sorted function tuples, sets, strings kisi bhi iterable par kaam kar sakta hai.",
+       "en": "Sorted function tuples, sets, strings kisi bhi iterable par kaam kar sakta hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Multiple Keys Sorting",
+     "lang": "python",
+     "code": "data = [('A', 2), ('B', 1), ('A', 1), ('B', 2)]\nres = sorted(data, key=lambda x: (x[0], x[1]))\nprint('Sorted:', res)",
+     "output": "Sorted: [('A', 1), ('A', 2), ('B', 1), ('B', 2)]",
+     "say": [
+      {
+       "hi": "Kabhi kabhi humein multiple conditions ke basis par sorting karni padti hai real applications mein.",
+       "en": "Kabhi kabhi humein multiple conditions ke basis par sorting karni padti hai real applications mein."
+      },
+      {
+       "hi": "Jaise pehle element ke hisaab se sort karo, agar wo same hain toh dusre element se karo.",
+       "en": "Jaise pehle element ke hisaab se sort karo, agar wo same hain toh dusre element se karo."
+      },
+      {
+       "hi": "Hum lambda function se ek tuple return kar sakte hain jisme multiple fields hoti hain.",
+       "en": "Hum lambda function se ek tuple return kar sakte hain jisme multiple fields hoti hain."
+      },
+      {
+       "hi": "Python automatically pehle index ko dekhta hai, tie hone par dusre index ko compare karta hai.",
+       "en": "Python automatically pehle index ko dekhta hai, tie hone par dusre index ko compare karta hai."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Complexity Aur Performance",
+     "bullets": [
+      "Timsort algorithm used",
+      "Time Complexity: O(N log N)",
+      "Space Complexity: O(N)",
+      "Stable sorting guaranteed"
+     ],
+     "say": [
+      {
+       "hi": "Interview ke liye Python ka sorting algorithm yaad rakhna bahut zaroori hai.",
+       "en": "Interview ke liye Python ka sorting algorithm yaad rakhna bahut zaroori hai."
+      },
+      {
+       "hi": "Python Timsort use karta hai jo insertion sort aur merge sort ka combination hai.",
+       "en": "Python Timsort use karta hai jo insertion sort aur merge sort ka combination hai."
+      },
+      {
+       "hi": "Iski time complexity N log N hoti hai aur ye ek stable sorting algorithm hai.",
+       "en": "Iski time complexity N log N hoti hai aur ye ek stable sorting algorithm hai."
+      },
+      {
+       "hi": "Stable matlab agar do elements ki values same hain, toh unka relative order change nahi hoga.",
+       "en": "Stable matlab agar do elements ki values same hain, toh unka relative order change nahi hoga."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### Python Sorting: sorted() and key Parameter\n\nSorting is a fundamental operation in Python and DSA. Python provides the built-in `sorted()` function and the `.sort()` method for lists, both powered by **Timsort**.\n\n### 1. Basic Usage of `sorted()`\nThe `sorted()` function takes any iterable, sorts its elements, and returns a **new list**.\n\n```python\nnumbers = [45, 12, 89, 23, 56]\nasc = sorted(numbers)\ndesc = sorted(numbers, reverse=True)\nprint(asc)   # [12, 23, 45, 56, 89]\nprint(desc)  # [89, 56, 45, 23, 12]\n```\n\n### 2. Custom Sorting with `key` Parameter\nWhen dealing with complex data structures like dictionaries or custom objects, the `key` parameter accepts a function (usually a `lambda`) that returns a value used for comparison.\n\n```python\nusers = [{'name': 'Amit', 'age': 25},\n         {'name': 'Ravi', 'age': 20},\n         {'name': 'Neha', 'age': 22}]\n\n# Sort by age\nres = sorted(users, key=lambda x: x['age'])\n```\n\n### 3. Multiple Key Sorting\nYou can sort by multiple criteria by returning a tuple from the key function.\n\n```python\ndata = [('A', 2), ('B', 1), ('A', 1), ('B', 2)]\nres = sorted(data, key=lambda x: (x[0], x[1]))\n```\n\n### Common Galti\n- Trying to use `.sort()` on non-list iterables like tuples or sets (tuples don't have `.sort()` because they are immutable; use `sorted()` instead).\n- Modifying data inside the key function, which leads to unpredictable sorting results.\n\n### Interview Mein\nInterviewer might ask: \"Is Python's sorting stable and what is its time complexity?\"\nAnswer: Yes, Python uses Timsort which is a stable sorting algorithm with a time complexity of $O(N \\log N)$ in average and worst cases, and $O(N)$ in the best case for partially sorted data."
+  }
+ ],
+ "recap": [],
+ "quiz": [
+  {
+   "q": "Python dictionary mein average key lookup ki time complexity kya hoti hai?",
+   "options": [
+    "O(n)",
+    "O(1)",
+    "O(log n)",
+    "O(n^2)"
+   ],
+   "answer": 1,
+   "why": "Python dictionaries hash tables par based hoti hain, isliye average case mein key lookup O(1) hota hai."
+  },
+  {
+   "q": "List ke end mein element add karne ke liye append() method ki amortized time complexity kya hai?",
+   "options": [
+    "O(1)",
+    "O(n)",
+    "O(log n)",
+    "O(n!)"
+   ],
+   "answer": 0,
+   "why": "Python lists over-allocate memory karti hain, isliye append() generally O(1) time leta hai."
+  },
+  {
+   "q": "Two Sum problem ko O(n) time mein solve karne ke liye kis data structure ka use hota hai?",
+   "options": [
+    "Queue",
+    "Stack",
+    "Hash Map / Dictionary",
+    "Linked List"
+   ],
+   "answer": 2,
+   "why": "Hash map (dictionary) mein complement value ko O(1) mein check kiya ja sakta hai."
+  },
+  {
+   "q": "collections module ka Counter class kya return karta hai?",
+   "options": [
+    "Elements ki list",
+    "Sorted keys",
+    "Element frequencies ka dictionary-like object",
+    "Boolean value"
+   ],
+   "answer": 2,
+   "why": "Counter elements ko keys aur unke counts ko values banakar ek dictionary-like object return karta hai."
+  },
+  {
+   "q": "Agar kisi algorithm mein nested loop chal raha hai jo input size n ke barabar hai, to complexity kya hogi?",
+   "options": [
+    "O(1)",
+    "O(n)",
+    "O(n^2)",
+    "O(log n)"
+   ],
+   "answer": 2,
+   "why": "Nested loops mein outer aur inner loops multiply ho jaate hain, isliye n * n = O(n^2) hota hai."
+  }
+ ],
+ "interview": [
+  {
+   "q": "Python lists aur dictionaries internal memory mein kaise implement hote hain?",
+   "a": "Python lists dynamic arrays hoti hain jo pointers ka array store karti hain. Dictionaries hash tables hoti hain jo open addressing aur collision resolution ka use karke key-value pairs ko average O(1) time mein access deti hain."
+  },
+  {
+   "q": "Two Sum problem mein nested loops ke bajaye Hash Map use karne ka kya fayda hai?",
+   "a": "Nested loops se time complexity O(n^2) ho jaati hai jo bade inputs ke liye slow hai. Hash Map use karne se hum ek hi pass mein complement check kar sakte hain, jisse time complexity reduce hokar O(n) ho jaati hai."
+  },
+  {
+   "q": "Big-O notation mein O(1) aur O(n) ka real-world fark kya hai?",
+   "a": "O(1) ka matlab execution time constant rehta hai chahe data 10 ho ya 1 crore (jaise dictionary lookup). O(n) ka matlab execution time data ke size ke saath linear rate par badhta hai (jaise poori list ko ek baar scan karna)."
+  }
+ ],
+ "practice": "1. Two Sum: Ek list aur target diya hoga, dictionary ka use karke un do numbers ke indices nikalo jinka sum target ke barabar ho.\n2. Valid Anagram: Do strings di hongi, check karo ki kya ek string ko rearrange karke doosri ban sakti hai (Counter ka use karo).\n3. Contains Duplicate: Ek list mein check karo ki kya koi element ek se zyada baar aaya hai (set ya dictionary se O(n) mein solve karo).",
+ "summary": "Aaj humne Python mein Big-O complexity, list aur dict operations, aur Hash Map ki madad se Two Sum solve karna seekha. Saath hi Counter aur sorting concepts clear kiye.",
+ "yt_title": "Python Arrays and Hashing: DSA for Beginners in Hindi",
+ "yt_hook": "Python mein arrays aur hashing kaise kaam karte hain? Seekhein Big-O complexity, Two Sum problem, aur frequency counting step by step.",
+ "yt_learn": [
+  "Big-O notation aur time complexity basics",
+  "Python lists vs dictionaries internal working",
+  "Two Sum problem ko Hash Map se O(n) mein solve karna",
+  "collections.Counter ka use karke frequency counting",
+  "sorted() function aur custom keys ka use",
+  "Interview ke common array aur hashing sawaal"
+ ],
+ "yt_tags": [
+  "python dsa",
+  "arrays and hashing python",
+  "two sum python solution",
+  "big o notation python",
+  "python dictionary time complexity",
+  "python interview questions",
+  "data structures in python",
+  "collections counter python",
+  "python list operations",
+  "hash map in python",
+  "dsa for beginners",
+  "python programming in hindi",
+  "devdhaaba dsa",
+  "valid anagram python",
+  "contains duplicate python"
+ ]
+}
