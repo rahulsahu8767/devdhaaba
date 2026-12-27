@@ -1,0 +1,1551 @@
+{
+ "day": {
+  "day": 7,
+  "week": 1,
+  "week_title": "Python ki Neev",
+  "phase": "Python",
+  "kind": "project",
+  "title": "CLI Expense Tracker",
+  "points": [
+   "expense add/list/delete",
+   "categories",
+   "JSON file mein save",
+   "monthly summary",
+   "galat input handling",
+   "argparse se commands"
+  ],
+  "stack": "Python core, files, JSON, argparse",
+  "track": "ai",
+  "slot": 7
+ },
+ "sections": [
+  {
+   "point": "expense add/list/delete",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Expense Tracker CLI Project",
+     "bullets": [
+      "Real-life UPI tracking application",
+      "Add, list, and delete expenses",
+      "Data storage using JSON files",
+      "Complete command line interface"
+     ],
+     "say": [
+      {
+       "hi": "Aaj hum Week one ka final project bana rahe hain jo ek CLI Expense Tracker hai.",
+       "en": "Aaj hum Week one ka final project bana rahe hain jo ek CLI Expense Tracker hai."
+      },
+      {
+       "hi": "Ye application real-life UPI payments aur daily kharche track karne ke liye use hoti hai.",
+       "en": "Ye application real-life UPI payments aur daily kharche track karne ke liye use hoti hai."
+      },
+      {
+       "hi": "Isme hum expenses ko add karenge, list karenge, aur delete karenge file storage ke sath.",
+       "en": "Isme hum expenses ko add karenge, list karenge, aur delete karenge file storage ke sath."
+      },
+      {
+       "hi": "Code ko modular rakhne ke liye hum proper Python packages aur functions use karenge.",
+       "en": "Code ko modular rakhne ke liye hum proper Python packages aur functions use karenge."
+      },
+      {
+       "hi": "Chalo dekhte hain ki ye project file system par kaise data ko save karega.",
+       "en": "Chalo dekhte hain ki ye project file system par kaise data ko save karega."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "flow",
+     "title": "Application Flow",
+     "steps": [
+      "User runs command",
+      "Python reads JSON",
+      "Perform action",
+      "Save to disk"
+     ],
+     "say": [
+      {
+       "hi": "Sabse pehle samajhte hain ki hamara CLI application kaise execute hoga.",
+       "en": "Sabse pehle samajhte hain ki hamara CLI application kaise execute hoga."
+      },
+      {
+       "hi": "Jab user command run karega, toh Python file read karega.",
+       "en": "Jab user command run karega, toh Python file read karega."
+      },
+      {
+       "hi": "Uske baad add, list ya delete action perform hoga.",
+       "en": "Uske baad add, list ya delete action perform hoga."
+      },
+      {
+       "hi": "Last mein updated data wapas hard disk par JSON file mein save ho jayega.",
+       "en": "Last mein updated data wapas hard disk par JSON file mein save ho jayega."
+      },
+      {
+       "hi": "Ye architecture production apps ki tarah clean aur reliable hai.",
+       "en": "Ye architecture production apps ki tarah clean aur reliable hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Directory Structure Setup",
+     "lang": "bash",
+     "code": "mkdir expense_tracker\ncd expense_tracker\ntype nul > main.py\ntype nul > storage.py",
+     "output": "Directory created successfully.",
+     "say": [
+      {
+       "hi": "Windows par project banane ke liye sabse pehle terminal open karo.",
+       "en": "Windows par project banane ke liye sabse pehle terminal open karo."
+      },
+      {
+       "hi": "Expense tracker naam ka folder banao aur uske andar jao.",
+       "en": "Expense tracker naam ka folder banao aur uske andar jao."
+      },
+      {
+       "hi": "Windows mein type nul command se hum empty python files create karte hain.",
+       "en": "Windows mein type nul command se hum empty python files create karte hain."
+      },
+      {
+       "hi": "Linux ya Mac users touch command use karenge file banane ke liye.",
+       "en": "Linux ya Mac users touch command use karenge file banane ke liye."
+      },
+      {
+       "hi": "Hamari do main files hongi main.py aur storage.py.",
+       "en": "Hamari do main files hongi main.py aur storage.py."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Storage Module Implementation",
+     "lang": "python",
+     "code": "import json\nimport os\n\nDB_FILE = 'expenses.json'\n\ndef load_data():\n    if not os.path.exists(DB_FILE):\n        return []\n    with open(DB_FILE, 'r') as f:\n        return json.load(f)\n\ndef save_data(data):\n    with open(DB_FILE, 'w') as f:\n        json.dump(data, f, indent=4)",
+     "say": [
+      {
+       "hi": "Ab storage.py file likhte hain jo data ko JSON file mein handle karegi.",
+       "en": "Ab storage.py file likhte hain jo data ko JSON file mein handle karegi."
+      },
+      {
+       "hi": "Sabse pehle json aur os modules ko import kiya hai.",
+       "en": "Sabse pehle json aur os modules ko import kiya hai."
+      },
+      {
+       "hi": "DB_FILE constant mein humne expenses.json ka naam diya hai.",
+       "en": "DB_FILE constant mein humne expenses.json ka naam diya hai."
+      },
+      {
+       "hi": "load_data function check karta hai ki file exist karti hai ya nahi.",
+       "en": "load_data function check karta hai ki file exist karti hai ya nahi."
+      },
+      {
+       "hi": "Agar file nahi mili toh empty list return kar dete hain.",
+       "en": "Agar file nahi mili toh empty list return kar dete hain."
+      },
+      {
+       "hi": "save_data function list ko JSON format mein disk par write karta hai.",
+       "en": "save_data function list ko JSON format mein disk par write karta hai."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Main CLI Logic - Add Expense",
+     "lang": "python",
+     "code": "import sys\nfrom storage import load_data, save_data\n\ndef add_expense(amount, category):\n    data = load_data()\n    expense = {\n        'id': len(data) + 1,\n        'amount': float(amount),\n        'category': category\n    }\n    data.append(expense)\n    save_data(data)\n    print(f'Expense added: {amount}')",
+     "say": [
+      {
+       "hi": "Ab main.py mein add_expense function likhte hain jo kharcha add karega.",
+       "en": "Ab main.py mein add_expense function likhte hain jo kharcha add karega."
+      },
+      {
+       "hi": "Storage module se load_data aur save_data import kiye hain.",
+       "en": "Storage module se load_data aur save_data import kiye hain."
+      },
+      {
+       "hi": "Pehle purana data load karte hain taki naya item append kar sakein.",
+       "en": "Pehle purana data load karte hain taki naya item append kar sakein."
+      },
+      {
+       "hi": "Har expense ka ek unique id, amount, aur category dictionary mein store hota hai.",
+       "en": "Har expense ka ek unique id, amount, aur category dictionary mein store hota hai."
+      },
+      {
+       "hi": "Data list mein append karne ke baad save_data call karte hain.",
+       "en": "Data list mein append karne ke baad save_data call karte hain."
+      },
+      {
+       "hi": "Screen par success message print hota hai.",
+       "en": "Screen par success message print hota hai."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Main CLI Logic - List and Delete",
+     "lang": "python",
+     "code": "def list_expenses():\n    data = load_data()\n    for item in data:\n        print(f\"{item['id']}. {item['category']}: Rs.{item['amount']}\"\n\ndef delete_expense(expense_id):\n    data = load_data()\n    data = [x for x in data if x['id'] != expense_id]\n    save_data(data)\n    print('Expense deleted successfully')",
+     "say": [
+      {
+       "hi": "Ab list_expenses aur delete_expense functions implement karte hain.",
+       "en": "Ab list_expenses aur delete_expense functions implement karte hain."
+      },
+      {
+       "hi": "list_expenses function saare stored expenses ko loop karke print karta hai.",
+       "en": "list_expenses function saare stored expenses ko loop karke print karta hai."
+      },
+      {
+       "hi": "Har item ka id, category aur amount formatted string mein dikhta hai.",
+       "en": "Har item ka id, category aur amount formatted string mein dikhta hai."
+      },
+      {
+       "hi": "delete_expense function mein list comprehension use karke item filter out karte hain.",
+       "en": "delete_expense function mein list comprehension use karke item filter out karte hain."
+      },
+      {
+       "hi": "Jis ID ko delete karna hai, use chhod kar baaki sab save ho jate hain.",
+       "en": "Jis ID ko delete karna hai, use chhod kar baaki sab save ho jate hain."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "CLI Argument Parser Setup",
+     "lang": "python",
+     "code": "if __name__ == '__main__':\n    args = sys.argv\n    if len(args) < 2:\n        print('Invalid command')\n        sys.exit()\n    \n    command = args[1]\n    if command == 'add':\n        add_expense(args[2], args[3])\n    elif command == 'list':\n        list_expenses()\n    elif command == 'delete':\n        delete_expense(int(args[2]))",
+     "say": [
+      {
+       "hi": "Terminal se command run karne ke liye sys.argv ka use karte hain.",
+       "en": "Terminal se command run karne ke liye sys.argv ka use karte hain."
+      },
+      {
+       "hi": "Agar user ne argument nahi diya toh error print karke exit kar dete hain.",
+       "en": "Agar user ne argument nahi diya toh error print karke exit kar dete hain."
+      },
+      {
+       "hi": "args[1] se pata chalta hai ki user add karna chahta hai ya list.",
+       "en": "args[1] se pata chalta hai ki user add karna chahta hai ya list."
+      },
+      {
+       "hi": "Agar add hai toh args[2] amount aur args[3] category pass hoti hai.",
+       "en": "Agar add hai toh args[2] amount aur args[3] category pass hoti hai."
+      },
+      {
+       "hi": "Delete ke case mein ID ko integer mein convert karke function call hota hai.",
+       "en": "Delete ke case mein ID ko integer mein convert karke function call hota hai."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Running the Expense Tracker",
+     "lang": "bash",
+     "code": "python main.py add 250 food\npython main.py list\npython main.py delete 1",
+     "output": "Expense added: 250\n1. food: Rs.250.0\nExpense deleted successfully",
+     "say": [
+      {
+       "hi": "Chalo ab application ko terminal mein run karke test karte hain.",
+       "en": "Chalo ab application ko terminal mein run karke test karte hain."
+      },
+      {
+       "hi": "Pehli command python main.py add 250 food run karte hain.",
+       "en": "Pehli command python main.py add 250 food run karte hain."
+      },
+      {
+       "hi": "Output mein Expense added 250 dikhayi deta hai.",
+       "en": "Output mein Expense added 250 dikhayi deta hai."
+      },
+      {
+       "hi": "Dusri command list chalane par hume saved expense list mil jati hai.",
+       "en": "Dusri command list chalane par hume saved expense list mil jati hai."
+      },
+      {
+       "hi": "Teesri command delete 1 chalane se item successfully remove ho jata hai.",
+       "en": "Teesri command delete 1 chalane se item successfully remove ho jata hai."
+      }
+     ]
+    }
+   ],
+   "notes": "### Week 1 Day 7: CLI Expense Tracker\n\nIn this project, we built a complete Command Line Interface (CLI) application in Python to track daily expenses (like UPI payments or food orders) with persistent JSON storage.\n\n### Directory Structure Setup\n```bash\nmkdir expense_tracker\ncd expense_tracker\n# Windows\ntype nul > main.py\ntype nul > storage.py\n# Linux/Mac\ntouch main.py storage.py\n```\n\n### 1. Storage Module (`storage.py`)\nHandles reading and writing JSON data to the hard disk securely.\n```python\nimport json\nimport os\n\nDB_FILE = 'expenses.json'\n\ndef load_data():\n    if not os.path.exists(DB_FILE):\n        return []\n    with open(DB_FILE, 'r') as f:\n        return json.load(f)\n\ndef save_data(data):\n    with open(DB_FILE, 'w') as f:\n        json.dump(data, f, indent=4)\n```\n\n### 2. Main Logic Module (`main.py`)\nHandles user inputs from the terminal, processes additions, listings, and deletions.\n```python\nimport sys\nfrom storage import load_data, save_data\n\ndef add_expense(amount, category):\n    data = load_data()\n    expense = {\n        'id': len(data) + 1,\n        'amount': float(amount),\n        'category': category\n    }\n    data.append(expense)\n    save_data(data)\n    print(f'Expense added: {amount}')\n\ndef list_expenses():\n    data = load_data()\n    for item in data:\n        print(f\"{item['id']}. {item['category']}: Rs.{item['amount']}\")\n\ndef delete_expense(expense_id):\n    data = load_data()\n    data = [x for x in data if x['id'] != expense_id]\n    save_data(data)\n    print('Expense deleted successfully')\n\nif __name__ == '__main__':\n    args = sys.argv\n    if len(args) < 2:\n        print('Invalid command')\n        sys.exit()\n    \n    command = args[1]\n    if command == 'add':\n        add_expense(args[2], args[3])\n    elif command == 'list':\n        list_expenses()\n    elif command == 'delete':\n        delete_expense(int(args[2]))\n```\n\n### Running Commands\n```bash\npython main.py add 250 food\npython main.py list\npython main.py delete 1\n```\n\n### Common Galti\nJSON file ke format ko load karte waqt agar file empty ho toh `json.JSONDecodeError` aata hai. Hamesha check karo ki file empty toh nahi hai ya `os.path.getsize()` use karo.\n\n### Interview Mein\nInterviewers often ask how to build small utilities in Python without heavy frameworks. Explaining modular architecture with separate storage and CLI handlers demonstrates good software engineering practices."
+  },
+  {
+   "point": "categories",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Expense Categories Feature",
+     "bullets": [
+      "Real problem: unorganized expenses data",
+      "Solution: fixed category mapping",
+      "Valid categories: Food, Travel, Bills",
+      "Prevents invalid user input data"
+     ],
+     "say": [
+      {
+       "hi": "Expense tracker mein har kharche ko category dena zaroori hai.",
+       "en": "Expense tracker mein har kharche ko category dena zaroori hai."
+      },
+      {
+       "hi": "Agar user kuch bhi likh dega toh report kharab ho jayegi.",
+       "en": "Agar user kuch bhi likh dega toh report kharab ho jayegi."
+      },
+      {
+       "hi": "Isliye hum ek fixed list of categories define karenge.",
+       "en": "Isliye hum ek fixed list of categories define karenge."
+      },
+      {
+       "hi": "Jaise Zomato ke liye Food, aur train ticket ke liye Travel.",
+       "en": "Jaise Zomato ke liye Food, aur train ticket ke liye Travel."
+      },
+      {
+       "hi": "Yeh hamare data ko clean aur structured rakhega.",
+       "en": "Yeh hamare data ko clean aur structured rakhega."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "flow",
+     "title": "Category Validation Flow",
+     "steps": [
+      "User inputs expense",
+      "Enter category name",
+      "Check valid list",
+      "Save if valid"
+     ],
+     "say": [
+      {
+       "hi": "Ab dekhte hain ki category validation kaise kaam karegi.",
+       "en": "Ab dekhte hain ki category validation kaise kaam karegi."
+      },
+      {
+       "hi": "Jab user expense add karega, tab hum category bhi lenge.",
+       "en": "Jab user expense add karega, tab hum category bhi lenge."
+      },
+      {
+       "hi": "Hum check karenge ki di gayi category hamari list mein hai ya nahi.",
+       "en": "Hum check karenge ki di gayi category hamari list mein hai ya nahi."
+      },
+      {
+       "hi": "Agar valid hai, tabhi file mein data save hoga.",
+       "en": "Agar valid hai, tabhi file mein data save hoga."
+      },
+      {
+       "hi": "Nahi toh user ko error message dikhayenge.",
+       "en": "Nahi toh user ko error message dikhayenge."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Defining Categories",
+     "lang": "python",
+     "code": "VALID_CATEGORIES = [\n    \"Food\",\n    \"Travel\",\n    \"Bills\",\n    \"Shopping\"\n]\n\ndef is_valid_category(cat):\n    return cat in VALID_CATEGORIES",
+     "say": [
+      {
+       "hi": "Sabse pehle constants.py file mein valid categories define karte hain.",
+       "en": "Sabse pehle constants.py file mein valid categories define karte hain."
+      },
+      {
+       "hi": "Humne ek list banayi hai VALID_CATEGORIES naam se.",
+       "en": "Humne ek list banayi hai VALID_CATEGORIES naam se."
+      },
+      {
+       "hi": "Isme Food, Travel, Bills aur Shopping rakha hai.",
+       "en": "Isme Food, Travel, Bills aur Shopping rakha hai."
+      },
+      {
+       "hi": "Ek helper function is_valid_category banaya hai jo check karega.",
+       "en": "Ek helper function is_valid_category banaya hai jo check karega."
+      },
+      {
+       "hi": "Yeh function boolean value return karega True ya False.",
+       "en": "Yeh function boolean value return karega True ya False."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Updating Expense Input",
+     "lang": "python",
+     "code": "from constants import is_valid_category\n\ndef add_expense():\n    cat = input(\"Enter category: \")\n    if not is_valid_category(cat):\n        print(\"Invalid category!\")\n        return\n    print(\"Category accepted.\")",
+     "say": [
+      {
+       "hi": "Ab main add_expense function mein validation jod raha hoon.",
+       "en": "Ab main add_expense function mein validation jod raha hoon."
+      },
+      {
+       "hi": "Hum constants file se is_valid_category import kar rahe hain.",
+       "en": "Hum constants file se is_valid_category import kar rahe hain."
+      },
+      {
+       "hi": "User se input lene ke baad hum validation check chalate hain.",
+       "en": "User se input lene ke baad hum validation check chalate hain."
+      },
+      {
+       "hi": "Agar category galat hui toh function wahi return ho jayega.",
+       "en": "Agar category galat hui toh function wahi return ho jayega."
+      },
+      {
+       "hi": "Aise hum galat data save hone se rokte hain.",
+       "en": "Aise hum galat data save hone se rokte hain."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Without vs With Validation",
+     "left": {
+      "head": "Without Categories",
+      "items": [
+       "Typos in input",
+       "Messy analytics report",
+       "Hard to filter"
+      ]
+     },
+     "right": {
+      "head": "With Categories",
+      "items": [
+       "Strict validation",
+       "Clean monthly totals",
+       "Easy aggregation"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Dono approaches ko compare karke samajhte hain.",
+       "en": "Dono approaches ko compare karke samajhte hain."
+      },
+      {
+       "hi": "Bina validation ke user khana ko Food ya Fud kuch bhi likh dega.",
+       "en": "Bina validation ke user khana ko Food ya Fud kuch bhi likh deerga."
+      },
+      {
+       "hi": "Isse hamari report aadhi adhuri aur kharab ho jayegi.",
+       "en": "Isse hamari report aadhi adhuri aur kharab ho jayegi."
+      },
+      {
+       "hi": "Category validation lagane se data hamesha clean rahega.",
+       "en": "Category validation lagane se data hamesha clean rahega."
+      },
+      {
+       "hi": "Clean data hone par aggregation aur charts banana aasan hota hai.",
+       "en": "Clean data hone par aggregation aur charts banana aasan hota hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Running Category Check",
+     "lang": "bash",
+     "code": "python main.py\nEnter category: Food\nCategory accepted.",
+     "output": "Enter category: Food\nCategory accepted.",
+     "say": [
+      {
+       "hi": "Chaliye ab terminal mein is code ko run karke dekhte hain.",
+       "en": "Chaliye ab terminal mein is code ko run karke dekhte hain."
+      },
+      {
+       "hi": "Hum python main.py command run karte hain.",
+       "en": "Hum python main.py command run karte hain."
+      },
+      {
+       "hi": "Jab hum Food enter karte hain, toh input accept ho jata hai.",
+       "en": "Jab hum Food enter karte hain, toh input accept ho jata hai."
+      },
+      {
+       "hi": "Terminal par Category accepted message print hota hai.",
+       "en": "Terminal par Category accepted message print hota hai."
+      },
+      {
+       "hi": "Yeh bilkul sahi tarika hai user input ko handle karne ka.",
+       "en": "Yeh bilkul sahi tarika hai user input ko handle karne ka."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Common Mistakes & Best Practices",
+     "bullets": [
+      "Case sensitivity issues with input strings",
+      "Hardcoding categories inside main function",
+      "Not providing fallback options",
+      "Always use uppercase for constants"
+     ],
+     "say": [
+      {
+       "hi": "Ab kuch common galtiyan dekhte hain jo developers karte hain.",
+       "en": "Ab kuch common galtiyan dekhte hain jo developers karte hain."
+      },
+      {
+       "hi": "Pehli galti case sensitivity ki hoti hai, jaise food aur Food.",
+       "en": "Pehli galti case sensitivity ki hoti hai, jaise food aur Food."
+      },
+      {
+       "hi": "Isse bachne ke liye hum .capitalize() ya .lower() use kar sakte hain.",
+       "en": "Isse bachne ke liye hum .capitalize() ya .lower() use kar sakte hain."
+      },
+      {
+       "hi": "Dusri galti categories ko code mein hardcode karne ki hai.",
+       "en": "Dusri galti categories ko code mein hardcode karne ki hai."
+      },
+      {
+       "hi": "Constants file banana hamesha ek behtar practice hoti hai.",
+       "en": "Constants file banana hamesha ek behtar practice hoti hai."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### Week 1, Day 7: CLI Expense Tracker - Categories Feature\n\nIs lesson mein humne CLI Expense Tracker ke liye **Categories** feature implement kiya hai. Yeh ensure karta hai ki user sirf predefined categories mein hi expenses add kare, jisse data clean rahe.\n\n### 1. Kyun Zaroori Hai Categories?\nReal-world applications mein, agar users ko free text input diya jaye (jaise Zomato, swiggy, chai, tea), toh analytics ke waqt data group karna namumkin ho jata hai. Fixed categories hone se filtering aur reporting aasan hoti hai.\n\n### 2. Implementation Steps\n\n- Ek alag file `constants.py` banayein valid categories store karne ke liye.\n- Input validation function likhein jo check kare.\n- `main.py` mein input lene se pehle validate karein.\n\n### 3. Code Example\n\n```python\n# constants.py\nVALID_CATEGORIES = [\"Food\", \"Travel\", \"Bills\", \"Shopping\"]\n\ndef is_valid_category(category):\n    return category in VALID_CATEGORIES\n```\n\n```python\n# main.py\nfrom constants import is_valid_category\n\ndef add_expense():\n    cat = input(\"Enter category (Food/Travel/Bills/Shopping): \").capitalize()\n    if not is_valid_category(cat):\n        print(\"Error: Invalid category!\")\n        return\n    print(f\"Category {cat} accepted successfully.\")\n```\n\n### Setup Commands (Windows & Linux)\n```bash\n# Directory create karein\nmkdir expense_tracker\ncd expense_tracker\n\n# Files banayein\ntouch constants.py main.py  # Linux\ntype nul > constants.py     # Windows\ntype nul > main.py          # Windows\n\n# Run command\npython main.py\n```\n\n### Common Galti\nCase sensitivity ignore karna! Agar user `food` likhe aur aapki list mein `Food` hai, toh comparison fail ho jayega. Hamesha `.capitalize()` ya `.lower()` use karein.\n\n### Interview Mein Kaise Poocha Jaata Hai\n\"How do you ensure data integrity for user-entered categorical fields in a CLI application?\" - Iska jawab dena hai ki hum constant lookup lists aur normalization techniques (jaise case conversion) ka use karte hain."
+  },
+  {
+   "point": "JSON file mein save",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Saving Data in JSON",
+     "bullets": [
+      "Python data ko file me store karo",
+      "JSON format human readable hota hai",
+      "Persistent storage ke liye dump use karo",
+      "Data loss nahi hota restart ke baad"
+     ],
+     "say": [
+      {
+       "hi": "हमनें expense tracker के लिए dict बना ली है, पर RAM volatile होती है।",
+       "en": "Hamne expense tracker ke liye dict bana li hai, par RAM volatile hoti hai."
+      },
+      {
+       "hi": "प्रोग्राम बंद होते ही सारा data delete हो जाएगा।",
+       "en": "Program band hote hi sara data delete ho jayega."
+      },
+      {
+       "hi": "इसी समस्या को हल करने के लिए हम JSON file में save करेंगे।",
+       "en": "Isi samasya ko hal karne ke liye hum JSON file mein save karenge."
+      },
+      {
+       "hi": "JSON ka matlab JavaScript Object Notation hota hai, jo Python dict jaisa hai।",
+       "en": "JSON ka matlab JavaScript Object Notation hota hai, jo Python dict jaisa hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "flow",
+     "title": "JSON Save Process",
+     "steps": [
+      "Python Dict",
+      "json.dumps()",
+      "File Write",
+      "expenses.json Saved"
+     ],
+     "say": [
+      {
+       "hi": "अब देखते हैं कि data file में कैसे जाएगा।",
+       "en": "Ab dekhte hain ki data file mein kaise jayega."
+      },
+      {
+       "hi": "सबसे पहले Python dictionary को JSON string में बदलना होगा।",
+       "en": "Sabse pehle Python dictionary ko JSON string mein badalna hoga."
+      },
+      {
+       "hi": "इसके लिए Python ke built-in json module ka use karenge।",
+       "en": "Iske liye Python ke built-in json module ka use karenge."
+      },
+      {
+       "hi": "फिर open function se file open karke write kar denge।",
+       "en": "Fir open function se file open karke write kar denge."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "expense_storage.py",
+     "lang": "python",
+     "code": "import json\n\nFILE_NAME = \"expenses.json\"\n\ndef save_expense(expense_list):\n    try:\n        with open(FILE_NAME, \"w\") as f:\n            json.dump(expense_list, f, indent=4)\n        print(\"Saved successfully!\")\n    except Exception as e:\n        print(f\"Error: {e}\")",
+     "output": "Saved successfully!",
+     "say": [
+      {
+       "hi": "अब file बनाते हैं जिसका नाम expense_storage.py है।",
+       "en": "Ab file banate hain jiska naam expense_storage.py hai."
+      },
+      {
+       "hi": "import json likh kar module ko apne code me laate hain.",
+       "en": "import json likh kar module ko apne code me laate hain."
+      },
+      {
+       "hi": "FILE_NAME constant me hum apni json file ka naam store karte hain.",
+       "en": "FILE_NAME constant me hum apni json file ka naam store karte hain."
+      },
+      {
+       "hi": "with open block use karne se file automatic close ho jati hai.",
+       "en": "with open block use karne se file automatic close ho jati hai."
+      },
+      {
+       "hi": "json.dump function Python list ko JSON format me file me likhta hai.",
+       "en": "json.dump function Python list ko JSON format me file me likhta hai."
+      },
+      {
+       "hi": "indent equal to 4 dene se JSON file properly formatted dikhti hai.",
+       "en": "indent equal to 4 dene se JSON file properly formatted dikhti hai."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Terminal Output Verification",
+     "lang": "bash",
+     "code": "python expense_storage.py\ncat expenses.json",
+     "output": "Saved successfully!\n[\n    {\n        \"amount\": 150,\n        \"category\": \"Food\"\n    }\n]",
+     "say": [
+      {
+       "hi": "चलो अब इस code ko terminal me run karke check karte hain.",
+       "en": "Chalo ab is code ko terminal me run karke check karte hain."
+      },
+      {
+       "hi": "Windows me python expense_storage.py likh kar enter dabao.",
+       "en": "Windows me python expense_storage.py likh kar enter dabao."
+      },
+      {
+       "hi": "Output me Saved successfully! print ho jayega.",
+       "en": "Output me Saved successfully! print ho jayega."
+      },
+      {
+       "hi": "cat command se file ka content dekh sakte hain.",
+       "en": "cat command se file ka content dekh sakte hain."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Why JSON Module",
+     "bullets": [
+      "Built-in library hai, install nahi karni",
+      "Python dict aur list ko support karti hai",
+      "Cross platform data sharing aasan hoti hai",
+      "Human readable format maintain rehta hai"
+     ],
+     "say": [
+      {
+       "hi": "सवाल ये है कि हमने pickle ya csv kyun nahi use kiya?",
+       "en": "Sawaal ye hai ki humne pickle ya csv kyun nahi use kiya?"
+      },
+      {
+       "hi": "JSON universal format hai jo sabhi programming languages me padha jata hai.",
+       "en": "JSON universal format hai jo sabhi programming languages me padha jata hai."
+      },
+      {
+       "hi": "Python ka json module highly optimized aur secure hai.",
+       "en": "Python ka json module highly optimized aur secure hai."
+      },
+      {
+       "hi": "Isme external pip install ki zarurat nahi padti.",
+       "en": "Isme external pip install ki zarurat nahi padti."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "compare",
+     "title": "RAM vs JSON File Storage",
+     "left": {
+      "head": "RAM Storage",
+      "items": [
+       "Volatile memory",
+       "Data lost on exit",
+       "Fast access speed"
+      ]
+     },
+     "right": {
+      "head": "JSON File",
+      "items": [
+       "Persistent storage",
+       "Saved after restart",
+       "Slower than RAM"
+      ]
+     },
+     "say": [
+      {
+       "hi": "RAM aur file storage me bada fark yahi hai.",
+       "en": "RAM aur file storage me bada fark yahi hai."
+      },
+      {
+       "hi": "RAM me data tab tak rehta hai jab tak app chal rahi hai.",
+       "en": "RAM me data tab tak rehta hai jab tak app chal rahi hai."
+      },
+      {
+       "hi": "JSON file me save karne se data hamesha ke liye secure ho jata hai.",
+       "en": "JSON file me save karne se data hamesha ke liye secure ho jata hai."
+      },
+      {
+       "hi": "Production level apps me databases use hote hain, par CLI ke liye JSON best hai.",
+       "en": "Production level apps me databases use hote hain, par CLI ke liye JSON best hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "bullets",
+     "title": "Summary and Next Step",
+     "bullets": [
+      "Successfully json module integrate kiya",
+      "File write operation complete kiya",
+      "Data persistence achieve kar liya",
+      "Agla step data load karna hai"
+     ],
+     "say": [
+      {
+       "hi": "Toh aaj humne expense tracker me data save karne ka feature bana liya hai.",
+       "en": "Toh aaj humne expense tracker me data save karne ka feature bana liya hai."
+      },
+      {
+       "hi": "Humne dekha ki kaise json.dump() se Python objects ko file me dalte hain.",
+       "en": "Humne dekha ki kaise json.dump() se Python objects ko file me dalte hain."
+      },
+      {
+       "hi": "Ab agle hisse me hum seekhenge ki file se data wapas kaise load karna hai.",
+       "en": "Ab agle hisse me hum seekhenge ki file se data wapas kaise load karna hai."
+      },
+      {
+       "hi": "Code ki practice zaroor karna taaki concept clear ho jaye.",
+       "en": "Code ki practice zaroor karna taaki concept clear ho jaye."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### Week 1, Day 7: CLI Expense Tracker - JSON File Save\n\nIs section mein humne seekha ki Python ki in-memory dictionary ya list ko JSON file ke andar kaise persist (save) kiya jata hai.\n\n### File Setup & Code\nFile ka naam: `expense_storage.py`\n\n```python\nimport json\n\nFILE_NAME = \"expenses.json\"\n\ndef save_expense(expense_list):\n    try:\n        with open(FILE_NAME, \"w\") as f:\n            json.dump(expense_list, f, indent=4)\n        print(\"Saved successfully!\")\n    except Exception as e:\n        print(f\"Error: {e}\")\n```\n\n### Setup Commands (Windows / Linux)\nTerminal mein run karne ke liye:\n```bash\npython expense_storage.py\n```\n\n### Common Galti\n- `json.dump()` ki jagah `json.dumps()` use karke file object pass kar dena. Yaad rakho, `dump()` file me likhta hai aur `dumps()` string return karta hai.\n\n### Interview Mein\nInterview mein aksar pucha jata hai: \"Why do we use `indent=4` in `json.dump()`?\"\nAnswer: Ye JSON output ko pretty-print karta hai taaki human readable format maintain rahe, warna sara data ek hi line me print ho jayega."
+  },
+  {
+   "point": "monthly summary",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Monthly Summary Logic",
+     "bullets": [
+      "Filter data by month",
+      "Sum total expenses",
+      "Group by category",
+      "Display formatted report"
+     ],
+     "say": [
+      {
+       "hi": "Expense tracker mein monthly summary calculate karna sabse bada core feature hai.",
+       "en": "Expense tracker mein monthly summary calculate karna sabse bada core feature hai."
+      },
+      {
+       "hi": "Humein CSV file se data read karke sirf selected month ke records nikalne hain.",
+       "en": "Humein CSV file se data read karke sirf selected month ke records nikalne hain."
+      },
+      {
+       "hi": "Fir category wise total karke user ko ek clean report dikhani padti hai.",
+       "en": "Fir category wise total karke user ko ek clean report dikhani padti hai."
+      },
+      {
+       "hi": "Ye logic accounting software aur banking apps mein daily use hota hai.",
+       "en": "Ye logic accounting software aur banking apps mein daily use hota hai."
+      },
+      {
+       "hi": "Chaliye dekhte hain ki hum Python ke andar ye summary kaise generate karenge.",
+       "en": "Chaliye dekhte hain ki hum Python ke andar ye summary kaise generate karenge."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Monthly Summary Function",
+     "lang": "python",
+     "code": "import csv\n\ndef monthly_summary(file, month):\n    total = 0.0\n    cat = {}\n    with open(file, 'r') as f:\n        r = csv.DictReader(f)\n        for row in r:\n            if row['date'].startswith(month):\n                amt = float(row['amount'])\n                total += amt\n                c = row['category']\n                cat[c] = cat.get(c, 0) + amt\n    return total, cat",
+     "output": "Returns total amount and category dictionary",
+     "say": [
+      {
+       "hi": "Ye function csv module ka use karke file ko read mode mein open karta hai.",
+       "en": "Ye function csv module ka use karke file ko read mode mein open karta hai."
+      },
+      {
+       "hi": "DictReader har row ko dictionary mein convert karta hai jisse column access asaan ho.",
+       "en": "DictReader har row ko dictionary mein convert karta hai jisse column access asaan ho."
+      },
+      {
+       "hi": "Hum startswith method se check karte hain ki date diye gaye month se match karti hai.",
+       "en": "Hum startswith method se check karte hain ki date diye gaye month se match karti hai."
+      },
+      {
+       "hi": "Agar month match hota hai, toh amount ko float mein convert karke total mein jodh dete hain.",
+       "en": "Agar month match hota hai, toh amount ko float mein convert karke total mein jodh dete hain."
+      },
+      {
+       "hi": "Category dictionary ka use karke hum category wise sum bhi track karte hain.",
+       "en": "Category dictionary ka use karke hum category wise sum bhi track karte hain."
+      }
+     ]
+    },
+    {
+     "type": "flow",
+     "title": "Summary Execution Flow",
+     "steps": [
+      "Open CSV",
+      "Read Rows",
+      "Filter Month",
+      "Aggregate Sum",
+      "Print Report"
+     ],
+     "say": [
+      {
+       "hi": "Execution flow ko samjhna bahut zaroori hai taki koi bhi bug jaldi pakda ja sake.",
+       "en": "Execution flow ko samjhna bahut zaroori hai taki koi bhi bug jaldi pakda ja sake."
+      },
+      {
+       "hi": "Sabse pehle hum CSV file ko open karte hain aur ek ek karke rows read karte hain.",
+       "en": "Sabse pehle hum CSV file ko open karte hain aur ek ek karke rows read karte hain."
+      },
+      {
+       "hi": "Uske baad date field par filter lagaya jata hai taaki sirf target month aaye.",
+       "en": "Uske baad date field par filter lagaya jata hai taaki sirf target month aaye."
+      },
+      {
+       "hi": "Filtered data ko accumulate karke final sum aur category breakdown calculate hota hai.",
+       "en": "Filtered data ko accumulate karke final sum aur category breakdown calculate hota hai."
+      },
+      {
+       "hi": "Ant mein user ke terminal par ek sundar report print kar di jati hai.",
+       "en": "Ant mein user ke terminal par ek sundar report print kar di jati hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Testing Summary Script",
+     "lang": "bash",
+     "code": "python3 -c \"from tracker import monthly_summary; print(monthly_summary",
+     "output": "(4500.0, {'Food': 1500.0, 'Travel': 3000.0})",
+     "say": [
+      {
+       "hi": "Ab hum is function ko terminal par direct command run karke test karenge.",
+       "en": "Ab hum is function ko terminal par direct command run karke test karenge."
+      },
+      {
+       "hi": "Humne python3 minus c flag ka use karke inline import aur function call kiya hai.",
+       "en": "Humne python3 minus c flag ka use karke inline import aur function call kiya hai."
+      },
+      {
+       "hi": "Output mein hamein tuple milta hai jisme total amount aur category breakdown hai.",
+       "en": "Output mein hamein tuple milta hai jisme total amount aur category breakdown hai."
+      },
+      {
+       "hi": "Yahan 4500 total kharcha hai jisme Food aur Travel ki values alag hain.",
+       "en": "Yahan 4500 total kharcha hai jisme Food aur Travel ki values alag hain."
+      },
+      {
+       "hi": "Ye output bilkul sahi hai aur hamara logic bina error ke chal raha hai.",
+       "en": "Ye output bilkul sahi hai aur hamara logic bina error ke chal raha hai."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "String vs Float Conversion",
+     "left": {
+      "head": "Without Float Conversion",
+      "items": [
+       "Data treated as string",
+       "Concatenation happens instead of sum",
+       "Causes logic errors"
+      ]
+     },
+     "right": {
+      "head": "With Float Conversion",
+      "items": [
+       "Data becomes numeric",
+       "Mathematical addition works",
+       "Accurate monthly total"
+      ]
+     },
+     "say": [
+      {
+       "hi": "CSV file se read hone wala har data by default string format mein hota hai.",
+       "en": "CSV file se read hone wala har data by default string format mein hota hai."
+      },
+      {
+       "hi": "Agar hum float() conversion nahi karenge toh numbers judne ki jagah jud kar print honge.",
+       "en": "Agar hum float() conversion nahi karenge toh numbers judne ki jagah jud kar print honge."
+      },
+      {
+       "hi": "Jaise '100' aur '200' milkar 300 ki jagah 100200 bana denge.",
+       "en": "Jaise '100' aur '200' milkar 300 ki jagah 100200 bana denge."
+      },
+      {
+       "hi": "Isiliye financial calculations mein data types ka dhyan rakhna sabse zaroori hai.",
+       "en": "Isiliye financial calculations mein data types ka dhyan rakhna sabse zaroori hai."
+      },
+      {
+       "hi": "Hamesha input data ko numeric type mein cast karke hi arithmetic operations karein.",
+       "en": "Hamesha input data ko numeric type mein cast karke hi arithmetic operations karein."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Formatting Output Report",
+     "lang": "python",
+     "code": "def print_report(month, total, cat):\n    print(f'=== Summary for {month} ===')\n    print(f'Total Spent: Rs.{total:.2f}')\n    print('Category Breakdown:')\n    for c, amt in cat.items():\n        print(f'  {c}: Rs.{amt:.2f}')",
+     "output": "=== Summary for 2023-10 ===\nTotal Spent: Rs.4500.00\nCategory Breakdown:\n  Food: Rs.1500.00\n  Travel: Rs.3000.00",
+     "say": [
+      {
+       "hi": "Raw data ko readable format mein dikhane ke liye hum print_report function banate hain.",
+       "en": "Raw data ko readable format mein dikhane ke liye hum print_report function banate hain."
+      },
+      {
+       "hi": "F-strings ka use karke hum variables ko direct string ke andar embed karte hain.",
+       "en": "F-strings ka use karke hum variables ko direct string ke andar embed karte hain."
+      },
+      {
+       "hi": "Colon ke baad dot two f likhne se amount hamesha do decimal places tak dikhta hai.",
+       "en": "Colon ke baad dot two f likhne se amount hamesha do decimal places tak dikhta hai."
+      },
+      {
+       "hi": "Loop lagakar hum har category ka kharcha alag line par print kar dete hain.",
+       "en": "Loop lagakar hum har category ka kharcha alag line par print kar dete hain."
+      },
+      {
+       "hi": "Ye terminal interface user ke liye professional aur clean lagta hai.",
+       "en": "Ye terminal interface user ke liye professional aur clean lagta hai."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Common Mistakes in Aggregations",
+     "bullets": [
+      "Ignoring missing category keys",
+      "Not handling empty CSV files",
+      "Wrong date format matching",
+      "Division by zero errors"
+     ],
+     "say": [
+      {
+       "hi": "Summary logic likhte waqt kuch common galtiyan developer aksar kar dete hain.",
+       "en": "Summary logic likhte waqt kuch common galtiyan developer aksar kar dete hain."
+      },
+      {
+       "hi": "Agar dictionary mein key pehle se nahi hai toh KeyError aa sakti hai.",
+       "en": "Agar dictionary mein key pehle se nahi hai toh KeyError aa sakti hai."
+      },
+      {
+       "hi": "Isse bachne ke liye hamesha get method ka use karna chahiye default value ke sath.",
+       "en": "Isse bachne ke liye hamesha get method ka use karna chahiye default value ke sath."
+      },
+      {
+       "hi": "Empty file hone par DictReader crash ho sakta hai, toh file check zaroori hai.",
+       "en": "Empty file hone par DictReader crash ho sakta hai, toh file check zaroori hai."
+      },
+      {
+       "hi": "In choti choti baaton ka dhyan rakhne se code production ready banta hai.",
+       "en": "In choti choti baaton ka dhyan rakhne se code production ready banta hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Interview Question on Grouping",
+     "lang": "python",
+     "code": "# Interview question: How to optimize aggregation in Python?\n# Answer: Use collections.defaultdict to avoid .get() overhead.\nfrom collections import defaultdict\n\ndd = defaultdict(float)\ndd['Food'] += 1500.0\nprint(dict(dd))",
+     "output": "{'Food': 1500.0}",
+     "say": [
+      {
+       "hi": "Interview mein aksar pucha jata hai ki dictionary grouping ko optimize kaise karein.",
+       "en": "Interview mein aksar pucha jata hai ki dictionary grouping ko optimize kaise karein."
+      },
+      {
+       "hi": "Wahan aap collections module ke defaultdict ka reference de sakte hain.",
+       "en": "Wahan aap collections module ke defaultdict ka reference de sakte hain."
+      },
+      {
+       "hi": "Defaultdict pehle se hi default value set rakhta hai jisse bar bar check nahi karna padta.",
+       "en": "Defaultdict pehle se hi default value set rakhta hai jisse bar bar check nahi karna padta."
+      },
+      {
+       "hi": "Ye code clean bhi lagta hai aur execution time bhi thoda bachata hai.",
+       "en": "Ye code clean bhi lagta hai aur execution time bhi thoda bachata hai."
+      },
+      {
+       "hi": "Aise answers dene se interviewer par bahut accha impression padta hai.",
+       "en": "Aise answers dene se interviewer par bahut accha impression padta hai."
+      }
+     ]
+    }
+   ],
+   "notes": "### Week 1, Day 7: CLI Expense Tracker - Monthly Summary\n\nIs section mein humne CLI Expense Tracker ke liye **Monthly Summary** feature banaya hai. Ye feature CSV file se data read karke specific month ke expenses ko filter karta hai aur category-wise breakdown generate karta hai.\n\n### Step-by-Step Implementation\n\n1. **File Reading**: `csv.DictReader` ka use karke rows ko dictionaries mein parse kiya.\n2. **Filtering**: `startswith()` method ka use karke date string ko target month (jaise `'2023-10'`) se match kiya.\n3. **Aggregation**: Amount ko `float` mein convert karke total sum aur category-wise dictionary mein accumulate kiya.\n4. **Formatting**: F-strings ka use karke user-friendly terminal report print ki.\n\n### Code Example\n\n```python\nimport csv\n\ndef monthly_summary(file, month):\n    total = 0.0\n    cat = {}\n    with open(file, 'r') as f:\n        r = csv.DictReader(f)\n        for row in r:\n            if row['date'].startswith(month):\n                amt = float(row['amount'])\n                total += amt\n                c = row['category']\n                cat[c] = cat.get(c, 0) + amt\n    return total, cat\n```\n\n### Setup Commands (Windows & Linux)\n\nTerminal ya Command Prompt open karein aur project folder mein yeh command chalayein:\n\n```bash\n# Ensure python is installed\npython --version\n\n# Run the summary snippet\npython3 -c \"from tracker import monthly_summary; print(monthly_summary('expenses.csv', '2023-10'))\"\n```\n\n### Common Galti\n- **String Concatenation**: CSV se aane wala amount string hota hai. Agar `float()` mein convert nahi kiya, toh `100 + 200` sum hone ki jagah `100200` ban jayega.\n- **Missing Keys**: Dictionary mein category check kiye bina access karne se `KeyError` aa sakti hai. Hamesha `.get(c, 0)` use karein.\n\n### Interview Mein Kaise Poocha Jaata Hai\n*Q: How do you efficiently group and aggregate data in Python without repeatedly checking if a key exists in a dictionary?*\n**Answer**: Hum standard dictionary ke `.get()` method ya phir `collections.defaultdict` ka use kar sakte hain. `defaultdict(float)` automatically missing keys ke liye `0.0` assign kar deta hai, jisse code clean aur fast ho jata hai."
+  },
+  {
+   "point": "galat input handling",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Galat Input Handling Kyun?",
+     "bullets": [
+      "User ajeeb data enter kar sakta hai",
+      "Application crash nahi honi chahiye",
+      "Zomato payment failure jaisi problem roko",
+      "Proper exception handling zaroori hai"
+     ],
+     "say": [
+      {
+       "hi": "Real world applications mein user hamesha sahi input nahi dega.",
+       "en": "Real world applications mein user hamesha sahi input nahi dega."
+      },
+      {
+       "hi": "Agar user amount ki jagah text likh de to app crash ho jayegi.",
+       "en": "Agar user amount ki jagah text likh de to app crash ho jayegi."
+      },
+      {
+       "hi": "Isliye hume galat input ko handle karna hoga.",
+       "en": "Isliye hume galat input ko handle karna hoga."
+      },
+      {
+       "hi": "Zomato ya UPI payment apps me galat PIN ya amount par error aata hai.",
+       "en": "Zomato ya UPI payment apps me galat PIN ya amount par error aata hai."
+      },
+      {
+       "hi": "Hum Python ke try aur except blocks ka use karenge.",
+       "en": "Hum Python ke try aur except blocks ka use karenge."
+      },
+      {
+       "hi": "Ye hamare expense tracker ko robust banayega.",
+       "en": "Ye hamare expense tracker ko robust banayega."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "flow",
+     "title": "Input Validation Process",
+     "steps": [
+      "User Input Lo",
+      "Try Block Run",
+      "Value Check Karo",
+      "Error Aaye To Catch"
+     ],
+     "say": [
+      {
+       "hi": "Is flow diagram ko dekho jo validation process dikhata hai.",
+       "en": "Is flow diagram ko dekho jo validation process dikhata hai."
+      },
+      {
+       "hi": "Pehle hum user se input lete hain.",
+       "en": "Pehle hum user se input lete hain."
+      },
+      {
+       "hi": "Use try block ke andar process karte hain.",
+       "en": "Use try block ke andar process karte hain."
+      },
+      {
+       "hi": "Agar data sahi hai to aage badho.",
+       "en": "Agar data sahi hai to aage badho."
+      },
+      {
+       "hi": "Agar galat hai to except block error pakad lega.",
+       "en": "Agar galat hai to except block error pakad lega."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Adding Try-Except in tracker.py",
+     "lang": "python",
+     "code": "def get_valid_amount():\n    while True:\n        try:\n            val = float(\n                input(\"Amount: \")\n            )\n            if val < 0:\n                print(\"No negatives\")\n                continue\n            return val\n        except ValueError:\n            print(\"Invalid number\")",
+     "output": "Amount: abc\nInvalid number\nAmount: -50\nNo negatives\nAmount: 250\n",
+     "say": [
+      {
+       "hi": "Ab hum tracker.py mein get_valid_amount function likhte hain.",
+       "en": "Ab hum tracker.py mein get_valid_amount function likhte hain."
+      },
+      {
+       "hi": "Yaha while True infinite loop chal raha hai jab tak sahi input na mile.",
+       "en": "Yaha while True infinite loop chal raha hai jab tak sahi input na mile."
+      },
+      {
+       "hi": "Try block ke andar float input convert karne ki koshish karte hain.",
+       "en": "Try block ke andar float input convert karne ki koshish karte hain."
+      },
+      {
+       "hi": "Agar user ne text diya to ValueError aayega.",
+       "en": "Agar user ne text diya to ValueError aayega."
+      },
+      {
+       "hi": "Except block us error ko catch karke message print karega.",
+       "en": "Except block us error ko catch karke message print karega."
+      },
+      {
+       "hi": "Agar amount negative hai to continue karke dobara puchenge.",
+       "en": "Agar amount negative hai to continue karke dobara puchenge."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Without vs With Validation",
+     "left": {
+      "head": "Without Try-Except",
+      "items": [
+       "App crashes instantly",
+       "Traceback printed",
+       "Data lost"
+      ]
+     },
+     "right": {
+      "head": "With Try-Except",
+      "items": [
+       "Graceful error message",
+       "Loop continues",
+       "App stays running"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Dono approaches ko compare karke dekho.",
+       "en": "Dono approaches ko compare karke dekho."
+      },
+      {
+       "hi": "Bina try-except ke application turant crash ho jati hai.",
+       "en": "Bina try-except ke application turant crash ho jati hai."
+      },
+      {
+       "hi": "Terminal par lamba sa traceback error dikhta hai.",
+       "en": "Terminal par lamba sa traceback error dikhta hai."
+      },
+      {
+       "hi": "Lekin validation ke sath app chalti rehti hai.",
+       "en": "Lekin validation ke sath app chalti rehti hai."
+      },
+      {
+       "hi": "User ko samajh aata hai ki kya galti hui.",
+       "en": "User ko samajh aata hai ki kya galti hui."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Testing Invalid Input in Terminal",
+     "lang": "bash",
+     "code": "python tracker.py",
+     "output": "1. Add Expense\n2. View\nChoice: abc\nInvalid choice. Enter 1 or 2.\nChoice: 1\nAmount: five\nInvalid number\nAmount: 500\nSaved successfully!",
+     "say": [
+      {
+       "hi": "Chalo ab terminal par is code ko run karke dekhte hain.",
+       "en": "Chalo ab terminal par is code ko run karke dekhte hain."
+      },
+      {
+       "hi": "Hum python tracker.py command chalate hain.",
+       "en": "Hum python tracker.py command chalate hain."
+      },
+      {
+       "hi": "Choice me abc enter karne par invalid choice ka error aata hai.",
+       "en": "Choice me abc enter karne par invalid choice ka error aata hai."
+      },
+      {
+       "hi": "Amount me five likhne par ValueError catch hota hai.",
+       "en": "Amount me five likhne par ValueError catch hota hai."
+      },
+      {
+       "hi": "Jab 500 dete hain tab save ho jata hai.",
+       "en": "Jab 500 dete hain tab save ho jata hai."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Common Mistakes to Avoid",
+     "bullets": [
+      "Generic except without specifying error type",
+      "Not handling negative numbers",
+      "Infinite loop break karna bhoolna",
+      "Input type casting ignore karna"
+     ],
+     "say": [
+      {
+       "hi": "Kuch common galtiyan hain jo developers karte hain.",
+       "en": "Kuch common galtiyan hain jo developers karte hain."
+      },
+      {
+       "hi": "Kabhi bhi sirf except: likh kar error hide mat karo.",
+       "en": "Kabhi bhi sirf except: likh kar error hide mat karo."
+      },
+      {
+       "hi": "Hamesha specific exception jaise ValueError do.",
+       "en": "Hamesha specific exception jaise ValueError do."
+      },
+      {
+       "hi": "Negative numbers aur zero values ko bhi check karo.",
+       "en": "Negative numbers aur zero values ko bhi check karo."
+      },
+      {
+       "hi": "Infinite loop me break ya return condition lagana mat bhoolo.",
+       "en": "Infinite loop me break ya return condition lagana mat bhoolo."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "bullets",
+     "title": "Interview Question on Validation",
+     "bullets": [
+      "Q: How do you handle bad inputs?",
+      "A: Using try-except and validation loops",
+      "Q: Difference between Syntax and Runtime error",
+      "A: Syntax is compile time, Runtime is execution"
+     ],
+     "say": [
+      {
+       "hi": "Interview me yeh sawal aksar pucha jata hai.",
+       "en": "Interview me yeh sawal aksar pucha jata hai."
+      },
+      {
+       "hi": "Interviewer puch sakta hai ki user input validation kaise karte hain.",
+       "en": "Interviewer puch sakta hai ki user input validation kaise karte hain."
+      },
+      {
+       "hi": "Tumhe try-except blocks aur while loops ka concept batana hoga.",
+       "en": "Tumhe try-except blocks aur while loops ka concept batana hoga."
+      },
+      {
+       "hi": "Syntax error aur runtime error ka fark bhi clear hona chahiye.",
+       "en": "Syntax error aur runtime error ka fark bhi clear hona chahiye."
+      },
+      {
+       "hi": "Yehi response tumhe ek strong AI engineer banayega.",
+       "en": "Yehi response tumhe ek strong AI engineer banayega."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### Week 1, Day 7: CLI Expense Tracker - Galat Input Handling\n\nIn this section, we implement robust input validation for our CLI Expense Tracker to prevent application crashes when users enter invalid data.\n\n### Why Validation is Needed\nUsers often enter unexpected data (e.g., strings instead of numbers, negative amounts). Without handling these, Python raises exceptions like `ValueError` and terminates the program.\n\n### Implementation Code (`tracker.py`)\n```python\ndef get_valid_amount():\n    while True:\n        try:\n            val = float(input(\"Amount: \"))\n            if val < 0:\n                print(\"Error: Amount cannot be negative.\")\n                continue\n            return val\n        except ValueError:\n            print(\"Error: Please enter a valid number.\")\n```\n\n### Setup and Execution Commands\n```bash\n# Windows / Linux execution\npython tracker.py\n```\n\n### Common Galti\n- Using a blank `except:` clause which catches all exceptions, including system exits and keyboard interrupts, hiding bugs.\n\n### Interview Mein\n- **Q:** How do you handle unexpected user input in CLI apps?\n- **A:** By wrapping the input and conversion logic inside a `try-except` block combined with a `while` loop to continuously prompt until valid data is received."
+  },
+  {
+   "point": "argparse se commands",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Argparse Kya Hai",
+     "bullets": [
+      "CLI arguments parsing library",
+      "Python standard library module",
+      "Built-in support for help message",
+      "Type validation out of the box"
+     ],
+     "say": [
+      {
+       "hi": "System mein command line arguments ko parse karne ke liye argparse module use hota hai.",
+       "en": "System mein command line arguments ko parse karne ke liye argparse module use hota hai."
+      },
+      {
+       "hi": "Ye Python ka built-in library hai jiske liye pip install ki zaroorat nahi padti.",
+       "en": "Ye Python ka built-in library hai jiske liye pip install ki zaroorat nahi padti."
+      },
+      {
+       "hi": "Hum isse user se add, view, aur summary jaise commands accept kar sakte hain.",
+       "en": "Hum isse user se add, view, aur summary jaise commands accept kar sakte hain."
+      },
+      {
+       "hi": "Ye automatically '--help' message generate karta hai jo production code ke liye zaroori hai.",
+       "en": "Ye automatically '--help' message generate karta hai jo production code ke liye zaroori hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "flow",
+     "title": "Argparse Working Flow",
+     "steps": [
+      "Create ArgumentParser",
+      "Add subcommands",
+      "Parse sys.argv",
+      "Execute handler function"
+     ],
+     "say": [
+      {
+       "hi": "Sabse pehle hum ArgumentParser object banate hain jo root parser hota hai.",
+       "en": "Sabse pehle hum ArgumentParser object banate hain jo root parser hota hai."
+      },
+      {
+       "hi": "Uske baad add_subparsers method se alag alag commands jaise add ya view joddte hain.",
+       "en": "Uske baad add_subparsers method se alag alag commands jaise add ya view joddte hain."
+      },
+      {
+       "hi": "Jab user terminal par command run karta hai, to parse_args() usse read karta hai.",
+       "en": "Jab user terminal par command run karta hai, to parse_args() usse read karta hai."
+      },
+      {
+       "hi": "Last mein matched command ke corresponding function ko call kar diya jata hai.",
+       "en": "Last mein matched command ke corresponding function ko call kar diya jata hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Expense Tracker CLI Setup",
+     "lang": "bash",
+     "code": "mkdir -p expense_tracker\ncd expense_tracker\ntouch main.py\npython3 main.py --help",
+     "output": "usage: main.py [-h] {add,view,summary} ...\n\npositional arguments:\n  {add,view,summary}\n    add              Add a new expense\n    view             View all expenses\n    summary          Show monthly summary\n\noptions:\n  -h, --help         show this help message and exit",
+     "say": [
+      {
+       "hi": "Terminal mein hum expense_tracker naam ka directory bana kar usme main.py file create karte hain.",
+       "en": "Terminal mein hum expense_tracker naam ka directory bana kar usme main.py file create karte hain."
+      },
+      {
+       "hi": "Maine code already likh liya hai, ab hum main.py file ko --help flag ke sath run karte hain.",
+       "en": "Maine code already likh liya hai, ab hum main.py file ko --help flag ke sath run karte hain."
+      },
+      {
+       "hi": "Output mein dekho, argparse ne automatically add, view aur summary commands dikha diye hain.",
+       "en": "Output mein dekho, argparse ne automatically add, view aur summary commands dikha diye hain."
+      },
+      {
+       "hi": "Ye built-in help generation feature CLI apps ko professional banata hai.",
+       "en": "Ye built-in help generation feature CLI apps ko professional banata hai."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Main Py Implementation",
+     "lang": "python",
+     "code": "import argparse\n\ndef main():\n    parser = argparse.ArgumentParser()\n    sub = parser.add_subparsers(dest=\"cmd\")\n    add_p = sub.add_parser(\"add\")\n    add_p.add_argument(\"--amount\", type=float)\n    add_p.add_argument(\"--desc\", type=str)\n    args = parser.parse_args()\n    print(args.cmd, args.amount)\n\nif __name__ == \"__main__\":\n    main()",
+     "output": "add 500.0",
+     "say": [
+      {
+       "hi": "Is code mein sabse pehle humne argparse import kiya aur parser object initialize kiya.",
+       "en": "Is code mein sabse pehle humne argparse import kiya aur parser object initialize kiya."
+      },
+      {
+       "hi": "add_subparsers method ka use karke humne 'add' subcommand register kiya hai.",
+       "en": "add_subparsers method ka use karke humne 'add' subcommand register kiya hai."
+      },
+      {
+       "hi": "add_parser ke andar add_argument se amount aur desc parameters define kiye hain.",
+       "en": "add_parser ke andar add_argument se amount aur desc parameters define kiye hain."
+      },
+      {
+       "hi": "type=float specify karne se Python automatically input ko float mein convert kar deta hai.",
+       "en": "type=float specify karne se Python automatically input ko float mein convert kar deta hai."
+      },
+      {
+       "hi": "Last mein parse_args() call karke hum user inputs ko access kar rahe hain.",
+       "en": "Last mein parse_args() call karke hum user inputs ko access kar rahe hain."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Running Add Command",
+     "lang": "bash",
+     "code": "python3 main.py add --amount 250.50 --desc \"Lunch\"",
+     "output": "add 250.5",
+     "say": [
+      {
+       "hi": "Ab hum is command ko real terminal mein run karke dekhte hain.",
+       "en": "Ab hum is command ko real terminal mein run karke dekhte hain."
+      },
+      {
+       "hi": "Humne python3 main.py add command ke baad --amount aur --desc pass kiya hai.",
+       "en": "Humne python3 main.py add command ke baad --amount aur --desc pass kiya hai."
+      },
+      {
+       "hi": "Output mein hume command name 'add' aur amount '250.5' mil raha hai.",
+       "en": "Output mein hume command name 'add' aur amount '250.5' mil raha hai."
+      },
+      {
+       "hi": "Isi tarah hum JSON file operations ko in arguments ke sath connect karte hain.",
+       "en": "Isi tarah hum JSON file operations ko in arguments ke sath connect karte hain."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "sys.argv vs Argparse",
+     "left": {
+      "head": "sys.argv",
+      "items": [
+       "Manual string splitting required",
+       "No built-in help message",
+       "Error-prone type casting",
+       "Hard to manage flags"
+      ]
+     },
+     "right": {
+      "head": "argparse",
+      "items": [
+       "Automatic parsing of flags",
+       "Auto-generated help & usage",
+       "Built-in type validation",
+       "Clean sub-command routing"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Agar hum sys.argv use karte toh har argument ko manually index se uthana padta.",
+       "en": "Agar hum sys.argv use karte toh har argument ko manually index se uthana padta."
+      },
+      {
+       "hi": "Usme na toh help message milta hai aur na hi proper type casting milti hai.",
+       "en": "Usme na toh help message milta hai aur na hi proper type casting milti hai."
+      },
+      {
+       "hi": "Argparse ye saari complex cheezein internally handle karta hai.",
+       "en": "Argparse ye saari complex cheezein internally handle karta hai."
+      },
+      {
+       "hi": "Isiliye production-grade CLI applications banane ke liye hamesha argparse use hota hai.",
+       "en": "Isiliye production-grade CLI applications banane ke liye hamesha argparse use hota hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "bullets",
+     "title": "Common Galti Aur Interview Tips",
+     "bullets": [
+      "Forgetting required=True on mandatory flags",
+      "Not setting type parameter for numbers",
+      "Interview: Explain sub-parsers architecture",
+      "Interview: How to handle optional arguments"
+     ],
+     "say": [
+      {
+       "hi": "Ek common galti ye hoti hai ki developer mandatory arguments par required=True lagana bhool jata hai.",
+       "en": "Ek common galti ye hoti hai ki developer mandatory arguments par required=True lagana bhool jata hai."
+      },
+      {
+       "hi": "Dusri galti ye hai ki type=float ya type=int dena bhool jate hain jisse data string reh jata hai.",
+       "en": "Dusri galti ye hai ki type=float ya type=int dena bhool jate hain jisse data string reh jata hai."
+      },
+      {
+       "hi": "Interview mein aksar pucha jata hai ki CLI app mein multiple commands kaise route karte hain.",
+       "en": "Interview mein aksar pucha jata hai ki CLI app mein multiple commands kaise route karte hain."
+      },
+      {
+       "hi": "Tab aapko sub-parsers aur add_subparsers ka concept confidently explain karna hoga.",
+       "en": "Tab aapko sub-parsers aur add_subparsers ka concept confidently explain karna hoga."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### Week 1, Day 7: CLI Expense Tracker - Argparse se Commands\n\nIs section mein humne Python ke built-in `argparse` module ka use karke CLI expense tracker ke liye commands aur subcommands setup kiye hain.\n\n### Kyun Zaroori Hai?\n Jab hum command-line applications banate hain, toh user se inputs lena aur unhe validate karna ek critical task hota hai. `sys.argv` ka use karke manual parsing karna mushkil hota hai aur errors aate hain. `argparse` hamein ek robust structure deta hai.\n\n### Kya Hai Argparse?\n`argparse` Python ka standard library module hai jo command-line arguments, options, aur positional arguments ko parse karta hai. Ye automatically help messages generate karta hai.\n\n### Kaise Implement Karein (Code Example)\n\n```python\nimport argparse\n\ndef main():\n    parser = argparse.ArgumentParser(description=\"CLI Expense Tracker\")\n    subparsers = parser.add_subparsers(dest=\"command\", help=\"Available commands\")\n\n    # Add command\n    add_parser = subparsers.add_parser(\"add\", help=\"Add a new expense\")\n    add_parser.add_argument(\"--amount\", type=float, required=True, help=\"Expense amount\")\n    add_parser.add_argument(\"--desc\", type=str, required=True, help=\"Expense description\")\n\n    args = parser.parse_args()\n    print(f\"Command: {args.command}, Amount: {args.amount}, Desc: {args.desc}\")\n\nif __name__ == \"__main__\":\n    main()\n```\n\n### Setup Commands (Windows & Linux)\n```bash\nmkdir expense_tracker\ncd expense_tracker\ntouch main.py\npython3 main.py --help\n```\n\n### Running the Command\n```bash\npython3 main.py add --amount 500.0 --desc \"Groceries\"\n```\n\n### Common Galti\nKuch developers arguments define karte waqt `type` specify nahi karte, jiski wajah se numeric values bhi strings ki tarah read hoti hain aur calculations mein error deti hain. Hamesha `type=float` ya `type=int` use karein.\n\n### Interview Mein Kaise Poocha Jaata Hai\nInterviewers aksar poochte hain: \"How will you handle multiple sub-commands like git commit or git push in a Python CLI app?\" Iska jawab dena hai ki hum `argparse` ke `add_subparsers()` method ka use karke alag-alag command handlers register karte hain."
+  }
+ ],
+ "recap": [],
+ "quiz": [
+  {
+   "q": "Python mein command line arguments parse karne ke liye standard library ka kaunsa module use hota hai?",
+   "options": [
+    "sys",
+    "argparse",
+    "getopt",
+    "subprocess"
+   ],
+   "answer": 1,
+   "why": "argparse module Python ka built-in standard tool hai jo CLI arguments aur commands ko cleanly handle karne ke liye use hota hai."
+  },
+  {
+   "q": "Python objects ko JSON file mein save karne ke liye kaunsa module use karte hain?",
+   "options": [
+    "pickle",
+    "csv",
+    "json",
+    "sqlite3"
+   ],
+   "answer": 2,
+   "why": "json module dictionaries aur lists ko JSON format mein serialize (dump) aur deserialize (load) karne ke liye hota hai."
+  },
+  {
+   "q": "Agar JSON file pehli baar run karne par exist nahi karti, toh error se bachne ke liye kya karna chahiye?",
+   "options": [
+    "Program crash hone dena chahiye",
+    "File check karke empty list ya dict se initialize karna chahiye",
+    "Computer restart karna chahiye",
+    "Sirf print statement lagana chahiye"
+   ],
+   "answer": 1,
+   "why": "FileNotFoundError handling ya os.path.exists() check karke empty file create karna best practice hai."
+  },
+  {
+   "q": "argparse mein required argument banane ke liye kis parameter ka use hota hai?",
+   "options": [
+    "mandatory=True",
+    "required=True",
+    "need=True",
+    "force=True"
+   ],
+   "answer": 1,
+   "why": "add_argument() ke andar required=True dene se argparse user ko error deta hai agar wo argument pass na kare."
+  },
+  {
+   "q": "Monthly summary nikalne ke liye JSON data se kya filter karna padta hai?",
+   "options": [
+    "Sirf expense ID",
+    "Given month aur year ki timestamp ya date",
+    "Random numbers",
+    "File size"
+   ],
+   "answer": 1,
+   "why": "Monthly summary ke liye hume expenses ki date string se month aur year extract karke filter lagana padta hai."
+  }
+ ],
+ "interview": [
+  {
+   "q": "Python mein sys.argv aur argparse mein kya antar hai?",
+   "a": "sys.argv sirf ek raw list deta hai command line arguments ki, jisme parsing aur help manual hume khud likhni padti hai. Wahi argparse ek robust framework hai jo automatic help messages, type validation aur required arguments handle karta hai."
+  },
+  {
+   "q": "JSON file mein data read/write karte waqt concurrency issue kaise handle hota hai?",
+   "a": "Chote CLI tools mein JSON file ko atomically write karne ke liye temp file write karke rename karte hain. Bade production systems mein JSON files ki jagah proper SQL ya NoSQL databases use kiye jaate hain."
+  },
+  {
+   "q": "Agar user ne expense amount mein string pass kar diya, toh argparse mein error kaise rokoge?",
+   "a": "Hum add_argument() ke andar type=float parameter pass karte hain. Agar user invalid string dega, toh argparse khud-ba-khud ek clear error message generate karke execution rok dega."
+  }
+ ],
+ "practice": "1. Ek nayi Python file banao 'expense_tracker.py' aur argparse setup karo.\n2. Ek function likho jo 'expenses.json' file se data read kare aur agar file na ho toh empty list return kare.\n3. Add command implement karo jo amount, category aur date accept kare aur JSON mein append karke save kare.\n4. List aur monthly summary commands likho jo console par formatted output dikhayein.\n5. Delete command banao jo ID ke basis par expense remove kare.",
+ "summary": "Aaj humne Python mein argparse aur JSON ka use karke ek production-ready CLI Expense Tracker banana seekha jo real-world data handling sikhata hai.",
+ "yt_title": "CLI Expense Tracker in Python: Argparse & JSON Tutorial",
+ "yt_hook": "Python mein command-line tool kaise banayein? Seekhiye argparse aur JSON ka use karke ek professional Expense Tracker banana step-by-step.",
+ "yt_learn": [
+  "Argparse library se CLI commands banana",
+  "JSON files mein data read aur write karna",
+  "Expense add, list aur delete features implement karna",
+  "Monthly expense summary calculate karna",
+  "User inputs ki validation aur error handling",
+  "Real-world file handling best practices"
+ ],
+ "yt_tags": [
+  "CLI Expense Tracker Python",
+  "Python argparse tutorial",
+  "Python JSON file handling",
+  "Command line tool in Python",
+  "Python project for beginners",
+  "Build expense tracker python",
+  "Python file handling in hindi",
+  "Argparse tutorial in hindi",
+  "Python coding practice",
+  "Backend developer roadmap",
+  "Python projects with source code",
+  "DevDhaaba python course",
+  "Python automation script",
+  "CLI application in python",
+  "Python error handling"
+ ]
+}

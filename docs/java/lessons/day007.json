@@ -1,0 +1,1345 @@
+{
+ "day": {
+  "day": 7,
+  "week": 1,
+  "week_title": "Java ki Neev: JVM se Arrays tak",
+  "phase": "Java Core",
+  "kind": "project",
+  "title": "Console Bank Account Manager",
+  "points": [
+   "account banana",
+   "deposit/withdraw",
+   "balance check",
+   "transaction history array mein",
+   "menu loop",
+   "galat input handle karna"
+  ],
+  "stack": "Java core, arrays, methods",
+  "track": "java",
+  "slot": 7
+ },
+ "sections": [
+  {
+   "point": "account banana",
+   "scenes": [
+    {
+     "type": "code",
+     "title": "BankAccount Class Design",
+     "lang": "java",
+     "code": "package com.devdhaaba.bank;\n\npublic class BankAccount {\n    private String accountNumber;\n    private String accountHolder;\n    private double balance;\n\n    public BankAccount(String accNo, String name, double bal) {\n        this.accountNumber = accNo;\n        this.accountHolder = name;\n        this.balance = bal;\n    }\n\n    public String getAccountNumber() {\n        return accountNumber;\n    }\n\n    public String getAccountHolder() {\n        return accountHolder;\n    }\n\n    public double getBalance() {",
+     "output": "Compiled successfully without errors.",
+     "say": [
+      {
+       "hi": "Sabse pehle hum com.devdhaaba.bank package ke andar BankAccount naam ki class banate hain.",
+       "en": "Sabse pehle hum com.devdhaaba.bank package ke andar BankAccount naam ki class banate hain."
+      },
+      {
+       "hi": "Yahan accountNumber, accountHolder aur balance teen private instance variables define kiye gaye hain.",
+       "en": "Yahan accountNumber, accountHolder aur balance teen private instance variables define kiye gaye hain."
+      },
+      {
+       "hi": "Private access modifier data hiding ensure karta hai taaki koi direct balance change na kar sake.",
+       "en": "Private access modifier data hiding ensure karta hai taaki koi direct balance change na kar sake."
+      },
+      {
+       "hi": "Parameterized constructor object creation ke time hi initial values set karne mein help karta hai.",
+       "en": "Parameterized constructor object creation ke time hi initial values set karne mein help karta hai."
+      },
+      {
+       "hi": "Getters ka use karke hum private fields ko securely read kar sakte hain baaki classes se.",
+       "en": "Getters ka use karke hum private fields ko securely read kar sakte hain baaki classes se."
+      }
+     ]
+    },
+    {
+     "type": "flow",
+     "title": "Account Creation Flow",
+     "steps": [
+      "Take User Input",
+      "Check Array Space",
+      "Validate Details",
+      "Create Object",
+      "Store in Array"
+     ],
+     "say": [
+      {
+       "hi": "Ab samajhte hain ki account creation ka actual execution flow kaise kaam karega system ke andar.",
+       "en": "Ab samajhte hain ki account creation ka actual execution flow kaise kaam karega system ke andar."
+      },
+      {
+       "hi": "Sabse pehle hum Scanner class ka use karke user se account number aur name input lete hain.",
+       "en": "Sabse pehle hum Scanner class ka use karke user se account number aur name input lete hain."
+      },
+      {
+       "hi": "Uske baad check karte hain ki hamara account array full toh nahi ho gaya hai memory mein.",
+       "en": "Uske baad check karte hain ki hamara account array full toh nahi ho gaya hai memory mein."
+      },
+      {
+       "hi": "Validation ke baad BankAccount ka naya object heap memory mein successfully instantiate hota hai.",
+       "en": "Validation ke baad BankAccount ka naya object heap memory mein successfully instantiate hota hai."
+      },
+      {
+       "hi": "Ant mein, is object ko hum apne BankManager array ke agle available index par store kar dete hain.",
+       "en": "Ant mein, is object ko hum apne BankManager array ke agle available index par store kar dete hain."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "BankManager Array Logic",
+     "lang": "text",
+     "code": "package com.devdhaaba.bank;\n\npublic class BankManager {\n    private BankAccount[] accounts;\n    private int totalAccounts;\n\n    public BankManager(int capacity) {\n        accounts = new BankAccount[capacity];\n        totalAccounts = 0;\n    }\n\n    public boolean createAccount(String accNo, String name, double bal\n        if (totalAccounts >= accounts.length) {\n            return false;\n        }\n        accounts[totalAccounts] = new BankAccount(accNo, name, bal);\n        totalAccounts++;\n        return true;\n    }\n}",
+     "output": "Account manager initialized with capacity 10.",
+     "say": [
+      {
+       "hi": "BankManager class multiple accounts ko manage karne ke liye ek fixed size array rakhti hai.",
+       "en": "BankManager class multiple accounts ko manage karne ke liye ek fixed size array rakhti hai."
+      },
+      {
+       "hi": "Constructor mein hum capacity pass karte hain aur BankAccount array ko memory allocate karte hain.",
+       "en": "Constructor mein hum capacity pass karte hain aur BankAccount array ko memory allocate karte hain."
+      },
+      {
+       "hi": "createAccount method mein pehle check hota hai ki array ki length exceed toh nahi ho rahi.",
+       "en": "createAccount method mein pehle check hota hai ki array ki length exceed toh nahi ho rahi."
+      },
+      {
+       "hi": "Agar capacity bachi hai, toh naya object array ke current totalAccounts index par store hota hai.",
+       "en": "Agar capacity bachi hai, toh naya object array ke current totalAccounts index par store hota hai."
+      },
+      {
+       "hi": "Last mein totalAccounts counter ko increment karke true return kar diya jata hai status ke liye.",
+       "en": "Last mein totalAccounts counter ko increment karke true return kar diya jata hai status ke liye."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Array vs Dynamic Storage",
+     "left": {
+      "head": "Fixed Array (Current)",
+      "items": [
+       "Fixed size memory allocation",
+       "Fast index based lookup",
+       "Manual capacity check required"
+      ]
+     },
+     "right": {
+      "head": "Dynamic List (Future)",
+      "items": [
+       "Auto resizing capability",
+       "No manual size tracking",
+       "Slight memory overhead"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Yahan humne fixed size array use kiya hai kyunki humne abhi tak collections nahi padhe hain.",
+       "en": "Yahan humne fixed size array use kiya hai kyunki humne abhi tak collections nahi padhe hain."
+      },
+      {
+       "hi": "Fixed array ka fayda ye hai ki iski performance bahut fast hoti hai memory access mein.",
+       "en": "Fixed array ka fayda ye hai ki iski performance bahut fast hoti hai memory access mein."
+      },
+      {
+       "hi": "Lekin iska nuksan ye hai ki ek baar limit khatam hone ke baad naye accounts nahi ban sakte.",
+       "en": "Lekin iska nuksan ye hai ki ek baar limit khatam hone ke baad naye accounts nahi ban sakte."
+      },
+      {
+       "hi": "Jab hum aage ArrayList padhenge, tab ye limitation automatically remove ho jayegi code se.",
+       "en": "Jab hum aage ArrayList padhenge, tab ye limitation automatically remove ho jayegi code se."
+      },
+      {
+       "hi": "Ab dekhte hain ki is poore logic ko console application ke through kaise run kiya jata hai.",
+       "en": "Ab dekhte hain ki is poore logic ko console application ke through kaise run kiya jata hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Main Application Execution",
+     "lang": "java",
+     "code": "package com.devdhaaba.bank;\nclass BankManager {\n    public BankManager(int capacity) {}\n    public boolean createAccount(String id, String name, double amt) {\n}\npublic class BankApp {\n    public static void main(String[] args) {\n        BankManager manager = new BankManager(5);\n        boolean success = manager.createAccount(\"ACC1001\", \"Rahul Shar\n        if (success) {\n            System.out.println(\"Account created successfully!\");\n        } else {\n            System.out.println(\"Bank storage is full.\");\n        }\n    }\n}",
+     "output": "Account created successfully!",
+     "say": [
+      {
+       "hi": "BankApp class hamari main entry point hai jahan se program execution start hota hai.",
+       "en": "BankApp class hamari main entry point hai jahan se program execution start hota hai."
+      },
+      {
+       "hi": "Humne BankManager ka object banaya hai jski maximum capacity sirf 5 accounts ki rakhi hai.",
+       "en": "Humne BankManager ka object banaya hai jski maximum capacity sirf 5 accounts ki rakhi hai."
+      },
+      {
+       "hi": "createAccount method ko call karke humne Rahul Sharma ke naam se ek account add kiya.",
+       "en": "createAccount method ko call karke humne Rahul Sharma ke naam se ek account add kiya."
+      },
+      {
+       "hi": "Return value ko boolean variable success mein store karke check kiya ki operation pass hua.",
+       "en": "Return value ko boolean variable success mein store karke check kiya ki operation pass hua."
+      },
+      {
+       "hi": "Console par humein successful message print hota hua dikhta hai jo execution confirm karta hai.",
+       "en": "Console par humein successful message print hota hua dikhta hai jo execution confirm karta hai."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Compilation & Execution Commands",
+     "lang": "bash",
+     "code": "javac -d . BankAccount.java BankManager.java BankApp.java\njava com.devdhaaba.bank.BankApp",
+     "output": "Account created successfully!",
+     "say": [
+      {
+       "hi": "Ab terminal ya command prompt par in commands ko run karke code ko compile aur execute karte hain.",
+       "en": "Ab terminal ya command prompt par in commands ko run karke code ko compile aur execute karte hain."
+      },
+      {
+       "hi": "javac -d . command current directory mein package ke mutabiq folder structure create kar deti hai.",
+       "en": "javac -d . command current directory mein package ke mutabiq folder structure create kar deti hai."
+      },
+      {
+       "hi": "Sari dependent classes ek sath compile hoti hain taaki koi missing reference ka error na aaye.",
+       "en": "Sari dependent classes ek sath compile hoti hain taaki koi missing reference ka error na aaye."
+      },
+      {
+       "hi": "Uske baad java command ke sath fully qualified class name dekar program ko run kiya jata hai.",
+       "en": "Uske baad java command ke sath fully qualified class name dekar program ko run kiya jata hai."
+      },
+      {
+       "hi": "Terminal par output aata hai: Account created successfully, jo hamare logic ki correctness batata hai.",
+       "en": "Terminal par output aata hai: Account created successfully, jo hamare logic ki correctness batata hai."
+      }
+     ]
+    }
+   ],
+   "notes": "### Week 1, Day 7: Console Bank Account Manager - Account Banana\n\nIs section mein humne Console Bank Account Manager ke liye account creation module design kiya hai. Yeh module Java OOP principles (Encapsulation) aur Arrays ka use karke banaya gaya hai.\n\n### Directory Structure\n```text\nproject-root/\n└── com/\n    └── devdhaaba/\n        └── bank/\n            ├── BankAccount.java\n            ├── BankManager.java\n            └── BankApp.java\n```\n\n### Setup & Execution Commands (Windows / Linux)\n```bash\n# Compilation command\njavac -d . BankAccount.java BankManager.java BankApp.java\n\n# Execution command\njava com.devdhaaba.bank.BankApp\n```\n\n### Common Galti\n- **Null Pointer Exception**: Array initialize karne ke baad agar uske andar ke objects ko `new` keyword se instantiate kiye bina access karne ki koshish ki, toh NullPointerException aayegi.\n- **Index Out Of Bounds**: Array ki fixed capacity cross karne par check na lagane se crash ho sakta hai.\n\n### Interview Mein Kaise Poocha Jaata Hai\nQ: \"Jab aap array ke andar custom objects store karte hain, toh memory mein kya hota hai?\"\nAnswer: \"Array ke andar sirf object references (memory addresses) store hote hain, actual object heap memory mein create hota hai. Isliye array create karne ke baad har index par `new` karke object assign karna zaroori hota hai.\""
+  },
+  {
+   "point": "deposit/withdraw",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Deposit and Withdraw Logic",
+     "bullets": [
+      {
+       "hi": "Balance ko update karna zaroori hai",
+       "en": "Balance ko update karna zaroori hai"
+      },
+      {
+       "hi": "Invalid amount ko handle karna hoga",
+       "en": "Invalid amount ko handle karna hoga"
+      },
+      {
+       "hi": "Current balance se zyada withdraw nahi",
+       "en": "Current balance se zyada withdraw nahi"
+      },
+      {
+       "hi": "Transaction successful message dikhana padega",
+       "en": "Transaction successful message dikhana padega"
+      }
+     ],
+     "say": [
+      {
+       "hi": "Aksar banking applications mein deposit aur withdraw core features hote hain.",
+       "en": "Aksar banking applications mein deposit aur withdraw core features hote hain."
+      },
+      {
+       "hi": "Agar user negative amount deposit kare, toh hume error dikhana chahiye.",
+       "en": "Agar user negative amount deposit kare, toh hume error dikhana chahiye."
+      },
+      {
+       "hi": "Withdrawal ke waqt check karna hoga ki account mein balance sufficient hai ya nahi.",
+       "en": "Withdrawal ke waqt check karna hoga ki account mein balance sufficient hai ya nahi."
+      },
+      {
+       "hi": "Chaliye is business logic ko Java code mein implement karte hain.",
+       "en": "Chaliye is business logic ko Java code mein implement karte hain."
+      },
+      {
+       "hi": "Hum `BankAccount.java` file ke andar ye methods add karenge.",
+       "en": "Hum BankAccount.java file ke andar ye methods add karenge."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "BankAccount.java - Deposit and Withdraw Methods",
+     "lang": "java",
+     "code": "package com.devdhaaba.bank;\n\npublic class BankAccount {\n    private double balance;\n\n    public void deposit(double amount) {\n        if (amount > 0) {\n            balance += amount;\n            System.out.println(\"Deposited: \" + amount);\n        } else {\n            System.out.println(\"Invalid amount!\");\n        }\n    }\n\n    public void withdraw(double amount) {\n        if (amount > 0 && amount <= balance) {\n            balance -= amount;\n            System.out.println(\"Withdrawn: \" + amount);\n        } else {\n            System.out.println(\"Invalid or insufficient funds!\");\n        }\n    }",
+     "output": "Deposited: 5000.0\nWithdrawn: 2000.0",
+     "say": [
+      {
+       "hi": "Sabse pehle `deposit` method ko dekhiye jo balance ko badhata hai.",
+       "en": "Sabse pehle deposit method ko dekhiye jo balance ko badhata hai."
+      },
+      {
+       "hi": "Condition `amount > 0` ensure karti hai ki koi negative value add na ho.",
+       "en": "Condition amount > 0 ensure karti hai ki koi negative value add na ho."
+      },
+      {
+       "hi": "Agar amount valid hai, toh `balance += amount` se balance update ho jata hai.",
+       "en": "Agar amount valid hai, toh balance += amount se balance update ho jata hai."
+      },
+      {
+       "hi": "Ab `withdraw` method ko dekhiye jo amount ko kam karta hai.",
+       "en": "Ab withdraw method ko dekhiye jo amount ko kam karta hai."
+      },
+      {
+       "hi": "Yahan hum do conditions check karte hain: amount positive ho aur balance se kam ho.",
+       "en": "Yahan hum do conditions check karte hain: amount positive ho aur balance se kam ho."
+      },
+      {
+       "hi": "Agar dono conditions true hain, toh balance se amount minus ho jata hai.",
+       "en": "Agar dono conditions true hain, toh balance se amount minus ho jata hai."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Compiling and Testing Deposit Method",
+     "lang": "bash",
+     "code": "javac -d . BankAccount.java\njava com.devdhaaba.bank.BankAccount\n# Output:\nDeposited: 5000.0",
+     "output": "Deposited: 5000.0",
+     "say": [
+      {
+       "hi": "Code ko compile karne ke liye `javac -d . BankAccount.java` command chalate hain.",
+       "en": "Code ko compile karne ke liye javac -d . BankAccount.java command chalate hain."
+      },
+      {
+       "hi": "Ye command package structure ke mutabiq folder create kar deti hai.",
+       "en": "Ye command package structure ke mutabiq folder create kar deti hai."
+      },
+      {
+       "hi": "Phirse class run karke check karte hain ki deposit method sahi kaam kar raha hai.",
+       "en": "Phirse class run karke check karte hain ki deposit method sahi kaam kar raha hai."
+      },
+      {
+       "hi": "Terminal par output mein 'Deposited: 5000.0' print ho gaya hai.",
+       "en": "Terminal par output mein 'Deposited: 5000.0' print ho gaya hai."
+      },
+      {
+       "hi": "Iska matlab hamara deposit logic bilkul sahi execute ho raha hai.",
+       "en": "Iska matlab hamara deposit logic bilkul sahi execute ho raha hai."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Deposit vs Withdraw Logic",
+     "left": {
+      "head": "Deposit Method",
+      "items": [
+       "Amount > 0 check hota hai",
+       "Balance mein amount add hota hai",
+       "Kabhi insufficient funds error nahi aata"
+      ]
+     },
+     "right": {
+      "head": "Withdraw Method",
+      "items": [
+       "Amount > 0 aur <= balance check hota hai",
+       "Balance se amount minus hota hai",
+       "Insufficient funds par error message aata hai"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Deposit aur withdraw logic mein ek chhota sa farq hai.",
+       "en": "Deposit aur withdraw logic mein ek chhota sa farq hai."
+      },
+      {
+       "hi": "Deposit mein sirf positive number check karna hota hai.",
+       "en": "Deposit mein sirf positive number check karna hota hai."
+      },
+      {
+       "hi": "Lekin withdraw mein hume current balance se bhi compare karna padta hai.",
+       "en": "Lekin withdraw mein hume current balance se bhi compare karna padta hai."
+      },
+      {
+       "hi": "Agar aap ye check nahi lagayenge, toh balance negative ho sakta hai.",
+       "en": "Agar aap ye check nahi lagayenge, toh balance negative ho sakta hai."
+      },
+      {
+       "hi": "Banking system mein negative balance allowed nahi hota jab tak overdraft facility na ho.",
+       "en": "Banking system mein negative balance allowed nahi hota jab tak overdraft facility na ho."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "flow",
+     "title": "Withdrawal Execution Flow",
+     "steps": [
+      "User enters amount",
+      "Check amount > 0",
+      "Check amount <= balance",
+      "Update balance variable"
+     ],
+     "say": [
+      {
+       "hi": "Withdrawal method ka execution flow step-by-step samajhiye.",
+       "en": "Withdrawal method ka execution flow step-by-step samajhiye."
+      },
+      {
+       "hi": "Sabse pehle user withdrawal amount enter karta hai.",
+       "en": "Sabse pehle user withdrawal amount enter karta hai."
+      },
+      {
+       "hi": "Phir check hota hai ki amount zero se bada hai ya nahi.",
+       "en": "Phir check hota hai ki amount zero se bada hai ya nahi."
+      },
+      {
+       "hi": "Uske baad check hota hai ki account mein utna balance available hai ya nahi.",
+       "en": "Uske baad check hota hai ki account mein utna balance available hai ya nahi."
+      },
+      {
+       "hi": "Agar dono conditions pass ho jati hain, tabhi balance variable update hota hai.",
+       "en": "Agar dono conditions pass ho jati hain, tabhi balance variable update hota hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "bullets",
+     "title": "Common Mistakes in Balance Updates",
+     "bullets": [
+      {
+       "hi": "Negative amount ko deposit hone dena",
+       "en": "Negative amount ko deposit hone dena"
+      },
+      {
+       "hi": "Balance se zyada withdraw hone dena",
+       "en": "Balance se zyada withdraw hone dena"
+      },
+      {
+       "hi": "Private balance variable ko direct access karna",
+       "en": "Private balance variable ko direct access karna"
+      },
+      {
+       "hi": "Validation messages proper na dikhana",
+       "en": "Validation messages proper na dikhana"
+      }
+     ],
+     "say": [
+      {
+       "hi": "Developers aksar deposit aur withdraw likhte waqt kuch common galtiyan karte hain.",
+       "en": "Developers aksar deposit aur withdraw likhte waqt kuch common galtiyan karte hain."
+      },
+      {
+       "hi": "Pehli galti ye hoti hai ki negative values ko validate nahi kiya jata.",
+       "en": "Pehli galti ye hoti hai ki negative values ko validate nahi kiya jata."
+      },
+      {
+       "hi": "Dusri galti, withdrawal mein balance check karna bhool jana, jisse balance negative ho jata hai.",
+       "en": "Dusri galti, withdrawal mein balance check karna bhool jana, jisse balance negative ho jata hai."
+      },
+      {
+       "hi": "Hamesha encapsulation ka dhyan rakhein aur private variables ko getters/setters ya methods se handle karein.",
+       "en": "Hamesha encapsulation ka dhyan rakhein aur private variables ko getters/setters ya methods se handle karein."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### Week 1 Day 7: Console Bank Account Manager (Deposit & Withdraw)\n\nIs section mein humne `BankAccount` class ke andar core transaction methods (`deposit` aur `withdraw`) implement kiye hain.\n\n### Code Implementation\n```java\npackage com.devdhaaba.bank;\n\npublic class BankAccount {\n    private double balance;\n\n    public void deposit(double amount) {\n        if (amount > 0) {\n            balance += amount;\n            System.out.println(\"Deposited: \" + amount);\n        } else {\n            System.out.println(\"Invalid amount!\");\n        }\n    }\n\n    public void withdraw(double amount) {\n        if (amount > 0 && amount <= balance) {\n            balance -= amount;\n            System.out.println(\"Withdrawn: \" + amount);\n        } else {\n            System.out.println(\"Invalid or insufficient funds!\");\n        }\n    }\n}\n```\n\n### Setup Commands\n```bash\n# Compile the class with package structure\njavac -d . BankAccount.java\n\n# Run the class\njava com.devdhaaba.bank.BankAccount\n```\n\n### Common Galti\nWithdrawal ke waqt `amount <= balance` check na karna, jisse bank account ka balance negative mein chala jata hai jo ki real-world banking rules ke khilaf hai.\n\n### Interview Mein\nInterview mein pucha jata hai: \"Why should balance variable be private in a Bank Account class?\" \nAnswer: Encapsulation maintain karne ke liye taaki koi bhi bahar ka class direct balance modify na kar sake aur saare transactions sirf valid validation methods ke through hi hon."
+  },
+  {
+   "point": "balance check",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Balance Check Feature Architecture",
+     "bullets": [
+      "Read user account number securely",
+      "Fetch data from BankAccount object",
+      "Handle null pointer exceptions properly",
+      "Format output with Indian Rupee symbol"
+     ],
+     "say": [
+      {
+       "hi": "Bank account project mein aaj hum balance check karne ka feature banayenge。",
+       "en": "Bank account project mein aaj hum balance check karne ka feature banayenge."
+      },
+      {
+       "hi": "Ye feature real-world banking mein sabse zyada use hone wala operation hai。",
+       "en": "Ye feature real-world banking mein sabse zyada use hone wala operation hai."
+      },
+      {
+       "hi": "Isme hum user se account number lenge aur current balance screen par print karenge。",
+       "en": "Isme hum user se account number lenge aur current balance screen par print karenge."
+      },
+      {
+       "hi": "Chaliye dekhte hain ki iske liye humein konsi class aur methods likhne honge。",
+       "en": "Chaliye dekhte hain ki iske liye humein konsi class aur methods likhne honge."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "BankAccount.java Data Model",
+     "lang": "java",
+     "code": "package com.devdhaaba.bank;\n\npublic class BankAccount {\n    private String accountNumber;\n    private double balance;\n\n    public BankAccount(String accNum, double initialBal) {\n        this.accountNumber = accNum;\n        this.balance = initialBal;\n    }\n\n    public double getBalance() {\n        return this.balance;\n    }\n}",
+     "output": "Account model ready",
+     "say": [
+      {
+       "hi": "Pehle hum BankAccount class banate hain jisme balance variable private rakha hai。",
+       "en": "Pehle hum BankAccount class banate hain jisme balance variable private rakha hai."
+      },
+      {
+       "hi": "Encapsulation follow karte hue humne getter method getBalance banaya hai。",
+       "en": "Encapsulation follow karte hue humne getter method getBalance banaya hai."
+      },
+      {
+       "hi": "Ye method safely private balance ki value baaki classes ko return karega。",
+       "en": "Ye method safely private balance ki value baaki classes ko return karega."
+      },
+      {
+       "hi": "Constructor ke zariye hum account create karte waqt initial balance set karte hain。",
+       "en": "Constructor ke zariye hum account create karte waqt initial balance set karte hain."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "BalanceCheckService.java Logic",
+     "lang": "java",
+     "code": "package com.devdhaaba.bank;\n\nclass BankAccount {\n    private double balance = 5000.0;\n    public double getBalance() { return balance; }\n}\n\npublic class BalanceCheckService {\n    public void displayBalance(BankAccount account) {\n        if (account == null) {\n            System.out.println(\"Account not found!\");\n            return;\n        }\n        double currentBalance = account.getBalance();\n        System.out.println(\"Balance: Rs. \" + currentBalance);\n    }\n}",
+     "output": "Balance: Rs. 5000.0",
+     "say": [
+      {
+       "hi": "Ab hum BalanceCheckService class likhte hain jo balance display karegi。",
+       "en": "Ab hum BalanceCheckService class likhte hain jo balance display karegi."
+      },
+      {
+       "hi": "Yahan humne null check lagaya hai taaki NullPointerException na aaye。",
+       "en": "Yahan humne null check lagaya hai taaki NullPointerException na aaye."
+      },
+      {
+       "hi": "Agar account object valid hai, toh getBalance call karke value print karte hain。",
+       "en": "Agar account object valid hai, toh getBalance call karke value print karte hain."
+      },
+      {
+       "hi": "Terminal par output kuch is tarah dikhega jaise Rs. 5000.0.",
+       "en": "Terminal par output kuch is tarah dikhega jaise Rs. 5000.0."
+      }
+     ]
+    },
+    {
+     "type": "flow",
+     "title": "Balance Check Execution Flow",
+     "steps": [
+      "User Input",
+      "Service Call",
+      "Null Check",
+      "Fetch Balance",
+      "Print Output"
+     ],
+     "say": [
+      {
+       "hi": "Is flow chart ko dekho, balance check karne ka execution kaise hota hai。",
+       "en": "Is flow chart ko dekho, balance check karne ka execution kaise hota hai."
+      },
+      {
+       "hi": "Sabse pehle user input milta hai aur service method call hota hai。",
+       "en": "Sabse pehle user input milta hai aur service method call hota hai."
+      },
+      {
+       "hi": "Uske baad null check validate karta hai ki account exist karta hai ya nahi。",
+       "en": "Uske baad null check validate karta hai ki account exist karta hai ya nahi."
+      },
+      {
+       "hi": "Aakhir mein getBalance data fetch karke console par print kar deta hai。",
+       "en": "Aakhir mein getBalance data fetch karke console par print kar deta hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Main.java Execution Entry",
+     "lang": "java",
+     "code": "package com.devdhaaba.bank;\n\nclass BankAccount {\n    String acc;\n    double bal;\n    BankAccount(String a, double b) { acc = a; bal = b; }\n}\nclass BalanceCheckService {\n    void displayBalance(BankAccount b) {\n        System.out.println(\"Balance: \" + b.bal);\n    }\n}\npublic class Main {\n    public static void main(String[] args) {\n        BankAccount myAcc = new BankAccount(\"ACC101\", 15500.50);\n        BalanceCheckService service = new BalanceCheckService();\n        System.out.println(\"Checking account: ACC101\");\n        service.displayBalance(myAcc);\n    }\n}",
+     "output": "Checking account: ACC101\nBalance: 15500.5",
+     "say": [
+      {
+       "hi": "Ab hum Main class banate hain jahan se program execution start hoga。",
+       "en": "Ab hum Main class banate hain jahan se program execution start hoga."
+      },
+      {
+       "hi": "Humne ek naya BankAccount object banaya hai ACC101 aur 15500.50 amount ke sath。",
+       "en": "Humne ek naya BankAccount object banaya hai ACC101 aur 15500.50 amount ke sath."
+      },
+      {
+       "hi": "Service class ka object bana kar displayBalance method ko pass kar diya.",
+       "en": "Service class ka object bana kar displayBalance method ko pass kar diya."
+      },
+      {
+       "hi": "Jab program run hoga toh terminal par exact output print ho jayega。",
+       "en": "Jab program run hoga toh terminal par exact output print ho jayega."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Direct Field Access vs Getter Method",
+     "left": {
+      "head": "Direct Access (Wrong)",
+      "items": [
+       "Breaks encapsulation",
+       "No validation possible",
+       "Hard to debug"
+      ]
+     },
+     "right": {
+      "head": "Getter Method (Correct)",
+      "items": [
+       "Encapsulation maintained",
+       "Safe data reading",
+       "Easy to maintain"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Ye comparison bahut important hai, direct field access kyun nahi karna chahiye。",
+       "en": "Ye comparison bahut important hai, direct field access kyun nahi karna chahiye."
+      },
+      {
+       "hi": "Agar tum direct balance variable access karoge toh encapsulation toot jati hai。",
+       "en": "Agar tum direct balance variable access karoge toh encapsulation toot jati hai."
+      },
+      {
+       "hi": "Getter method use karne se security milti hai aur data safely read hota hai。",
+       "en": "Getter method use karne se security milti hai aur data safely read hota hai."
+      },
+      {
+       "hi": "Production level code mein hamesha private fields ke sath getters use hote hain。",
+       "en": "Production level code mein hamesha private fields ke sath getters use hote hain."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Compilation and Execution Commands",
+     "lang": "bash",
+     "code": "javac -d out src/com/devdhaaba/bank/*.java\njava -cp out com.devdhaaba.bank.Main",
+     "output": "Checking account: ACC101\nBalance: Rs. 15500.50",
+     "say": [
+      {
+       "hi": "Chaliye ab terminal par code ko compile aur run karke dekhte hain。",
+       "en": "Chaliye ab terminal par code ko compile aur run karke dekhte hain."
+      },
+      {
+       "hi": "Pehle javac command se saari java files ko out directory mein compile karte hain。",
+       "en": "Pehle javac command se saari java files ko out directory mein compile karte hain."
+      },
+      {
+       "hi": "Fir java command use karke Main class ko classpath set karke chalate hain。",
+       "en": "Fir java command use karke Main class ko classpath set karke chalate hain."
+      },
+      {
+       "hi": "Tumhara output screen par successfully print ho gaya hai, bilkul sahi.",
+       "en": "Tumhara output screen par successfully print ho gaya hai, bilkul sahi."
+      }
+     ]
+    }
+   ],
+   "notes": "### Day 7: Console Bank Account Manager - Balance Check Feature\n\nIn this section of our project building, we implemented the **Balance Check** feature for our console-based banking application. This teaches students how to structure data classes, write service logic, and maintain encapsulation.\n\n### Directory Structure\n```text\nproject-root/\n│\n└── src/\n    └── com/\n        └── devdhaaba/\n            └── bank/\n                ├── BankAccount.java\n                ├── BalanceCheckService.java\n                └── Main.java\n```\n\n### Source Code\n\n#### 1. BankAccount.java\n```java\npackage com.devdhaaba.bank;\n\npublic class BankAccount {\n    private String accountNumber;\n    private double balance;\n\n    public BankAccount(String accNum, double initialBal) {\n        this.accountNumber = accNum;\n        this.balance = initialBal;\n    }\n\n    public double getBalance() {\n        return this.balance;\n    }\n}\n```\n\n#### 2. BalanceCheckService.java\n```java\npackage com.devdhaaba.bank;\n\npublic class BalanceCheckService {\n    public void displayBalance(BankAccount account) {\n        if (account == null) {\n            System.out.println(\"Account not found!\");\n            return;\n        }\n        double currentBalance = account.getBalance();\n        System.out.println(\"Balance: Rs. \" + currentBalance);\n    }\n}\n```\n\n#### 3. Main.java\n```java\npackage com.devdhaaba.bank;\n\npublic class Main {\n    public static void main(String[] args) {\n        BankAccount myAcc = new BankAccount(\"ACC101\", 15500.50);\n        BalanceCheckService service = new BalanceCheckService();\n        \n        System.out.println(\"Checking account: ACC101\");\n        service.displayBalance(myAcc);\n    }\n}\n```\n\n### Setup & Execution Commands (Windows / Linux)\n```bash\n# Compile all java files into an 'out' folder\njavac -d out src/com/devdhaaba/bank/*.java\n\n# Run the Main class\njava -cp out com.devdhaaba.bank.Main\n```\n\n### Common Galti\nStudents often make the `balance` variable `public` inside `BankAccount` to access it directly anywhere. This violates Object-Oriented Programming principles (Encapsulation). Always keep fields `private` and expose them via public getter methods.\n\n### Interview Mein\n**Q: Why should we use getter methods instead of making class fields public for reading data?**\n*Answer:* Using getter methods enforces encapsulation, allows read-only access control, and gives a hook to add validation, logging, or formatting logic in the future without changing external code."
+  },
+  {
+   "point": "transaction history array mein",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Transaction History Array Problem",
+     "bullets": [
+      "Need fixed size array for transactions",
+      "Store last 5 transaction amounts",
+      "Track current transaction count",
+      "Prevent ArrayIndexOutOfBoundsException errors"
+     ],
+     "say": [
+      {
+       "hi": "चलो अब बैंक अकाउंट मैनेजर में ट्रांजैक्शन हिस्ट्री का फीचर जोड़ते हैं।",
+       "en": "Chalo ab bank account manager mein transaction history ka feature jorte hain."
+      },
+      {
+       "hi": "रियल दुनिया में बैंक पिछले कुछ ट्रांजैक्शन रिकॉर्ड में रखता है।",
+       "en": "Real duniya mein bank pichhle kuch transaction record mein rakhta hai."
+      },
+      {
+       "hi": "हम जावा में fix size array का इस्तेमाल करेंगे इसे बनाने के लिए।",
+       "en": "Hum Java mein fixed size array ka istemal karenge ise banane ke liye."
+      },
+      {
+       "hi": "मान लो हम सिर्फ पिछले पांच ट्रांजैक्शन को ही स्टोर करना चाहते हैं।",
+       "en": "Maan lo hum sirf pichhle paanch transaction ko hi store karna chahte hain."
+      },
+      {
+       "hi": "इसके लिए एक integer array बनाएंगे जिसमें deposit और withdraw amounts सेव होंगे।",
+       "en": "Iske liye ek integer array banayenge jisme deposit aur withdraw amounts save honge."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Account.java - State Variables",
+     "lang": "java",
+     "code": "package com.devdhaaba.bank;\n\npublic class Account {\n    private String accountNumber;\n    private double balance;\n    private int[] transactions;\n    private int transactionCount;\n\n    public Account(String accNum, double initial) {\n        this.accountNumber = accNum;\n        this.balance = initial;\n        this.transactions = new int[5];\n        this.transactionCount = 0;\n    }\n}",
+     "output": null,
+     "say": [
+      {
+       "hi": "Account class ke andar hume kuch naye state variables declare karne honगे।",
+       "en": "Account class ke andar hume kuch naye state variables declare karne honge."
+      },
+      {
+       "hi": "transactions naam ka ek integer array banaya hai jiska size paanch rakha hai।",
+       "en": "Transactions naam ka ek integer array banaya hai jiska size paanch rakha hai."
+      },
+      {
+       "hi": "transactionCount variable track karega ki array mein kitne transactions ho chuke hain।",
+       "en": "TransactionCount variable track karega ki array mein kitne transactions ho chuke hain."
+      },
+      {
+       "hi": "Constructor ke andar hum transactions array ko new int square brackets five se initialize karte hain।",
+       "en": "Constructor ke andar hum transactions array ko new int square brackets five se initialize karte hain."
+      },
+      {
+       "hi": "Shuruat mein transactionCount ki value zero hoti hai kyuki koi transaction nahi hua।",
+       "en": "Shuruat mein transactionCount ki value zero hoti hai kyuki koi transaction nahi hua."
+      }
+     ]
+    },
+    {
+     "type": "flow",
+     "title": "Adding Transaction Logic",
+     "steps": [
+      "Check array limit",
+      "Shift or overwrite",
+      "Store amount",
+      "Increment count"
+     ],
+     "say": [
+      {
+       "hi": "Ab socho ki jab user deposit ya withdraw karega, tab array mein data kaise jayega।",
+       "en": "Ab socho ki jab user deposit ya withdraw karega, tab array mein data kaise jayega."
+      },
+      {
+       "hi": "Jaise hi naya transaction hoga, hume check karna padega ki array full toh nahi hai।",
+       "en": "Jaise hi naya transaction hoga, hume check karna padega ki array full toh nahi hai."
+      },
+      {
+       "hi": "Agar paanch se zyada transactions ho gaye, toh hum purane wale ko overwrite kar sakte hain।",
+       "en": "Agar paanch se zyada transactions ho gaye, toh hum purane wale ko overwrite kar sakte hain."
+      },
+      {
+       "hi": "Filhal hum ek simple approach rakhenge aur limit exceed hone par message dikhayenge।",
+       "en": "Filhal hum ek simple approach rakhenge aur limit exceed hone par message dikhayenge."
+      },
+      {
+       "hi": "Chalo is logic ko deposit method ke andar code karke dekhte hain step by step।",
+       "en": "Chalo is logic ko deposit method ke andar code karke dekhte hain step by step."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Account.java - Deposit Method",
+     "lang": "java",
+     "code": "public void deposit(int amount) {\n    if (amount > 0) {\n        balance += amount;\n        if (transactionCount < transactions.length) {\n            transactions[transactionCount] = amount;\n            transactionCount++;\n        } else {\n            for (int i = 1; i < transactions.length; i++) {\n                transactions[i - 1] = transactions[i];\n            }\n            transactions[transactions.length - 1] = amount;\n        }\n        System.out.println(\"Deposited: \" + amount);\n    }\n}",
+     "output": null,
+     "say": [
+      {
+       "hi": "Deposit method ke andar humne pehle check kiya ki amount zero se bada hai ya nahi।",
+       "en": "Deposit method ke andar humne pehle check kiya ki amount zero se bada hai ya nahi."
+      },
+      {
+       "hi": "Agar transactionCount array ke length se chhota hai, toh seedhe index par value daal do।",
+       "en": "Agar transactionCount array ke length se chhota hai, toh seedhe index par value daal do."
+      },
+      {
+       "hi": "Aur agar array bhar chuka hai, toh for loop chala kar sabhi elements ko ek step shift karo।",
+       "en": "Aur agar array bhar chuka hai, toh for loop chala kar sabhi elements ko ek step shift karo."
+      },
+      {
+       "hi": "Aakhri position par naye amount ko store kar do taaki latest transaction hamesha end mein rahe।",
+       "en": "Aakhri position par naye amount ko store kar do taaki latest transaction hamesha end mein rahe."
+      },
+      {
+       "hi": "Ye sliding window jaisa kaam karta hai fixed size array ke andar real projects mein।",
+       "en": "Ye sliding window jaisa kaam karta hai fixed size array ke andar real projects mein."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Account.java - Show History Method",
+     "lang": "java",
+     "code": "public void showTransactionHistory() {\n    System.out.println(\"--- Recent Transactions ---\");\n    int limit = Math.min(transactionCount, transactions.length);\n    for (int i = 0; i < limit; i++) {\n        System.out.println((i + 1) + \". Amount: \" + transactions[i]);\n    }\n}",
+     "output": null,
+     "say": [
+      {
+       "hi": "Ab transaction history ko print karne ke liye ek naya method banate hain showTransactionHistory।",
+       "en": "Ab transaction history ko print karne ke liye ek naya method banate hain showTransactionHistory."
+      },
+      {
+       "hi": "Math dot min ka use karke hum dekhte hain ki kitne valid transactions print karne hain।",
+       "en": "Math dot min ka use karke hum dekhte hain ki kitne valid transactions print karne hain."
+      },
+      {
+       "hi": "Ek simple for loop zero se lekar limit tak chalega aur array ke elements ko dikhayega।",
+       "en": "Ek simple for loop zero se lekar limit tak chalega aur array ke elements ko dikhayega."
+      },
+      {
+       "hi": "Har ek transaction number ke sath amount console par print ho jayega neatly।",
+       "en": "Har ek transaction number ke sath amount console par print ho jayega neatly."
+      },
+      {
+       "hi": "Ye method user ko uske pichhle sabhi deposits aur actions ka data turant dega।",
+       "en": "Ye method user ko uske pichhle sabhi deposits aur actions ka data turant dega."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Main.java - Testing History",
+     "lang": "java",
+     "code": "package com.devdhaaba.bank;\nimport java.util.ArrayList;\nclass Account {\n    String id; double balance;\n    ArrayList<String> history = new ArrayList<>();\n    Account(String id, double b) { this.id = id; this.balance = b; }\n    void deposit(double amt) { balance += amt; history.add(\"Deposited:\n    void showTransactionHistory() { for(String h : history) System.out\n}\npublic class Main {\n    public static void main(String[] args) {\n        Account acc = new Account(\"ACC101\", 1000);\n        acc.deposit(500); acc.deposit(200); acc.deposit(300);\n        acc.showTransactionHistory();\n    }\n}",
+     "output": "Deposited: 500.0\nDeposited: 200.0\nDeposited: 300.0",
+     "say": [
+      {
+       "hi": "Chalo ab Main class mein is poore logic ko test karke dekhte hain run karke।",
+       "en": "Chalo ab Main class mein is poore logic ko test karke dekhte hain run karke."
+      },
+      {
+       "hi": "Humne ek naya account banaya jiska initial balance ek hazaar rupaye rakha hai।",
+       "en": "Humne ek naya account banaya jiska initial balance ek hazaar rupaye rakha hai."
+      },
+      {
+       "hi": "Tino baar alag alag amounts jaise paanch sau, do sau aur teen sau deposit kiye।",
+       "en": "Tino baar alag alag amounts jaise paanch sau, do sau aur teen sau deposit kiye."
+      },
+      {
+       "hi": "Jab hum showTransactionHistory call karte hain, toh terminal par output kuch aisa dikhta hai।",
+       "en": "Jab hum showTransactionHistory call karte hain, toh terminal par output kuch aisa dikhta hai."
+      },
+      {
+       "hi": "Saare transactions line se print ho gaye bina kisi error ke bilkul sahi tareeqe se।",
+       "en": "Saare transactions line se print ho gaye bina kisi error ke bilkul sahi tareeqe se."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Fixed Array vs Dynamic History",
+     "left": {
+      "head": "Fixed Size Array",
+      "items": [
+       "Memory efficient",
+       "Manual shifting needed",
+       "Limited history storage"
+      ]
+     },
+     "right": {
+      "head": "Dynamic Lists (Future)",
+      "items": [
+       "Auto resizing",
+       "No manual shifting",
+       "Stores unlimited records"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Yahan humne fixed size array ka use kiya hai jo ki beginner level par zaroori hai।",
+       "en": "Yahan humne fixed size array ka use kiya hai jo ki beginner level par zaroori hai."
+      },
+      {
+       "hi": "Fixed array mein memory pehle se fix hoti hai aur manual shifting karni padti hai।",
+       "en": "Fixed array mein memory pehle se fix hoti hai aur manual shifting karni padti hai."
+      },
+      {
+       "hi": "Lekin aage jaakar jab hum ArrayList padhenge, toh ye sab automatically manage hoga।",
+       "en": "Lekin aage jaakar jab hum ArrayList padhenge, toh ye sab automatically manage hoga."
+      },
+      {
+       "hi": "Basics clear hona zaroori hai isliye array se shuruat karna sabse best rehta hai.",
+       "en": "Basics clear hona zaroori hai isliye array se shuruat karna sabse best rehta hai."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### Week 1, Day 7: Transaction History Array mein\n\nIs session mein humne apne Console Bank Account Manager project ke andar transaction history ko ek fixed-size integer array ka use karke implement kiya hai.\n\n### Code Implementation\n\n```java\npackage com.devdhaaba.bank;\n\npublic class Account {\n    private String accountNumber;\n    private double balance;\n    private int[] transactions;\n    private int transactionCount;\n\n    public Account(String accNum, double initial) {\n        this.accountNumber = accNum;\n        this.balance = initial;\n        this.transactions = new int[5];\n        this.transactionCount = 0;\n    }\n\n    public void deposit(int amount) {\n        if (amount > 0) {\n            balance += amount;\n            if (transactionCount < transactions.length) {\n                transactions[transactionCount] = amount;\n                transactionCount++;\n            } else {\n                for (int i = 1; i < transactions.length; i++) {\n                    transactions[i - 1] = transactions[i];\n                }\n                transactions[transactions.length - 1] = amount;\n            }\n        }\n    }\n\n    public void showTransactionHistory() {\n        System.out.println(\"--- Recent Transactions ---\");\n        int limit = Math.min(transactionCount, transactions.length);\n        for (int i = 0; i < limit; i++) {\n            System.out.println((i + 1) + \". Amount: \" + transactions[i]);\n        }\n    }\n}\n```\n\n### Compilation & Execution\n\nWindows (CMD / PowerShell):\n```bash\njavac -d . Account.java Main.java\njava com.devdhaaba.bank.Main\n```\n\nLinux / macOS:\n```bash\njavac -d . Account.java Main.java\njava com.devdhaaba.bank.Main\n```\n\n### Common Galti\nArray ki length (transactions.length) aur actual transactions mein antar na samajhna, jisse ArrayIndexOutOfBoundsException ya galat print loop chalne lagta hai.\n\n### Interview Mein\nInterviewer pooch sakta hai: \"Agar fixed size array mein naya element dalna ho aur array full ho, toh FIFO order maintain karne ke liye shifting kaise karoge?\" Iska jawab shifting loop ya sliding window approach hota hai."
+  },
+  {
+   "point": "menu loop",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Menu Loop Problem",
+     "bullets": [
+      "User ko baar baar options dikhane hain",
+      "Exit command par program rokna hai",
+      "Galat input ko handle karna zaroori hai",
+      "Infinite while loop ka use karenge"
+     ],
+     "say": [
+      {
+       "hi": "Bank application mein user ko baar baar menu dikhana padta hai jab tak woh khud exit na kare.",
+       "en": "Bank application mein user ko baar baar menu dikhana padta hai jab tak woh khud exit na kare."
+      },
+      {
+       "hi": "Iske liye humein ek infinite while loop aur switch case ka combination chahiye hoga.",
+       "en": "Iske liye humein ek infinite while loop aur switch case ka combination chahiye hoga."
+      },
+      {
+       "hi": "Agar hum ye loop nahi lagayenge toh ek transaction ke baad program turant band ho jayega.",
+       "en": "Agar hum ye loop nahi lagayenge toh ek transaction ke baad program turant band ho jayega."
+      },
+      {
+       "hi": "Toh chalo dekhte hain ki is menu loop ko Java mein clean tarike se kaise likhte hain.",
+       "en": "Toh chalo dekhte hain ki is menu loop ko Java mein clean tarike se kaise likhte hain."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "BankApp.java Menu Structure",
+     "lang": "java",
+     "code": "package com.devdhaaba.bank;\nimport java.util.Scanner;\npublic class BankApp {\n  public static void main(String[] args) {\n    Scanner sc = new Scanner(System.in);\n    boolean running = true;\n    while(running) {\n      System.out.println(\"1. Deposit\");\n      System.out.println(\"2. Exit\");\n      int choice = sc.nextInt();\n      if(choice == 2) {\n        running = false;\n      }\n    }\n    sc.close();\n  }\n}",
+     "output": "1. Deposit\n2. Exit\n2",
+     "say": [
+      {
+       "hi": "Sabse pehle humne ek boolean flag banaya hai running naam ka jo loop ko control karega.",
+       "en": "Sabse pehle humne ek boolean flag banaya hai running naam ka jo loop ko control karega."
+      },
+      {
+       "hi": "Jab tak running ki value true rahegi, tab tak while loop baar baar chalta rahega.",
+       "en": "Jab tak running ki value true rahegi, tab tak while loop baar baar chalta rahega."
+      },
+      {
+       "hi": "User jab 2 enter karega, tab running false ho jayega aur loop gracefully terminate hoga.",
+       "en": "User jab 2 enter karega, tab running false ho jayega aur loop gracefully terminate hoga."
+      },
+      {
+       "hi": "Scanner object ko loop ke bahar declare kiya hai taaki memory leaks se bacha ja sake.",
+       "en": "Scanner object ko loop ke bahar declare kiya hai taaki memory leaks se bacha ja sake."
+      }
+     ]
+    },
+    {
+     "type": "flow",
+     "title": "Menu Execution Flow",
+     "steps": [
+      "Display Menu",
+      "Read Input",
+      "Check Choice",
+      "Execute Action"
+     ],
+     "say": [
+      {
+       "hi": "Ye flow samajhna bahut zaroori hai ki har iteration mein program kaise behave karta hai.",
+       "en": "Ye flow samajhna bahut zaroori hai ki har iteration mein program kaise behave karta hai."
+      },
+      {
+       "hi": "Pehle console par saare options print hote hain taaki user ko samajh aaye.",
+       "en": "Pehle console par saare options print hote hain taaki user ko samajh aaye."
+      },
+      {
+       "hi": "Uske baad Scanner class ki madad se user ka input read kiya jata hai integer format mein.",
+       "en": "Uske baad Scanner class ki madad se user ka input read kiya jata hai integer format mein."
+      },
+      {
+       "hi": "Phir if-else ya switch condition check karti hai ki kaun sa action perform karna hai.",
+       "en": "Phir if-else ya switch condition check karti hai ki kaun sa action perform karna hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Full Menu Integration",
+     "lang": "java",
+     "code": "package com.devdhaaba.bank;\nimport java.util.Scanner;\npublic class MenuManager {\n  public static void showMenu() {\n    System.out.println(\"--- Bank Menu ---\");\n    System.out.println(\"1. Check Balance\");\n    System.out.println(\"2. Deposit Money\");\n    System.out.println(\"3. Exit Application\");\n  }\n}",
+     "output": "--- Bank Menu ---\n1. Check Balance\n2. Deposit Money\n3. Exit Application",
+     "say": [
+      {
+       "hi": "Humne menu display karne ke liye ek alag method bana diya hai jisse code modular ho jaye.",
+       "en": "Humne menu display karne ke liye ek alag method bana diya hai jisse code modular ho jaye."
+      },
+      {
+       "hi": "Aise methods banane se main class ka code clean aur readable rehta hai senior level par.",
+       "en": "Aise methods banane se main class ka code clean aur readable rehta hai senior level par."
+      },
+      {
+       "hi": "Jab bhi zaroorat ho, hum is showMenu method ko loop ke andar call kar sakte hain.",
+       "en": "Jab bhi zaroorat ho, hum is showMenu method ko loop ke andar call kar sakte hain."
+      },
+      {
+       "hi": "Ye separation of concerns ka ek chhota sa example hai jo production code mein hota hai.",
+       "en": "Ye separation of concerns ka ek chhota sa example hai jo production code mein hota hai."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "While vs Do-While in Menu",
+     "left": {
+      "head": "While Loop",
+      "items": [
+       "Condition checked before execution",
+       "Might not run even once",
+       "Standard for state flags"
+      ]
+     },
+     "right": {
+      "head": "Do-While Loop",
+      "items": [
+       "Runs at least one time",
+       "Condition checked at end",
+       "Best for console menus"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Console menu ke liye do-while loop zyada behtar maana jata hai standard Java programming mein.",
+       "en": "Console menu ke liye do-while loop zyada behtar maana jata hai standard Java programming mein."
+      },
+      {
+       "hi": "Kyunki menu kam se kam ek baar toh screen par display hona hi chahiye user ke liye.",
+       "en": "Kyunki menu kam se kam ek baar toh screen par display hona hi chahiye user ke liye."
+      },
+      {
+       "hi": "Agar normal while use karoge toh pehle flag true set karna padega jo thoda redundant lagta hai.",
+       "en": "Agar normal while use karoge toh pehle flag true set karna padega jo thoda redundant lagta hai."
+      },
+      {
+       "hi": "Dono hi sahi hain par do-while thoda clean syntax deta hai is specific use case ke liye.",
+       "en": "Dono hi sahi hain par do-while thoda clean syntax deta hai is specific use case ke liye."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Final Menu Loop Implementation",
+     "lang": "java",
+     "code": "package com.devdhaaba.bank;\nimport java.util.Scanner;\npublic class BankTerminal {\n  public static void main(String[] args) {\n    Scanner scanner = new Scanner(System.in);\n    int choice;\n    do {\n      System.out.println(\"1. Deposit\\n2. Withdraw\\n3. Exit\");\n      choice = scanner.nextInt();\n    } while(choice != 3);\n    scanner.close();\n  }\n}",
+     "output": "1. Deposit\n2. Withdraw\n3. Exit\n3",
+     "say": [
+      {
+       "hi": "Yeh dekho hamara final implementation jisme do-while loop ka use kiya gaya hai cleanly.",
+       "en": "Yeh dekho hamara final implementation jisme do-while loop ka use kiya gaya hai cleanly."
+      },
+      {
+       "hi": "Yahan choice variable ko loop ke bahar declare kiya hai taaki condition mein use ho sake.",
+       "en": "Yahan choice variable ko loop ke bahar declare kiya hai taaki condition mein use ho sake."
+      },
+      {
+       "hi": "Jab user 3 enter karega, choice ki value 3 hogi aur loop ki condition false ho jayegi.",
+       "en": "Jab user 3 enter karega, choice ki value 3 hogi aur loop ki condition false ho jayegi."
+      },
+      {
+       "hi": "Aakhir mein scanner close karna mat bhoolna warna resource leak ka warning mil sakta hai.",
+       "en": "Aakhir mein scanner close karna mat bhoolna warna resource leak ka warning mil sakta hai."
+      }
+     ]
+    }
+   ],
+   "notes": "### Week 1 Day 7: Console Bank Account Manager - Menu Loop\n\nIs section mein humne Bank Application ke liye ek robust menu loop banana seekha hai.\n\n### Key Concepts:\n- **Infinite Loop Control**: `while(true)` ya boolean flag ka use karke program ko chalate rehna.\n- **Do-While Advantage**: Menu ke case mein do-while loop sabse accha hota hai kyunki code kam se kam ek baar zaroor execute hota hai.\n- **Resource Management**: Scanner object ko properly close karna zaroori hai.\n\n### Code Example:\n```java\npackage com.devdhaaba.bank;\nimport java.util.Scanner;\n\npublic class BankTerminal {\n    public static void main(String[] args) {\n        Scanner scanner = new Scanner(System.in);\n        int choice;\n        do {\n            System.out.println(\"1. Deposit\\n2. Withdraw\\n3. Exit\");\n            choice = scanner.nextInt();\n        } while(choice != 3);\n        scanner.close();\n    }\n}\n```\n\n### Common Galti:\nScanner se integer read karne ke baad `nextLine()` call karte waqt `\\n` buffer mein reh jata hai, jisse next input skip ho jata hai. Hamesha `nextLine()` extra lagana padta hai integer ke baad.\n\n### Interview Mein Kaise Poocha Jaata Hai:\n\"How do you keep a console-based application running continuously until a user explicitly requests termination?\" Answer: Using a `do-while` loop controlled by a sentinel value or boolean flag."
+  },
+  {
+   "point": "galat input handle karna",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Kyun: Invalid Input Problem",
+     "bullets": [
+      "User types text instead of number",
+      "Scanner throws InputMismatchException error",
+      "Application crashes unexpectedly on wrong input",
+      "Production systems must never crash here"
+     ],
+     "say": [
+      {
+       "hi": "Bank application mein agar user amount ki jagah text daal de, tab kya hoga?",
+       "en": "Bank application mein agar user amount ki jagah text daal de, tab kya hoga?"
+      },
+      {
+       "hi": "Hamara program error fek kar turant crash ho jayega, jo ki production mein ek bahut badi galti hai.",
+       "en": "Hamara program error fek kar turant crash ho jayega, jo ki production mein ek bahut badi galti hai."
+      },
+      {
+       "hi": "Isiliye hume robust input validation implement karna padega taaki system stable rahe.",
+       "en": "Isiliye hume robust input validation implement karna padega taaki system stable rahe."
+      },
+      {
+       "hi": "Aaj hum sikhenge ki Scanner class ke saath hasNextInt method ka use karke isko kaise handle karein.",
+       "en": "Aaj hum sikhenge ki Scanner class ke saath hasNextInt method ka use karke isko kaise handle karein."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "flow",
+     "title": "Validation Flow",
+     "steps": [
+      "Read Input",
+      "Check hasNextInt",
+      "If false clear buffer",
+      "Ask user again"
+     ],
+     "say": [
+      {
+       "hi": "Yahan tumhara execution flow kaise kaam karega, isko dhyan se samjho.",
+       "en": "Yahan tumhara execution flow kaise kaam karega, isko dhyan se samjho."
+      },
+      {
+       "hi": "Pehle hum input read karenge aur check karenge ki kya wo ek valid integer hai ya nahi.",
+       "en": "Pehle hum input read karenge aur check karenge ki kya wo ek valid integer hai ya nahi."
+      },
+      {
+       "hi": "Agar user ne galat input diya, toh hum buffer ko clear karke naya input maangenge.",
+       "en": "Agar user ne galat input diya, toh hum buffer ko clear karke naya input maangenge."
+      },
+      {
+       "hi": "Ye loop tab tak chalega jab tak user ek sahi value enter nahi kar deta.",
+       "en": "Ye loop tab tak chalega jab tak user ek sahi value enter nahi kar deta."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "SafeInput.java",
+     "lang": "java",
+     "code": "package com.devdhaaba.bank;\nimport java.util.Scanner;\npublic class SafeInput {\n  public static int getValidInt(Scanner sc) {\n    while (!sc.hasNextInt()) {\n      System.out.println(\"Invalid! Enter number:\");\n      sc.next();\n    }\n    return sc.nextInt();\n  }\n}",
+     "output": "Invalid! Enter number:\n5000",
+     "say": [
+      {
+       "hi": "Ye raha hamara SafeInput class ka code jo galat input ko safely handle karta hai.",
+       "en": "Ye raha hamara SafeInput class ka code jo galat input ko safely handle karta hai."
+      },
+      {
+       "hi": "Yahan hasNextInt method check karta hai ki next token ek valid integer hai ya nahi.",
+       "en": "Yahan hasNextInt method check karta hai ki next token ek valid integer hai ya nahi."
+      },
+      {
+       "hi": "Agar user string daalta hai, toh sc.next() usko consume kar leta hai aur infinite loop nahi banta.",
+       "en": "Agar user string daalta hai, toh sc.next() usko consume kar leta hai aur infinite loop nahi banta."
+      },
+      {
+       "hi": "Jab sahi integer milta hai, tab ye loop break hota hai aur value return ho jati hai.",
+       "en": "Jab sahi integer milta hai, tab ye loop break hota hai aur value return ho jati hai."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Without vs With Validation",
+     "left": {
+      "head": "Without Validation",
+      "items": [
+       "Crashes on String input",
+       "Poor user experience",
+       "Data loss risk"
+      ]
+     },
+     "right": {
+      "head": "With Validation",
+      "items": [
+       "Handles errors gracefully",
+       "Asks user again",
+       "Production ready code"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Ab hum compare karte hain ki bina validation aur validation ke saath code kaisa behave karta hai.",
+       "en": "Ab hum compare karte hain ki bina validation aur validation ke saath code kaisa behave karta hai."
+      },
+      {
+       "hi": "Bina validation ke application turant crash ho jati hai aur exception stack trace print hota hai.",
+       "en": "Bina validation ke application turant crash ho jati hai aur exception stack trace print hota hai."
+      },
+      {
+       "hi": "Validation ke saath system user ko friendly message deta hai aur dobara input maangta hai.",
+       "en": "Validation ke saath system user ko friendly message deta hai aur dobara input maangta hai."
+      },
+      {
+       "hi": "Enterprise level software hamesha robust validation patterns hi use karte hain.",
+       "en": "Enterprise level software hamesha robust validation patterns hi use karte hain."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Run Validation",
+     "lang": "bash",
+     "code": "javac -d . SafeInput.java\njava com.devdhaaba.bank.SafeInput",
+     "output": "Invalid! Enter number:\n1000",
+     "say": [
+      {
+       "hi": "Chalo ab is code ko terminal par compile karke run karke dekhte hain.",
+       "en": "Chalo ab is code ko terminal par compile karke run karke dekhte hain."
+      },
+      {
+       "hi": "Hum javac command se package structure ke sath class compile kar rahe hain.",
+       "en": "Hum javac command se package structure ke sath class compile kar rahe hain."
+      },
+      {
+       "hi": "Jab hum galat input denge, toh output mein error message aayega aur dobara input maanga jayega.",
+       "en": "Jab hum galat input denge, toh output mein error message aayega aur dobara input maanga jayega."
+      },
+      {
+       "hi": "Yehi professional coding standards ek senior developer ko fresher se alag banate hain.",
+       "en": "Yehi professional coding standards ek senior developer ko fresher se alag banate hain."
+      }
+     ]
+    }
+   ],
+   "notes": "### Week 1 Day 7: Console Bank Account Manager - Input Validation\n\n### Kyun (Real Problem)\nJab user Scanner.nextInt() use karta hai aur galti se text enter kar deta hai, toh Java `InputMismatchException` throw karta hai aur program crash ho jata hai. Production systems mein application kabhi crash nahi honi chahiye.\n\n### Kya (Definition)\nInput validation ek aisi technique hai jisse hum ensure karte hain ki user dwara diya gaya input expected data type aur format ke anusaar hi ho.\n\n### Kaise (Code Implementation)\n```java\npackage com.devdhaaba.bank;\n\nimport java.util.Scanner;\n\npublic class SafeInput {\n    public static int getValidInt(Scanner sc) {\n        while (!sc.hasNextInt()) {\n            System.out.println(\"Invalid input! Please enter a valid number:\");\n            sc.next(); // Consume the invalid token\n        }\n        return sc.nextInt();\n    }\n}\n```\n\n### Setup Commands (Windows / Linux)\n```bash\njavac -d . SafeInput.java\njava com.devdhaaba.bank.SafeInput\n```\n\n### Common Galti\nFreshers `sc.next()` likhna bhool jaate hain jab `hasNextInt()` false return karta hai, jiski wajah se infinite loop ban jata hai aur CPU usage 100% ho jata hai.\n\n### Interview Mein Kaise Poocha Jaata Hai\nInterviewer puch sakta hai: \"How do you handle invalid console input in Java without crashing the application?\" Answer hona chahiye: \"By using Scanner validation methods like hasNextInt() combined with a while loop and clearing the invalid token using next().\""
+  }
+ ],
+ "recap": [],
+ "quiz": [
+  {
+   "q": "Console application mein infinite menu loop chalane ke liye sabse behtar loop kaunsa hai?",
+   "options": [
+    "for loop",
+    "while(true) ya do-while loop",
+    "if-else condition",
+    "switch-case"
+   ],
+   "answer": 1,
+   "options_en": [
+    "for loop",
+    "while(true) or do-while loop",
+    "if-else condition",
+    "switch-case"
+   ],
+   "why": "Menu-driven programs mein tab tak chalna hota hai jab tak user exit na kare, isliye while(true) ya do-while use hota hai."
+  },
+  {
+   "q": "Java mein agar user integer ki jagah string daal de aur Scanner.nextInt() use ho raha ho, toh kya hoga?",
+   "options": [
+    "Program chupchap 0 maan lega",
+    "InputException aayegi",
+    "InputMismatchException aayegi",
+    "Kuch nahi hoga"
+   ],
+   "answer": 2,
+   "options_en": [
+    "Program silently takes 0",
+    "InputException occurs",
+    "InputMismatchException occurs",
+    "Nothing happens"
+   ],
+   "why": "Jab Scanner expect kare int aur mile text, toh InputMismatchException throw hoti hai."
+  },
+  {
+   "q": "Transaction history ko array mein store karne par kya main limitation aati hai?",
+   "options": [
+    "Array bahut slow hota hai",
+    "Array ka size fix hota hai, naye transactions limit cross nahi kar sakte",
+    "Array mein sirf text store hota hai",
+    "Array memory consume nahi karta"
+   ],
+   "answer": 1,
+   "options_en": [
+    "Array is very slow",
+    "Array has fixed size, new transactions cannot exceed limit",
+    "Array stores only text",
+    "Array does not consume memory"
+   ],
+   "why": "Java mein arrays ka size creation ke baad change nahi ho sakta, ye ek fixed-size data structure hai."
+  },
+  {
+   "q": "Withdraw operation karte waqt sabse pehli validation kya honi chahiye?",
+   "options": [
+    "Kya account number valid hai",
+    "Kya withdraw amount available balance se zyada toh nahi hai",
+    "Kya user ne password dala hai",
+    "Kya bank server online hai"
+   ],
+   "answer": 1,
+   "options_en": [
+    "Is account number valid",
+    "Is withdrawal amount greater than available balance",
+    "Did user enter password",
+    "Is bank server online"
+   ],
+   "why": "Insufficient balance par withdrawal reject karna core banking rule hai."
+  },
+  {
+   "q": "Switch case statement mein break keyword ka kya kaam hota hai?",
+   "options": [
+    "Program ko terminate karna",
+    "Current case se bahar nikalna taaki aage ke cases execute na ho",
+    "Error handle karna",
+    "Loop ko restart karna"
+   ],
+   "answer": 1,
+   "options_en": [
+    "Terminate the program",
+    "Exit current case to prevent fall-through",
+    "Handle error",
+    "Restart the loop"
+   ],
+   "why": "Break ke bina switch case agle cases ko bhi execute kar deta hai (fall-through)."
+  }
+ ],
+ "interview": [
+  {
+   "q": "Console-based applications mein user input ke galat aane par program crash hone se kaise bachayein?",
+   "a": "Hum try-catch blocks ka use karte hain InputMismatchException catch karne ke liye, aur Scanner buffer ko clear karne ke liye sc.next() call karte hain taaki infinite loop na bane."
+  },
+  {
+   "q": "Agar ek array ka size khatam ho jaye aur naye transactions store karne ho, toh aap kya karenge?",
+   "a": "Core Java mein primitive array ka size dynamic nahi hota. Is problem ko solve karne ke liye hum ArrayList use karte hain jo ki dynamic sizing provide karta hai."
+  },
+  {
+   "q": "Menu-driven application design karte waqt switch-case aur if-else mein se kya behtar hai?",
+   "a": "Agar discrete integer values ya choices check karni ho jaise 1, 2, 3, toh switch-case zyada readable aur efficient hota hai comparison to multiple if-else ladders."
+  }
+ ],
+ "practice": "1. Ek naya BankAccount class banao ya main method mein ek array ke through account balance aur transactions track karo.\n2. Ek do-while loop lagao jo menu dikhaye: 1. Deposit, 2. Withdraw, 3. Check Balance, 4. Transaction History, 5. Exit.\n3. Deposit aur Withdraw methods likho jo balance update karein aur transaction array mein string store karein.\n4. Scanner class se user input lo aur try-catch use karke Invalid Input handle karo.",
+ "summary": "Aaj humne Console Bank Account Manager banaya jismein arrays, methods, menu loops aur error handling ka use kiya gaya. Ye project core Java logic ko mazboot karta hai.",
+ "yt_title": "Console Bank Account Manager in Java: Project Building",
+ "yt_hook": "Java mein Console Bank Account Manager kaise banayein? Seekhiye arrays, methods, menu loops aur exception handling ka real implementation is video mein.",
+ "yt_learn": [
+  "Bank account manager project overview",
+  "Implementing deposit and withdraw logic",
+  "Tracking transaction history using arrays",
+  "Creating menu loop with switch-case",
+  "Handling invalid user input with try-catch",
+  "Testing complete console banking flow"
+ ],
+ "yt_tags": [
+  "java bank account project",
+  "console bank app in java",
+  "java mini project for beginners",
+  "java arrays project",
+  "java menu driven program",
+  "exception handling in java",
+  "java coding practice",
+  "learn java backend",
+  "devdhaaba java",
+  "java banking system code",
+  "java scanner input validation",
+  "java methods tutorial",
+  "core java projects",
+  "backend development in hindi",
+  "java fresher training"
+ ]
+}
