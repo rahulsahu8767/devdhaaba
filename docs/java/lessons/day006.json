@@ -1,0 +1,1632 @@
+{
+ "day": {
+  "day": 6,
+  "week": 1,
+  "week_title": "Java ki Neev: JVM se Arrays tak",
+  "phase": "Java Core",
+  "kind": "dsa",
+  "title": "DSA Day: Time & Space Complexity",
+  "points": [
+   "Big-O kya hai aur kyun",
+   "O(1), O(log n), O(n), O(n log n), O(n^2) examples",
+   "loops se complexity nikalna",
+   "space complexity",
+   "best/avg/worst case",
+   "LeetCode jaise sawaal kaise padhein"
+  ],
+  "practice": "2 sawaal: Two Sum (brute force) aur Max Subarray (Kadane)",
+  "track": "java",
+  "slot": 6
+ },
+ "sections": [
+  {
+   "point": "Big-O kya hai aur kyun",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Problem: Execution Time Kyun Kaafi Nahi Hai",
+     "bullets": [
+      "Hardware badalne se time badalta hai",
+      "Background processes timing distort karti hain",
+      "Input scale hone par behavior anjaan",
+      "Standard metric ki sakht zaroorat"
+     ],
+     "say": [
+      {
+       "hi": "जब हम backend code लिखते हैं, तो सबसे पहली गलती beginner यह करता है कि वह execution time को seconds में नापता है।",
+       "en": "Jab hum backend code likhte hain, to sabse pehli galti beginner yeh karta hai ki woh execution time ko seconds mein naapta hai."
+      },
+      {
+       "hi": "मान लो तुमने एक loop चलाया अपने laptop पर, और उसने execution पूरा करने में exactly 10 milliseconds लिए।",
+       "en": "Maan lo tumne ek loop chalaya apne laptop par, aur usne execution poora karne mein exactly 10 milliseconds liye."
+      },
+      {
+       "hi": "वही code जब AWS ke ek small t2.micro instance पर चलेगा, तो hardware weak होने के कारण 50 milliseconds ले सकता है।",
+       "en": "Wahi code jab AWS ke ek small t2.micro instance par chalega, to hardware weak hone ke kaaran 50 milliseconds le sakta hai."
+      },
+      {
+       "hi": "अगर machine पर background में OS updates या database process चल रहा है, तो runtime बिना code बदले भी बदल जाएगा।",
+       "en": "Agar machine par background mein OS updates ya database process chal raha hai, to runtime bina code badle bhi badal jayega."
+      },
+      {
+       "hi": "IRCTC Tatkal booking ya UPI payments jaise high-scale systems mein hum hardware par depend rehkar algorithm judge nahi kar sakte।",
+       "en": "IRCTC Tatkal booking ya UPI payments jaise high-scale systems mein hum hardware par depend rehkar algorithm judge nahi kar sakte."
+      },
+      {
+       "hi": "हमें एक ऐसा metric चाहिए जो machine independent हो, programming language independent ho, aur input size par depend kare।",
+       "en": "Humein ek aisa metric chahiye jo machine independent ho, programming language independent ho, aur input size par depend kare."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Wall-Clock Time Ka Unreliable Benchmark",
+     "lang": "java",
+     "code": "public class TimeBenchmark {\n    public static void main(String[] args) {\n        long start = System.nanoTime();\n        long sum = 0;\n        for (long i = 1; i <= 1000000; i++) {\n            sum += i;\n        }\n        long end = System.nanoTime();\n        long duration = end - start;\n        System.out.println(\"Sum: \" + sum);\n        System.out.println(\"Time: \" + duration + \" ns\");\n    }\n}",
+     "output": "Sum: 500000500000\nTime: 4218900 ns",
+     "say": [
+      {
+       "hi": "इस code में हमने System.nanoTime की मदद से एक loop का start aur end timestamp measure kiya hai।",
+       "en": "Is code mein humne System.nanoTime ki madad se ek loop ka start aur end timestamp measure kiya hai."
+      },
+      {
+       "hi": "Line 3 aur line 8 par humne timestamps capture kiye, aur duration calculate karke nanoseconds mein print kar diya।",
+       "en": "Line 3 aur line 8 par humne timestamps capture kiye, aur duration calculate karke nanoseconds mein print kar diya."
+      },
+      {
+       "hi": "अगर तुम इस program ko lagataar teen baar run karoge, toh teeno baar execution time alag alag aayega।",
+       "en": "Agar tum is program ko lagataar teen baar run karoge, toh teeno baar execution time alag alag aayega."
+      },
+      {
+       "hi": "JVM ka Just-In-Time compiler aur Garbage Collector execution time ko continuously influence karte hain।",
+       "en": "JVM ka Just-In-Time compiler aur Garbage Collector execution time ko continuously influence karte hain."
+      },
+      {
+       "hi": "Isi wajah se wall-clock time algorithm ki theoretical efficiency batane ke liye ekdum galat metric hai।",
+       "en": "Isi wajah se wall-clock time algorithm ki theoretical efficiency batane ke liye ekdum galat metric hai."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Physical Time vs Asymptotic Complexity",
+     "left": {
+      "head": "Wall-Clock Time (Seconds)",
+      "items": [
+       "CPU clock speed par depend karta hai",
+       "RAM aur OS load se badalta hai",
+       "Input badhne par trend nahi dikhata",
+       "Production testing ke liye bekaar benchmark"
+      ]
+     },
+     "right": {
+      "head": "Big-O Notation",
+      "items": [
+       "Hardware se poori tarah independent hai",
+       "Input size N ke scale ko naapta hai",
+       "Operations ki growth rate batata hai",
+       "Enterprise architecture ka standard metric"
+      ]
+     },
+     "say": [
+      {
+       "hi": "अब screen par in dono metrics ka direct comparison dhyan se samjho, ye foundation concept hai।",
+       "en": "Ab screen par in dono metrics ka direct comparison dhyan se samjho, ye foundation concept hai."
+      },
+      {
+       "hi": "Left side par wall-clock time hai, jo hardware aur current system load par puri tarah dependent hota hai।",
+       "en": "Left side par wall-clock time hai, jo hardware aur current system load par puri tarah dependent hota hai."
+      },
+      {
+       "hi": "Right side par hamara main tool hai: Big-O notation, jo machine aur compiler ki internal details ko ignore karta hai।",
+       "en": "Right side par hamara main tool hai: Big-O notation, jo machine aur compiler ki internal details ko ignore karta hai."
+      },
+      {
+       "hi": "Big-O seedha ek mathematical relation banata hai input size N aur total operations ke count ke beech mein।",
+       "en": "Big-O seedha ek mathematical relation banata hai input size N aur total operations ke count ke beech mein."
+      },
+      {
+       "hi": "Yani agar Zomato par ek customer se ek million customers ho jayein, toh code kaise react karega, ye Big-O batata hai।",
+       "en": "Yani agar Zomato par ek customer se ek million customers ho jayein, toh code kaise react karega, ye Big-O batata hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "bullets",
+     "title": "Big-O Notation: Definition Aur Math",
+     "bullets": [
+      "Upper bound of algorithm runtime",
+      "Worst-case scenario performance guarantee",
+      "Focus on input size growth (N)",
+      "Hardware details ko abstract karta hai"
+     ],
+     "say": [
+      {
+       "hi": "Technical definition samjho: Big-O notation ek algorithm ka asymptotic upper bound represent karta hai।",
+       "en": "Technical definition samjho: Big-O notation ek algorithm ka asymptotic upper bound represent karta hai."
+      },
+      {
+       "hi": "Upper bound ka matlab hota hai worst-case scenario: kisi bhi halat mein tumhara code is limit se bura perform nahi karega।",
+       "en": "Upper bound ka matlab hota hai worst-case scenario: kisi bhi halat mein tumhara code is limit se bura perform nahi karega."
+      },
+      {
+       "hi": "Asymptotic ka simple matlab hai: jab input size N bahut bada ho jaye, jaise N ki value ten lakh ya ek crore ho।",
+       "en": "Asymptotic ka simple matlab hai: jab input size N bahut bada ho jaye, jaise N ki value ten lakh ya ek crore ho."
+      },
+      {
+       "hi": "Chhote inputs par har algorithm fast lagta hai, par enterprise scale par sirf growth curve matter karta hai।",
+       "en": "Chhote inputs par har algorithm fast lagta hai, par enterprise scale par sirf growth curve matter karta hai."
+      },
+      {
+       "hi": "Big-O constants aur lower-order terms ko drop karta hai, kyunki high scale par unka impact zero ho jata hai।",
+       "en": "Big-O constants aur lower-order terms ko drop karta hai, kyunki high scale par unka impact zero ho jata hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Code Comparison: O(N) vs O(1)",
+     "lang": "java",
+     "code": "public class SumComparison {\n    // Method 1: Linear Loop -> O(N)\n    public static long sumLoop(long n) {\n        long total = 0;\n        for (long i = 1; i <= n; i++) {\n            total += i;\n        }\n        return total;\n    }\n    // Method 2: Gauss Formula -> O(1)\n    public static long sumFormula(long n) {\n        return n * (n + 1) / 2;\n    }\n}",
+     "say": [
+      {
+       "hi": "Is code mein sum calculate karne ke do alag alag methods likhe gaye hain ek hi class ke andar।",
+       "en": "Is code mein sum calculate karne ke do alag alag methods likhe gaye hain ek hi class ke andar."
+      },
+      {
+       "hi": "Method 1 mein humne simple for-loop use kiya hai jo 1 se lekar n tak step by step iterate karta hai।",
+       "en": "Method 1 mein humne simple for-loop use kiya hai jo 1 se lekar n tak step by step iterate karta hai."
+      },
+      {
+       "hi": "Agar n ki value ten hai, to loop ten times chalega, aur agar n ek crore hai to loop ek crore times chalega।",
+       "en": "Agar n ki value ten hai, to loop ten times chalega, aur agar n ek crore hai to loop ek crore times chalega."
+      },
+      {
+       "hi": "Yani operations count seedha n ke proportional hai, isliye is loop ki time complexity O of N hai।",
+       "en": "Yani operations count seedha n ke proportional hai, isliye is loop ki time complexity O of N hai."
+      },
+      {
+       "hi": "Method 2 mein humne mathematical formula use kiya hai: n into n plus one divided by two।",
+       "en": "Method 2 mein humne mathematical formula use kiya hai: n into n plus one divided by two."
+      },
+      {
+       "hi": "Yahan n chahe ten ho ya ten billion, computer sirf teen operations karega: multiply, add, aur divide।",
+       "en": "Yahan n chahe ten ho ya ten billion, computer sirf teen operations karega: multiply, add, aur divide."
+      },
+      {
+       "hi": "Operations input size par depend nahi karte, isliye Method 2 ki time complexity O of 1 ya constant time hai।",
+       "en": "Operations input size par depend nahi karte, isliye Method 2 ki time complexity O of 1 ya constant time hai."
+      }
+     ]
+    },
+    {
+     "type": "flow",
+     "title": "Big-O Calculate Karne Ka Process",
+     "steps": [
+      "Count Total Operations",
+      "Express In Terms Of N",
+      "Drop Non Dominant Terms",
+      "Remove Constant Factors",
+      "Final Big-O Notation"
+     ],
+     "say": [
+      {
+       "hi": "Kisi bhi code ka Big-O nikalne ke liye tumhe yeh exact four-step process follow karna padega।",
+       "en": "Kisi bhi code ka Big-O nikalne ke liye tumhe yeh exact four-step process follow karna padega."
+      },
+      {
+       "hi": "Step one: code ke andar chalne wale basic operations jaise assignment, arithmetic aur comparisons ko count karo।",
+       "en": "Step one: code ke andar chalne wale basic operations jaise assignment, arithmetic aur comparisons ko count karo."
+      },
+      {
+       "hi": "Step two: un operations ka ek algebraic expression banao variable N ke terms mein, jaise three N plus five।",
+       "en": "Step two: un operations ka ek algebraic expression banao variable N ke terms mein, jaise three N plus five."
+      },
+      {
+       "hi": "Step three: expression mein se lower order terms ko hata do, jaise N square ke aage N ko ignore kar do।",
+       "en": "Step three: expression mein se lower order terms ko hata do, jaise N square ke aage N ko ignore kar do."
+      },
+      {
+       "hi": "Step four: leading constants ko completely drop kar do, kyunki asymptotic growth mein constant multiplier matter nahi karta।",
+       "en": "Step four: leading constants ko completely drop kar do, kyunki asymptotic growth mein constant multiplier matter nahi karta."
+      },
+      {
+       "hi": "Agar tumhare paas three N plus seven bacha hai, toh final complexity seedhi O of N ban jayegi।",
+       "en": "Agar tumhare paas three N plus seven bacha hai, toh final complexity seedhi O of N ban jayegi."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "bullets",
+     "title": "Common Galti: Dropping Basics & Scale",
+     "bullets": [
+      "Hardware ko fast mankar beparwah rehna",
+      "O(1) ko fast aur O(N) ko slow ratna",
+      "Constant factors ko mathematically galat drop karna",
+      "Worst-case ki jagah best-case batana"
+     ],
+     "say": [
+      {
+       "hi": "Junior developers aksar sochte hain ki cloud servers fast hain, toh O of N square code chal jayega।",
+       "en": "Junior developers aksar sochte hain ki cloud servers fast hain, toh O of N square code chal jayega."
+      },
+      {
+       "hi": "Yeh sabse dangerous soch hai, kyunki jab traffic spike aati hai toh high complexity code server ko crash kar deta hai।",
+       "en": "Yeh sabse dangerous soch hai, kyunki jab traffic spike aati hai toh high complexity code server ko crash kar deta hai."
+      },
+      {
+       "hi": "Doosri galti yeh hai ki log binary search ko hamesha O of 1 bol dete hain kyunki element pehli position par mil gaya।",
+       "en": "Doosri galti yeh hai ki log binary search ko hamesha O of 1 bol dete hain kyunki element pehli position par mil gaya."
+      },
+      {
+       "hi": "Big-O standard conventions mein hamesha worst-case scenario ko denote karta hai jab tak explicitly mention na kiya jaye।",
+       "en": "Big-O standard conventions mein hamesha worst-case scenario ko denote karta hai jab tak explicitly mention na kiya jaye."
+      },
+      {
+       "hi": "Agar tum algorithms ko bina scale analyze kiye blindly code karoge, toh production mein out of memory error aana pakka hai।",
+       "en": "Agar tum algorithms ko bina scale analyze kiye blindly code karoge, toh production mein out of memory error aana pakka hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "bullets",
+     "title": "Interview Angle: Big-O Foundation",
+     "bullets": [
+      "Direct question: System.nanoTime vs Big-O",
+      "Strict rule: Rate of growth vs Absolute time",
+      "Identify bottlenecks before writing code",
+      "Trade-offs explain karne ki expectation"
+     ],
+     "say": [
+      {
+       "hi": "Technical interview mein interviewer kabhi seedha nahi poochega ki Big-O ki definition rat kar batao।",
+       "en": "Technical interview mein interviewer kabhi seedha nahi poochega ki Big-O ki definition rat kar batao."
+      },
+      {
+       "hi": "Interviewer code dekar poochega: agar input size ten times badha diya jaye, toh memory aur execution par kya impact padega।",
+       "en": "Interviewer code dekar poochega: agar input size ten times badha diya jaye, toh memory aur execution par kya impact padega."
+      },
+      {
+       "hi": "Tumhe exact terms use karne hain: input size N, scaling factor, worst-case upper bound aur time-space trade-off।",
+       "en": "Tumhe exact terms use karne hain: input size N, scaling factor, worst-case upper bound aur time-space trade-off."
+      },
+      {
+       "hi": "Agar tumne bol diya ki mera code mere system par zero point two seconds mein chala, toh interview wahi fail ho jayega।",
+       "en": "Agar tumne bol diya ki mera code mere system par zero point two seconds mein chala, toh interview wahi fail ho jayega."
+      },
+      {
+       "hi": "Agli video mein hum Big-O ke standard notations jaise Constant, Linear, Logarithmic aur Quadratic ko line-by-line decode karenge।",
+       "en": "Agli video mein hum Big-O ke standard notations jaise Constant, Linear, Logarithmic aur Quadratic ko line-by-line decode karenge."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### Week 1, Day 6 - Hissa 1: Big-O Kya Hai Aur Kyun\n\n#### 1. Real Problem: Wall-Clock Time Unreliable Kyun Hai?\nJab hum Java mein program run karte hain, toh beginners aksar execution time milliseconds ya nanoseconds mein measure karte hain:\n```java\nlong start = System.nanoTime();\n// code execution\nlong end = System.nanoTime();\nSystem.out.println(\"Time: \" + (end - start) + \" ns\");\n```\nYeh approach theoretical benchmark ke liye completely flawed hai, kyunki:\n* **Hardware Dependency:** Ek 32-core i9 CPU par code fast chalega, jabki AWS micro instance ya production container par wahi code slow chalega.\n* **OS Scheduling & System Load:** Background OS tasks, context switching, aur garbage collection execution time ko manipulate karte hain.\n* **Input Growth:** 10 elements ke liye code fast lagta hai, par jab input 10,000,000 (10 million) hota hai, tab exact seconds predict nahi kiye ja sakte.\n\nIsliye software engineering ko ek **machine-independent, scale-dependent metric** ki zaroorat hoti hai. Wahi metric **Big-O Notation** hai.\n\n---\n\n#### 2. Big-O Kya Hai? (Formal Definition)\n* **Asymptotic Upper Bound:** Yeh mathematical notation denote karta hai ki input size ($N$) ke indefinitely grow hone par algorithm ka execution step count kis upper limit ke andar rahega.\n* Notation: $O(f(N))$, jahan $f(N)$ operations ki growth rate function hai.\n* Big-O hamesha **Worst-Case** scenario guarantee karta hai (jab tak interviewer explicitly average ya best case na pooche).\n\n---\n\n#### 3. Real Comparison: O(N) vs O(1)\nEk practical Java example jisme 1 se $N$ tak ke numbers ka sum nikala gaya hai:\n\n```java\npublic class SumComparison {\n    // Method 1: Iterative Approach -> O(N)\n    public static long sumLoop(long n) {\n        long total = 0;\n        for (long i = 1; i <= n; i++) {\n            total += i;\n        }\n        return total;\n    }\n\n    // Method 2: Mathematical Closed Form -> O(1)\n    public static long sumFormula(long n) {\n        return n * (n + 1) / 2;\n    }\n\n    public static void main(String[] args) {\n        long n = 1000000000L; // 1 Billion\n        \n        // Formula takes constant operations regardless of N\n        long result = sumFormula(n);\n        System.out.println(\"Formula Result: \" + result);\n    }\n}\n```\n* `sumLoop`: Input $N=1,000,000,000$ hone par loop 1 billion times execute hoga. Growth rate input $N$ ke directly proportional hai $\\rightarrow O(N)$.\n* `sumFormula`: Input $N=1,000,000,000$ hone par computer exactly 3 operations perform karega (addition, multiplication, division). Operations input size par depend nahi karte $\\rightarrow O(1)$.\n\n---\n\n#### 4. Setup & Running in Terminal\nWindows (PowerShell) / Linux:\n```bash\n# 1. Compile class\njavac SumComparison.java\n\n# 2. Run bytecode on JVM\njava SumComparison\n```\nTerminal Output:\n```text\nFormula Result: 500000000500000000\n```\n\n---\n\n#### 5. Big-O Calculate Karne Ke 4 Rules\n1. **Basic Operations Count:** Loops, arithmetic, variable assignment trace karo.\n2. **Express via Function:** Example $T(N) = 4N^2 + 6N + 12$.\n3. **Drop Non-Dominant Terms:** Agar $N$ bahut bada ho gaya, toh $N^2$ ke aage $6N$ aur $12$ negligible hain. Bach gaya $4N^2$.\n4. **Drop Constants:** Multipliers jaise $4$ drop ho jate hain. Final notation: $O(N^2)$.\n\n---\n\n* **Common galti:** Fresher candidate milliseconds/seconds ko complexity samajhta hai ya test machine fast hone par $O(N^2)$ code ko production-ready declare kar deta hai.\n* **Interview mein:** Jab interviewer pooche \"Big-O kyun measure karte hain physical time ki jagah?\", seedha point bolo: \"Physical time machine aur background load dependent hota hai, jabki Big-O hardware ko abstract karke input size $N$ ke growth rate ka theoretical worst-case upper bound deta hai.\""
+  },
+  {
+   "point": "O(1), O(log n), O(n), O(n log n), O(n^2) examples",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Big-O Hierarchy in Backend Systems",
+     "bullets": [
+      "O(1): Constant memory access",
+      "O(log n): Divide and conquer",
+      "O(n): Single linear scan",
+      "O(n log n): Efficient sorting standard",
+      "O(n^2): Brute force nested loops"
+     ],
+     "say": [
+      {
+       "hi": "अब हम backend engineering में इस्तेमाल होने वाली पाँच मुख्य time complexities को code के साथ समझेंगे।",
+       "en": "Ab hum backend engineering mein istemaal hone wali paanch mukhya time complexities ko code ke saath samjhenge."
+      },
+      {
+       "hi": "Big-O notation हमें बताता है कि input size n बढ़ने पर execution steps किस speed से बढ़ते हैं।",
+       "en": "Big-O notation humein batata hai ki input size n badhne par execution steps kis speed se badhte hain."
+      },
+      {
+       "hi": "O 1 सबसे fast होता है जहाँ time input के size पर bilkul depend नहीं करता।",
+       "en": "O 1 sabse fast hota hai jahan time input ke size par bilkul depend nahi karta."
+      },
+      {
+       "hi": "O log n और O n scalable systems ke liye standard complexities maani jaati hain.",
+       "en": "O log n aur O n scalable systems ke liye standard complexities maani jaati hain."
+      },
+      {
+       "hi": "O n log n sorting operations ki practical limit hai jab comparison based sorting karte hain.",
+       "en": "O n log n sorting operations ki practical limit hai jab comparison based sorting karte hain."
+      },
+      {
+       "hi": "Production backend mein O n square code likhna catastrophic failure aur latency spike ka kaaran banta hai.",
+       "en": "Production backend mein O n square code likhna catastrophic failure aur latency spike ka kaaran banta hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "O(1) - Constant Time Array Lookup",
+     "lang": "java",
+     "code": "public class ConstantTimeDemo {\n    public static void main(String[] args) {\n        String[] upiTxns = {\"TXN101\", \"TXN102\", \"TXN103\"};\n        String txn = getTxnByIndex(upiTxns, 1);\n        System.out.println(\"Fetched: \" + txn);\n    }\n    static String getTxnByIndex(String[] arr, int idx) {\n        return arr[idx]; // O(1) memory lookup\n    }\n}",
+     "output": "Fetched: TXN102",
+     "say": [
+      {
+       "hi": "Screen par ConstantTimeDemo class dekhiye jisme hum ek specific index se transaction fetch kar rahe hain.",
+       "en": "Screen par ConstantTimeDemo class dekhiye jisme hum ek specific index se transaction fetch kar rahe hain."
+      },
+      {
+       "hi": "Array ke kisi bhi index ko access karna O 1 operation hota hai kyunki RAM direct address calculate karta hai.",
+       "en": "Array ke kisi bhi index ko access karna O 1 operation hota hai kyunki RAM direct address calculate karta hai."
+      },
+      {
+       "hi": "Formula simple hai base address plus index multiplied by data type size, isliye koi loop nahi lagta.",
+       "en": "Formula simple hai base address plus index multiplied by data type size, isliye koi loop nahi lagta."
+      },
+      {
+       "hi": "Chahe array mein teen UPI transactions hon ya teen crore, index lookup hamesha ek CPU instruction leta hai.",
+       "en": "Chahe array mein teen UPI transactions hon ya teen crore, index lookup hamesha ek CPU instruction leta hai."
+      },
+      {
+       "hi": "HashMap get operation bhi normal scenario mein O 1 time complexity par hi operate karta hai.",
+       "en": "HashMap get operation bhi normal scenario mein O 1 time complexity par hi operate karta hai."
+      },
+      {
+       "hi": "Backend APIs mein O 1 time complexity achieve karna hamara primary goal hota hai high throughput ke liye.",
+       "en": "Backend APIs mein O 1 time complexity achieve karna hamara primary goal hota hai high throughput ke liye."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "O(log n) - Binary Search",
+     "lang": "java",
+     "code": "public class LogTimeDemo {\n    static int searchTrain(int[] trains, int target) {\n        int low = 0, high = trains.length - 1;\n        while (low <= high) {\n            int mid = low + (high - low) / 2;\n            if (trains[mid] == target) return mid;\n            if (trains[mid] < target) low = mid + 1;\n            else high = mid - 1;\n        }\n        return -1;\n    }\n    public static void main(String[] args) {\n        int[] trains = {12001, 12002, 12004, 12009};\n        System.out.println(searchTrain(trains, 12004));\n    }\n}",
+     "output": "2",
+     "say": [
+      {
+       "hi": "O log n ko samajhne ke liye sorted array par binary search ka code screen par dekhiye.",
+       "en": "O log n ko samajhne ke liye sorted array par binary search ka code screen par dekhiye."
+      },
+      {
+       "hi": "Har iteration mein hum middle element nikaalte hain aur search space ko theek aadha kar dete hain.",
+       "en": "Har iteration mein hum middle element nikaalte hain aur search space ko theek aadha kar dete hain."
+      },
+      {
+       "hi": "Agar target element middle se chhota hai to high pointer left half mein shift ho jaata hai.",
+       "en": "Agar target element middle se chhota hai to high pointer left half mein shift ho jaata hai."
+      },
+      {
+       "hi": "Iska matlab har check ke baad baaki bache huye elements divide by two ho jaate hain.",
+       "en": "Iska matlab har check ke baad baaki bache huye elements divide by two ho jaate hain."
+      },
+      {
+       "hi": "Agar IRCTC ke paas ek lakh trains ka sorted data hai, to answer maximum satrah steps mein mil jayega.",
+       "en": "Agar IRCTC ke paas ek lakh trains ka sorted data hai, to answer maximum satrah steps mein mil jayega."
+      },
+      {
+       "hi": "Jab bhi problem size har step mein fraction se divide ho, tab time complexity logarithmic yani O log n hoti hai.",
+       "en": "Jab bhi problem size har step mein fraction se divide ho, tab time complexity logarithmic yani O log n hoti hai."
+      }
+     ]
+    },
+    {
+     "type": "flow",
+     "title": "Binary Search Space Halving (n = 16)",
+     "steps": [
+      "16 Elements (Step 1)",
+      "8 Elements (Step 2)",
+      "4 Elements (Step 3)",
+      "2 Elements (Step 4)",
+      "1 Element (Step 5)"
+     ],
+     "say": [
+      {
+       "hi": "Is diagram se samjhiye ki logarithmic growth असल mein kitni fast shrink hoti hai.",
+       "en": "Is diagram se samjhiye ki logarithmic growth asal mein kitni fast shrink hoti hai."
+      },
+      {
+       "hi": "Starting mein hamare paas solah elements the, step one ke baad aath bache, phir chaar bache.",
+       "en": "Starting mein hamare paas solah elements the, step one ke baad aath bache, phir chaar bache."
+      },
+      {
+       "hi": "Total chaar ya paanch steps ke andar hum single element tak pahunch gaye jahan comparison khatam ho gaya.",
+       "en": "Total chaar ya paanch steps ke andar hum single element tak pahunch gaye jahan comparison khatam ho gaya."
+      },
+      {
+       "hi": "Log base two of 16 ki value theek 4 hoti hai, yahi is algorithm ki mathematical complexity hai.",
+       "en": "Log base two of 16 ki value theek 4 hoti hai, yahi is algorithm ki mathematical complexity hai."
+      },
+      {
+       "hi": "Database B-Trees aur binary search trees isi logarithmic structure par data query karte hain.",
+       "en": "Database B-Trees aur binary search trees isi logarithmic structure par data query karte hain."
+      },
+      {
+       "hi": "Interview mein hamesha clear boliye ki logarithmic search ke liye data ka pre-sorted hona mandatory condition hai.",
+       "en": "Interview mein hamesha clear boliye ki logarithmic search ke liye data ka pre-sorted hona mandatory condition hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "O(n) - Linear Scan Through Elements",
+     "lang": "java",
+     "code": "public class LinearTimeDemo {\n    static boolean checkRestaurant(String[] list, String name) {\n        for (String r : list) {\n            if (r.equals(name)) {\n                return true; // Match found\n            }\n        }\n        return false; // Worst case: Checked all\n    }\n    public static void main(String[] args) {\n        String[] places = {\"Bawarchi\", \"Paradise\", \"Mehfil\"};\n        System.out.println(checkRestaurant(places, \"Mehfil\"));\n    }\n}",
+     "output": "true",
+     "say": [
+      {
+       "hi": "Screen par LinearTimeDemo class mein hum unsorted array ke upar linear scan kar rahe hain.",
+       "en": "Screen par LinearTimeDemo class mein hum unsorted array ke upar linear scan kar rahe hain."
+      },
+      {
+       "hi": "Zomato app par agar restaurant list sorted nahi hai, to target dhoondhne ke liye har item check karna padega.",
+       "en": "Zomato app par agar restaurant list sorted nahi hai, to target dhoondhne ke liye har item check karna padega."
+      },
+      {
+       "hi": "Worst case tab banta hai jab restaurant list ke sabse aakhri index par ho ya bilkul na mile.",
+       "en": "Worst case tab banta hai jab restaurant list ke sabse aakhri index par ho ya bilkul na mile."
+      },
+      {
+       "hi": "Agar array mein n elements hain, to humein loop ko exact n times execute karna padega.",
+       "en": "Agar array mein n elements hain, to humein loop ko exact n times execute karna padega."
+      },
+      {
+       "hi": "Input double karne par execution time bhi double ho jayega, isi ko direct linear proportionality kehte hain.",
+       "en": "Input double karne par execution time bhi double ho jayega, isi ko direct linear proportionality kehte hain."
+      },
+      {
+       "hi": "Single loop jo zero se length minus one tak smoothly chalta hai, default roop se O n hota hai.",
+       "en": "Single loop jo zero se length minus one tak smoothly chalta hai, default roop se O n hota hai."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "O(n log n) - Sorting Arrays Efficiently",
+     "lang": "java",
+     "code": "import java.util.Arrays;\npublic class LogLinearDemo {\n    public static void main(String[] args) {\n        double[] fares = {540.0, 120.5, 950.0, 310.0};\n        // Dual-Pivot Quicksort / TimSort\n        Arrays.sort(fares);\n        System.out.println(\"Sorted: \" + Arrays.toString(fares));\n    }\n}",
+     "output": "Sorted: [120.5, 310.0, 540.0, 950.0]",
+     "say": [
+      {
+       "hi": "Ab screen par dekhiye Arrays dot sort method jo O n log n complexity par run hota hai.",
+       "en": "Ab screen par dekhiye Arrays dot sort method jo O n log n complexity par run hota hai."
+      },
+      {
+       "hi": "Java primitives ke liye Dual-Pivot Quicksort aur objects ke liye TimSort algorithm use karta hai.",
+       "en": "Java primitives ke liye Dual-Pivot Quicksort aur objects ke liye TimSort algorithm use karta hai."
+      },
+      {
+       "hi": "O n log n ka matlab hai ki array ko log n levels tak divide kiya jata hai aur har level par n operations hote hain.",
+       "en": "O n log n ka matlab hai ki array ko log n levels tak divide kiya jata hai aur har level par n operations hote hain."
+      },
+      {
+       "hi": "Agar aapke paas one thousand flight fares hain, to roughly ten thousand operations perform honge.",
+       "en": "Agar aapke paas one thousand flight fares hain, to roughly ten thousand operations perform honge."
+      },
+      {
+       "hi": "Yeh O n square se hazaron guna tez hai par pure linear O n se thoda sa zyada time leta hai.",
+       "en": "Yeh O n square se hazaron guna tez hai par pure linear O n se thoda sa zyada time leta hai."
+      },
+      {
+       "hi": "Backend development mein Merge Sort aur Quicksort comparison-based sorting ka industry gold standard hain.",
+       "en": "Backend development mein Merge Sort aur Quicksort comparison-based sorting ka industry gold standard hain."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "O(n^2) - Nested Loop Bottleneck",
+     "lang": "java",
+     "code": "public class QuadraticDemo {\n    static void printAllPairs(int[] ids) {\n        int n = ids.length;\n        for (int i = 0; i < n; i++) {\n            for (int j = i + 1; j < n; j++) {\n                System.out.println(ids[i] + \"-\" + ids[j]);\n            }\n        }\n    }\n    public static void main(String[] args) {\n        printAllPairs(new int[]{101, 102, 103});\n    }\n}",
+     "output": "101-102\n101-103\n102-103",
+     "say": [
+      {
+       "hi": "Ab QuadraticDemo class ko dekhiye jisme do nested for-loops ka use karke pairs generate ho rahe hain.",
+       "en": "Ab QuadraticDemo class ko dekhiye jisme do nested for-loops ka use karke pairs generate ho rahe hain."
+      },
+      {
+       "hi": "Outer loop n times chalta hai aur inner loop bhi roughly n times execute hota hai.",
+       "en": "Outer loop n times chalta hai aur inner loop bhi roughly n times execute hota hai."
+      },
+      {
+       "hi": "Total steps n into n minus one divided by two hote hain, jisme constant drop karke O n square banta hai.",
+       "en": "Total steps n into n minus one divided by two hote hain, jisme constant drop karke O n square banta hai."
+      },
+      {
+       "hi": "Agar input size ten thousand user IDs ho gaya, to operations count ten crore tak chala jayega.",
+       "en": "Agar input size ten thousand user IDs ho gaya, to operations count ten crore tak chala jayega."
+      },
+      {
+       "hi": "Server CPU 100 percent par freeze ho jayega aur client request timeout error throw karegi.",
+       "en": "Server CPU 100 percent par freeze ho jayega aur client request timeout error throw karegi."
+      },
+      {
+       "hi": "Interview mein jab interviewer puche brute force solution, tab O n square dikhao, lekin production mein kabhi nahi.",
+       "en": "Interview mein jab interviewer puche brute force solution, tab O n square dikhao, lekin production mein kabhi nahi."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Scale Comparison: Operations for N = 100,000",
+     "left": {
+      "head": "Production Safe",
+      "items": [
+       "O(1): 1 operation (Instant)",
+       "O(log n): ~17 operations",
+       "O(n): 100,000 ops (~1ms)"
+      ]
+     },
+     "right": {
+      "head": "Danger Zone",
+      "items": [
+       "O(n log n): 1.7M ops (~15ms)",
+       "O(n^2): 10 Billion ops (Server Crash)",
+       "O(2^n): Infinite (Impossible to run)"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Is comparison table ko screen par dhyan se analyze kijiye jab input size ek lakh hota hai.",
+       "en": "Is comparison table ko screen par dhyan se analyze kijiye jab input size ek lakh hota hai."
+      },
+      {
+       "hi": "O 1 aur O log n instant response dete hain kyunki unka operations count single digit ya double digit rehta hai.",
+       "en": "O 1 aur O log n instant response dete hain kyunki unka operations count single digit ya double digit rehta hai."
+      },
+      {
+       "hi": "O n ek lakh operations karta hai jo modern CPU ke liye ek millisecond se bhi kam time hai.",
+       "en": "O n ek lakh operations karta hai jo modern CPU ke liye ek millisecond se bhi kam time hai."
+      },
+      {
+       "hi": "Lekin right side dekhiye, wahi ek lakh data O n square mein ten billion operations ban jata hai.",
+       "en": "Lekin right side dekhiye, wahi ek lakh data O n square mein ten billion operations ban jata hai."
+      },
+      {
+       "hi": "Ten billion operations ko complete hone mein minute lag sakte hain, jisse database connection pool exhaust ho jayega.",
+       "en": "Ten billion operations ko complete hone mein minute lag sakte hain, jisse database connection pool exhaust ho jayega."
+      },
+      {
+       "hi": "Agle hisse mein hum Space Complexity aur Auxiliary Space ka detailed mathematical analysis karenge.",
+       "en": "Agle hisse mein hum Space Complexity aur Auxiliary Space ka detailed mathematical analysis karenge."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### Time Complexities in Real Java Backends: Deep Dive\n\nEk software engineer ke roop mein har algorithm ko uski runtime complexity ke basis par evaluate karna compulsory hota hai.\n\n---\n\n### 1. O(1) - Constant Time\nExecution time input size `n` se bilkul independent hota hai.\n\n```java\npublic class DirectLookup {\n    // Base address + (index * 4 bytes) -> Direct calculation\n    public static int getElement(int[] arr, int index) {\n        return arr[index]; \n    }\n}\n```\n* Real-world usage: Cache lookup in Redis, HashMap lookup by key (average case), array index access.\n\n---\n\n### 2. O(log n) - Logarithmic Time\nHar single step par problem space half (divided by 2) ho jata hai. Pre-condition: **Data must be sorted**.\n\n```java\npublic class BinarySearch {\n    public static int search(int[] arr, int target) {\n        int low = 0, high = arr.length - 1;\n        while (low <= high) {\n            int mid = low + (high - low) / 2;\n            if (arr[mid] == target) return mid;\n            if (arr[mid] < target) low = mid + 1;\n            else high = mid - 1;\n        }\n        return -1;\n    }\n}\n```\n* Operations for $N = 1,000,000$: $\\approx \\log_2(1,000,000) \\approx 20$ iterations.\n* Real-world usage: Database indexing (B+ Tree queries), Git commit bisecting.\n\n---\n\n### 3. O(n) - Linear Time\nExecution steps directly input size $n$ ke proportion mein grow karte hain.\n\n```java\npublic class LinearSearch {\n    public static boolean contains(String[] items, String target) {\n        for (String item : items) {\n            if (item.equals(target)) return true;\n        }\n        return false;\n    }\n}\n```\n* Real-world usage: Unindexed SQL query (`SELECT * FROM orders WHERE user_id = ?` without index scans full table), iterating a standard ArrayList.\n\n---\n\n### 4. O(n log n) - Linearithmic Time\nDivide and conquer based efficient sorting algorithms ka gold standard.\n\n```java\nimport java.util.Arrays;\npublic class SortDemo {\n    public static void main(String[] args) {\n        int[] latency = {400, 120, 890, 230};\n        Arrays.sort(latency); // Uses Dual-Pivot Quicksort: O(n log n)\n    }\n}\n```\n* $n$ elements ko $\\log n$ tree depth tak split karke sort merge kiya jata hai.\n* Real-world usage: Sorting search results, TimSort in Java Collections (`Collections.sort()`).\n\n---\n\n### 5. O(n^2) - Quadratic Time\nNested iteration jahan outer loop ke har iteration ke liye inner loop poori tarah chalta hai.\n\n```java\npublic class BruteForcePair {\n    public static void checkPairs(int[] nums) {\n        for (int i = 0; i < nums.length; i++) {\n            for (int j = i + 1; j < nums.length; j++) {\n                // Total operations: n*(n-1)/2 -> O(n^2)\n            }\n        }\n    }\n}\n```\n* Real-world usage: Bubble sort, matrix cross-product, nested loops over database resultsets (N+1 query anti-pattern).\n\n---\n\n### Setup aur Run Commands (CLI)\n\nCompile aur execute check karne ke liye:\n```bash\n# Windows (Command Prompt / PowerShell)\njavac ConstantTimeDemo.java\njava ConstantTimeDemo\n\n# Linux / macOS\njavac ConstantTimeDemo.java && java ConstantTimeDemo\n```\n\n---\n\n### Common Galti\nFreshers sochte hain ki do alag loops hain to O(n^2) hoga. Agar loops nested nahi hain, balki ek ke baad ek likhe hain (`for(...)` followed by another `for(...)`), to complexity $O(n + n) = O(2n) = O(n)$ hoti hai, O(n^2) nahi.\n\n### Interview Mein Poocha Jaata Hai\n\"Kyun comparison-based sorting algorithms O(n) mein nahi chal sakte?\"\n**Answer:** Information theory aur decision tree model ke mutabiq, $n!$ possible permutations ko distinguish karne ke liye minimum $\\log_2(n!) = \\Omega(n \\log n)$ comparisons mandatory hote hain."
+  },
+  {
+   "point": "loops se complexity nikalna",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Loop Analysis ke Buniyadi Niyam",
+     "bullets": [
+      "Loop count determines Time Complexity",
+      "Step size dictates iteration rate",
+      "Constant operations inside get ignored",
+      "Nested loops require multiplication rule"
+     ],
+     "say": [
+      {
+       "hi": "अब हम सीखेंगे कि किसी भी code के loops को देखकर exact Time Complexity कैसे निकाली जाती है।",
+       "en": "Ab hum seekhenge ki kisi bhi code ke loops ko dekhkar exact Time Complexity kaise nikali jaati hai."
+      },
+      {
+       "hi": "Time Complexity निकालने का सबसे पहला नियम है कि loop का variable शुरू कहाँ से होता है।",
+       "en": "Time Complexity nikaalne ka sabse pehla niyam hai ki loop ka variable shuru kahan se hota hai."
+      },
+      {
+       "hi": "दूसरा नियम यह है कि loop की termination condition क्या है और variable कैसे update हो रहा है।",
+       "en": "Doosra niyam yeh hai ki loop ki termination condition kya hai aur variable kaise update ho raha hai."
+      },
+      {
+       "hi": "अगर loop के अंदर constant time operations जैसे addition या print statements हैं, तो उन्हें O(1) मानते हैं।",
+       "en": "Agar loop ke andar constant time operations jaise addition ya print statements hain, to unhe O(1) maante hain."
+      },
+      {
+       "hi": "कुल complexity loop के कुल iterations और अंदर के operations के multiplication से निकलती है।",
+       "en": "Kul complexity loop ke kul iterations aur andar ke operations ke multiplication se nikalti hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Linear Loop: O(N) Analysis",
+     "lang": "java",
+     "code": "public class LinearLoop {\n    public static void main(String[] args) {\n        int n = 10;\n        int count = 0;\n        for (int i = 0; i < n; i++) {\n            count++;\n        }\n        for (int i = 0; i < n; i += 2) {\n            count++;\n        }\n        System.out.println(\"Ops: \" + count);\n    }\n}",
+     "output": "Ops: 15",
+     "say": [
+      {
+       "hi": "इस code में पहला for loop शून्य से लेकर n minus 1 तक एक-एक step चलता है।",
+       "en": "Is code mein pehla for loop zero se lekar n minus 1 tak ek-ek step chalta hai."
+      },
+      {
+       "hi": "यहाँ i की value 0, 1, 2 से लेकर n minus 1 तक जाती है, यानी पूरे N iterations।",
+       "en": "Yahan i ki value 0, 1, 2 se lekar n minus 1 tak jaati hai, yaani poore N iterations."
+      },
+      {
+       "hi": "दूसरे loop में variable i हर step पर 2 से increment हो रहा है।",
+       "en": "Doosre loop mein variable i har step par 2 se increment ho raha hai."
+      },
+      {
+       "hi": "इसलिए दूसरा loop N divided by 2 बार चलेगा, जिसका order of growth N ही रहता है।",
+       "en": "Isliye doosra loop N divided by 2 baar chalega, jiska order of growth N hi rehta hai."
+      },
+      {
+       "hi": "Constants को drop करने के नियम से N plus N by 2 कुल मिलाकर O(N) कहलाता है।",
+       "en": "Constants ko drop karne ke niyam se N plus N by 2 kul milakar O(N) kehlata hai."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Logarithmic Loop: O(log N) Analysis",
+     "lang": "java",
+     "code": "public class LogLoop {\n    public static void main(String[] args) {\n        int n = 32;\n        int steps = 0;\n        for (int i = 1; i <= n; i *= 2) {\n            steps++;\n        }\n        System.out.println(\"Steps for \" + n + \": \" + steps);\n    }\n}",
+     "output": "Steps for 32: 6",
+     "say": [
+      {
+       "hi": "अब इस loop को ध्यान से देखिए, यहाँ i plus plus नहीं बल्कि i equals i multiply 2 है।",
+       "en": "Ab is loop ko dhyan se dekhiye, yahan i plus plus nahi balki i equals i multiply 2 hai."
+      },
+      {
+       "hi": "Iteration 1 में i की value 1 है, Iteration 2 में 2, फिर 4, 8, 16 और 32 होती है।",
+       "en": "Iteration 1 mein i ki value 1 hai, Iteration 2 mein 2, phir 4, 8, 16 aur 32 hoti hai."
+      },
+      {
+       "hi": "हर step पर problem space या iteration count double की speed से आगे बढ़ रहा है।",
+       "en": "Har step par problem space ya iteration count double ki speed se aage badh raha hai."
+      },
+      {
+       "hi": "यदि k steps के बाद loop रुकता है, तो 2 raised to power k बराबर N होता है।",
+       "en": "Yadi k steps ke baad loop rukta hai, to 2 raised to power k barabar N hota hai."
+      },
+      {
+       "hi": "दोनों तरफ log लेने पर k की value log base 2 of N आती है, यानी O(log N)।",
+       "en": "Dono taraf log lene par k ki value log base 2 of N aati hai, yaani O(log N)."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Linear Step vs Multiplicative Step",
+     "left": {
+      "head": "Linear Step (i += k)",
+      "items": [
+       "Increment by constant addition",
+       "Iterations: N / k times",
+       "Time Complexity: O(N)",
+       "Example: Linear Scan, Array print"
+      ]
+     },
+     "right": {
+      "head": "Multiplicative Step (i *= k)",
+      "items": [
+       "Multiplied by constant factor",
+       "Iterations: log_k(N) times",
+       "Time Complexity: O(log N)",
+       "Example: Binary Search, Exponentiation"
+      ]
+     },
+     "say": [
+      {
+       "hi": "इन दोनों loops के growth rate में ज़मीन आसमान का फ़र्क होता है।",
+       "en": "In dono loops ke growth rate mein zameen aasmaan ka farq hota hai."
+      },
+      {
+       "hi": "Linear step में जब आप addition करते हैं, तो loop N के direct proportion में चलता है।",
+       "en": "Linear step mein jab aap addition karte hain, to loop N ke direct proportion mein chalta hai."
+      },
+      {
+       "hi": "लेकिन multiplicative step में value multiply या divide होती है, जिससे iterations बहुत तेज़ी से घटते हैं।",
+       "en": "Lekin multiplicative step mein value multiply ya divide hoti hai, jisse iterations bahut tezi se ghatte hain."
+      },
+      {
+       "hi": "अगर N एक करोड़ भी हो, तो linear loop एक करोड़ operations लेगा, पर log loop सिर्फ 24 operations लेगा।",
+       "en": "Agar N ek crore bhi ho, to linear loop ek crore operations lega, par log loop sirf 24 operations lega."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Independent Nested Loops: O(N^2)",
+     "lang": "java",
+     "code": "public class NestedLoop {\n    public static void main(String[] args) {\n        int n = 4;\n        int ops = 0;\n        for (int i = 0; i < n; i++) {\n            for (int j = 0; j < n; j++) {\n                ops++;\n            }\n        }\n        System.out.println(\"Total operations: \" + ops);\n    }\n}",
+     "output": "Total operations: 16",
+     "say": [
+      {
+       "hi": "जब एक loop के अंदर दूसरा loop आता है, तो इसे nested loop कहा जाता है।",
+       "en": "Jab ek loop ke andar doosra loop aata hai, to ise nested loop kaha jaata hai."
+      },
+      {
+       "hi": "यहाँ outer loop variable i शून्य से n तक चलता है, यानी कुल N iterations।",
+       "en": "Yahan outer loop variable i zero se n tak chalta hai, yaani kul N iterations."
+      },
+      {
+       "hi": "Outer loop के हर एक single iteration के लिए inner loop variable j भी पूरे N बार चलता है।",
+       "en": "Outer loop ke har ek single iteration ke liye inner loop variable j bhi poore N baar chalta hai."
+      },
+      {
+       "hi": "इसलिए total work N multiplied by N होता है, जो mathematically N square बनता है।",
+       "en": "Isliye total work N multiplied by N hota hai, jo mathematically N square banta hai."
+      },
+      {
+       "hi": "चूँकि inner loop outer loop के variable पर depend नहीं करता, यह O(N square) time complexity है।",
+       "en": "Chunki inner loop outer loop ke variable par depend nahi karta, yeh O(N square) time complexity hai."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Dependent Nested Loops: Triangle Pattern",
+     "lang": "java",
+     "code": "public class DependentLoop {\n    public static void main(String[] args) {\n        int n = 5;\n        int count = 0;\n        for (int i = 0; i < n; i++) {\n            for (int j = 0; j <= i; j++) {\n                count++;\n            }\n        }\n        System.out.println(\"Operations: \" + count);\n    }\n}",
+     "output": "Operations: 15",
+     "say": [
+      {
+       "hi": "अब इस code को देखिए, यहाँ inner loop j equals 0 से लेकर j less than equal to i तक चलता है।",
+       "en": "Ab is code ko dekhiye, yahan inner loop j equals 0 se lekar j less than equal to i tak chalta hai."
+      },
+      {
+       "hi": "जब i शून्य है, तो inner loop 1 बार चलता है। जब i एक है, तो inner loop 2 बार चलता है।",
+       "en": "Jab i zero hai, to inner loop 1 baar chalta hai. Jab i ek hai, to inner loop 2 baar chalta hai."
+      },
+      {
+       "hi": "यह series बनती है: 1 plus 2 plus 3 up to N terms, जो कि standard arithmetic progression है।",
+       "en": "Yeh series banti hai: 1 plus 2 plus 3 up to N terms, jo ki standard arithmetic progression hai."
+      },
+      {
+       "hi": "इस series का mathematical formula N into N plus 1 divided by 2 होता है।",
+       "en": "Is series ka mathematical formula N into N plus 1 divided by 2 hota hai."
+      },
+      {
+       "hi": "Formula expand करने पर N square by 2 plus N by 2 मिलता है, जहाँ constants drop करने पर O(N square) बचता है।",
+       "en": "Formula expand karne par N square by 2 plus N by 2 milta hai, jahan constants drop karne par O(N square) bachta hai."
+      }
+     ]
+    },
+    {
+     "type": "flow",
+     "title": "Loop Analysis Flowchart",
+     "steps": [
+      "Check Outer Loop Count",
+      "Inspect Step Update Rule",
+      "Check Inner Dependency",
+      "Formulate Math Summation",
+      "Drop Low Terms Constants"
+     ],
+     "say": [
+      {
+       "hi": "किसी भी loop code को analyze करने के लिए इस structured step-by-step process को follow कीजिए।",
+       "en": "Kisi bhi loop code ko analyze karne ke liye is structured step-by-step process ko follow kijiye."
+      },
+      {
+       "hi": "Step 1: सबसे पहले outer loop के total iterations count कीजिए।",
+       "en": "Step 1: Sabse pehle outer loop ke total iterations count kijiye."
+      },
+      {
+       "hi": "Step 2: देखिए कि loop variable additive step ले रहा है या multiplicative step।",
+       "en": "Step 2: Dekhiye ki loop variable additive step le raha hai ya multiplicative step."
+      },
+      {
+       "hi": "Step 3: अगर nested loops हैं, तो check कीजिए कि inner loop outer loop के variable पर निर्भर है या नहीं।",
+       "en": "Step 3: Agar nested loops hain, to check kijiye ki inner loop outer loop ke variable par nirbhar hai ya nahi."
+      },
+      {
+       "hi": "Step 4: सारे iterations का mathematical summation लिखिए और highest order term निकालिए।",
+       "en": "Step 4: Saare iterations ka mathematical summation likhiye aur highest order term nikaaliye."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Break Condition: Worst vs Best Case",
+     "lang": "java",
+     "code": "public class LinearSearchLoop {\n    public static int search(int[] arr, int target) {\n        for (int i = 0; i < arr.length; i++) {\n            if (arr[i] == target) {\n                return i; // Early exit\n            }\n        }\n        return -1;\n    }\n    public static void main(String[] args) {\n        int[] arr = {10, 25, 45, 90, 99};\n        System.out.println(search(arr, 10)); // Best\n    }\n}",
+     "output": "0",
+     "say": [
+      {
+       "hi": "हर loop हमेशा end condition तक पूरा नहीं चलता, कई बार loop के अंदर return या break होता है।",
+       "en": "Har loop hamesha end condition tak poora nahi chalta, kai baar loop ke andar return ya break hota hai."
+      },
+      {
+       "hi": "Best Case तब होता है जब पहली ही iteration में target element मिल जाता है, जिसकी complexity O(1) है।",
+       "en": "Best Case tab hota hai jab pehli hi iteration mein target element mil jaata hai, jiski complexity O(1) hai."
+      },
+      {
+       "hi": "Worst Case तब होता है जब target element array में मौजूद ही नहीं है और loop पूरा N बार चलता है।",
+       "en": "Worst Case tab hota hai jab target element array mein maujood hi nahi hai aur loop poora N baar chalta hai."
+      },
+      {
+       "hi": "Production backend engineering और technical interviews में हमेशा Worst Case यानी Big O को प्राथमिकता दी जाती है।",
+       "en": "Production backend engineering aur technical interviews mein hamesha Worst Case yaani Big O ko prathmikta di jaati hai."
+      },
+      {
+       "hi": "इसलिए इस search function की official Time Complexity O(N) declare की जाएगी।",
+       "en": "Isliye is search function ki official Time Complexity O(N) declare ki jaayegi."
+      }
+     ]
+    }
+   ],
+   "notes": "### Week 1 Day 6 (Part 3): Loops se Time Complexity Nikalna\n\nBackend development aur DSA interviews me code ka performance evaluate karne ke liye loops ka exact count nikalna sabse zaroori skill hai.\n\n---\n\n### 1. Loop Analysis ke Fundamental Rules\n1. **Loop Bounds & Variable Step:** Check karein loop `i = 0` se chal raha hai ya `i = 1` se, aur loop termination limit kya hai (`i < N`, `i <= N`).\n2. **Additive Step (`i++`, `i += k`):**\n   - Agar loop variable constant addition se badh raha hai, to total iterations `N / k` hote hain.\n   - Constant divide/multiply ignore karne par complexity hamesha **O(N)** aati hai.\n3. **Multiplicative Step (`i *= 2`, `i /= 2`):**\n   - Har step par range double ya half hoti hai.\n   - $2^k = N \\implies k = \\log_2 N$.\n   - Complexity hamesha **O(log N)** aati hai.\n\n---\n\n### 2. Nested Loops: Independent vs Dependent\n\n#### A. Independent Nested Loops ($O(N^2)$)\n```java\nfor (int i = 0; i < n; i++) {       // N times\n    for (int j = 0; j < n; j++) {   // N times for every i\n        // O(1) operation\n    }\n}\n// Total: N * N = O(N^2)\n```\n\n#### B. Dependent Nested Loops (Triangle Pattern: $O(N^2)$)\n```java\nfor (int i = 0; i < n; i++) {\n    for (int j = 0; j <= i; j++) {\n        // runs 1 + 2 + 3 + ... + N times\n    }\n}\n// Sum of first N natural numbers = N * (N + 1) / 2\n// = (N^2 + N) / 2 = O(N^2)\n```\n\n---\n\n### 3. Execution & Verification Steps (Hands-on)\nCompile aur run karke iteration counts verify karein:\n\n**Windows (CMD / PowerShell):**\n```bash\njavac LinearLoop.java\njava LinearLoop\n```\n\n**Linux / macOS Terminal:**\n```bash\njavac LinearLoop.java && java LinearLoop\n```\n\n---\n\n### Common Galti\nFreshers aksar sochte hain ki agar inner loop `j <= i` tak chal raha hai to wo pure $N$ baar nahi chalta, isliye wo complexity ko $O(N)$ ya $O(N \\log N)$ bol dete hain. **Galat!** $1 + 2 + \\dots + N = \\frac{N(N+1)}{2}$ hota hai, jisme highest term $N^2$ hoti hai. Big-O hamesha upper bound aur highest degree term dekhta hai, isliye yeh hamesha $O(N^2)$ hi rehta hai.\n\n### Interview Mein\n**Question:** \"Agar outer loop `for (int i = 1; i <= N; i++)` ho aur inner loop `for (int j = 1; j <= N; j *= 2)` ho, to overall Time Complexity kya hogi?\"\n**Answer:** Outer loop $N$ times execute hoga aur inner loop har baar $\\log_2 N$ times chalega kyunki $j$ double ho raha hai. Dono independent hain, isliye total operations $N \\times \\log_2 N = O(N \\log N)$ honge."
+  },
+  {
+   "point": "space complexity",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Space Complexity Kyun Zaroori Hai?",
+     "bullets": [
+      "Server RAM ek limited resource hai",
+      "Out of Memory Error (OOM) ka darr",
+      "Garbage Collector par heavy load",
+      "Auxiliary Space control karna zaroori"
+     ],
+     "say": [
+      {
+       "hi": "Production backend systems mein sirf execution time fast hona kaafi nahi hota, RAM consumption bhi maintain karna zaroori hai.",
+       "en": "Production backend systems mein sirf execution time fast hona kaafi nahi hota, RAM consumption bhi maintain karna zaroori hai."
+      },
+      {
+       "hi": "Agar tumhara UPI processing algorithm har transaction ke liye faaltu memory allocate karega, to JVM mein OutOfMemoryError aa jayega.",
+       "en": "Agar tumhara UPI processing algorithm har transaction ke liye faaltu memory allocate karega, to JVM mein OutOfMemoryError aa jayega."
+      },
+      {
+       "hi": "Jab Heap memory bhar jaati hai, to Garbage Collector baar-baar chalne lagta hai jisse application freeze ho sakti hai.",
+       "en": "Jab Heap memory bhar jaati hai, to Garbage Collector baar-baar chalne lagta hai jisse application freeze ho sakti hai."
+      },
+      {
+       "hi": "Isliye DSA mein hum calculate karte hain ki input badhne par hamara code kitni extra memory lega.",
+       "en": "Isliye DSA mein hum calculate karte hain ki input badhne par hamara code kitni extra memory lega."
+      },
+      {
+       "hi": "Algorithm ka memory usage measure karne ke scale ko hi hum Space Complexity kehte hain.",
+       "en": "Algorithm ka memory usage measure karne ke scale ko hi hum Space Complexity kehte hain."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "flow",
+     "title": "Total Space vs Auxiliary Space",
+     "steps": [
+      "Input Data Memory",
+      "Auxiliary Extra Memory",
+      "Call Stack Memory",
+      "Total Space Complexity"
+     ],
+     "say": [
+      {
+       "hi": "Space Complexity do alag-alag cheezon ka total sum hoti hai: Input Space aur Auxiliary Space.",
+       "en": "Space Complexity do alag-alag cheezon ka total sum hoti hai: Input Space aur Auxiliary Space."
+      },
+      {
+       "hi": "Input Space wo memory hai jo method mein pass huye parameters aur data ko store karne ke liye chahiye.",
+       "en": "Input Space wo memory hai jo method mein pass huye parameters aur data ko store karne ke liye chahiye."
+      },
+      {
+       "hi": "Auxiliary Space wo extra ya temporary memory hai jo problem ko solve karne ke liye algorithm khud banata hai.",
+       "en": "Auxiliary Space wo extra ya temporary memory hai jo problem ko solve karne ke liye algorithm khud banata hai."
+      },
+      {
+       "hi": "Interviewers hamesha Auxiliary Space par focus karte hain, kyunki input data par programmer ka control nahi hota.",
+       "en": "Interviewers hamesha Auxiliary Space par focus karte hain, kyunki input data par programmer ka control nahi hota."
+      },
+      {
+       "hi": "Hum Big-O notation se ye dekhte hain ki N elements ke liye extra space constant hai ya linear.",
+       "en": "Hum Big-O notation se ye dekhte hain ki N elements ke liye extra space constant hai ya linear."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Constant Space: O(1) Auxiliary Space",
+     "lang": "java",
+     "code": "public class InPlaceReverse {\n    public static void reverse(int[] arr) {\n        int left = 0, right = arr.length - 1;\n        while (left < right) {\n            int temp = arr[left];\n            arr[left] = arr[right];\n            arr[right] = temp;\n            left++;\n            right--;\n        }\n    }\n    public static void main(String[] args) {\n        int[] nums = {10, 20, 30, 40};\n        reverse(nums);\n        System.out.println(nums[0] + \" \" + nums[3]);\n    }\n}",
+     "output": "40 10",
+     "say": [
+      {
+       "hi": "Is example ko dhyan se dekho, yahan hum ek array ko in-place reverse kar rahe hain.",
+       "en": "Is example ko dhyan se dekho, yahan hum ek array ko in-place reverse kar rahe hain."
+      },
+      {
+       "hi": "Line number teen aur chaar par humne sirf teen primitive variables banaye hain: left, right aur temp.",
+       "en": "Line number teen aur chaar par humne sirf teen primitive variables banaye hain: left, right aur temp."
+      },
+      {
+       "hi": "Agar array ka size chaar ki jagah chaar laakh bhi ho jaye, tab bhi ye teen variables hi banenge.",
+       "en": "Agar array ka size chaar ki jagah chaar laakh bhi ho jaye, tab bhi ye teen variables hi banenge."
+      },
+      {
+       "hi": "Input array kitna bhi bada ho, hamara extra memory usage bilkul fixed yani constant rehta hai.",
+       "en": "Input array kitna bhi bada ho, hamara extra memory usage bilkul fixed yani constant rehta hai."
+      },
+      {
+       "hi": "Isliye is algorithm ki Auxiliary Space Complexity Big-O of one yani O(1) hoti hai.",
+       "en": "Isliye is algorithm ki Auxiliary Space Complexity Big-O of one yani O(1) hoti hai."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Linear Space: O(N) Auxiliary Space",
+     "lang": "java",
+     "code": "public class OutOfPlaceReverse {\n    public static int[] reverseCopy(int[] arr) {\n        int n = arr.length;\n        int[] result = new int[n];\n        for (int i = 0; i < n; i++) {\n            result[i] = arr[n - 1 - i];\n        }\n        return result;\n    }\n    public static void main(String[] args) {\n        int[] nums = {10, 20, 30, 40};\n        int[] rev = reverseCopy(nums);\n        System.out.println(rev[0] + \" \" + rev[3]);\n    }\n}",
+     "output": "40 10",
+     "say": [
+      {
+       "hi": "Ab is doosre implementation ko dekho, jisme array reverse karne ke liye ek naya array create kiya gaya hai.",
+       "en": "Ab is doosre implementation ko dekho, jisme array reverse karne ke liye ek naya array create kiya gaya hai."
+      },
+      {
+       "hi": "Line number chaar par hum result naam ka naya integer array allocate kar rahe hain size n ka.",
+       "en": "Line number chaar par hum result naam ka naya integer array allocate kar rahe hain size n ka."
+      },
+      {
+       "hi": "Agar input array mein ek hazar elements honge, to Heap memory mein ek hazar integer block reserve honge.",
+       "en": "Agar input array mein ek hazar elements honge, to Heap memory mein ek hazar integer block reserve honge."
+      },
+      {
+       "hi": "Yahan extra memory sidhe-sidhe input size N par linearly depend kar rahi hai.",
+       "en": "Yahan extra memory sidhe-sidhe input size N par linearly depend kar rahi hai."
+      },
+      {
+       "hi": "Isliye is function ki Auxiliary Space Complexity Big-O of N yaani O(N) kahi jayegi.",
+       "en": "Isliye is function ki Auxiliary Space Complexity Big-O of N yaani O(N) kahi jayegi."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Recursion aur Call Stack Space",
+     "bullets": [
+      "Har function call ek frame banati hai",
+      "Stack Memory JVM mein finite hoti hai",
+      "Max depth of recursion = Space used",
+      "StackOverflowError se code crash hota hai"
+     ],
+     "say": [
+      {
+       "hi": "Bahut se freshers recursion mein galti karte hain kyunki unhe lagta hai koi naya array nahi bana to space O(1) hai.",
+       "en": "Bahut se freshers recursion mein galti karte hain kyunki unhe lagta hai koi naya array nahi bana to space O(1) hai."
+      },
+      {
+       "hi": "Lekin JVM har function invocation ke liye Call Stack par ek Stack Frame allocate karta hai.",
+       "en": "Lekin JVM har function invocation ke liye Call Stack par ek Stack Frame allocate karta hai."
+      },
+      {
+       "hi": "Har frame mein function ke local variables, parameters aur return address store hota hai.",
+       "en": "Har frame mein function ke local variables, parameters aur return address store hota hai."
+      },
+      {
+       "hi": "Jab tak base case hit nahi hota, ye frames stack par accumulate hote rehte hain.",
+       "en": "Jab tak base case hit nahi hota, ye frames stack par accumulate hote rehte hain."
+      },
+      {
+       "hi": "Recursive algorithm ki space complexity recursion tree ki maximum depth ke barabar hoti hai.",
+       "en": "Recursive algorithm ki space complexity recursion tree ki maximum depth ke barabar hoti hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Recursion Call Stack O(N) Space",
+     "lang": "java",
+     "code": "public class RecursiveStack {\n    public static void printCountdown(int n) {\n        if (n == 0) {\n            System.out.println(\"Base condition!\");\n            return;\n        }\n        printCountdown(n - 1);\n    }\n    public static void main(String[] args) {\n        printCountdown(4);\n    }\n}",
+     "output": "Base condition!",
+     "say": [
+      {
+       "hi": "Is code mein countdown function khud ko call kar raha hai jab tak n zero na ho jaye.",
+       "en": "Is code mein countdown function khud ko call kar raha hai jab tak n zero na ho jaye."
+      },
+      {
+       "hi": "Jab hum printCountdown(4) call karte hain, to stack par pehle 4 ka frame banta hai, phir 3, 2, 1 aur 0 ka.",
+       "en": "Jab hum printCountdown(4) call karte hain, to stack par pehle 4 ka frame banta hai, phir 3, 2, 1 aur 0 ka."
+      },
+      {
+       "hi": "Base case tak pahunchne se pehle ek samay par stack par paanch frames active rehte hain.",
+       "en": "Base case tak pahunchne se pehle ek samay par stack par paanch frames active rehte hain."
+      },
+      {
+       "hi": "Humne koi Heap memory allocate nahi ki, fir bhi stack memory input N ke directly proportional hai.",
+       "en": "Humne koi Heap memory allocate nahi ki, fir bhi stack memory input N ke directly proportional hai."
+      },
+      {
+       "hi": "Isliye is recursive algorithm ki Space Complexity bhi O(N) hai, O(1) bilkul nahi.",
+       "en": "Isliye is recursive algorithm ki Space Complexity bhi O(N) hai, O(1) bilkul nahi."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "In-Place vs Out-of-Place",
+     "left": {
+      "head": "In-Place (O(1) Aux)",
+      "items": [
+       "Original memory modify karta hai",
+       "Zero extra buffer allocation",
+       "CPU L1/L2 cache friendly",
+       "Example: Two-pointer swap"
+      ]
+     },
+     "right": {
+      "head": "Out-of-Place (O(N) Aux)",
+      "items": [
+       "Naya data structure banata hai",
+       "Input untouched rehta hai",
+       "Heap GC pressure badhata hai",
+       "Example: Extra array clone"
+      ]
+     },
+     "say": [
+      {
+       "hi": "In-Place algorithm wo hota hai jo input data structure ko usi jagah par modify karta hai bina extra memory liye.",
+       "en": "In-Place algorithm wo hota hai jo input data structure ko usi jagah par modify karta hai bina extra memory liye."
+      },
+      {
+       "hi": "In-place approach mein auxiliary space hamesha O(1) rehti hai jo high-throughput enterprise systems ke liye best hai.",
+       "en": "In-place approach mein auxiliary space hamesha O(1) rehti hai jo high-throughput enterprise systems ke liye best hai."
+      },
+      {
+       "hi": "Out-of-place algorithms naya container banate hain jisse concurrency safe hoti hai par memory double lagti hai.",
+       "en": "Out-of-place algorithms naya container banate hain jisse concurrency safe hoti hai par memory double lagti hai."
+      },
+      {
+       "hi": "Large datasets par O(N) auxiliary space use karne se Garbage Collector pause times badh jaate hain.",
+       "en": "Large datasets par O(N) auxiliary space use karne se Garbage Collector pause times badh jaate hain."
+      },
+      {
+       "hi": "Senior engineer wahi hai jo time aur space ke beech business need ke hisaab se sahi trade-off chune.",
+       "en": "Senior engineer wahi hai jo time aur space ke beech business need ke hisaab se sahi trade-off chune."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "bullets",
+     "title": "Interview Alert: Space Mistakes",
+     "bullets": [
+      "Input space ko auxiliary mat gino",
+      "Recursive call stack bhul jaana",
+      "String concatenation se O(N^2) space",
+      "Collections auto-resizing ka khyal rakho"
+     ],
+     "say": [
+      {
+       "hi": "Interview mein jab interviewer Space Complexity poochta hai, to clear karo ki wo total space maang raha hai ya auxiliary.",
+       "en": "Interview mein jab interviewer Space Complexity poochta hai, to clear karo ki wo total space maang raha hai ya auxiliary."
+      },
+      {
+       "hi": "Sabse common fresher mistake hoti hai loop ke andar String concatenation karna jisse hazaron temporary objects bante hain.",
+       "en": "Sabse common fresher mistake hoti hai loop ke andar String concatenation karna jisse hazaron temporary objects bante hain."
+      },
+      {
+       "hi": "Java mein hamesha StringBuilder use karo taaki extra auxiliary space allocate na ho.",
+       "en": "Java mein hamesha StringBuilder use karo taaki extra auxiliary space allocate na ho."
+      },
+      {
+       "hi": "ArrayList ya HashMap use karte waqt initial capacity define karo taaki re-hashing se dynamic space waste na ho.",
+       "en": "ArrayList ya HashMap use karte waqt initial capacity define karo taaki re-hashing se dynamic space waste na ho."
+      },
+      {
+       "hi": "Ye minor details interview mein ek fresher ko professional engineer se alag identify karwati hain.",
+       "en": "Ye minor details interview mein ek fresher ko professional engineer se alag identify karwati hain."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### Space Complexity Fundamentals\n\nSpace Complexity ek algorithm dwara total input size ($N$) ke badhne par li gayi memory ka measurement hai.\n\n$$\\text{Total Space Complexity} = \\text{Input Space} + \\text{Auxiliary Space}$$\n\n- **Input Space:** Input data ko store karne ke liye required space (e.g., input array of size $N$).\n- **Auxiliary Space:** Algorithm ko chalane ke liye li gayi temporary ya extra memory (e.g., extra arrays, hash maps, pointers, call stack frames).\n- **Industry Standard:** Interviews aur practical backend engineering mein *Auxiliary Space* ko hi primary metric maana jaata hai kyunki input space hum control nahi kar sakte.\n\n---\n\n### Types of Space Complexity\n\n1. **$O(1)$ - Constant Auxiliary Space:**\n   - Algorithm chahe 10 elements process kare ya 10 million, extra memory constant rehti hai.\n   - Examples: Two-pointer swapping, basic loop index counters, running sum variable.\n\n2. **$O(N)$ - Linear Auxiliary Space:**\n   - Extra space input size ke linearly proportional badhti hai.\n   - Examples: Naya array clone banana, `HashMap` ya `HashSet` mein frequency store karna, linear recursion stack frames.\n\n3. **$O(\\log N)$ - Logarithmic Auxiliary Space:**\n   - Balanced trees ya Divide & Conquer algorithms ki recursion stack depth.\n   - Example: Binary Search ka recursive implementation.\n\n---\n\n### Code Comparison: In-Place vs Out-of-Place Reversal\n\n#### 1. In-Place Reversal ($O(1)$ Auxiliary Space)\n```java\npublic class SpaceAnalysis {\n    public static void reverseInPlace(int[] arr) {\n        int i = 0, j = arr.length - 1;\n        while (i < j) {\n            int temp = arr[i];\n            arr[i] = arr[j];\n            arr[j] = temp;\n            i++;\n            j--;\n        }\n    }\n}\n```\n- **Auxiliary Space:** $O(1)$ (Sirf `i`, `j`, `temp` integer variables use huye).\n- **Heap Allocation:** 0 bytes.\n\n#### 2. Out-of-Place Reversal ($O(N)$ Auxiliary Space)\n```java\npublic class SpaceAnalysis {\n    public static int[] reverseCopy(int[] arr) {\n        int[] copy = new int[arr.length]; // Allocates N integers on Heap\n        for (int i = 0; i < arr.length; i++) {\n            copy[i] = arr[arr.length - 1 - i];\n        }\n        return copy;\n    }\n}\n```\n- **Auxiliary Space:** $O(N)$ (`copy` array of length $N$).\n- **Heap Allocation:** $4 \\times N$ bytes (32-bit int).\n\n---\n\n### Recursion Call Stack Space\n\nHar method call JVM ke Stack Memory area par ek **Stack Frame** push karti hai jisme parameters, local variables, aur instruction pointers hote hain.\n\n```java\npublic static void recurse(int n) {\n    if (n == 0) return;\n    recurse(n - 1);\n}\n```\n- **Recursion Depth:** $N$\n- **Auxiliary Space:** $O(N)$ (JVM stack frames)\n- **Risk:** Stack depth JVM limit (`-Xss`) se exceed hote hi `java.lang.StackOverflowError` trigger hota hai.\n\n---\n\n### Hands-on Verification Commands (Windows & Linux)\n\nJVM memory limits inspect ya set karne ke commands:\n\n```bash\n# Compile the code\njavac InPlaceReverse.java\n\n# Run with custom Stack size limit (512k) and Heap limit (64m)\njava -Xss512k -Xmx64m InPlaceReverse\n```\n\nTerminal Output:\n```text\n40 10\n```\n\n---\n\n### Common Galti\nRecursion mein iterative code ki tarah $O(1)$ space assume kar lena jabki koi extra array allocate nahi kiya gaya ho. Recursive stack frames JVM stack memory consume karte hain, isliye recursive depth space complexity ka hissa hoti hai.\n\n### Interview Mein\nJab interviewer puche: *\"What is the space complexity of quicksort?\"*, hamesha bolo: *\"Average case auxiliary space is $O(\\log N)$ due to recursive stack frames on the call stack, but worst case is $O(N)$ if the pivot is unbalanced.\"* Total space aur auxiliary space ka difference pehle hi define karo."
+  },
+  {
+   "point": "best/avg/worst case",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Best, Average, aur Worst Case Kyun?",
+     "bullets": [
+      "Algorithm ki performance input par depend karti hai",
+      "UPI payment kabhi ek second mein hoti hai",
+      "Kabhi network slow hone par 10 seconds lagte hain",
+      "Same code ki speed alag ho sakti hai"
+     ],
+     "say": [
+      {
+       "hi": "Algorithm ki performance hamesha same nahi hoti, ye input par depend karti hai.",
+       "en": "Algorithm ki performance hamesha same nahi hoti, ye input par depend karti hai."
+      },
+      {
+       "hi": "Jaise Zomato par order karne par kabhi turant resturant accept karta hai.",
+       "en": "Jaise Zomato par order karne par kabhi turant resturant accept karta hai."
+      },
+      {
+       "hi": "Par rush hour mein ya delivery partner na milne par time zyada lagta hai.",
+       "en": "Par rush hour mein ya delivery partner na milne par time zyada lagta hai."
+      },
+      {
+       "hi": "Isliye humein best, average, aur worst case teeno scenarios samajhne padte hain.",
+       "en": "Isliye humein best, average, aur worst case teeno scenarios samajhne padte hain."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "compare",
+     "title": "Three Cases Comparison",
+     "left": {
+      "head": "Best Case (Omega)",
+      "items": [
+       "Minimum time taken",
+       "First attempt success",
+       "Ideal condition"
+      ]
+     },
+     "right": {
+      "head": "Worst Case (Big O)",
+      "items": [
+       "Maximum time taken",
+       "Last attempt success",
+       "Worst condition"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Best case wo scenario hai jahan algorithm ko sabse kam time lagta hai.",
+       "en": "Best case wo scenario hai jahan algorithm ko sabse kam time lagta hai."
+      },
+      {
+       "hi": "Jaise agar pehla element hi hamara target hai to search turant khatam ho gaya.",
+       "en": "Jaise agar pehla element hi hamara target hai to search turant khatam ho gaya."
+      },
+      {
+       "hi": "Worst case bilkul ulta hai, jahan algorithm ko maximum time lagta hai.",
+       "en": "Worst case bilkul ulta hai, jahan algorithm ko maximum time lagta hai."
+      },
+      {
+       "hi": "Jaise target element array ke bilkul last mein ho ya ho hi nahi.",
+       "en": "Jaise target element array ke bilkul last mein ho ya ho hi nahi."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Linear Search Analysis",
+     "lang": "java",
+     "code": "public class SearchDemo {\n    public static int linearSearch(int[] arr, int target) {\n        for (int i = 0; i < arr.length; i++) {\n            if (arr[i] == target) {\n                return i;\n            }\n        }\n        return -1;\n    }\n}",
+     "output": "Returns index or -1",
+     "say": [
+      {
+       "hi": "Ye linear search ka code hai jisme hum array ko ek ek karke check karte hain.",
+       "en": "Ye linear search ka code hai jisme hum array ko ek ek karke check karte hain."
+      },
+      {
+       "hi": "Agar target pehli hi position par mil gaya, to loop sirf ek baar chalega.",
+       "en": "Agar target pehli hi position par mil gaya, to loop sirf ek baar chalega."
+      },
+      {
+       "hi": "Ye is code ka best case hai, jinki complexity O(1) hoti hai.",
+       "en": "Ye is code ka best case hai, jinki complexity O(1) hoti hai."
+      },
+      {
+       "hi": "Aur agar element last mein hai ya nahi hai, to loop n baar chalega.",
+       "en": "Aur agar element last mein hai ya nahi hai, to loop n baar chalega."
+      }
+     ]
+    },
+    {
+     "type": "flow",
+     "title": "Linear Search Scenarios",
+     "steps": [
+      "Array Input",
+      "Check Index 0",
+      "Found? Return",
+      "Loop Till N",
+      "Worst O(n)"
+     ],
+     "say": [
+      {
+       "hi": "Is flow diagram mein dekho linear search kaise alag alag cases mein kaam karta hai.",
+       "en": "Is flow diagram mein dekho linear search kaise alag alag cases mein kaam karta hai."
+      },
+      {
+       "hi": "Pehle array input hota hai aur hum index zero check karte hain.",
+       "en": "Pehle array input hota hai aur hum index zero check karte hain."
+      },
+      {
+       "hi": "Agar wahi mil gaya to best case ho gaya aur hum return kar dete hain.",
+       "en": "Agar wahi mil gaya to best case ho gaya aur hum return kar dete hain."
+      },
+      {
+       "hi": "Agar nahi mila to poora loop chalega jo worst case O(n) banata hai.",
+       "en": "Agar nahi mila to poora loop chalega jo worst case O(n) banata hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "bullets",
+     "title": "Average Case Complexity",
+     "bullets": [
+      "Sabhi possible inputs ka average time",
+      "Real world mein zyada use hota hai",
+      "Mathematical expectation par based hota hai",
+      "Random data ke liye calculate kiya jata hai"
+     ],
+     "say": [
+      {
+       "hi": "Average case mein hum sabhi possible inputs ka average time nikalte hain.",
+       "en": "Average case mein hum sabhi possible inputs ka average time nikalte hain."
+      },
+      {
+       "hi": "Real world applications mein average case bahut important hota hai.",
+       "en": "Real world applications mein average case bahut important hota hai."
+      },
+      {
+       "hi": "Kyunki user hamesha best ya worst case data nahi deta.",
+       "en": "Kyunki user hamesha best ya worst case data nahi deta."
+      },
+      {
+       "hi": "Random inputs ke liye average complexity calculate ki jati hai.",
+       "en": "Random inputs ke liye average complexity calculate ki jati hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Binary Search Analysis",
+     "lang": "java",
+     "code": "public class BinarySearch {\n    public static int search(int[] arr, int target) {\n        int l = 0, r = arr.length - 1;\n        while (l <= r) {\n            int mid = l + (r - l) / 2;\n            if (arr[mid] == target) return mid;\n            if (arr[mid] < target) l = mid + 1;\n            else r = mid - 1;\n        }\n        return -1;\n    }\n}",
+     "output": "Returns index with O(log n)",
+     "say": [
+      {
+       "hi": "Binary search ke case mein best case tab hota hai jab middle element target ho.",
+       "en": "Binary search ke case mein best case tab hota hai jab middle element target ho."
+      },
+      {
+       "hi": "Yahan best case O(1) hota hai kyunki pehli hi baar mein element mil gaya.",
+       "en": "Yahan best case O(1) hota hai kyunki pehli hi baar mein element mil gaya."
+      },
+      {
+       "hi": "Par worst case mein search space half hoti jati hai har step par.",
+       "en": "Par worst case mein search space half hoti jati hai har step par."
+      },
+      {
+       "hi": "Isiliye binary search ka worst case O(log n) hota hai.",
+       "en": "Isiliye binary search ka worst case O(log n) hota hai."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Interview Mein Kaise Poochte Hain",
+     "bullets": [
+      "Interviewers hamesha Worst Case Big O maangte hain",
+      "Best case bolne par cross question karte hain",
+      "Average case mathematical proof bhi pooch sakte hain",
+      "Real world mein worst case security guarantee deta hai"
+     ],
+     "say": [
+      {
+       "hi": "Interviews mein jab bhi tumse complexity poochhi jaye, hamesha worst case batao.",
+       "en": "Interviews mein jab bhi tumse complexity poochhi jaye, hamesha worst case batao."
+      },
+      {
+       "hi": "Agar tumne best case bata diya to interviewer samjhega ki tumhe fundamentals clear nahi hain.",
+       "en": "Agar tumne best case bata diya to interviewer samjhega ki tumhe fundamentals clear nahi hain."
+      },
+      {
+       "hi": "Worst case hamein guarantee deta hai ki code isse zyada time nahi lega.",
+       "en": "Worst case hamein guarantee deta hai ki code isse zyada time nahi lega."
+      },
+      {
+       "hi": "Isliye system design aur backend development mein worst case analyze karna zaroori hai.",
+       "en": "Isliye system design aur backend development mein worst case analyze karna zaroori hai."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### Best, Average, aur Worst Case Complexity\n\nIs session mein humne samjha ki kisi bhi algorithm ki performance alag-alag inputs par kaise badalti hai. Humne teen main scenarios dekhe:\n\n1. **Best Case (Omega Notation):** Jab algorithm ko minimum time lagta hai. Jaise linear search mein pehla hi element target ho.\n2. **Worst Case (Big O Notation):** Jab algorithm ko maximum time lagta hai. Jaise target last mein ho ya na ho.\n3. **Average Case (Theta Notation):** Sabhi possible inputs ka mathematical average time.\n\n### Code Example: Linear Search Cases\n\n```java\npublic class SearchDemo {\n    public static int linearSearch(int[] arr, int target) {\n        for (int i = 0; i < arr.length; i++) {\n            if (arr[i] == target) {\n                return i;\n            }\n        }\n        return -1;\n    }\n}\n```\n\n### Common Galti\n- **Galti:** Interview mein jab complexity poochhi jaye to sirf best case bata dena (jaise O(1) bolna).\n- **Sahi Tarika:** Hamesha Worst Case (Big O) batao kyunki wahi industry standard aur safe metric hai.\n\n### Interview Mein Kaise Poocha Jaata Hai\n- **Sawaal:** \"Why do we care more about Worst Case than Best Case in backend services?\"\n- **Jawab:** Kyunki worst case hamein upper bound guarantee deta hai. Agar server par heavy load ho, to humein pata hona chahiye ki maximum kitna time lag sakta hai taaki timeouts avoid kiye ja sakein."
+  },
+  {
+   "point": "LeetCode jaise sawaal kaise padhein",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "LeetCode Problem Statement Breakdown",
+     "bullets": [
+      "Read constraints first before logic",
+      "Identify input and output types",
+      "Check edge cases like zero or null",
+      "Analyze time complexity requirements"
+     ],
+     "say": [
+      {
+       "hi": "LeetCode ya kisi bhi platform par sawaal padhte waqt sabse badi galti ye hoti hai ki hum direct code likhne lagte hain.",
+       "en": "LeetCode ya kisi bhi platform par sawaal padhte waqt sabse badi galti ye hoti hai ki hum direct code likhne lagte hain."
+      },
+      {
+       "hi": "Sawaal ko kam se kam do baar padho aur uske constraints ko dhyan se dekho.",
+       "en": "Sawaal ko kam se kam do baar padho aur uske constraints ko dhyan se dekho."
+      },
+      {
+       "hi": "Constraints se hi tumhe pata chalega ki O(n) solution lagega ya O(n log n) solution banana padega.",
+       "en": "Constraints se hi tumhe pata chalega ki O(n) solution lagega ya O(n log n) solution banana padega."
+      },
+      {
+       "hi": "Input format, output format aur data types ko acche se note down karo.",
+       "en": "Input format, output format aur data types ko acche se note down karo."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "flow",
+     "title": "Problem Solving Pipeline",
+     "steps": [
+      "Read Problem Twice",
+      "Identify Constraints",
+      "Brute Force Idea",
+      "Optimize Approach",
+      "Dry Run Code"
+     ],
+     "say": [
+      {
+       "hi": "Ye hamara step-by-step pipeline hai jo har coding problem ko solve karne ke liye follow karna hoga.",
+       "en": "Ye hamara step-by-step pipeline hai jo har coding problem ko solve karne ke liye follow karna hoga."
+      },
+      {
+       "hi": "Pehle problem ko samjho, phir uske limits dekho, aur ek basic brute force solution socho.",
+       "en": "Pehle problem ko samjho, phir uske limits dekho, aur ek basic brute force solution socho."
+      },
+      {
+       "hi": "Brute force ke baad dekho ki kahan time ya space bach sakta hai, fir optimal solution likho.",
+       "en": "Brute force ke baad dekho ki kahan time ya space bach sakta hai, fir optimal solution likho."
+      },
+      {
+       "hi": "Code likhne se pehle pen paper par dry run karna bilkul mat bhoolna.",
+       "en": "Code likhne se pehle pen paper par dry run karna bilkul mat bhoolna."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Example Problem: Two Sum Structure",
+     "lang": "java",
+     "code": "class TwoSumDemo {\n    public static void main(String[] args) {\n        int[] nums = {2, 7, 11, 15};\n        int target = 9;\n        for(int i = 0; i < nums.length; i++) {\n            for(int j = i + 1; j < nums.length; j++) {\n                if(nums[i] + nums[j] == target) {\n                    System.out.println(i + \" \");\n                }\n            }\n        }\n    }\n}",
+     "output": "0 1",
+     "say": [
+      {
+       "hi": "Yahan maine ek chhota sa example liya hai Two Sum problem ka, jo brute force approach dikhata hai.",
+       "en": "Yahan maine ek chhota sa example liya hai Two Sum problem ka, jo brute force approach dikhata hai."
+      },
+      {
+       "hi": "Hum do loops chala rahe hain aur check kar rahe hain ki kinka sum target ke barabar hai.",
+       "en": "Hum do loops chala rahe hain aur check kar rahe hain ki kinka sum target ke barabar hai."
+      },
+      {
+       "hi": "Iska time complexity O(n square) aayega kyunki nested loops use ho rahe hain.",
+       "en": "Iska time complexity O(n square) aayega kyunki nested loops use ho rahe hain."
+      },
+      {
+       "hi": "Output mein indices print ho rahe hain jinka sum target 9 ke equal hai.",
+       "en": "Output mein indices print ho rahe hain jinka sum target 9 ke equal hai."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Brute Force vs Optimal Reading",
+     "left": {
+      "head": "Bad Habits",
+      "items": [
+       "Direct coding start karna",
+       "Constraints ignore karna",
+       "Edge cases na sochna"
+      ]
+     },
+     "right": {
+      "head": "Good Habits",
+      "items": [
+       "Examples se verify karna",
+       "Complexity pehle calculate karna",
+       "Dry run karna"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Galat tareeqa ye hai ki bina soche code likhne lago aur compiler errors fix karte raho.",
+       "en": "Galat tareeqa ye hai ki bina soche code likhne lago aur compiler errors fix karte raho."
+      },
+      {
+       "hi": "Sahi tareeqa ye hai ki pehle examples ke sath logic dry run karo aur complexity dekho.",
+       "en": "Sahi tareeqa ye hai ki pehle examples ke sath logic dry run karo aur complexity dekho."
+      },
+      {
+       "hi": "Agar tum constraints ignore karoge toh large inputs par code TLE ya memory limit cross kar dega.",
+       "en": "Agar tum constraints ignore karoge toh large inputs par code TLE ya memory limit cross kar defa."
+      },
+      {
+       "hi": "Isliye hamesha disciplined approach follow karo jab bhi naya question padho.",
+       "en": "Isliye hamesha disciplined approach follow karo jab bhi naya question padho."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Reading Edge Cases in Java",
+     "lang": "java",
+     "code": "class EdgeCaseCheck {\n    public static void process(int[] arr) {\n        if(arr == null || arr.length == 0) {\n            System.out.println(\"Invalid Input\");\n            return;\n        }\n        System.out.println(\"Processing array...\");\n    }\n    public static void main(String[] args) {\n        process(null);\n    }\n}",
+     "output": "Invalid Input",
+     "say": [
+      {
+       "hi": "Sawaal padhte waqt edge cases jaise empty array ya null input ko pehle identify karna hota hai.",
+       "en": "Sawaal padhte waqt edge cases jaise empty array ya null input ko pehle identify karna hota hai."
+      },
+      {
+       "hi": "Maine yahan ek null check lagaya hai taaki runtime exception na aaye.",
+       "en": "Maine yahan ek null check lagaya hai taaki runtime exception na aaye."
+      },
+      {
+       "hi": "Agar input null pass hota hai toh code safe tarike se handle karke return kar deta hai.",
+       "en": "Agar input null pass hota hai toh code safe tarike se handle karke return kar deta hai."
+      },
+      {
+       "hi": "Ye choti choti cheezein interview mein bahut bada impact daalti hain.",
+       "en": "Ye choti choti cheezein interview mein bahut bada impact daalti hain."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Common Mistakes in Problem Reading",
+     "bullets": [
+      "Skipping sample test cases explanation",
+      "Not reading negative number constraints",
+      "Assuming array is always sorted",
+      "Ignoring time limit exceeded warnings"
+     ],
+     "say": [
+      {
+       "hi": "Bohat se fresher students sample test cases ko dhyan se nahi padhte aur confuse ho jaate hain.",
+       "en": "Bohat se fresher students sample test cases ko dhyan se nahi padhte aur confuse ho jaate hain."
+      },
+      {
+       "hi": "Kabhi mat socho ki array hamesha sorted hoga jab tak question mein explicitly na likha ho.",
+       "en": "Kabhi mat socho ki array hamesha sorted hoga jab tak question mein explicitly na likha ho."
+      },
+      {
+       "hi": "Negative numbers ke liye bhi apne logic ko test kiya karo.",
+       "en": "Negative numbers ke liye bhi apne logic ko test kiya karo."
+      },
+      {
+       "hi": "Inhi choti galtiyon ki wajah se test cases fail hote hain.",
+       "en": "Inhi choti galtiyon ki wajah se test cases fail hote hain."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### LeetCode Jaise Sawaal Kaise Padhein\n\nJab aap kisi coding platform par naya sawaal dekhte hain, toh seedha code likhna shuru nahi karna chahiye. Ek structured approach follow karna zaroori hai.\n\n### Step-by-Step Reading Guide\n1. **Read Problem Statement Twice**: Har ek shabd ko dhyan se padhein. Samjhein ki kya manga gaya hai.\n2. **Analyze Constraints**: Input size (jaise `N <= 10^5`) dekhein. Isse pata chalega ki O(N^2) chalega ya O(N log N) chahiye.\n3. **Identify Edge Cases**: Array empty ho, null ho, negative numbers hon, ya single element ho, toh kya hoga?\n4. **Check Sample Test Cases**: Diye gaye inputs aur outputs ko manually trace karein.\n\n### Code Example: Handling Edge Cases\n```java\nclass EdgeCaseCheck {\n    public static void process(int[] arr) {\n        if(arr == null || arr.length == 0) {\n            System.out.println(\"Invalid Input\");\n            return;\n        }\n        System.out.println(\"Processing array...\");\n    }\n    public static void main(String[] args) {\n        process(null);\n    }\n}\n```\n\n### Common Galti\nSawaal ke constraints ko ignore karke sirf normal test cases par code likh dena, jisse bade inputs par TLE (Time Limit Exceeded) ya NullPointerException aa jata hai.\n\n### Interview Mein Kaise Poochte Hain\nInterviewers aksar dekhte hain ki aap naya problem dekh kar panic karte hain ya systematically constraints aur edge cases pehle discuss karte hain."
+  }
+ ],
+ "recap": [],
+ "quiz": [
+  {
+   "q": "Agar kisi algorithm mein input size badhne par execution time hamesha fix rehta hai, toh uski Big-O complexity kya hogi?",
+   "options": [
+    "O(n)",
+    "O(1)",
+    "O(n^2)",
+    "O(log n)"
+   ],
+   "answer": 1,
+   "why": "Constant time O(1) ka matlab hai ki input size chahe jitna bhi ho, execution time hamesha same rahega."
+  },
+  {
+   "q": "Ek single loop jo array par 0 se n tak iterate karta hai, uski time complexity kya hogi?",
+   "options": [
+    "O(1)",
+    "O(log n)",
+    "O(n)",
+    "O(n^2)"
+   ],
+   "answer": 2,
+   "why": "Single loop jo n elements tak chal raha hai, linear time complexity O(n) deta hai."
+  },
+  {
+   "q": "Nested loops jahan outer loop n tak aur inner loop bhi n tak chale, unki complexity kya hogi?",
+   "options": [
+    "O(n)",
+    "O(n log n)",
+    "O(n^2)",
+    "O(1)"
+   ],
+   "answer": 2,
+   "why": "Nested loops mein operations n multiplied by n yaani O(n^2) ho jaate hain."
+  },
+  {
+   "q": "Space complexity calculate karte waqt hum kis cheez ko count karte hain?",
+   "options": [
+    "Sirf code ki lines ko",
+    "Extra memory jo algorithm use karta hai",
+    "CPU ki speed ko",
+    "Internet bandwidth ko"
+   ],
+   "answer": 1,
+   "why": "Space complexity algorithm dwara li gayi extra memory (auxiliary space) par depend karti hai."
+  },
+  {
+   "q": "Binary search ki time complexity kitni hoti hai?",
+   "options": [
+    "O(n)",
+    "O(1)",
+    "O(log n)",
+    "O(n^2)"
+   ],
+   "answer": 2,
+   "why": "Binary search har step mein search space ko half kar deta hai, isliye iski complexity O(log n) hoti hai."
+  }
+ ],
+ "interview": [
+  {
+   "q": "What is the difference between Time Complexity and Space Complexity?",
+   "a": "Time complexity measures kitna time ek algorithm leta hai execute hone mein as a function of input size. Space complexity measures kitni extra memory ya auxiliary space algorithm use karta hai execution ke dauran."
+  },
+  {
+   "q": "Why do we drop constants and lower-order terms in Big-O notation?",
+   "a": "Big-O notation large inputs par algorithm ke growth rate ko describe karta hai. Jab input n bohot bada ho jata hai, toh constants (jaise 3n ko n manna) aur lower-order terms (jaise n^2 + n mein n ko hatana) overall performance ko significant affect nahi karte."
+  },
+  {
+   "q": "What is the worst-case time complexity of Linear Search vs Binary Search?",
+   "a": "Linear search ka worst-case O(n) hota hai kyunki har element ko sequentially check karna padta hai. Binary search ka worst-case O(log n) hota hai kyunki yeh sorted array mein har step par search space ko aadha kar deta hai."
+  }
+ ],
+ "practice": "Practice task ko complete karne ke liye in steps ko follow karein:\n1. Two Sum (Brute Force): Ek array aur target diya hoga. Do nested loops chalao aur check karo ki kis pair ka sum target ke barabar hai, aur unke indices return karo.\n2. Max Subarray (Kadane's Algorithm): Ek array mein contiguous subarray ka maximum sum nikalna hai. Current sum aur max sum maintain karo, loop ke sath update karte chalo.\n3. Dono problems ke liye Time aur Space complexity calculate karke apne code comments mein likho.\n4. Apne Java code ko local machine par run karke output verify karo.",
+ "summary": "Aaj ke session mein humne Big-O notation, time aur space complexity ke rules, aur loops se complexity nikalna detail mein seekha hai. Isse hamara code optimization ka base strong ho gaya hai.",
+ "yt_title": "Time and Space Complexity: Big-O Notation Seekho (Hindi)",
+ "yt_hook": "Big-O notation kya hai aur kyun zaroori hai? Seekho time aur space complexity nikalna asaan tareeqe se is complete guide mein.",
+ "yt_learn": [
+  "Big-O notation ka real meaning aur zaroorat",
+  "O(1), O(log n), O(n), O(n log n), O(n^2) ke examples",
+  "Nested loops se time complexity nikalna",
+  "Space complexity aur auxiliary space ka concept",
+  "Best, Average, aur Worst case scenarios",
+  "LeetCode problems ke constraints ko padhna"
+ ],
+ "yt_tags": [
+  "time and space complexity in java",
+  "big o notation explained",
+  "time complexity in hindi",
+  "space complexity java",
+  "how to calculate time complexity",
+  "dsa for beginners java",
+  "big o notation examples",
+  "devdhaaba dsa",
+  "java backend developer course",
+  "loops time complexity",
+  "asymptotic analysis java",
+  "best average worst case time complexity",
+  "leetcode time complexity",
+  "dsa interview questions java",
+  "time and space complexity tutorial"
+ ]
+}
