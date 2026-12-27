@@ -1,0 +1,1368 @@
+{
+ "day": {
+  "day": 9,
+  "week": 2,
+  "week_title": "Python Pro: OOP, Async aur Tooling",
+  "phase": "Python",
+  "kind": "lesson",
+  "title": "Type hints aur Pydantic",
+  "points": [
+   "type hints kyun",
+   "list[str], dict[str, int], Optional, Union",
+   "mypy ka idea",
+   "Pydantic BaseModel",
+   "validation errors",
+   "model_dump aur JSON"
+  ],
+  "practice": "user signup data ko Pydantic se validate karo",
+  "track": "ai",
+  "slot": 2
+ },
+ "sections": [
+  {
+   "point": "type hints kyun",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Real Problem in Python",
+     "bullets": [
+      "Dynamically typed language causes runtime errors",
+      "Zomato payment amount passed as string",
+      "Bugs discovered only after production deployment",
+      "Large LLM codebases become hard to maintain"
+     ],
+     "say": [
+      {
+       "hi": "Python ek dynamically typed language hai, jisme variables ka type runtime par decide hota hai.",
+       "en": "Python is a dynamically typed language, where variable types are decided at runtime."
+      },
+      {
+       "hi": "Maan lo ek Zomato payment app mein humne amount integer ki jagah string pass kar diya.",
+       "en": "Suppose in a Zomato payment app we passed the amount as a string instead of integer."
+      },
+      {
+       "hi": "Python error nahi dega jab tak user payment button click nahi karta hai.",
+       "en": "Python will not throw an error until the user clicks the payment button."
+      },
+      {
+       "hi": "Ye production mein bade crashes ka karan banta hai, isliye type hints zaroori hain.",
+       "en": "This causes major crashes in production, which is why type hints are necessary."
+      },
+      {
+       "hi": "LLM aur RAG pipelines mein data structures complex hote hain, jahan typing bachata hai.",
+       "en": "In LLM and RAG pipelines, data structures are complex, where typing saves us."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Untyped Zomato Payment Bug",
+     "lang": "python",
+     "code": "def process_payment(amount, discount):\n    total = amount - discount\n    return total\n\n# Bug: amount passed as string\nres = process_payment(\"1000\", 50)\nprint(res)",
+     "output": "Traceback (most recent call last):\n  File \"app.py\", line 2, in process_payment\n    total = amount - discount\nTypeError: unsupported operand type(s) for -: 'str' and 'int'",
+     "say": [
+      {
+       "hi": "Yahan process_payment function mein amount ek string \"1000\" pass kiya gaya hai.",
+       "en": "Here in process_payment function amount is passed as a string \"1000\"."
+      },
+      {
+       "hi": "Jab subtraction hota hai, tab Python TypeError throw karta hai production environment mein.",
+       "en": "When subtraction happens, then Python throws a TypeError in production environment."
+      },
+      {
+       "hi": "Ye galti tab pakdi gayi jab code already live ho chuka tha user ke paas.",
+       "en": "This mistake was caught when the code was already live with the user."
+      },
+      {
+       "hi": "AI engineer ke taur par hume aise bugs compile-time ya editor mein hi rokne hain.",
+       "en": "As an AI engineer we must stop such bugs at compile-time or in the editor itself."
+      },
+      {
+       "hi": "Type hints hume batate hain ki function ko kis type ka data chahiye.",
+       "en": "Type hints tell us what kind of data the function requires."
+      }
+     ]
+    },
+    {
+     "type": "flow",
+     "title": "How Type Checkers Work",
+     "steps": [
+      "Write Python Code",
+      "Add Type Hints",
+      "Run Mypy Check",
+      "Catch Errors Early"
+     ],
+     "say": [
+      {
+       "hi": "Ab dekhte hain ki type checking ka process kaise kaam karta hai development workflow mein.",
+       "en": "Now let's see how the type checking process works in development workflow."
+      },
+      {
+       "hi": "Pehle hum apna Python code likhte hain standard syntax ka use karke.",
+       "en": "First we write our Python code using standard syntax."
+      },
+      {
+       "hi": "Uske baad hum variables aur functions par type hints add karte hain.",
+       "en": "After that we add type hints on variables and functions."
+      },
+      {
+       "hi": "Fir hum Mypy jaise static type checker tool ko terminal par chalate hain.",
+       "en": "Then we run a static type checker tool like Mypy on the terminal."
+      },
+      {
+       "hi": "Ye tool bina code run kiye hi saare type errors pehle hi pakad leta hai.",
+       "en": "This tool catches all type errors beforehand without running the code."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Installing Mypy Tool",
+     "lang": "bash",
+     "code": "# Windows and Linux installation\npip install mypy\n\n# Verify installation\nmypy --version",
+     "output": "mypy 1.8.0 (compiled: yes)",
+     "say": [
+      {
+       "hi": "Type hints ko validate karne ke liye hum Mypy package ka use karenge.",
+       "en": "To validate type hints we will use the Mypy package."
+      },
+      {
+       "hi": "Windows ya Linux dono par pip install mypy command run karni hai terminal mein.",
+       "en": "On both Windows and Linux you need to run pip install mypy command in terminal."
+      },
+      {
+       "hi": "Ye command tumhare system par static type checker install kar degi.",
+       "en": "This command will install the static type checker on your system."
+      },
+      {
+       "hi": "Verification ke liye mypy --version command chalakar version check kar sakte ho.",
+       "en": "For verification you can check version by running mypy --version command."
+      },
+      {
+       "hi": "Version 1.8.0 ya usse naya version hona chahiye tumhare machine par.",
+       "en": "Version 1.8.0 or newer version should be on your machine."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Without vs With Type Hints",
+     "left": {
+      "head": "Without Type Hints",
+      "items": [
+       "Runtime errors in production",
+       "Unclear function signatures",
+       "No IDE autocompletion support",
+       "Hard to debug large code"
+      ]
+     },
+     "right": {
+      "head": "With Type Hints",
+      "items": [
+       "Early error detection",
+       "Self-documenting code base",
+       "Smart IDE autocomplete",
+       "Safe refactoring of code"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Bina type hints ke code likhna aur type hints ke sath likhne mein bada antar hai.",
+       "en": "There is a big difference between writing code without type hints and with them."
+      },
+      {
+       "hi": "Bina hints ke errors runtime par aate hain jo ki customer experience kharab karte hain.",
+       "en": "Without hints errors come at runtime which ruin the customer experience."
+      },
+      {
+       "hi": "Type hints hone par IDE hume khud hi methods aur attributes suggest kar deta hai.",
+       "en": "When type hints are present IDE automatically suggests methods and attributes to us."
+      },
+      {
+       "hi": "Ye code ko self-documenting banata hai, matlab dusra developer turant samajh jata hai.",
+       "en": "This makes code self-documenting, meaning another developer understands it instantly."
+      },
+      {
+       "hi": "AI systems mein jahan APIs call hoti hain, wahan ye safety bohot zaroori hoti hai.",
+       "en": "In AI systems where APIs are called, this safety is very important."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Basic Type Hint Syntax",
+     "lang": "python",
+     "code": "def calculate_bill(price: float, tax: float) -> float:\n    return price + (price * tax)\n\n# Correct usage\nfinal_amount: float = calculate_bill(499.0, 0.18)\nprint(final_amount)",
+     "output": "588.82",
+     "say": [
+      {
+       "hi": "Yahan calculate_bill function mein price aur tax ke aage float type bataya gaya hai.",
+       "en": "Here in calculate_bill function price and tax are specified with float type."
+      },
+      {
+       "hi": "Arrow symbol ke baad float likhne ka matlab hai ki function float return karega.",
+       "en": "Writing float after arrow symbol means the function will return a float."
+      },
+      {
+       "hi": "final_amount variable par bhi humne explicit type hint float de diya hai.",
+       "en": "We have also given an explicit type hint float on the final_amount variable."
+      },
+      {
+       "hi": "Jab hum ise run karenge toh output 588.82 aayega bina kisi error ke.",
+       "en": "When we run this, the output will be 588.82 without any error."
+      },
+      {
+       "hi": "Agar yahan string pass karenge toh Mypy compiler turant error de dega.",
+       "en": "If we pass a string here, the Mypy compiler will give an error immediately."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Benefits for AI Engineers",
+     "bullets": [
+      "Prevents bad data in LLM prompts",
+      "Better integration with Pydantic and FastAPI",
+      "Clear contracts for multi-agent systems",
+      "Reduces debugging time by fifty percent"
+     ],
+     "say": [
+      {
+       "hi": "AI engineers ke liye type hints ek superpower ki tarah kaam karte hain.",
+       "en": "For AI engineers type hints work like a superpower."
+      },
+      {
+       "hi": "Jab hum LLM prompts ya API payloads banate hain, toh types strict hone chahiye.",
+       "en": "When we build LLM prompts or API payloads, types must be strict."
+      },
+      {
+       "hi": "FastAPI aur Pydantic poori tarah se Python type hints par hi depend karte hain.",
+       "en": "FastAPI and Pydantic completely depend on Python type hints only."
+      },
+      {
+       "hi": "Multi-agent systems mein agents ke beech data exchange safe rehta hai.",
+       "en": "In multi-agent systems data exchange between agents remains safe."
+      },
+      {
+       "hi": "Isse hamara debugging time aadha ho jata hai aur confidence badhta hai.",
+       "en": "This cuts our debugging time in half and increases confidence."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### Week 2: Python Pro - Type Hints Kyun (Why Type Hints)\n\n#### 1. Real Problem (Kyun Zaroori Hain?)\nPython is dynamically typed. In production AI applications (like RAG pipelines or LLM agent frameworks), passing a string where an integer is expected causes runtime crashes only when the user triggers the action. Type hints allow catching these bugs during development.\n\n#### 2. What are Type Hints?\nType hints are formal annotations that specify the expected data type of variables, function arguments, and return values. They do not enforce types at runtime by default, but static analysers like `mypy` use them to check correctness.\n\n#### 3. Setup Commands (Windows & Linux)\n```bash\n# Install static type checker Mypy\npip install mypy\n\n# Check version\nmypy --version\n```\n\n#### 4. Code Example\n```python\ndef calculate_bill(price: float, tax: float) -> float:\n    return price + (price * tax)\n\nfinal_amount: float = calculate_bill(499.0, 0.18)\nprint(final_amount)\n```\n\n#### 5. Common Galti (Mistake)\n- **Mistake:** Assuming Python enforces type hints at runtime automatically and prevents invalid data entry without a type checker.\n- **Fix:** Remember that Python runtime ignores type hints. You must run `mypy filename.py` in your CI/CD pipeline or local terminal to validate them.\n\n#### 6. Interview Mein Kaise Poocha Jaata Hai\n- **Question:** If Python is dynamically typed, why do we use type hints in enterprise LLM applications?\n- **Answer:** Type hints improve code readability, enable IDE autocompletion, act as documentation, and allow static analysis tools (`mypy`) to catch bugs before code reaches production."
+  },
+  {
+   "point": "list[str], dict[str, int], Optional, Union",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Complex Types Overview",
+     "bullets": [
+      "Use list[str] for string collections",
+      "Use dict[str, int] for mappings",
+      "Optional handles null or values",
+      "Union allows multiple types safely"
+     ],
+     "say": [
+      {
+       "hi": "Complex types ka use hum data structures ko strictly define karne ke liye karte hain.",
+       "en": "Complex types ka use hum data structures ko strictly define karne ke liye karte hain."
+      },
+      {
+       "hi": "AI applications mein humein lists aur dictionaries ki bahut zaroorat padti hai.",
+       "en": "AI applications mein humein lists aur dictionaries ki bahut zaroorat padti hai."
+      },
+      {
+       "hi": "Galat data type aane par runtime error se bachne ke liye ye zaroori hain.",
+       "en": "Galat data type aane par runtime error se bachne ke liye ye zaroori hain."
+      },
+      {
+       "hi": "Chaliye dekhte hain list[str] aur dict[str, int] ko kaise likhte hain.",
+       "en": "Chaliye dekhte hain list[str] aur dict[str, int] ko kaise likhte hain."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "List and Dict Hints",
+     "lang": "python",
+     "code": "from typing import List, Dict\n\ndef process_tags(tags: list[str]) -> None:\n    for tag in tags:\n        print(tag)\n\nscores: dict[str, int] = {\"AI\": 95}\nprocess_tags([\"python\", \"llm\"])\nprint(scores)",
+     "output": "python\nllm\n{'AI': 95}",
+     "say": [
+      {
+       "hi": "Yahan process_tags function ek list leta hai jismein sirf strings ho sakti hain.",
+       "en": "Yahan process_tags function ek list leta hai jismein sirf strings ho sakti hain."
+      },
+      {
+       "hi": "Agar koi integer pass karega, to type checker pehle hi error de dega.",
+       "en": "Agar koi integer pass karega, to type checker pehle hi error de dega."
+      },
+      {
+       "hi": "Scores dictionary mein keys string hongi aur values integer hongi.",
+       "en": "Scores dictionary mein keys string hongi aur values integer hongi."
+      },
+      {
+       "hi": "Python 3.9 ke baad se built-in list aur dict brackets ke andar use hote hain.",
+       "en": "Python 3.9 ke baad se built-in list aur dict brackets ke andar use hote hain."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Optional and Union",
+     "bullets": [
+      "Optional[T] means T or None",
+      "Union[A, B] accepts A or B",
+      "Use pipe symbol for modern unions",
+      "Crucial for nullable database fields"
+     ],
+     "say": [
+      {
+       "hi": "Kabhi kabhi variable ki value None bhi ho sakti hai, tab Optional use hota hai.",
+       "en": "Kabhi kabhi variable ki value None bhi ho sakti hai, tab Optional use hota hai."
+      },
+      {
+       "hi": "Optional[str] ka matlab hota hai ki ya to string aayegi ya None aayega.",
+       "en": "Optional[str] ka matlab hota hai ki ya to string aayegi ya None aayega."
+      },
+      {
+       "hi": "Union ka matlab hai ki variable multiple types mein se koi ek ho sakta hai.",
+       "en": "Union ka matlab hai ki variable multiple types mein se koi ek ho sakta hai."
+      },
+      {
+       "hi": "Modern Python mein hum Union ki jagah pipe symbol ka use kar sakte hain.",
+       "en": "Modern Python mein hum Union ki jagah pipe symbol ka use kar sakte hain."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Optional and Union Code",
+     "lang": "python",
+     "code": "from typing import Optional, Union\n\ndef get_user(user_id: int) -> Optional[str]:\n    if user_id == 1:\n        return \"DevDhaaba\"\n    return None\n\ndef parse_input(data: Union[int, str]) -> str:\n    return str(data)\n\nprint(get_user(1))\nprint(parse_input(100))",
+     "output": "DevDhaaba\n100",
+     "say": [
+      {
+       "hi": "Is code mein get_user function string ya None return kar sakta hai.",
+       "en": "Is code mein get_user function string ya None return kar sakta hai."
+      },
+      {
+       "hi": "parse_input function int ya str dono ko accept karta hai parameter mein.",
+       "en": "parse_input function int ya str dono ko accept karta hai parameter mein."
+      },
+      {
+       "hi": "Ye AI applications mein tab kaam aata hai jab LLM response text ya JSON ho.",
+       "en": "Ye AI applications mein tab kaam aata hai jab LLM response text ya JSON ho."
+      },
+      {
+       "hi": "Type hints code ko padhne mein aur debug karne mein bahut aasan bana dete hain.",
+       "en": "Type hints code ko padhne mein aur debug karne mein bahut aasan bana dete hain."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Union vs Optional",
+     "left": {
+      "head": "Optional[T]",
+      "items": [
+       "Equivalent to Union[T, None]",
+       "Used for nullable fields",
+       "Cleaner syntax for None"
+      ]
+     },
+     "right": {
+      "head": "Union[A, B]",
+      "items": [
+       "Accepts multiple data types",
+       "Strict ordering not required",
+       "Replaced by A | B in 3.10+"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Optional aur Union mein fark samajhna ek senior developer ke liye zaroori hai.",
+       "en": "Optional aur Union mein fark samajhna ek senior developer ke liye zaroori hai."
+      },
+      {
+       "hi": "Optional bas ye batata hai ki value ya to given type hai ya phir None hai.",
+       "en": "Optional bas ye batata hai ki value ya to given type hai ya phir None hai."
+      },
+      {
+       "hi": "Union kaafi flexible hai aur do ya do se zyada types allow karta hai.",
+       "en": "Union kaafi flexible hai aur do ya do se zyada types allow karta hai."
+      },
+      {
+       "hi": "AI pipelines mein hum aksar data payloads ke liye Union ka use karte hain.",
+       "en": "AI pipelines mein hum aksar data payloads ke liye Union ka use karte hain."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Modern Pipe Syntax",
+     "lang": "python",
+     "code": "def fetch_data(query: str | None) -> list[str] | dict[str, str]:\n    if not query:\n        return [\"\"]\n    return {\"result\": query}\n\nprint(fetch_data(None))\nprint(fetch_data(\"AI\"))",
+     "output": "['']\n{'result': 'AI'}",
+     "say": [
+      {
+       "hi": "Python 3.10 ke baad hum typing module ke bina bhi pipe symbol use kar sakte hain.",
+       "en": "Python 3.10 ke baad hum typing module ke bina bhi pipe symbol use kar sakte hain."
+      },
+      {
+       "hi": "Yahan query string ya None ho sakti hai pipe operator ki madad se.",
+       "en": "Yahan query string ya None ho sakti hai pipe operator ki madad se."
+      },
+      {
+       "hi": "Return type bhi list of strings ya dictionary ho sakti hai function mein.",
+       "en": "Return type bhi list of strings ya dictionary ho sakti hai function mein."
+      },
+      {
+       "hi": "Ye syntax bahut clean lagta hai aur modern codebase mein standard ban chuka hai.",
+       "en": "Ye syntax bahut clean lagta hai aur modern codebase mein standard ban chuka hai."
+      }
+     ]
+    },
+    {
+     "type": "flow",
+     "title": "Type Checking Flow",
+     "steps": [
+      "Write Code with Hints",
+      "Run Mypy Tool",
+      "Check Type Mismatches",
+      "Deploy Safe Code"
+     ],
+     "say": [
+      {
+       "hi": "Code likhne ke baad hume static type checker run karna chahiye project par.",
+       "en": "Code likhne ke baad hume static type checker run karna chahiye project par."
+      },
+      {
+       "hi": "Mypy tool hamare code ko bina execute kiye type errors dhoondh kar deta hai.",
+       "en": "Mypy tool hamare code ko bina execute kiye type errors dhoondh kar deta hai."
+      },
+      {
+       "hi": "Production mein jane se pehle agar errors fix ho jayein toh bugs nahi aate.",
+       "en": "Production mein jane se pehle agar errors fix ho jayein toh bugs nahi aate."
+      },
+      {
+       "hi": "Agli class mein hum Pydantic models ke baare mein detail se padhenge.",
+       "en": "Agli class mein hum Pydantic models ke baare mein detail se padhenge."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### Complex Types in Python Type Hints\n\nAdvanced type hinting involves specifying structures for collections, nullable fields, and multi-type inputs. This ensures robust AI application development where data schemas from LLMs or databases must be strictly validated.\n\n### Core Concepts\n- **list[str] & dict[str, int]**: Define precise container structures.\n- **Optional[T]**: Equivalent to `Union[T, None]`. Used when a value can be missing.\n- **Union[A, B]**: Allows multiple acceptable types for a variable or parameter.\n- **Pipe Syntax (`|`)**: Introduced in Python 3.10 for cleaner union and optional definitions.\n\n### Code Example\n```python\nfrom typing import Optional, Union\n\ndef process_payload(data: Union[str, dict], token: Optional[str] = None) -> list[str]:\n    if isinstance(data, str):\n        return [data]\n    return list(data.keys())\n```\n\n### Setup Commands\n```bash\npip install mypy\nmypy your_script.py\n```\n\n### Common Galti\nUsing `list` instead of `list[str]` in older python versions without importing `List` from `typing`, or forgetting to handle `None` when using `Optional`, leading to AttributeError at runtime.\n\n### Interview Mein\n**Q:** What is the difference between `Optional[str]` and `Union[str, None]`?\n**A:** They are completely identical. `Optional[str]` is just a convenient shorthand provided by the `typing` module to make code more readable when dealing with nullable fields."
+  },
+  {
+   "point": "mypy ka idea",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Mypy Ka Introduction",
+     "bullets": [
+      "Python runtime par type check nahi karta",
+      "Type hints sirf IDE ke liye hote hain",
+      "Mypy static type checker tool hai",
+      "Code run karne se pehle errors pakdo"
+     ],
+     "say": [
+      {
+       "hi": "Python ki ek khaasiyat hai ki ye dynamically typed language hai aur runtime par type check nahi karta.",
+       "en": "Python ki ek khaasiyat hai ki ye dynamically typed language hai aur runtime par type check nahi karta."
+      },
+      {
+       "hi": "Jab hum type hints likhte hain, to Python interpreter unhe ignore kar deta hai.",
+       "en": "Jab hum type hints likhte hain, to Python interpreter unhe ignore kar deta hai."
+      },
+      {
+       "hi": "Ye hints sirf VS Code ya PyCharm jaise IDEs ko warnings dene ke kaam aate hain.",
+       "en": "Ye hints sirf VS Code ya PyCharm jaise IDEs ko warnings dene ke kaam aate hain."
+      },
+      {
+       "hi": "Agar humein bina code chalaye terminal par hi saare type errors pakadne hain, tab hum mypy use karte hain.",
+       "en": "Agar humein bina code chalaye terminal par hi saare type errors pakadne hain, tab hum mypy use karte hain."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Mypy Installation",
+     "lang": "bash",
+     "code": "pip install mypy\nmypy --version",
+     "output": "Collecting mypy\nSuccessfully installed mypy-1.8.0\nmypy 1.8.0",
+     "say": [
+      {
+       "hi": "Mypy ko apne system par install karne ke liye pip install mypy command run karni padti hai.",
+       "en": "Mypy ko apne system par install karne ke liye pip install mypy command run karni padti hai."
+      },
+      {
+       "hi": "Ye tool Python ecosystem ka sabse popular static type checker hai jo production code mein use hota hai.",
+       "en": "Ye tool Python ecosystem ka sabse popular static type checker hai jo production code mein use hota hai."
+      },
+      {
+       "hi": "Installation ke baad mypy version check karke ensure karo ki tool successfully setup ho gaya hai.",
+       "en": "Installation ke baad mypy version check karke ensure karo ki tool successfully setup ho gaya hai."
+      },
+      {
+       "hi": "Windows aur Linux dono par ye command bilkul same tarike se kaam karti hai.",
+       "en": "Windows aur Linux dono par ye command bilkul same tarike se kaam karti hai."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Type Error Code Example",
+     "lang": "python",
+     "code": "def process_upi(amount: int) -> str:\n    return f\"Paid {amount}\"\n\nresult = process_upi(\"five hundred\")\nprint(result)",
+     "output": "Paid five hundred",
+     "say": [
+      {
+       "hi": "Is Python file mein humne ek function banaya hai process upi jo integer amount leta hai.",
+       "en": "Is Python file mein humne ek function banaya hai process upi jo integer amount leta hai."
+      },
+      {
+       "hi": "Lekin galti se humne function call karte waqt string value pass kar di hai five hundred.",
+       "en": "Lekin galti se humne function call karte waqt string value pass kar di hai five hundred."
+      },
+      {
+       "hi": "Jab tum python main dot py likh kar is code ko run karoge, to ye bina kisi error ke chal jayega.",
+       "en": "Jab tum python main dot py likh kar is code ko run karoge, to ye bina kisi error ke chal jayega."
+      },
+      {
+       "hi": "Kyunki Python runtime par types ko enforce nahi karta, isliye ye ek silent bug ban jata hai.",
+       "en": "Kyunki Python runtime par types ko enforce nahi karta, isliye ye ek silent bug ban jata hai."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Running Mypy Check",
+     "lang": "bash",
+     "code": "mypy main.py",
+     "output": "main.py:5: error: Argument 1 to \"process_upi\" has incompatible type \"str\"; expected \"int\" [arg-type]\nFound 1 error in backend check (1 file)",
+     "say": [
+      {
+       "hi": "Ab hum usi file par mypy tool chalate hain command mypy space main dot py likh kar.",
+       "en": "Ab hum usi file par mypy tool chalate hain command mypy space main dot py likh kar."
+      },
+      {
+       "hi": "Terminal par output dekho, mypy ne turant line paanch par ek error pakad liya hai.",
+       "en": "Terminal par output dekho, mypy ne turant line paanch par ek error pakad liya hai."
+      },
+      {
+       "hi": "Ye saaf bata raha hai ki expected type integer tha lekin tumne string pass ki hai.",
+       "en": "Ye saaf bata raha hai ki expected type integer tha lekin tumne string pass ki hai."
+      },
+      {
+       "hi": "Isi tarah hum bade AI projects mein deployment se pehle hi saare type bugs fix kar lete hain.",
+       "en": "Isi tarah hum bade AI projects mein deployment se pehle hi saare type bugs fix kar lete hain."
+      }
+     ]
+    },
+    {
+     "type": "flow",
+     "title": "Mypy Analysis Workflow",
+     "steps": [
+      "Write Python Code",
+      "Add Type Hints",
+      "Run Mypy Tool",
+      "Fix Type Errors"
+     ],
+     "say": [
+      {
+       "hi": "Chaliye mypy ke poore workflow ko step by step samajhte hain ki ye kaise kaam karta hai.",
+       "en": "Chaliye mypy ke poore workflow ko step by step samajhte hain ki ye kaise kaam karta hai."
+      },
+      {
+       "hi": "Pehle step mein tum apna standard Python code likhte ho aur usme type hints add karte ho.",
+       "en": "Pehle step mein tum apna standard Python code likhte ho aur usme type hints add karte ho."
+      },
+      {
+       "hi": "Dusre step mein code execute karne ki jagah tum mypy command line tool run karte ho.",
+       "en": "Dusre step mein code execute karne ki jagah tum mypy command line tool run karte ho."
+      },
+      {
+       "hi": "Teesre step mein mypy pure codebase ko analyze karke sare type mismatches report kar deta hai.",
+       "en": "Teesre step mein mypy pure codebase ko analyze karke sare type mismatches report kar deta hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "compare",
+     "title": "Python vs Mypy Check",
+     "left": {
+      "head": "Python Runtime",
+      "items": [
+       "Ignores type hints completely",
+       "Executes code with wrong types",
+       "Fails only when operation crashes",
+       "Silent bugs in production"
+      ]
+     },
+     "right": {
+      "head": "Mypy Static Check",
+      "items": [
+       "Analyzes type hints strictly",
+       "Catches errors before running",
+       "Zero impact on runtime speed",
+       "Clean and safe codebase"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Comparison table mein dekho ki Python runtime aur mypy static check mein kya bada fark hai.",
+       "en": "Comparison table mein dekho ki Python runtime aur mypy static check mein kya bada fark hai."
+      },
+      {
+       "hi": "Left side par Python runtime type hints ko bilkul ignore kar deta hai aur galat data ke sath bhi code chala deta hai.",
+       "en": "Left side par Python runtime type hints ko bilkul ignore kar deta hai aur galat data ke sath bhi code chala deta hai."
+      },
+      {
+       "hi": "Right side par mypy static checker har ek hint ko check karke code chalne se pehle hi error de deta hai.",
+       "en": "Right side par mypy static checker har ek hint ko check karke code chalne se pehle hi error de jerky code chalne se pehle error deta hai."
+      },
+      {
+       "hi": "Production level AI applications mein mypy ka use karna ek best practice maana jata hai.",
+       "en": "Production level AI applications mein mypy ka use karna ek best practice maana jata hai."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### Week 2: Python Pro - Day 9 (Type Hints aur Pydantic)\n\n### Mypy Ka Idea\nPython ek dynamically typed language hai, isliye iska interpreter runtime par type hints (`int`, `str`, etc.) ko ignore kar deta hai. Code bina kisi error ke run ho jata hai chahe aap galat data type hi kyun na pass kar dein. Is problem ko solve karne ke liye **mypy** ka use hota hai.\n\n### Mypy Kya Hai?\nMypy ek static type checker hai jo Python code ko execute kiye bina uske type hints ko analyze karta hai aur potential type bugs ko compile-time (static check) par hi pakad leta hai.\n\n### Setup Commands (Windows & Linux)\n```bash\n# Install mypy\npip install mypy\n\n# Verify installation\nmypy --version\n```\n\n### Code Example\nFile: `main.py`\n```python\ndef process_upi(amount: int) -> str:\n    return f\"Paid {amount}\"\n\n# Type mismatch passed as string\nresult = process_upi(\"five hundred\")\nprint(result)\n```\n\n### Running Mypy Check\n```bash\nmypy main.py\n```\n\nTerminal Output:\n```text\nmain.py:5: error: Argument 1 to \"process_upi\" has incompatible type \"str\"; expected \"int\" [arg-type]\nFound 1 error in backend check (1 file)\n```\n\n### Common Galti\nDevelopers ye sochte hain ki type hints likhne se Python code runtime par automatic error throw karega, jabki bina `mypy` run kiye Python interpreter type hints ko completely ignore kar deta hai.\n\n### Interview Mein Kaise Poocha Jaata Hai\nQ: \"Python dynamically typed hai toh static type checking ke liye aap kaunsa tool use karte hain aur ye runtime ko kaise affect karta hai?\"\nA: \"Hum `mypy` use karte hain jo static analysis karta hai. Iska runtime performance par zero impact hota hai kyunki ye sirf development time par errors detect karta hai code execution se pehle.\""
+  },
+  {
+   "point": "Pydantic BaseModel",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Pydantic BaseModel Kyun?",
+     "bullets": [
+      "Raw dicts are unsafe",
+      "Runtime data validation needed",
+      "Automatic type coercion",
+      "BaseModel solves this"
+     ],
+     "say": [
+      {
+       "hi": "Jab hamare paas Zomato ya UPI se JSON data aata hai, toh wo ek standard Python dictionary hota hai.",
+       "en": "Jab hamare paas Zomato ya UPI se JSON data aata hai, toh wo ek standard Python dictionary hota hai."
+      },
+      {
+       "hi": "Dictionary ke andar galat data type aane par code crash ho sakta hai, isliye Pydantic BaseModel zaroori hai.",
+       "en": "Dictionary ke andar galat data type aane par code crash ho sakta hai, isliye Pydantic BaseModel zaroori hai."
+      },
+      {
+       "hi": "Mypy sirf static checking karta hai, par Pydantic runtime par data ko validate aur convert karta hai.",
+       "en": "Mypy sirf static checking karta hai, par Pydantic runtime par data ko validate aur convert karta hai."
+      },
+      {
+       "hi": "Yeh hamare AI agent ke inputs aur outputs ko secure banata hai bina extra code likhe.",
+       "en": "Yeh hamare AI agent ke inputs aur outputs ko secure banata hai bina extra code likhe."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "flow",
+     "title": "Pydantic Validation Flow",
+     "steps": [
+      "Raw JSON Data",
+      "BaseModel Parse",
+      "Type Coercion",
+      "Valid Python Object"
+     ],
+     "say": [
+      {
+       "hi": "Is flow ko dekho, sabse pehle humein API se raw JSON data milta hai.",
+       "en": "Is flow ko dekho, sabse pehle humein API se raw JSON data milta hai."
+      },
+      {
+       "hi": "Uske baad hum BaseModel ka use karke data ko parse karte hain.",
+       "en": "Uske baad hum BaseModel ka use karke data ko parse karte hain."
+      },
+      {
+       "hi": "Pydantic automatic type coercion karta hai, jaise string number ko integer mein badalna.",
+       "en": "Pydantic automatic type coercion karta hai, jaise string number ko integer mein badalna."
+      },
+      {
+       "hi": "End mein hamein ek fully validated secure Python object mil jata hai.",
+       "en": "End mein hamein ek fully validated secure Python object mil jata hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Pydantic Install & Setup",
+     "lang": "bash",
+     "code": "pip install pydantic==2.6.0\npython -c \"import pydantic; print(pydantic.__version__)\"",
+     "output": "2.6.0",
+     "say": [
+      {
+       "hi": "Pydantic ko install karne ke liye terminal mein yeh pip command run karo.",
+       "en": "Pydantic ko install karne ke liye terminal mein yeh pip command run karo."
+      },
+      {
+       "hi": "Hum version 2.6.0 use kar rahe hain kyunki ye latest APIs provide karta hai.",
+       "en": "Hum version 2.6.0 use kar rahe hain kyunki ye latest APIs provide karta hai."
+      },
+      {
+       "hi": "Check karne ke liye python command chalane par output 2.6.0 aana chahiye.",
+       "en": "Check karne ke liye python command chalane par output 2.6.0 aana chahiye."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "UPI Transaction BaseModel",
+     "lang": "python",
+     "code": "from pydantic import BaseModel\n\nclass UPITransaction(BaseModel):\n    upi_id: str\n    amount: float\n    success: bool\n\ndata = {\"upi_id\": \"9876@paytm\",\n        \"amount\": \"500.50\",\n        \"success\": \"true\"}\n\ntx = UPITransaction(**data)\nprint(tx.amount)",
+     "output": "500.5",
+     "say": [
+      {
+       "hi": "Yahan humne UPITransaction naam ki class banayi hai jo BaseModel ko inherit karti hai.",
+       "en": "Yahan humne UPITransaction naam ki class banayi hai jo BaseModel ko inherit karti hai."
+      },
+      {
+       "hi": "Data dictionary mein amount string mein hai, par Pydantic usko float mein convert kar dega.",
+       "en": "Data dictionary mein amount string mein hai, par Pydantic usko float mein convert kar dega."
+      },
+      {
+       "hi": "BaseModel ke andar data pass karke humne ek valid tx object create kiya hai.",
+       "en": "BaseModel ke andar data pass karke humne ek valid tx object create kiya hai."
+      },
+      {
+       "hi": "Print karne par amount 500.5 float value ke roop mein screen par dikhega.",
+       "en": "Print karne par amount 500.5 float value ke roop mein screen par dikhega."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Validation Error Handling",
+     "lang": "python",
+     "code": "from pydantic import BaseModel, ValidationError\n\nclass ZomatoOrder(BaseModel):\n    order_id: int\n    item_count: int\n\ntry:\n    ZomatoOrder(order_id=\"abc\",\n                item_count=2)\nexcept ValidationError as e:\n    print(e.errors())",
+     "output": "[{'type': 'int_parsing', 'loc': ('order_id',), 'msg': 'Input should be a valid integer...'}]",
+     "say": [
+      {
+       "hi": "Agar data galat aata hai, toh Pydantic khud-ba-khud ek ValidationError raise karta hai.",
+       "en": "Agar data galat aata hai, toh Pydantic khud-ba-khud ek ValidationError raise karta hai."
+      },
+      {
+       "hi": "Is example mein order_id ko string abc diya hai jo ki ek integer hona chahiye.",
+       "en": "Is example mein order_id ko string abc diya hai jo ki ek integer hona chahiye."
+      },
+      {
+       "hi": "Try except block ka use karke humne us error ko catch kiya aur print kiya hai.",
+       "en": "Try except block ka use karke humne us error ko catch kiya aur print kiya hai."
+      },
+      {
+       "hi": "Output mein exact location aur message milta hai ki kahan validation fail hui hai.",
+       "en": "Output mein exact location aur message milta hai ki kahan validation fail hui hai."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Dict vs Pydantic BaseModel",
+     "left": {
+      "head": "Raw Dict",
+      "items": [
+       "No type checking",
+       "Runtime crashes possible",
+       "Manual type conversion"
+      ]
+     },
+     "right": {
+      "head": "Pydantic BaseModel",
+      "items": [
+       "Strict validation",
+       "Automatic type coercion",
+       "Clear error messages"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Dono ko compare karke dekhte hain ki raw dict aur Pydantic mein kya fark hai.",
+       "en": "Dono ko compare karke dekhte hain ki raw dict aur Pydantic mein kya fark hai."
+      },
+      {
+       "hi": "Raw dictionary mein koi type checking nahi hoti aur runtime par app crash ho sakti hai.",
+       "en": "Raw dictionary mein koi type checking nahi hoti aur runtime par app crash ho sakti hai."
+      },
+      {
+       "hi": "Wahin Pydantic BaseModel automatic type coercion aur strict validation dono provide karta hai.",
+       "en": "Wahin Pydantic BaseModel automatic type coercion aur strict validation dono provide karta hai."
+      },
+      {
+       "hi": "Production level AI applications mein humesha Pydantic ka hi use kiya jata hai.",
+       "en": "Production level AI applications mein humesha Pydantic ka hi use kiya jata hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "bullets",
+     "title": "Summary & Common Mistakes",
+     "bullets": [
+      "Pydantic parses raw dicts",
+      "Automatic coercion works great",
+      "Catch ValidationError properly",
+      "Essential for LLM Tool Calling"
+     ],
+     "say": [
+      {
+       "hi": "Aaj ke session mein humne seekha ki Pydantic BaseModel kaise data ko validate karta hai.",
+       "en": "Aaj ke session mein humne seekha ki Pydantic BaseModel kaise data ko validate karta hai."
+      },
+      {
+       "hi": "Common galti yeh hoti hai ki log ValidationError ko handle nahi karte aur app crash hoti hai.",
+       "en": "Common galti yeh hoti hai ki log ValidationError ko handle nahi karte aur app crash hoti hai."
+      },
+      {
+       "hi": "Interview mein aksar pucha jata hai ki Pydantic type hints se kaise alag kaam karta hai.",
+       "en": "Interview mein aksar pucha jata hai ki Pydantic type hints se kaise alag kaam karta hai."
+      },
+      {
+       "hi": "Next session mein hum Pydantic ke advanced validators aur field constraints ke baare mein padhenge.",
+       "en": "Next session mein hum Pydantic ke advanced validators aur field constraints ke baare mein padhenge."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### Week 2: Python Pro - Day 9: Type hints aur Pydantic (Part 4: Pydantic BaseModel)\n\n### Kyun Zaroori Hai?\n Jab hum Zomato ya UPI jaisi real-world applications banate hain, toh external APIs se data JSON format (dictionaries) mein milta hai. Standard Python dictionaries me type safety nahi hoti. Agar galat data type aa jaye, toh application beech mein crash ho sakti hai. Is problem ko solve karne ke liye hum **Pydantic BaseModel** ka use karte hain jo runtime par data validate aur convert karta hai.\n\n### Kya Hai Pydantic BaseModel?\nPydantic ek data validation library hai jo Python type annotations ka use karti hai. `BaseModel` ek class hai jisko inherit karke hum apne data schemas define karte hain. Yeh automatic type coercion (jaise string ko integer ya float me badalna) aur detailed `ValidationError` messages provide karta hai.\n\n### Setup Commands\nWindows aur Linux dono ke liye pip se pydantic install karein:\n```bash\npip install pydantic==2.6.0\n```\n\n### Code Example: UPI Transaction Validation\n```python\nfrom pydantic import BaseModel, ValidationError\n\nclass UPITransaction(BaseModel):\n    upi_id: str\n    amount: float\n    success: bool\n\n# Raw data from API (with string types)\ndata = {\n    \"upi_id\": \"9876@paytm\",\n    \"amount\": \"500.50\",\n    \"success\": \"true\"\n}\n\ntx = UPITransaction(**data)\nprint(tx.amount)  # Output: 500.5 (Converted to float automatically)\nprint(type(tx.amount)) # Output: <class 'float'>\n```\n\n### Handling Validation Errors\n```python\nfrom pydantic import BaseModel, ValidationError\n\ntry:\n    invalid_tx = UPITransaction(upi_id=\"123@ybl\", amount=\"not_a_number\", success=True)\nexcept ValidationError as e:\n    print(e.errors())\n```\n\n### Common Galti\n- **Galti:** Sirf type hints (`amount: float`) likh kar yeh sochna ki raw dict me string aane par Python khud error dega.\n- **Sahi Tarika:** Type hints runtime par check nahi hote jab tak aap `BaseModel` ya `TypeAdapter` ka use na karein.\n\n### Interview Mein Kaise Poocha Jaata Hai\n- **Q:** What is the difference between standard Python type hints and Pydantic BaseModel?\n- **Answer:** Standard type hints are only for static analysis (like Mypy) and IDEs; they do not enforce types at runtime. Pydantic BaseModel actively validates incoming data at runtime, performs type coercion, and raises `ValidationError` if the data does not match the schema."
+  },
+  {
+   "point": "validation errors",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Validation Errors Kyun Aate Hain",
+     "bullets": [
+      "Galat data type bhejna",
+      "Required field miss karna",
+      "Value range exceed hona",
+      "Pydantic ValidationError trigger karna"
+     ],
+     "say": [
+      {
+       "hi": "Jab hum API ya functions mein galat data bhejte hain, tab validation errors aate hain.",
+       "en": "Jab hum API ya functions mein galat data bhejte hain, tab validation errors aate hain."
+      },
+      {
+       "hi": "Pydantic ye errors ko pakad kar ek clear exception raise karta hai.",
+       "en": "Pydantic ye errors ko pakad kar ek clear exception raise karta hai."
+      },
+      {
+       "hi": "Ye samajhna zaroori hai ki error object ko kaise read kiya jaye.",
+       "en": "Ye samajhna zaroori hai ki error object ko kaise read kiya jaye."
+      },
+      {
+       "hi": "Isse debugging fast hoti hai aur production bugs kam hote hain.",
+       "en": "Isse debugging fast hoti hai aur production bugs kam hote hain."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "ValidationError Structure",
+     "lang": "python",
+     "code": "from pydantic import BaseModel, ValidationError\n\nclass Order(BaseModel):\n    id: int\n    amount: float\n\ntry:\n    Order(id=\"abc\", amount=\"xyz\")\nexcept ValidationError as e:\n    print(e.json())",
+     "output": "[\n  {\n    \"type\": \"int_parsing\",\n    \"loc\": [\"id\"],\n    \"msg\": \"Input should be a valid integer, unable to parse string as an integer\",\n    \"input\": \"abc\"\n  }\n]",
+     "say": [
+      {
+       "hi": "Yahan humne id mein string di jabki integer chahiye thi.",
+       "en": "Yahan humne id mein string di jabki integer chahiye thi."
+      },
+      {
+       "hi": "Try-except block mein ValidationError ko catch kiya gaya hai.",
+       "en": "Try-except block mein ValidationError ko catch kiya gaya hai."
+      },
+      {
+       "hi": "e.json method se hume JSON format mein error details milti hain.",
+       "en": "e.json method se hume JSON format mein error details milti hain."
+      },
+      {
+       "hi": "Output mein dekho loc batata hai ki kis field par error hai.",
+       "en": "Output mein dekho loc batata hai ki kis field par error hai."
+      }
+     ]
+    },
+    {
+     "type": "flow",
+     "title": "Error Handling Flow",
+     "steps": [
+      "Data Input",
+      "Type Check",
+      "Error Raised",
+      "Catch Exception"
+     ],
+     "say": [
+      {
+       "hi": "Pehle data input hota hai aur Pydantic type check karta hai.",
+       "en": "Pehle data input hota hai aur Pydantic type check karta hai."
+      },
+      {
+       "hi": "Agar type match nahi hota, toh turant error raise hota hai.",
+       "en": "Agar type match nahi hota, toh turant error raise hota hai."
+      },
+      {
+       "hi": "Tumhe apne code mein is exception ko gracefully handle karna hota hai.",
+       "en": "Tumhe apne code mein is exception ko gracefully handle karna hota hai."
+      },
+      {
+       "hi": "Ye flow production apps ko crash hone se bachata hai.",
+       "en": "Ye flow production apps ko crash hone se bachata hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Custom Error Messages",
+     "lang": "python",
+     "code": "from pydantic import BaseModel, Field, ValidationError\n\nclass User(BaseModel):\n    age: int = Field(ge=18, description=\"Must be adult\")\n\ntry:\n    User(age=15)\nexcept ValidationError as e:\n    print(e.errors()[0]['msg'])",
+     "output": "Input should be greater than or equal to 18",
+     "say": [
+      {
+       "hi": "Field validation ke sath hum constraints bhi laga sakte hain.",
+       "en": "Field validation ke sath hum constraints bhi laga sakte hain."
+      },
+      {
+       "hi": "Yahan ge equals 18 ka matlab age 18 se kam nahi honi chahiye.",
+       "en": "Yahan ge equals 18 ka matlab age 18 se kam nahi honi chahiye."
+      },
+      {
+       "hi": "Jab age 15 di gayi, toh Pydantic ne ValidationError diya.",
+       "en": "Jab age 15 di gayi, toh Pydantic ne ValidationError diya."
+      },
+      {
+       "hi": "errors method ka use karke hum specific error message nikal sakte hain.",
+       "en": "errors method ka use karke hum specific error message nikal sakte hain."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Exception vs Errors Method",
+     "left": {
+      "head": "e.json()",
+      "items": [
+       "Full error details",
+       "JSON string output",
+       "API response ke liye best"
+      ]
+     },
+     "right": {
+      "head": "e.errors()",
+      "items": [
+       "Python list format",
+       "Programmatic filtering",
+       "Custom logging ke liye best"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Pydantic error object ke paas multiple methods hote hain data extract karne ke liye.",
+       "en": "Pydantic error object ke paas multiple methods hote hain data extract karne ke liye."
+      },
+      {
+       "hi": "e dot json method poori error details ko JSON string mein convert karta hai.",
+       "en": "e dot json method poori error details ko JSON string mein convert karta hai."
+      },
+      {
+       "hi": "Wahi e dot errors method ek Python list return karta hai.",
+       "en": "Wahi e dot errors method ek Python list return karta hai."
+      },
+      {
+       "hi": "API development mein hum aksar inhi methods ka use karte hain.",
+       "en": "API development mein hum aksar inhi methods ka use karte hain."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Extracting Specific Field Error",
+     "lang": "python",
+     "code": "from pydantic import BaseModel, ValidationError\n\nclass Item(BaseModel):\n    name: str\n    price: float\n\ntry:\n    Item(price=\"invalid\")\nexcept ValidationError as e:\n    for err in e.errors():\n        print(f\"Field: {err['loc'][0]}, Error: {err['msg']}\")",
+     "output": "Field: name, Error: Field required\nField: price, Error: Input should be a valid number, unable to parse string as a number",
+     "say": [
+      {
+       "hi": "Kabhi kabhi hume loop chala kar har field ka error alag se dekhna padta hai.",
+       "en": "Kabhi kabhi hume loop chala kar har field ka error alag se dekhna padta hai."
+      },
+      {
+       "hi": "Yahan err of loc zero se hume field ka naam milta hai.",
+       "en": "Yahan err of loc zero se hume field ka naam milta hai."
+      },
+      {
+       "hi": "Aur err of msg se exact error description milti hai.",
+       "en": "Aur err of msg se exact error description milti hai."
+      },
+      {
+       "hi": "Ye technique frontend par user ko specific error dikhane ke kaam aati hai.",
+       "en": "Ye technique frontend par user ko specific error dikhane ke kaam aati hai."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Validation Error Best Practices",
+     "bullets": [
+      "Hamesha try-except block use karo",
+      "Raw error user ko mat dikhao",
+      "e.errors() se specific message extract karo",
+      "Logging mein poora error JSON save karo"
+     ],
+     "say": [
+      {
+       "hi": "Production code mein validation errors ko handle karna zaroori hai.",
+       "en": "Production code mein validation errors ko handle karna zaroori hai."
+      },
+      {
+       "hi": "Kabhi bhi raw traceback ya Pydantic error end user ko mat dikhao.",
+       "en": "Kabhi bhi raw traceback ya Pydantic error end user ko mat dikhao."
+      },
+      {
+       "hi": "Error ko parse karke ek clean aur understandable message return karo.",
+       "en": "Error ko parse karke ek clean aur understandable message return karo."
+      },
+      {
+       "hi": "Backend logs mein error JSON save karo taki debugging asaan ho.",
+       "en": "Backend logs mein error JSON save karo taki debugging asaan ho."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### Validation Errors in Pydantic\n\nJab Pydantic models mein data validate karte waqt types match nahi hote ya constraints violate hote hain, toh `ValidationError` raise hota hai.\n\n### Key Concepts\n- **ValidationError**: Pydantic ka built-in exception jo invalid data milne par aata hai.\n- **Error Location (`loc`)**: Batata hai ki kis field par error aaya hai.\n- **Error Message (`msg`)**: Error ka reason batata hai.\n- **Error Methods**: `e.json()` aur `e.errors()` ka use karke errors ko format kiya ja sakta hai.\n\n### Code Example\n```python\nfrom pydantic import BaseModel, ValidationError\n\nclass Payment(BaseModel):\n    upi_id: str\n    amount: float\n\ntry:\n    Payment(upi_id=\"user@oksbi\", amount=\"not_a_number\")\nexcept ValidationError as e:\n    print(e.errors())\n```\n\n### Common Galti\nRaw `ValidationError` ko directly API response mein bina format kiye bhej dena, jisse client side par confusion hoti hai.\n\n### Interview Mein\n**Q: Pydantic ValidationError ko custom API response mein kaise convert karoge?**\n*Ans:* Hum `try-except` block use karke exception ko catch karenge, phir `e.errors()` ya `e.json()` ka use karke relevant fields (`loc` aur `msg`) extract karke client ko ek clean JSON response return karenge."
+  },
+  {
+   "point": "model_dump aur JSON",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Model Dump Kyun Chahiye",
+     "bullets": [
+      "Python objects JSON nahi hote",
+      "API response mein JSON bhejna padta hai",
+      "model_dump method data ko dict banata hai",
+      "model_dump_json direct JSON string deta hai"
+     ],
+     "say": [
+      {
+       "hi": "Jab hamara Pydantic model validate ho jata hai, tab hamare paas ek Python object hota hai.",
+       "en": "Jab hamara Pydantic model validate ho jata hai, tab hamare paas ek Python object hota hai."
+      },
+      {
+       "hi": "Lekin database mein save karne ke liye ya API response bhejne ke liye, hamein JSON format chahiye.",
+       "en": "Lekin database mein save karne ke liye ya API response bhejne ke liye, hamein JSON format chahiye."
+      },
+      {
+       "hi": "Python objects ko direct JSON mein convert nahi kiya ja sakta, isliye Pydantic mein model_dump hota hai.",
+       "en": "Python objects ko direct JSON mein convert nahi kiya ja sakta, isliye Pydantic mein model_dump hota hai."
+      },
+      {
+       "hi": "Yeh model ko ek standard Python dictionary mein badal deta hai.",
+       "en": "Yeh model ko ek standard Python dictionary mein badal deta hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "model_dump aur model_dump_json",
+     "lang": "python",
+     "code": "from pydantic import BaseModel\n\nclass ZomatoOrder(BaseModel):\n    order_id: int\n    item: str\n    price: float\n\norder = ZomatoOrder(\n    order_id=501,\n    item=\"Biryani\",\n    price=350.0\n)\n\nprint(order.model_dump())\nprint(order.model_dump_json())",
+     "output": "{'order_id': 501, 'item': 'Biryani', 'price': 350.0}\n{\"order_id\":501,\"item\":\"Biryani\",\"price\":350.0}",
+     "say": [
+      {
+       "hi": "Yahan code mein ZomatoOrder ka ek valid object banaya gaya hai jisme order_id, item aur price hai.",
+       "en": "Yahan code mein ZomatoOrder ka ek valid object banaya gaya hai jisme order_id, item aur price hai."
+      },
+      {
+       "hi": "order.model_dump() call karne par output ek Python dictionary milta hai.",
+       "en": "order.model_dump() call karne par output ek Python dictionary milta hai."
+      },
+      {
+       "hi": "Wahi order.model_dump_json() call karne par ek valid JSON string milti hai.",
+       "en": "Wahi order.model_dump_json() call karne par ek valid JSON string milti hai."
+      },
+      {
+       "hi": "Donon methods alag alag zaroorat ke hisaab se use kiye jaate hain.",
+       "en": "Donon methods alag alag zaroorat ke hisaab se use kiye jaate hain."
+      }
+     ]
+    },
+    {
+     "type": "flow",
+     "title": "Pydantic to JSON Flow",
+     "steps": [
+      "Pydantic Object",
+      "model_dump()",
+      "Python Dict",
+      "json.dumps()",
+      "JSON String"
+     ],
+     "say": [
+      {
+       "hi": "Ab is flow ko dhyan se dekho ki data kaise convert hota hai.",
+       "en": "Ab is flow ko dhyan se dekho ki data kaise convert hota hai."
+      },
+      {
+       "hi": "Pehle hamare paas Pydantic object hota hai jo memory mein rehta hai.",
+       "en": "Pehle hamare paas Pydantic object hota hai jo memory mein rehta hai."
+      },
+      {
+       "hi": "model_dump() method use karke hum ise Python dictionary mein badalte hain.",
+       "en": "model_dump() method use karke hum ise Python dictionary mein badalte hain."
+      },
+      {
+       "hi": "Aur agar direct string chahiye toh model_dump_json() seedhe JSON string de deta hai.",
+       "en": "Aur agar direct string chahiye toh model_dump_json() seedhe JSON string de deta hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "compare",
+     "title": "model_dump vs model_dump_json",
+     "left": {
+      "head": "model_dump",
+      "items": [
+       "Returns Python dict",
+       "Easy to modify fields",
+       "Used internally in code",
+       "Fast execution speed"
+      ]
+     },
+     "right": {
+      "head": "model_dump_json",
+      "items": [
+       "Returns JSON string",
+       "Direct API response",
+       "Better for network transfer",
+       "Includes strict formatting"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Dono methods mein kya antar hai, yeh samajhna bahut zaroori hai.",
+       "en": "Dono methods mein kya antar hai, yeh samajhna bahut zaroori hai."
+      },
+      {
+       "hi": "model_dump() hamein Python dictionary deta hai jisme hum badlav kar sakte hain.",
+       "en": "model_dump() hamein Python dictionary deta hai jisme hum badlav kar sakte hain."
+      },
+      {
+       "hi": "model_dump_json() ek string return karta hai jo network par bhejne ke liye best hoti hai.",
+       "en": "model_dump_json() ek string return karta hai jo network par bhejne ke liye best hoti hai."
+      },
+      {
+       "hi": "API development mein dono ka alag alag jagah use hota hai.",
+       "en": "API development mein dono ka alag alag jagah use hota hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Nested Models Dump",
+     "lang": "python",
+     "code": "from pydantic import BaseModel\n\nclass Address(BaseModel):\n    city: str\n    pin: int\n\nclass User(BaseModel):\n    name: str\n    address: Address\n\nloc = Address(city=\"Delhi\", pin=110001)\nusr = User(name=\"Amit\", address=loc)\n\nprint(usr.model_dump())",
+     "output": "{'name': 'Amit', 'address': {'city': 'Delhi', 'pin': 110001}}",
+     "say": [
+      {
+       "hi": "Agar tumhare paas nested models hain, yaani ek model ke andar dusra model hai, tab kya hota hai?",
+       "en": "Agar tumhare paas nested models hain, yaani ek model ke andar dusra model hai, tab kya hota hai?"
+      },
+      {
+       "hi": "Yahan User model ke andar Address model ka object diya gaya hai.",
+       "en": "Yahan User model ke andar Address model ka object diya gaya hai."
+      },
+      {
+       "hi": "Jab hum usr.model_dump() chalate hain, toh Pydantic sare nested objects ko bhi dictionary mein badal deta hai.",
+       "en": "Jab hum usr.model_dump() chalate hain, toh Pydantic sare nested objects ko bhi dictionary mein badal deta hai."
+      },
+      {
+       "hi": "Output mein tumhe ek poori recursive dictionary milti hai.",
+       "en": "Output mein tumhe ek poori recursive dictionary milti hai."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Advanced Dump Parameters",
+     "bullets": [
+      "exclude parameter fields hatata hai",
+      "include parameter sirf zaroori fields rakhta hai",
+      "by_alias camelCase output ke liye",
+      "exclude_none null values hata deta hai"
+     ],
+     "say": [
+      {
+       "hi": "Kabhi kabhi hamein sabhi fields dump mein nahi chahiye hote.",
+       "en": "Kabhi kabhi hamein sabhi fields dump mein nahi chahiye hote."
+      },
+      {
+       "hi": "Tum exclude parameter ka use karke kisi sensitive field ko hata sakte ho.",
+       "en": "Tum exclude parameter ka use karke kisi sensitive field ko hata sakte ho."
+      },
+      {
+       "hi": "exclude_none se woh fields hat jate hain jinki value None hoti hai.",
+       "en": "exclude_none se woh fields hat jate hain jinki value None hoti hai."
+      },
+      {
+       "hi": "by_alias parameter se Python ke snake_case fields JSON ke camelCase mein badal jate hain.",
+       "en": "by_alias parameter se Python ke snake_case fields JSON ke camelCase mein badal jate hain."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Exclude aur By Alias",
+     "lang": "python",
+     "code": "from pydantic import BaseModel, Field\n\nclass Profile(BaseModel):\n    username: str\n    password_hash: str = Field(alias=\"passwordHash\")\n    email: str | None = None\n\np = Profile(username=\"rahul\", password_hash=\"12345\")\n\nprint(p.model_dump(exclude={\"password_hash\"}))\nprint(p.model_dump(by_alias=True, exclude_none=True))",
+     "output": "{'username': 'rahul', 'password_hash': '12345', 'email': None}\n{'username': 'rahul', 'passwordHash': '12345'}",
+     "say": [
+      {
+       "hi": "Is code example mein humne password_hash ko exclude kiya hai taaki woh leak na ho.",
+       "en": "Is code example mein humne password_hash ko exclude kiya hai taaki woh leak na ho."
+      },
+      {
+       "hi": "Pehle print mein password_hash dikh raha hai kyunki humne sirf exclude set pass kiya hai.",
+       "en": "Pehle print mein password_hash dikh raha hai kyunki humne sirf exclude set pass kiya hai."
+      },
+      {
+       "hi": "Dusre print mein by_alias=True aur exclude_none=True use kiya gaya hai.",
+       "en": "Dusre print mein by_alias=True aur exclude_none=True use kiya gaya hai."
+      },
+      {
+       "hi": "Isse output bilkul clean aur API friendly ho jata hai.",
+       "en": "Isse output bilkul clean aur API friendly ho jata hai."
+      }
+     ]
+    }
+   ],
+   "notes": "### Week 2: Python Pro - Day 9: Type hints aur Pydantic (Part 6: model_dump aur JSON)\n\n### Kyun (Real Problem)\nJab aap Pydantic models ka use karke data validate kar lete hain, toh woh Python objects ban jaate hain. Lekin application ke andar data ko database mein store karne ke liye ya FastAPI / Flask ke through client ko response bhejne ke liye aapko us data ko JSON format mein convert karna padta hai. Manual conversion error-prone hoti hai.\n\n### Kya (Definition & Solution)\nPydantic models mein built-in methods hote hain jaise `model_dump()` aur `model_dump_json()`. Yeh methods validated data ko efficiently standard Python dictionaries ya JSON strings mein convert karte hain.\n\n### Kaise (Code Implementation)\n```python\nfrom pydantic import BaseModel, Field\n\nclass IRCTCBooking(BaseModel):\n    pnr: str\n    train_no: int\n    passenger_name: str | None = None\n\nbooking = IRCTCBooking(\n    pnr=\"1234567890\",\n    train_no=12951\n)\n\n# Python dictionary\nprint(booking.model_dump())\n\n# JSON string\nprint(booking.model_dump_json())\n\n# Excluding None values\nprint(booking.model_dump(exclude_none=True))\n```\n\n### Setup Commands\n```bash\npip install pydantic\n```\n\n### Common Galti\nDevelopers aksar `dict()` method ka use karte hain jo Pydantic v1 mein hota tha. Pydantic v2 mein `dict()` deprecated ho gaya hai, hamesha `model_dump()` ka hi use karein.\n\n### Interview Mein Kaise Poocha Jaata Hai\nQ: Pydantic v2 mein `model_dump()` aur `model_dump_json()` mein kya antar hai?\nA: `model_dump()` ek Python dictionary return karta hai jabki `model_dump_json()` ek serialized JSON string return karta hai. Network transmission ke liye `model_dump_json()` zyada fast aur efficient hota hai."
+  }
+ ],
+ "recap": [],
+ "quiz": [
+  {
+   "q": "Python mein static type checking ke liye kaunsa tool use hota hai?",
+   "options": [
+    "pytest",
+    "mypy",
+    "pylint",
+    "black"
+   ],
+   "answer": 1,
+   "why": "mypy ek popular static type checker hai jo Python code mein type hints ko verify karta hai."
+  },
+  {
+   "q": "Pydantic mein kis class se inherit karke models banaye jaate hain?",
+   "options": [
+    "BaseModel",
+    "DataClass",
+    "SchemaModel",
+    "ValidateModel"
+   ],
+   "answer": 0,
+   "why": "Pydantic mein data validation ke liye pydantic library se BaseModel class ko inherit karna padta hai."
+  },
+  {
+   "q": "Agar koi required field Pydantic model mein missing ho, toh kya raise hota hai?",
+   "options": [
+    "KeyError",
+    "TypeError",
+    "ValidationError",
+    "ValueError"
+   ],
+   "answer": 2,
+   "why": "Pydantic data match na hone par ya missing fields hone par ValidationError raise karta hai."
+  },
+  {
+   "q": "Pydantic model ko Python dictionary mein badalne ke liye kaunsa method use hota hai?",
+   "options": [
+    "to_dict()",
+    "model_dump()",
+    "dict_dump()",
+    "as_dict()"
+   ],
+   "answer": 1,
+   "why": "Pydantic v2 mein model ko dict mein convert karne ke liye model_dump() method ka use hota hai."
+  },
+  {
+   "q": "Union[int, str] ka kya matlab hota hai?",
+   "options": [
+    "Sirf integer value aayegi",
+    "Sirf string value aayegi",
+    "Value ya toh int ya fir str ho sakti hai",
+    "Value dono int aur str ek sath hogi"
+   ],
+   "answer": 2,
+   "why": "Union[int, str] ka matlab hai ki variable ki value integer ya string kuch bhi ho sakti hai."
+  }
+ ],
+ "interview": [
+  {
+   "q": "Python mein type hints ka runtime par kya asar padta hai?",
+   "a": "Type hints ka runtime par performance ya execution par koi asar nahi padta kyunki Python interpreter inhe ignore kar deta hai. Ye sirf developer ke liye aur IDE/static checkers (jaise mypy) ke liye hote hain taaki code readability aur error detection behtar ho sake."
+  },
+  {
+   "q": "Standard dataclasses aur Pydantic BaseModel mein kya antar hai?",
+   "a": "Python standard dataclasses sirf data store karne ke liye hoti hain aur automatic type validation nahi karti hain. Wahi doosri taraf, Pydantic BaseModel runtime par strict type coercion aur data validation karta hai, aur galat data aane par ValidationError deta hai."
+  },
+  {
+   "q": "Pydantic mein Field validation aur model validation mein kya farak hai?",
+   "a": "Field validation (@field_validator) kisi ek specific field ke data ko validate karta hai, jabki model validation (@model_validator) poore model ke banne ke baad multiple fields ke beech ke relation ko check karne ke liye use hota hai."
+  }
+ ],
+ "practice": "1. Pydantic install karo (pip install pydantic) aur ek SignupModel class banao BaseModel se inherit karke.\n2. Fields define karo: username (str), email (str), age (int, optional with default), aur terms_accepted (bool).\n3. Ek valid user data dictionary pass karke object create karo aur print karo.\n4. Ek invalid data dictionary pass karo (jaise age ki jagah string) aur try-except block lagakar ValidationError ko handle karo.\n5. Model object par model_dump() call karke output dictionary ko check karo.",
+ "summary": "Type hints aur mypy ki madad se code ki readability aur static type safety improve hoti hai, jabki Pydantic runtime par data validation aur parsing ke liye industry standard hai.",
+ "yt_title": "Pydantic aur Type Hints: Python Data Validation Guide (Hindi)",
+ "yt_hook": "Pydantic aur Type Hints seekho! LLM apps aur APIs mein data validation aur bugs fix karne ka professional tarika step-by-step samjho.",
+ "yt_learn": [
+  "Type hints kyun zaroori hain",
+  "list, dict, Optional aur Union ka use",
+  "mypy se static type checking",
+  "Pydantic BaseModel ka setup",
+  "ValidationError ko handle karna",
+  "model_dump aur JSON serialization"
+ ],
+ "yt_tags": [
+  "pydantic python",
+  "type hints python",
+  "python data validation",
+  "pydantic basemodel",
+  "mypy python tutorial",
+  "python type hinting in hindi",
+  "pydantic v2 tutorial",
+  "python backend engineering",
+  "fastapi data validation",
+  "devdhaaba python",
+  "learn python in hindi",
+  "python error handling",
+  "json serialization python",
+  "python union optional",
+  "senior python engineer course"
+ ]
+}
