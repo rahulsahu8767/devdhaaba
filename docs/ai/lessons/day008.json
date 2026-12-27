@@ -1,0 +1,1723 @@
+{
+ "day": {
+  "day": 8,
+  "week": 2,
+  "week_title": "Python Pro: OOP, Async aur Tooling",
+  "phase": "Python",
+  "kind": "lesson",
+  "title": "OOP in Python",
+  "points": [
+   "class, __init__, self",
+   "instance vs class attributes",
+   "inheritance aur super()",
+   "dunder methods (__str__, __repr__, __eq__)",
+   "dataclasses",
+   "@property"
+  ],
+  "practice": "BankAccount class dataclass ke saath",
+  "track": "ai",
+  "slot": 1
+ },
+ "sections": [
+  {
+   "point": "class, __init__, self",
+   "scenes": [
+    {
+     "type": "compare",
+     "title": "Procedural Data vs OOP State",
+     "left": {
+      "head": "Dictionary / Tuple Approach",
+      "items": [
+       "No schema guarantee",
+       "Functions live far away",
+       "Accidental key mutation",
+       "Silent runtime KeyError"
+      ]
+     },
+     "right": {
+      "head": "OOP Class Approach",
+      "items": [
+       "Strict instance blueprint",
+       "Data and logic bundled",
+       "Controlled attribute mutation",
+       "Fail-fast attribute check"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Production code में जब तुम pure dictionary यूज़ करके UPI transaction का data भेजते हो, तो schema की कोई guarantee नहीं होती।",
+       "en": "Production code mein jab tum pure dictionary use karke UPI transaction ka data bhejte ho, to schema ki koi guarantee nahi hoti."
+      },
+      {
+       "hi": "एक function txn_id ढूँढता है, दूसरा गलती से transaction_id लिख देता है और runtime पर code फट जाता है।",
+       "en": "Ek function txn_id dhoondhta hai, doosra galti se transaction_id likh deta hai aur runtime par code fat jaata hai."
+      },
+      {
+       "hi": "Object Oriented Programming हमें एक blueprint बनाने का control देती है, जहाँ data और उसे modify करने वाले functions एक जगह बंधे होते हैं।",
+       "en": "Object Oriented Programming humein ek blueprint banane ka control deti hai, jahan data aur use modify karne wale functions ek jagah bandhe hote hain."
+      },
+      {
+       "hi": "इस bundling को हम Encapsulation कहते हैं, जो AI pipelines और backend systems दोनों की foundational requirement है।",
+       "en": "Is bundling ko hum Encapsulation kehte hain, jo AI pipelines aur backend systems dono ki foundational requirement hai."
+      },
+      {
+       "hi": "Python में इसी blueprint को class कहते हैं और memory में allocate हुई real copy को object कहते हैं।",
+       "en": "Python mein isi blueprint ko class kehte hain aur memory mein allocate hui real copy ko object kehte hain."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "bullets",
+     "title": "Class: The Logical Blueprint",
+     "bullets": [
+      "Defines attributes and methods",
+      "Occupies no data memory",
+      "Creates independent live instances",
+      "Enforces structured behavior"
+     ],
+     "say": [
+      {
+       "hi": "Class खुद में कोई dynamic data hold नहीं करती, यह केवल एक design या rulebook की तरह RAM में register होती है।",
+       "en": "Class khud mein koi dynamic data hold nahi karti, yeh keval ek design ya rulebook ki tarah RAM mein register hoti hai."
+      },
+      {
+       "hi": "जैसे IRCTC reservation system में ticket का layout एक class है, पर तुम्हारी booked ticket एक actual object है।",
+       "en": "Jaise IRCTC reservation system mein ticket ka layout ek class hai, par tumhari booked ticket ek actual object hai."
+      },
+      {
+       "hi": "जब तुम class को call करते हो, तब Python OS से RAM का एक chunk माँगता है और नया object बनाता है।",
+       "en": "Jab tum class ko call karte ho, tab Python OS se RAM ka ek chunk maangta hai aur naya object banata hai."
+      },
+      {
+       "hi": "हर object के पास अपने खुद के variables होते हैं, जिन्हें instance attributes कहा जाता है।",
+       "en": "Har object ke paas apne khud ke variables hote hain, jinhein instance attributes kaha jaata hai."
+      },
+      {
+       "hi": "अब समझते हैं कि memory allocation के ठीक बाद object के अंदर data fill कैसे होता है।",
+       "en": "Ab samajhte hain ki memory allocation ke theek baad object ke andar data fill kaise hota hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "flow",
+     "title": "Instance Creation Lifecycle",
+     "steps": [
+      "Call ClassName()",
+      "__new__ allocates memory",
+      "__init__ initializes state",
+      "Reference assigned to var"
+     ],
+     "say": [
+      {
+       "hi": "जब तुम code में ClassName() लिखते हो, तो Python background में दो magic methods sequentially execute करता है।",
+       "en": "Jab tum code mein ClassName() likhte ho, to Python background mein do magic methods sequentially execute karta hai."
+      },
+      {
+       "hi": "पहला method __new__ कहलाता है, जो actually empty object memory block create करता है।",
+       "en": "Pehla method __new__ kehlata hai, jo actually empty object memory block create karta hai."
+      },
+      {
+       "hi": "उसके तुरंत बाद Python __init__ method को call करता है, ताकि उस memory block में initial data populate किया जा सके।",
+       "en": "Uske turant baad Python __init__ method ko call karta hai, taaki us memory block mein initial data populate kiya ja sake."
+      },
+      {
+       "hi": "Fresher अक्सर सोचते हैं कि __init__ object बनाता है, लेकिन __init__ सिर्फ object को initialize करता है, create नहीं।",
+       "en": "Fresher aksar sochte hain ki __init__ object banata hai, lekin __init__ sirf object ko initialize karta hai, create nahi."
+      },
+      {
+       "hi": "Initialization complete होते ही object का memory address तुम्हारी variable को assign हो जाता है।",
+       "en": "Initialization complete hote hi object ka memory address tumhari variable ko assign ho jaata hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Class aur __init__ ka Basic Implementation",
+     "lang": "python",
+     "code": "class UPITransaction:\n    def __init__(self, txn_id: str, amount: float):\n        self.txn_id = txn_id\n        self.amount = amount\n        self.status = \"PENDING\"\n\ntxn1 = UPITransaction(\"TXN_9871\", 450.0)\ntxn2 = UPITransaction(\"TXN_9872\", 1200.0)\n\nprint(txn1.txn_id, txn1.amount, txn1.status)\nprint(txn2.txn_id, txn2.amount, txn2.status)",
+     "output": "TXN_9871 450.0 PENDING\nTXN_9872 1200.0 PENDING",
+     "say": [
+      {
+       "hi": "Line number one पर हमने UPITransaction class define की, जो PascalCase convention follow करती है।",
+       "en": "Line number one par humne UPITransaction class define ki, jo PascalCase convention follow karti hai."
+      },
+      {
+       "hi": "Line two पर def __init__ method define किया, जिसके parameters में self, txn_id और amount लिए गए हैं।",
+       "en": "Line two par def __init__ method define kiya, jiske parameters mein self, txn_id aur amount liye gaye hain."
+      },
+      {
+       "hi": "Line three aur four पर self.txn_id aur self.amount लिखकर हमने incoming values को specific object के attributes बना दिया।",
+       "en": "Line three aur four par self.txn_id aur self.amount likhkar humne incoming values ko specific object ke attributes bana diya."
+      },
+      {
+       "hi": "Line five पर self.status को default value 'PENDING' दी, ताकि हर नया transaction सुरक्षित state से start हो।",
+       "en": "Line five par self.status ko default value 'PENDING' di, taaki har naya transaction surakshit state se start ho."
+      },
+      {
+       "hi": "Line seven और eight पर txn1 और txn2 instantiate हुए, दोनों के memory blocks में data completely isolated रहता है।",
+       "en": "Line seven aur eight par txn1 aur txn2 instantiate hue, dono ke memory blocks mein data completely isolated rehta hai."
+      }
+     ]
+    },
+    {
+     "type": "flow",
+     "title": "self Execution Mechanics",
+     "steps": [
+      "txn1.get_amount()",
+      "Python expands syntax",
+      "UPITransaction.get_amount(txn1)",
+      "self captures txn1 pointer"
+     ],
+     "say": [
+      {
+       "hi": "अब सबसे crucial सवाल उठता है: method के arguments में यह self क्या है और यह क्यों compulsory है?",
+       "en": "Ab sabse crucial sawal uthta hai: method ke arguments mein yeh self kya hai aur yeh kyon compulsory hai?"
+      },
+      {
+       "hi": "Java या C++ में object reference implicitly pass होता है जिसे 'this' कहते हैं, पर Python का philosophy है explicit is better than implicit.",
+       "en": "Java ya C++ mein object reference implicitly pass hota hai jise 'this' kehte hain, par Python ka philosophy hai explicit is better than implicit."
+      },
+      {
+       "hi": "जब तुम txn1.get_amount() call करते हो, तो Python runtime internally उसे UPITransaction.get_amount(txn1) बना देता है।",
+       "en": "Jab tum txn1.get_amount() call karte ho, to Python runtime internally use UPITransaction.get_amount(txn1) bana deta hai."
+      },
+      {
+       "hi": "यानी caller instance automatically function के पहले argument में pass हो जाता है, जिसे standard convention के तहत self नाम दिया गया है।",
+       "en": "Yaani caller instance automatically function ke pehle argument mein pass ho jaata hai, jise standard convention ke tehat self naam diya gaya hai."
+      },
+      {
+       "hi": "अगर self नहीं लिखोगे, तो Python argument mismatch की वजह से TypeError throw करेगा।",
+       "en": "Agar self nahi likhoge, to Python argument mismatch ki wajah se TypeError throw karega."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "self Behind-The-Scenes Proof",
+     "lang": "python",
+     "code": "class UPITransaction:\n    def __init__(self, txn_id: str):\n        self.txn_id = txn_id\n\n    def get_id(self):\n        return self.txn_id\n\ntxn = UPITransaction(\"TXN_CRUNCH_01\")\n\n# Approach A: Standard OOP call\nres_a = txn.get_id()\n\n# Approach B: Explicit class call\nres_b = UPITransaction.get_id(txn)\n\nprint(res_a == res_b)",
+     "output": "True",
+     "say": [
+      {
+       "hi": "इस snippet को ध्यान से देखो, यह line by line prove करता है कि self object reference के अलावा कुछ नहीं है।",
+       "en": "Is snippet ko dhyan se dekho, yeh line by line prove karta hai ki self object reference ke alawa kuch nahi hai."
+      },
+      {
+       "hi": "Line four में get_id method सिर्फ self parameter accept करता है और self.txn_id return करता है।",
+       "en": "Line four mein get_id method sirf self parameter accept karta hai aur self.txn_id return karta hai."
+      },
+      {
+       "hi": "Line ten पर हमने standard OOP syntax use किया txn.get_id(), जहाँ dot operator instance method invoke कर रहा है।",
+       "en": "Line ten par humne standard OOP syntax use kiya txn.get_id(), jahan dot operator instance method invoke kar raha hai."
+      },
+      {
+       "hi": "Line thirteen पर हमने class से directly method call किया और txn object को explicitly first argument pass किया।",
+       "en": "Line thirteen par humne class se directly method call kiya aur txn object ko explicitly first argument pass kiya."
+      },
+      {
+       "hi": "Output True आता है, क्योंकि Approach A internally exactly Approach B में convert होती है।",
+       "en": "Output True aata hai, kyonki Approach A internally exactly Approach B mein convert hoti hai."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Common Bug: Local Variable vs Instance Variable",
+     "lang": "python",
+     "code": "class Order:\n    def __init__(self, item: str, price: float):\n        item = item  # BUG: Stored in stack frame, not instance!\n        self.price = price\n\norder = Order(\"Paneer Pizza\", 320.0)\nprint(\"Price:\", order.price)\ntry:\n    print(order.item)\nexcept AttributeError as err:\n    print(\"Crash:\", err)",
+     "output": "Price: 320.0\nCrash: 'Order' object has no attribute 'item'",
+     "say": [
+      {
+       "hi": "Freshers सबसे आम गलती Line three पर करते हैं: वो self.item = item लिखने के बजाय item = item लिख देते हैं।",
+       "en": "Freshers sabse aam galti Line three par karte hain: wo self.item = item likhne ke bajay item = item likh dete hain."
+      },
+      {
+       "hi": "जब तुम बिना self के variable assign करते हो, तो वो variable __init__ method के local stack frame तक सीमित रह जाता है।",
+       "en": "Jab tum bina self ke variable assign karte ho, to wo variable __init__ method ke local stack frame tak seemit reh jaata hai."
+      },
+      {
+       "hi": "जैसे ही __init__ execution finish करता है, वो local variable garbage collect होकर vanish हो जाता है।",
+       "en": "Jaise hi __init__ execution finish karta hai, wo local variable garbage collect hokar vanish ho jaata hai."
+      },
+      {
+       "hi": "Line nine पर जब तुम order.item access करने की कोशिश करते हो, तो Python AttributeError throw कर देता है।",
+       "en": "Line nine par jab tum order.item access karne ki koshish karte ho, to Python AttributeError throw kar deta hai."
+      },
+      {
+       "hi": "Rule याद रखो: अगर variable को object की lifetime तक persist कराना है, तो self dot prefix mandatory है।",
+       "en": "Rule yaad rakho: agar variable ko object ki lifetime tak persist karana hai, to self dot prefix mandatory hai."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Interview Questions: class, __init__, self",
+     "bullets": [
+      "__init__ returns None, never a value",
+      "__new__ is actual allocator constructor",
+      "self is valid convention, not keyword",
+      "id(self) matches id(instance)"
+     ],
+     "say": [
+      {
+       "hi": "Interview में senior engineers पहला question पूछते हैं: क्या __init__ method कोई value return कर सकता है?",
+       "en": "Interview mein senior engineers pehla question poochte hain: kya __init__ method koi value return kar sakta hai?"
+      },
+      {
+       "hi": "Answer है बिल्कुल नहीं। अगर तुम __init__ के अंदर return 10 लिखोगे, तो Python runtime पर TypeError raise करेगा।",
+       "en": "Answer hai bilkul nahi. Agar tum __init__ ke andar return 10 likhoge, to Python runtime par TypeError raise karega."
+      },
+      {
+       "hi": "दूसरा सवाल: क्या self एक Python keyword है? नहीं, self सिर्फ एक strong community convention है।",
+       "en": "Doosra sawal: kya self ek Python keyword hai? Nahi, self sirf ek strong community convention hai."
+      },
+      {
+       "hi": "तुम self की जगह 'this' या अपना नाम भी लिख सकते हो और code run होगा, लेकिन PEP 8 violation की वजह से production code में ऐसा कभी नहीं करते।",
+       "en": "Tum self ki jagah 'this' ya apna naam bhi likh sakte ho aur code run hoga, lekin PEP 8 violation ki wajah se production code mein aisa kabhi nahi karte."
+      },
+      {
+       "hi": "तीसरा सवाल: id(self) और id(object) में क्या relation है? दोनों exact same hexadecimal memory address point करते हैं।",
+       "en": "Teesra sawal: id(self) aur id(object) mein kya relation hai? Dono exact same hexadecimal memory address point karte hain."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### OOP in Python: class, __init__, and self\n\nObject Oriented Programming (OOP) is a paradigm that structures software design around data (attributes) and behavior (methods), rather than isolated functions and loose dictionaries.\n\n---\n\n### 1. The Core Problem: Why Not Plain Dictionaries?\nWhen building systems like UPI settlement engines or LLM prompt pipelines using raw dictionaries:\n- Keys can be misspelled (`txn_id` vs `transaction_id`), leading to silent runtime `KeyError`.\n- Business logic functions remain detached from the state they mutate.\n- Validation logic has to be repeated across every module.\n\nClasses solve this by enforcing a formal contract and encapsulating data with behavior.\n\n---\n\n### 2. Class vs Object (Instance)\n- **Class:** A blueprint stored in the code segment of memory. It defines what attributes and methods any created entity will possess.\n- **Object (Instance):** An active allocation of memory on the heap created dynamically using the class blueprint.\n\n```python\n# Environment Verification\n# Python >= 3.10 recommended\nimport sys\nprint(sys.version)\n```\n\n---\n\n### 3. Object Creation Pipeline: `__new__` vs `__init__`\nWhen an instantiation call like `txn = UPITransaction(...)` occurs:\n1. `__new__(cls, *args, **kwargs)`: Allocates the physical heap memory block for the object and returns the instance pointer.\n2. `__init__(self, *args, **kwargs)`: Receives the newly created instance as `self` and assigns initial values to instance attributes.\n\n> Note: `__init__` must always return `None`. Returning any non-None value raises a runtime `TypeError`.\n\n---\n\n### 4. Hands-on Code Example: UPI Transaction Entity\n\nCreate a script named `upi_engine.py`:\n\n```python\nclass UPITransaction:\n    def __init__(self, txn_id: str, payer: str, payee: str, amount: float):\n        # Instance attributes bound via self\n        self.txn_id = txn_id\n        self.payer = payer\n        self.payee = payee\n        self.amount = amount\n        self.status = \"INITIATED\"\n\n    def settle(self):\n        self.status = \"SUCCESS\"\n        return f\"Transaction {self.txn_id} settled successfully for INR {self.amount}\"\n\n\nif __name__ == \"__main__\":\n    txn = UPITransaction(\"TXN_IND_001\", \"sharma@okhdfc\", \"zomato@icici\", 340.50)\n    print(f\"ID: {txn.txn_id} | Status: {txn.status}\")\n    settlement_msg = txn.settle()\n    print(settlement_msg)\n    print(f\"Final Status: {txn.status}\")\n```\n\n#### Execution Commands\n\n**Windows (PowerShell / Command Prompt):**\n```bash\npython upi_engine.py\n```\n\n**Linux / macOS Terminal:**\n```bash\npython3 upi_engine.py\n```\n\n#### Terminal Output:\n```text\nID: TXN_IND_001 | Status: INITIATED\nTransaction TXN_IND_001 settled successfully for INR 340.5\nFinal Status: SUCCESS\n```\n\n---\n\n### 5. Demystifying `self`\n- `self` is the explicit first parameter of every instance method in Python.\n- When you invoke `txn.settle()`, Python translates it to:\n  ```python\n  UPITransaction.settle(txn)\n  ```\n- Python does not use a hidden pointer keyword like `this` in Java/C++. The passing is explicit in method definitions, but handled automatically at the call site.\n\n---\n\n### 6. Common Galti (Frequent Developer Mistake)\n**Forgetting `self.` when assigning inside `__init__`:**\n```python\nclass Order:\n    def __init__(self, item_name, price):\n        item_name = item_name  # BUG: Local variable! Destroyed on method exit.\n        self.price = price     # Correct instance attribute.\n\no = Order(\"Thali\", 180)\n# o.item_name will throw AttributeError: 'Order' object has no attribute 'item_name'\n```\nAlways bind variables to `self` if you need them to persist across the lifespan of the instance.\n\n---\n\n### 7. Interview Mein Kaise Poocha Jaata Hai?\n- **Q1: Can we rename `self` to something else?**\n  *Answer:* Yes. `self` is not a Python reserved keyword; it is a PEP 8 naming convention. However, renaming it breaks team standards and static analysis linters.\n- **Q2: What is the primary difference between `__new__` and `__init__`?**\n  *Answer:* `__new__` is the actual constructor method that creates and returns the object reference. `__init__` is the initializer method that takes the created reference (`self`) and configures attributes."
+  },
+  {
+   "point": "instance vs class attributes",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Problem: Shared vs Unique State",
+     "bullets": [
+      "Har order ka total amount alag",
+      "Platform fee sabhi ke liye same",
+      "Duplicate memory allocation se bacho",
+      "Centralized configuration update zaroori"
+     ],
+     "say": [
+      {
+       "hi": "मान लो तुम Zomato के लिए एक Order Management System डिजाइन कर रहे हो।",
+       "en": "Maan lo tum Zomato ke liye ek Order Management System design kar rahe ho."
+      },
+      {
+       "hi": "हर customer का order ID, item name, और payable amount बिल्कुल unique होता है।",
+       "en": "Har customer ka order ID, item name, aur payable amount bilkul unique hota hai."
+      },
+      {
+       "hi": "लेकिन platform fee या GST rate हर order के लिए globally identical होना चाहिए।",
+       "en": "Lekin platform fee ya GST rate har order ke liye globally identical hona chahiye."
+      },
+      {
+       "hi": "अगर तुम shared data को हर object में copy करोगे, तो memory waste होगी।",
+       "en": "Agar tum shared data ko har object mein copy karoge, to memory waste hogi."
+      },
+      {
+       "hi": "यहीं पर Python में instance attributes और class attributes का differentiation काम आता है।",
+       "en": "Yahin par Python mein instance attributes aur class attributes ka differentiation kaam aata hai."
+      },
+      {
+       "hi": "आज हम समझेंगे कि Python memory level पर इन दोनों data types को कैसे isolate करता है।",
+       "en": "Aaj hum samjhenge ki Python memory level par in dono data types ko kaise isolate karta hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "compare",
+     "title": "Class vs Instance Attributes",
+     "left": {
+      "head": "Class Attributes",
+      "items": [
+       "Class definition ke andar defined",
+       "Sabhi instances mein shared",
+       "Class namespace memory store",
+       "ClassName.var se access"
+      ]
+     },
+     "right": {
+      "head": "Instance Attributes",
+      "items": [
+       "__init__ ke andar self se",
+       "Har object ka unique data",
+       "Instance namespace memory store",
+       "self.var se access"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Class attribute वह variable होता है जो सीधे class block के अंदर declare किया जाता है।",
+       "en": "Class attribute woh variable hota hai jo seedhe class block ke andar declare kiya jata hai."
+      },
+      {
+       "hi": "यह variable उस class से बनने वाले सभी objects के बीच strictly share होता है।",
+       "en": "Yeh variable us class se banne wale sabhi objects ke beech strictly share hota hai."
+      },
+      {
+       "hi": "दूसरी तरफ, instance attribute सिर्फ specific object का private data hold करता है।",
+       "en": "Doosri taraf, instance attribute sirf specific object ka private data hold karta hai."
+      },
+      {
+       "hi": "Instance attributes को हमेशा __init__ constructor के अंदर self keyword से bind किया जाता है।",
+       "en": "Instance attributes ko hamesha __init__ constructor ke andar self keyword se bind kiya jata hai."
+      },
+      {
+       "hi": "Memory level पर class attributes class object के dictionary में, और instance attributes object dictionary में रहते हैं।",
+       "en": "Memory level par class attributes class object ke dictionary mein, aur instance attributes object dictionary mein rehte hain."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "flow",
+     "title": "Python Attribute Lookup Flow",
+     "steps": [
+      "Access obj.attribute",
+      "Check obj.__dict__",
+      "Found? Return value",
+      "Check Class.__dict__",
+      "NotFound? AttributeError"
+     ],
+     "say": [
+      {
+       "hi": "जब भी तुम code में object.attribute लिखते हो, Python एक fixed lookup algorithm follow करता है।",
+       "en": "Jab bhi tum code mein object.attribute likhte ho, Python ek fixed lookup algorithm follow karta hai."
+      },
+      {
+       "hi": "सबसे पहले Python उस specific instance के internal namespace यानी __dict__ में variable ढूंढता है।",
+       "en": "Sabse pehle Python us specific instance ke internal namespace yaani __dict__ mein variable dhoondhta hai."
+      },
+      {
+       "hi": "अगर instance namespace में वह attribute मिल जाता है, तो Python तुरंत उसकी value return कर देता है।",
+       "en": "Agar instance namespace mein woh attribute mil jata hai, to Python turant uski value return kar deta hai."
+      },
+      {
+       "hi": "अगर वहाँ नहीं मिलता, तब interpreter fallback करके class के namespace में खोजता है।",
+       "en": "Agar wahan nahi milta, tab interpreter fallback karke class ke namespace mein khojta hai."
+      },
+      {
+       "hi": "अगर class namespace में भी वह variable मौजूद नहीं होता, तब जाकर AttributeError raise होता है।",
+       "en": "Agar class namespace mein bhi woh variable maujood nahi hota, tab jaakar AttributeError raise hota hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Declaring Both Attributes",
+     "lang": "python",
+     "code": "class ZomatoOrder:\n    platform_fee = 5.0  # Class attribute\n\n    def __init__(self, order_id, amount):\n        self.order_id = order_id    # Instance attr\n        self.amount = amount        # Instance attr\n\no1 = ZomatoOrder(\"ORD101\", 450.0)\no2 = ZomatoOrder(\"ORD102\", 820.0)\n\nprint(f\"{o1.order_id}: fee={o1.platform_fee}\")\nprint(f\"{o2.order_id}: fee={o2.platform_fee}\")\nprint(f\"Class level fee: {ZomatoOrder.platform_fee}\")",
+     "output": "ORD101: fee=5.0\nORD102: fee=5.0\nClass level fee: 5.0",
+     "say": [
+      {
+       "hi": "Line number two पर platform_fee एक class attribute है, जिसकी default value 5.0 रखी गई है।",
+       "en": "Line number two par platform_fee ek class attribute hai, jiski default value 5.0 rakhi gayi hai."
+      },
+      {
+       "hi": "Line five और six पर self.order_id और self.amount हर instance के लिए separate instance attributes हैं।",
+       "en": "Line five aur six par self.order_id aur self.amount har instance ke liye separate instance attributes hain."
+      },
+      {
+       "hi": "जब हमने o1 और o2 objects create किए, दोनों के amounts 450 और 820 alag allocate हुए।",
+       "en": "Jab humne o1 aur o2 objects create kiye, dono ke amounts 450 aur 820 alag allocate hue."
+      },
+      {
+       "hi": "लेकिन o1.platform_fee और o2.platform_fee दोनों fallback lookup से class level की 5.0 value पढ़ते हैं।",
+       "en": "Lekin o1.platform_fee aur o2.platform_fee dono fallback lookup se class level ki 5.0 value padhte hain."
+      },
+      {
+       "hi": "बेस्ट practice यह है कि class variables को हमेशा class के direct name से access किया जाए।",
+       "en": "Best practice yeh hai ki class variables ko hamesha class ke direct name se access kiya jaye."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "The Shadowing Trap",
+     "lang": "python",
+     "code": "class ZomatoOrder:\n    platform_fee = 5.0\n\no1 = ZomatoOrder()\no2 = ZomatoOrder()\n\n# Galti: Instance se override karna\no1.platform_fee = 10.0\n\nprint(o1.platform_fee)          # Instance lookup\nprint(o2.platform_fee)          # Class lookup\nprint(ZomatoOrder.platform_fee) # Class variable",
+     "output": "10.0\n5.0\n5.0",
+     "say": [
+      {
+       "hi": "यहाँ ध्यान से देखो, यह Python beginners की सबसे common conceptual galti होती है।",
+       "en": "Yahan dhyan se dekho, yeh Python beginners ki sabse common conceptual galti hoti hai."
+      },
+      {
+       "hi": "Line number eight पर हमने o1.platform_fee बराबर 10.0 assign किया।",
+       "en": "Line number eight par humne o1.platform_fee barabar 10.0 assign kiya."
+      },
+      {
+       "hi": "इससे class attribute modify नहीं हुआ, बल्कि o1 instance के namespace में एक नया attribute बन गया।",
+       "en": "Isse class attribute modify nahi hua, balki o1 instance ke namespace mein ek naya attribute ban gaya."
+      },
+      {
+       "hi": "इस behaviour को variable shadowing कहते हैं, जहाँ instance attribute class attribute को mask कर देता है।",
+       "en": "Is behaviour ko variable shadowing kehte hain, jahan instance attribute class attribute ko mask kar deta hai."
+      },
+      {
+       "hi": "इसीलिए o2 और ZomatoOrder के लिए value अभी भी original 5.0 ही print होती है।",
+       "en": "Isiliye o2 aur ZomatoOrder ke liye value abhi bhi original 5.0 hi print hoti hai."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "The Dangerous Mutable Class Attribute",
+     "lang": "python",
+     "code": "class DeliveryAgent:\n    current_orders = []  # Dangerous shared list!\n\n    def add_order(self, order_id):\n        self.current_orders.append(order_id)\n\nagent1 = DeliveryAgent()\nagent2 = DeliveryAgent()\n\nagent1.add_order(\"ORD_999\")\nprint(\"Agent 1:\", agent1.current_orders)\nprint(\"Agent 2:\", agent2.current_orders)",
+     "output": "Agent 1: ['ORD_999']\nAgent 2: ['ORD_999']",
+     "say": [
+      {
+       "hi": "यह code AI production codebase में bugs पैदा करने वाला सबसे खतरनाक trap माना जाता है।",
+       "en": "Yeh code AI production codebase mein bugs paida karne wala sabse khatarnak trap maana jata hai."
+      },
+      {
+       "hi": "Line two पर हमने current_orders को class level पर empty list के रूप में initialize किया।",
+       "en": "Line two par humne current_orders ko class level par empty list ke roop mein initialize kiya."
+      },
+      {
+       "hi": "जब agent1 ने add_order call किया, तो उसने shared list को in-place mutate कर दिया।",
+       "en": "Jab agent1 ne add_order call kiya, to usne shared list ko in-place mutate kar diya."
+      },
+      {
+       "hi": "रिजल्ट देखो: agent2 की list में भी ORD_999 reflect हो गया, जो totally unexpected है।",
+       "en": "Result dekho: agent2 ki list mein bhi ORD_999 reflect ho gaya, jo totally unexpected hai."
+      },
+      {
+       "hi": "Rule याद रखो: mutable objects जैसे list या dict कभी भी class attributes नहीं होने चाहिए।",
+       "en": "Rule yaad rakho: mutable objects jaise list ya dict kabhi bhi class attributes nahi hone chahiye."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Inspecting Namespaces with __dict__",
+     "lang": "python",
+     "code": "class Config:\n    env = \"production\"\n    \n    def __init__(self, key):\n        self.key = key\n\nc = Config(\"secret_token\")\n\nprint(\"Instance dict:\", c.__dict__)\nprint(\"Has env in instance?\", 'env' in c.__dict__)\nprint(\"Has env in Class?\", 'env' in Config.__dict__)",
+     "output": "Instance dict: {'key': 'secret_token'}\nHas env in instance? False\nHas env in Class? True",
+     "say": [
+      {
+       "hi": "Python internally attributes को hash map यानी dictionary के form में store करता है।",
+       "en": "Python internally attributes ko hash map yaani dictionary ke form mein store karta hai."
+      },
+      {
+       "hi": "हर object के पास अपना __dict__ attribute होता है जो उसके instance variables को track करता है।",
+       "en": "Har object ke paas apna __dict__ attribute hota hai jo uske instance variables ko track karta hai."
+      },
+      {
+       "hi": "जब हमने c.__dict__ print किया, तो उसमें सिर्फ key मिला, env वहाँ बिल्कुल मौजूद नहीं था।",
+       "en": "Jab humne c.__dict__ print kiya, to usmein sirf key mila, env wahan bilkul maujood nahi tha."
+      },
+      {
+       "hi": "जबकि Config.__dict__ check करने पर हमें env production के साथ class dictionary में मिला।",
+       "en": "Jabki Config.__dict__ check karne par humein env production ke saath class dictionary mein mila."
+      },
+      {
+       "hi": "इंटरव्यू में जब lookup mechanism पूछा जाए, तो __dict__ का reference देकर exact architecture समझाना।",
+       "en": "Interview mein jab lookup mechanism poocha jaye, to __dict__ ka reference dekar exact architecture samjhana."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Interview Questions: Attributes",
+     "bullets": [
+      "What is instance variable shadowing?",
+      "Why avoid mutable class attributes?",
+      "Difference: obj.x vs Type(obj).x",
+      "How __dict__ resolves attributes"
+     ],
+     "say": [
+      {
+       "hi": "Senior Python interviews में class attributes पर direct definition नहीं पूछी जाती।",
+       "en": "Senior Python interviews mein class attributes par direct definition nahi poochhi jaati."
+      },
+      {
+       "hi": "Interviewer code snippet देकर पूछेगा कि instance attribute mutate हुआ या class attribute shadow हुआ।",
+       "en": "Interviewer code snippet dekar poochhega ki instance attribute mutate hua ya class attribute shadow hua."
+      },
+      {
+       "hi": "तुम्हें clear जवाब देना है: instance assignment नया key बनाता है, class variable modify नहीं करता।",
+       "en": "Tumhein clear jawab dena hai: instance assignment naya key banata hai, class variable modify nahi karta."
+      },
+      {
+       "hi": "अगर class variable को legitimately modify करना है, तो ClassName.attr syntax का ही use करना होगा।",
+       "en": "Agar class variable ko legitimately modify karna hai, to ClassName.attr syntax ka hi use karna hoga."
+      },
+      {
+       "hi": "इन fundamental architectural concepts को master करो, यह enterprise AI systems के लिए baseline है।",
+       "en": "In fundamental architectural concepts ko master karo, yeh enterprise AI systems ke liye baseline hai."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### Week 2, Day 8 - Hissa 2: Instance vs Class Attributes\n\nPython OOP mein variables do alag-alag scopes aur lifecycles mein exist karte hain: **Class Attributes** aur **Instance Attributes**.\n\n---\n\n### 1. Conceptual Distinction\n\n* **Class Attribute**: Variable jo directly class body mein declare hota hai. Yeh memory mein class object ke namespace (`ClassName.__dict__`) mein store hota hai aur sabhi instances ke beech shared hota hai.\n* **Instance Attribute**: Variable jo specific instance se bind hota hai, usually `__init__` constructor ke andar `self.variable_name = value` ke zariye. Yeh `instance.__dict__` mein store hota hai.\n\n```python\nclass ZomatoOrder:\n    # Class Attribute: Sabhi orders ke liye shared configuration\n    platform_fee = 5.0\n    \n    def __init__(self, order_id: str, amount: float):\n        # Instance Attributes: Har order ke unique values\n        self.order_id = order_id\n        self.amount = amount\n```\n\n---\n\n### 2. Attribute Lookup Resolution Order\n\nJab aap `order.platform_fee` access karte hain, Python ye sequence follow karta hai:\n1. Search in `order.__dict__` (Instance Namespace).\n2. Agar nahi mila, to search in `ZomatoOrder.__dict__` (Class Namespace).\n3. Agar inheritance hai, to search in parent classes (Method Resolution Order - MRO).\n4. Agar kahin nahi mila, raise `AttributeError`.\n\n---\n\n### 3. The Shadowing Trap (Sabse Common Mistake)\n\n```python\nclass Config:\n    timeout = 30\n\nc1 = Config()\nc2 = Config()\n\n# Shadowing create hui: c1 ke __dict__ mein 'timeout' add ho gaya\nc1.timeout = 60\n\nprint(c1.timeout)        # 60 (Instance namespace lookup)\nprint(c2.timeout)        # 30 (Class namespace fallback)\nprint(Config.timeout)    # 30 (Original class attribute unchanged)\n\n# Correct way to change shared variable:\nConfig.timeout = 45\nprint(c2.timeout)        # 45\n```\n\n---\n\n### 4. Dangerous Trap: Mutable Class Attributes\n\nKabhi bhi class level par mutable data structures (`list`, `dict`, `set`) declare mat karo agar unhe instances modify karne wale hain.\n\n```python\n# WRONG PRACTICE:\nclass WorkerPool:\n    active_jobs = []  # Shared across all WorkerPool instances!\n\n# CORRECT PRACTICE:\nclass WorkerPool:\n    def __init__(self):\n        self.active_jobs = []  # Independent list for each instance\n```\n\n---\n\n### Verification via Terminal\n\nCheck namespace directly via Python REPL:\n```bash\npython -c \"class A: x=1; \\n def __init__(self): self.y=2\\na = A()\\nprint(a.__dict__)\\nprint(A.__dict__['x'])\"\n```\nOutput:\n```text\n{'y': 2}\n1\n```\n\n---\n\n### Common Galti\nInstance variable update karne ke chakkar mein `self.shared_var = new_val` likhna. Isse class variable update nahi hota, balki instance level par ek naya variable 'shadow' create ho jata hai, jisse doosre instances unaffected rehte hain aur logic bugs aate hain.\n\n### Interview Mein\n**Q: Agar ek class attribute `count = 0` hai aur do instances `obj1` aur `obj2` hain, `obj1.count += 1` karne par `obj2.count` ki value kya hogi?**\n*Answer:* `obj2.count` ki value `0` hi rahegi. Reason: `obj1.count += 1` asal mein `obj1.count = obj1.count + 1` execute karta hai. Right side read karte waqt Python fallback karke class variable (0) uthata hai, par assignment karte waqt `obj1` ke namespace mein naya instance variable `count = 1` store kar deta hai. Class attribute modify nahi hota."
+  },
+  {
+   "point": "inheritance aur super()",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Problem: Code Duplication",
+     "bullets": [
+      "Repetitive fields in payment models",
+      "Multiple classes sharing identical logic",
+      "High maintenance and bug risk",
+      "Violates DRY: Don't Repeat Yourself"
+     ],
+     "say": [
+      {
+       "hi": "मान लो तुम Zomato के लिए payment gateway integration लिख रहे हो।",
+       "en": "Maan lo tum Zomato ke liye payment gateway integration likh rahe ho."
+      },
+      {
+       "hi": "UPI, Credit Card, aur NetBanking तीनों में transaction id, amount, aur status common hote hain.",
+       "en": "UPI, Credit Card, aur NetBanking teeno mein transaction id, amount, aur status common hote hain."
+      },
+      {
+       "hi": "अगर तुम हर class में वही fields बार-बार लिखोगे, तो code duplicate hoga.",
+       "en": "Agar tum har class mein wahi fields baar-baar likhoge, to code duplicate hoga."
+      },
+      {
+       "hi": "कल को base payment validation बदलना पड़ा, तो दस जगह change करना पड़ेगा।",
+       "en": "Kal ko base payment validation badalna pada, to das jagah change karna padega."
+      },
+      {
+       "hi": "Inheritance हमें common logic एक parent class में रख कर reuse करने की सुविधा देता है।",
+       "en": "Inheritance hamein common logic ek parent class mein rakh kar reuse karne ki suvidha deta hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "flow",
+     "title": "Inheritance Hierarchy",
+     "steps": [
+      "Base Class Payment",
+      "Child UPIPayment",
+      "Child CardPayment",
+      "Inherits Attributes Methods"
+     ],
+     "say": [
+      {
+       "hi": "Inheritance में एक Parent class होती है, जिसे हम Base class भी कहते हैं।",
+       "en": "Inheritance mein ek Parent class hoti hai, jise hum Base class bhi kehte hain."
+      },
+      {
+       "hi": "Child class, जिसे Derived class कहते हैं, वो Parent के सारे public methods inherit करती है।",
+       "en": "Child class, jise Derived class kehte hain, wo Parent ke saare public methods inherit karti hai."
+      },
+      {
+       "hi": "यहाँ Payment हमारी base class है, जिसमें txn_id और amount जैसी core properties रहेंगी।",
+       "en": "Yahan Payment hamari base class hai, jisme txn_id aur amount jaisi core properties rahengi."
+      },
+      {
+       "hi": "UPIPayment और CardPayment उस base class की properties बिना दोबारा लिखे सीधे access कर सकते हैं।",
+       "en": "UPIPayment aur CardPayment us base class ki properties bina dobara likhe seedhe access kar sakte hain."
+      },
+      {
+       "hi": "इससे code modular बनता है और real production systems maintain करना आसान होता है।",
+       "en": "Isse code modular banta hai aur real production systems maintain karna aasan hota hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Single Inheritance and super()",
+     "lang": "python",
+     "code": "class Payment:\n    def __init__(self, txn_id: str, amount: float):\n        self.txn_id = txn_id\n        self.amount = amount\n\nclass UPIPayment(Payment):\n    def __init__(self, txn_id: str, amount: float, vpa: str):\n        super().__init__(txn_id, amount)\n        self.vpa = vpa\n\npay = UPIPayment(\"TXN101\", 450.0, \"user@upi\")\nprint(f\"{pay.txn_id} | Rs.{pay.amount} | {pay.vpa}\")",
+     "output": "TXN101 | Rs.450.0 | user@upi",
+     "say": [
+      {
+       "hi": "Line 1 पर हमने Payment base class बनाई, जिसका constructor txn_id और amount लेता है।",
+       "en": "Line 1 par humne Payment base class banayi, jiska constructor txn_id aur amount leta hai."
+      },
+      {
+       "hi": "Line 6 पर class UPIPayment(Payment) लिखा, parentheses में Payment लिखने का मतलब inheritance है।",
+       "en": "Line 6 par class UPIPayment(Payment) likha, parentheses mein Payment likhne ka matlab inheritance hai."
+      },
+      {
+       "hi": "Line 8 पर super().__init__(txn_id, amount) parent class के constructor को execute करता है।",
+       "en": "Line 8 par super().__init__(txn_id, amount) parent class ke constructor ko execute karta hai."
+      },
+      {
+       "hi": "super() function runtime पर parent class का temporary proxy object return करता है।",
+       "en": "super() function runtime par parent class ka temporary proxy object return karta hai."
+      },
+      {
+       "hi": "Line 9 पर हमने सिर्फ UPI specific attribute vpa को assign किया।",
+       "en": "Line 9 par humne sirf UPI specific attribute vpa ko assign kiya."
+      },
+      {
+       "hi": "Output में देख सकते हो कि child object ने parent के txn_id और amount दोनों access कर लिए।",
+       "en": "Output mein dekh sakte ho ki child object ne parent ke txn_id aur amount dono access kar liye."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Method Overriding with super()",
+     "lang": "python",
+     "code": "class Payment:\n    def process(self):\n        return \"Base validation passed\"\n\nclass UPIPayment(Payment):\n    def process(self):\n        base_status = super().process()\n        return f\"{base_status} -> Routed to NPCI\"\n\norder = UPIPayment()\nprint(order.process())",
+     "output": "Base validation passed -> Routed to NPCI",
+     "say": [
+      {
+       "hi": "Method Overriding तब होती है जब child class parent के method को new behavior देती है।",
+       "en": "Method Overriding tab hoti hai jab child class parent ke method ko new behavior deti hai."
+      },
+      {
+       "hi": "Line 2 पर Payment class में process method common validation check handle कर रहा है।",
+       "en": "Line 2 par Payment class mein process method common validation check handle kar raha hai."
+      },
+      {
+       "hi": "Line 5 पर UPIPayment ने process method को override किया पर base behavior को discard नहीं किया।",
+       "en": "Line 5 par UPIPayment ne process method ko override kiya par base behavior ko discard nahi kiya."
+      },
+      {
+       "hi": "Line 7 पर super().process() call करके हमने parent method का result base_status में लिया।",
+       "en": "Line 7 par super().process() call karke humne parent method ka result base_status mein liya."
+      },
+      {
+       "hi": "फिर child class ने अपना custom step attach करके final string return कर दिया।",
+       "en": "Phir child class ne apna custom step attach karke final string return kar diya."
+      },
+      {
+       "hi": "Production code mein parent method ko completely overwrite karne ki jagah super() se extend kiya jaata hai.",
+       "en": "Production code mein parent method ko completely overwrite karne ki jagah super() se extend kiya jaata hai."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Multiple Inheritance and MRO",
+     "lang": "python",
+     "code": "class Auditor:\n    def log(self):\n        return \"Audit entry saved\"\n\nclass Notifier:\n    def alert(self):\n        return \"SMS triggered\"\n\nclass Checkout(Auditor, Notifier):\n    pass\n\nc = Checkout()\nprint(c.log(), \"|\", c.alert())\nprint([cls.__name__ for cls in Checkout.__mro__])",
+     "output": "Audit entry saved | SMS triggered\n['Checkout', 'Auditor', 'Notifier', 'object']",
+     "say": [
+      {
+       "hi": "Python multiple inheritance support करता है, यानी एक class multiple parents से inherit कर सकती है।",
+       "en": "Python multiple inheritance support karta hai, yaani ek class multiple parents se inherit kar sakti hai."
+      },
+      {
+       "hi": "Line 9 पर Checkout class Auditor और Notifier दोनों classes से inherit कर रही है।",
+       "en": "Line 9 par Checkout class Auditor aur Notifier dono classes se inherit kar rahi hai."
+      },
+      {
+       "hi": "Line 13 पर object c दोनों parent classes के methods बिना conflict के execute कर रहा है।",
+       "en": "Line 13 par object c dono parent classes ke methods bina conflict ke execute kar raha hai."
+      },
+      {
+       "hi": "Line 14 पर Checkout.__mro__ print किया, MRO का full form Method Resolution Order होता है।",
+       "en": "Line 14 par Checkout.__mro__ print kiya, MRO ka full form Method Resolution Order hota hai."
+      },
+      {
+       "hi": "Python C3 Linearization algorithm use करके तय करता है कि method search का order क्या होगा।",
+       "en": "Python C3 Linearization algorithm use karke tay karta hai ki method search ka order kya hoga."
+      },
+      {
+       "hi": "Order pehle Checkout, fir Auditor, fir Notifier, aur end mein built-in object class hota hai.",
+       "en": "Order pehle Checkout, fir Auditor, fir Notifier, aur end mein built-in object class hota hai."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Hardcoded Parent vs super()",
+     "left": {
+      "head": "Parent.__init__(self)",
+      "items": [
+       "Hardcodes parent class name",
+       "Breaks in multiple inheritance",
+       "Bypasses MRO chain",
+       "Rigid and difficult to refactor"
+      ]
+     },
+     "right": {
+      "head": "super().__init__()",
+      "items": [
+       "Dynamically follows MRO",
+       "Works with multiple inheritance",
+       "No need to pass explicit self",
+       "Clean and maintainable design"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Beginners aksar parent class ko direct name se call karte hain jaise Payment.__init__(self, ...).",
+       "en": "Beginners aksar parent class ko direct name se call karte hain jaise Payment.__init__(self, ...)."
+      },
+      {
+       "hi": "यह तरीका single inheritance में चल जाता है पर multiple inheritance में पूरी तरह fail हो जाता है।",
+       "en": "Yeh tareeqa single inheritance mein chal jaata hai par multiple inheritance mein poori tarah fail ho jaata hai."
+      },
+      {
+       "hi": "Direct call MRO chain bypass kar deti hai jisse diamond problem create ho sakti hai.",
+       "en": "Direct call MRO chain bypass kar deti hai jisse diamond problem create ho sakti hai."
+      },
+      {
+       "hi": "super() dynamic binding karta hai aur cooperative multiple inheritance ko seamlessly support karta hai.",
+       "en": "super() dynamic binding karta hai aur cooperative multiple inheritance ko seamlessly support karta hai."
+      },
+      {
+       "hi": "Python 3 mein super() bina arguments ke likha jaata hai, Python internally context resolve kar leta hai.",
+       "en": "Python 3 mein super() bina arguments ke likha jaata hai, Python internally context resolve kar leta hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Common Bug: Missing super()",
+     "lang": "python",
+     "code": "class Payment:\n    def __init__(self, amount: float):\n        self.amount = amount\n\nclass UPIPayment(Payment):\n    def __init__(self, amount: float, vpa: str):\n        # Missing super().__init__(amount)\n        self.vpa = vpa\n\npay = UPIPayment(500.0, \"user@upi\")\ntry:\n    print(pay.amount)\nexcept AttributeError as err:\n    print(f\"AttributeError: {err}\")",
+     "output": "AttributeError: 'UPIPayment' object has no attribute 'amount'",
+     "say": [
+      {
+       "hi": "यह सबसे common mistake है जो freshers inheritance use karte waqt karte hain.",
+       "en": "Yeh sabse common mistake hai jo freshers inheritance use karte waqt karte hain."
+      },
+      {
+       "hi": "Child class ka __init__ define karte hi parent class ka __init__ automatically call nahi hota.",
+       "en": "Child class ka __init__ define karte hi parent class ka __init__ automatically call nahi hota."
+      },
+      {
+       "hi": "Line 7 par humne super().__init__(amount) call karna chhod diya.",
+       "en": "Line 7 par humne super().__init__(amount) call karna chhod diya."
+      },
+      {
+       "hi": "Iska result yeh hua ki Payment class ka constructor execute hi nahi hua aur amount attribute assign nahi hua.",
+       "en": "Iska result yeh hua ki Payment class ka constructor execute hi nahi hua aur amount attribute assign nahi hua."
+      },
+      {
+       "hi": "Line 12 par pay.amount access karne par runtime AttributeError trigger ho gaya.",
+       "en": "Line 12 par pay.amount access karne par runtime AttributeError trigger ho gaya."
+      },
+      {
+       "hi": "Hamesha rule yaad rakho: agar child class mein __init__ likha hai, to pehle super().__init__ call karo.",
+       "en": "Hamesha rule yaad rakho: agar child class mein __init__ likha hai, to pehle super().__init__ call karo."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Interview Focus: Inheritance",
+     "bullets": [
+      "What is MRO and C3 linearization?",
+      "super() vs direct parent method call",
+      "How Python resolves Diamond Problem",
+      "isinstance() vs issubclass() checks"
+     ],
+     "say": [
+      {
+       "hi": "Interviewers direct syntax poochne ke bajay MRO aur super() ke internal mechanism par sawal karte hain.",
+       "en": "Interviewers direct syntax poochne ke bajay MRO aur super() ke internal mechanism par sawal karte hain."
+      },
+      {
+       "hi": "Pehla question hota hai ki Diamond Problem kya hai aur Python ise C3 linearization se kaise resolve karta hai.",
+       "en": "Pehla question hota hai ki Diamond Problem kya hai aur Python ise C3 linearization se kaise resolve karta hai."
+      },
+      {
+       "hi": "Dusra question: super() function exact kis class ko call karta hai, kya wo hamesha immediate parent hota hai?",
+       "en": "Dusra question: super() function exact kis class ko call karta hai, kya wo hamesha immediate parent hota hai?"
+      },
+      {
+       "hi": "Answer hai nahi, super() class ke __mro__ tuple ke according next class ko point karta hai.",
+       "en": "Answer hai nahi, super() class ke __mro__ tuple ke according next class ko point karta hai."
+      },
+      {
+       "hi": "Teesra question: isinstance() object check karta hai jabki issubclass() classes ke beech relation verify karta hai.",
+       "en": "Teesra question: isinstance() object check karta hai jabki issubclass() classes ke beech relation verify karta hai."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### Inheritance aur super() in Python\n\nInheritance ek core Object-Oriented Programming concept hai jisme ek class (child/derived) doosri class (parent/base) ke attributes aur methods ko inherit karti hai. Iska primary motive code reusability aur clean architectural hierarchy provide karna hai.\n\n---\n\n### 1. Kyun Zaroorat Hai? (Problem Statement)\nAgar Zomato/Swiggy ke payment system mein `UPIPayment`, `CardPayment`, aur `NetBankingPayment` classes hain, to sabhi ko transaction ID, amount, timestamp, aur validation logic chahiye. Har class mein same logic repeat karna **DRY (Don't Repeat Yourself)** principle break karta hai. Inheritance se common attributes parent `Payment` class mein move ho jaate hain.\n\n---\n\n### 2. Single Inheritance aur super()\n`super()` Python ka built-in function hai jo parent class ka proxy object return karta hai. Isse hum parent class ke methods aur `__init__` constructor ko efficiently call kar sakte hain.\n\n```python\nclass Payment:\n    def __init__(self, txn_id: str, amount: float):\n        self.txn_id = txn_id\n        self.amount = amount\n\n    def get_summary(self) -> str:\n        return f\"Txn: {self.txn_id}, Amount: {self.amount}\"\n\nclass UPIPayment(Payment):\n    def __init__(self, txn_id: str, amount: float, vpa: str):\n        super().__init__(txn_id, amount)  # Parent class constructor\n        self.vpa = vpa\n\npay = UPIPayment(\"TXN_99182\", 750.0, \"rohit@okhdfc\")\nprint(pay.get_summary())\nprint(f\"VPA: {pay.vpa}\")\n```\n\nTerminal Run Command:\n```bash\npython payment_service.py\n```\nOutput:\n```text\nTxn: TXN_99182, Amount: 750.0\nVPA: rohit@okhdfc\n```\n\n---\n\n### 3. Method Overriding aur Method Extension\nChild class parent ke kisi method ko completely rewrite kar sakti hai (Overriding) ya parent behavior ko retain karke extra logic add kar sakti hai (Extension).\n\n```python\nclass Payment:\n    def process(self) -> str:\n        return \"Core verification completed\"\n\nclass UPIPayment(Payment):\n    def process(self) -> str:\n        base_msg = super().process()  # Extension\n        return f\"{base_msg} -> Handled via NPCI UPI Gateway\"\n\nu = UPIPayment()\nprint(u.process())\n```\n\n---\n\n### 4. Multiple Inheritance aur MRO (Method Resolution Order)\nPython ek hi class ko multiple parent classes inherit karne ki permission deta hai.\n\n```python\nclass DBLogger:\n    def log(self):\n        return \"Logged to PostgreSQL\"\n\nclass CloudNotifier:\n    def notify(self):\n        return \"Notification pushed via AWS SNS\"\n\nclass OrderProcessor(DBLogger, CloudNotifier):\n    pass\n\nproc = OrderProcessor()\nprint(proc.log())\nprint(proc.notify())\nprint(OrderProcessor.__mro__)\n```\n\n**MRO Algorithm:** Python **C3 Linearization** use karta hai inheritance order resolve karne ke liye. Child class hamesha parent se pehle check hoti hai, aur multiple parents left-to-right resolve hote hain.\n\n---\n\n### Common Galti\nChild class ke andar `__init__` override karte waqt `super().__init__(...)` call na karna. Aisa karne se parent class ke attributes initialize nahi hote aur runtime par `AttributeError` throw hota hai.\n\n```python\n# GALAT:\nclass UPIPayment(Payment):\n    def __init__(self, amount, vpa):\n        self.vpa = vpa  # Missing super().__init__(amount)\n        # pay.amount will raise AttributeError!\n\n# SAHI:\nclass UPIPayment(Payment):\n    def __init__(self, amount, vpa):\n        super().__init__(amount)\n        self.vpa = vpa\n```\n\n---\n\n### Interview Mein\n**Q: `super()` actually kise refer karta hai multiple inheritance mein?**\n**Ans:** `super()` directly parent class ko refer nahi karta, balki class ke `__mro__` (Method Resolution Order) ke agle member ko refer karta hai at runtime. Yahi reason hai ki multiple inheritance diamond hierarchy mein method duplicate execute nahi hote aur order deterministic rehta hai."
+  },
+  {
+   "point": "dunder methods (__str__, __repr__, __eq__)",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Kyun Chahiye Dunder Methods?",
+     "bullets": [
+      "Default print shows memory address",
+      "Default == checks identity not values",
+      "Python protocols rely on dunder methods",
+      "Makes custom classes feel native"
+     ],
+     "say": [
+      {
+       "hi": "जब आप Python में कोई custom class बनाते हैं, जैसे UPIPayment, तो Python को नहीं पता कि उसे screen पर कैसे दिखाना है।",
+       "en": "Jab aap Python mein koi custom class banate hain, jaise UPIPayment, to Python ko nahi pata ki use screen par kaise dikhana hai."
+      },
+      {
+       "hi": "अगर आप direct print(payment) लिखेंगे, तो terminal पर class का नाम और hexadecimal memory address दिखेगा, जो debugging में बिल्कुल बेकार है।",
+       "en": "Agar aap direct print(payment) likhenge, to terminal par class ka naam aur hexadecimal memory address dikhega, jo debugging mein bilkul bekar hai."
+      },
+      {
+       "hi": "दूसरी सबसे बड़ी problem equality check में आती है, जहाँ दो alag objects ka data same होने पर भी == operator False देता है।",
+       "en": "Doosri sabse badi problem equality check mein aati hai, jahan do alag objects ka data same hone par bhi == operator False deta hai."
+      },
+      {
+       "hi": "Default behavior में Python value match नहीं करता, बल्कि id() यानी memory reference compare करता है।",
+       "en": "Default behavior mein Python value match nahi karta, balki id() yaani memory reference compare karta hai."
+      },
+      {
+       "hi": "इन standard operations को custom class के अंदर control करने के लिए Python हमें Dunder methods provide करता है।",
+       "en": "In standard operations ko custom class ke andar control karne ke liye Python humein Dunder methods provide karta hai."
+      },
+      {
+       "hi": "Dunder का full form double underscore methods होता है, जिन्हें Python community में magic methods भी कहा जाता है।",
+       "en": "Dunder ka full form double underscore methods hota hai, jinhein Python community mein magic methods bhi kaha jaata hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "flow",
+     "title": "String Resolution Hierarchy",
+     "steps": [
+      "print(obj) Called",
+      "Check __str__",
+      "Fallback to __repr__",
+      "Fallback to object base"
+     ],
+     "say": [
+      {
+       "hi": "जब भी आप print() call करते हैं या str() function use करते हैं, Python background में एक strict resolution flow follow करता है।",
+       "en": "Jab bhi aap print() call karte hain ya str() function use karte hain, Python background mein ek strict resolution flow follow karta hai."
+      },
+      {
+       "hi": "सबसे पहले Python आपकी class के अंदर __str__ method को खोजता है।",
+       "en": "Sabse pehle Python aapki class ke andar __str__ method ko khojta hai."
+      },
+      {
+       "hi": "अगर __str__ defined है, तो उसका returned string screen पर render कर दिया जाता है।",
+       "en": "Agar __str__ defined hai, to uska returned string screen par render kar diya jaata hai."
+      },
+      {
+       "hi": "लेकिन अगर __str__ मौजूद नहीं है, तो Python तुरंत fallback के रूप में __repr__ method को execute करता है।",
+       "en": "Lekin agar __str__ maujood nahi hai, to Python turant fallback ke roop mein __repr__ method ko execute karta hai."
+      },
+      {
+       "hi": "अगर आपने दोनों में से कुछ भी define नहीं किया, तब जाकर default base object representation render होता है।",
+       "en": "Agar aapne dono mein se kuch bhi define nahi kiya, tab jaakar default base object representation render hota hai."
+      },
+      {
+       "hi": "इसलिए production code में हमेशा rule of thumb है: कम से कम __repr__ जरूर implement करें।",
+       "en": "Isliye production code mein hamesha rule of thumb hai: kam se kam __repr__ zaroor implement karein."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Implementing __repr__ for Developers",
+     "lang": "python",
+     "code": "class UPIPayment:\n    def __init__(self, txn_id: str, amount: float):\n        self.txn_id = txn_id\n        self.amount = amount\n\n    def __repr__(self) -> str:\n        return f\"UPIPayment(txn_id='{self.txn_id}', amount={self.amoun\n\np1 = UPIPayment(\"TXN9821\", 450.0)\nprint(repr(p1))\nprint([p1])",
+     "output": "UPIPayment(txn_id='TXN9821', amount=450.0)\n[UPIPayment(txn_id='TXN9821', amount=450.0)]",
+     "say": [
+      {
+       "hi": "यहाँ हमने UPIPayment class में __repr__ method define किया है जो string type return करता है।",
+       "en": "Yahan humne UPIPayment class mein __repr__ method define kiya hai jo string type return karta hai."
+      },
+      {
+       "hi": "Line 6 में हमने f-string use करके exactly वही string लौटाया जिससे object reconstruct किया जा सके।",
+       "en": "Line 6 mein humne f-string use karke exactly wahi string lautaya jisse object reconstruct kiya ja sake."
+      },
+      {
+       "hi": "Notice करें कि जब हम list के अंदर p1 को print करते हैं, तो Python items दिखाने के लिए __repr__ call करता है।",
+       "en": "Notice karein ki jab hum list ke andar p1 ko print karte hain, to Python items dikhane ke liye __repr__ call karta hai."
+      },
+      {
+       "hi": "अगर __repr__ नहीं होता, तो list print करने पर raw memory address ही दिखाई देता।",
+       "en": "Agar __repr__ nahi hota, to list print karne par raw memory address hi dikhayi deta."
+      },
+      {
+       "hi": "__repr__ का target audience हमेशा software developer होता है, ताकि logging और debugging frictionless रहे।",
+       "en": "__repr__ ka target audience hamesha software developer hota hai, taaki logging aur debugging frictionless rahe."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "__repr__ vs __str__",
+     "left": {
+      "head": "__repr__ (Developer Focused)",
+      "items": [
+       "Goal: Unambiguous representation",
+       "Target: Developers and loggers",
+       "Used in lists, dicts, interactive REPL",
+       "Fallback if __str__ missing"
+      ]
+     },
+     "right": {
+      "head": "__str__ (User Focused)",
+      "items": [
+       "Goal: Readable representation",
+       "Target: End users and UI",
+       "Used by print() and str() directly",
+       "Never used as fallback for __repr__"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Interviewers का favorite question होता है कि __str__ और __repr__ में actual difference क्या है।",
+       "en": "Interviewers ka favorite question hota hai ki __str__ aur __repr__ mein actual difference kya hai."
+      },
+      {
+       "hi": "__repr__ का primary goal unambiguous representation देना है, जिसका मतलब है कोई ambiguity या confusion न बचे।",
+       "en": "__repr__ ka primary goal unambiguous representation dena hai, jiska matlab hai koi ambiguity ya confusion na bache."
+      },
+      {
+       "hi": "Ideal case में __repr__ का output valid Python code होना चाहिए जिससे eval() से वापस object recreate हो सके।",
+       "en": "Ideal case mein __repr__ ka output valid Python code hona chahiye jisse eval() se wapas object recreate ho sake."
+      },
+      {
+       "hi": "दूसरी तरफ __str__ human readable format के लिए बनाया गया है, ताकि non-technical users को clean message दिखे।",
+       "en": "Doosri taraf __str__ human readable format ke liye banaya gaya hai, taaki non-technical users ko clean message dikhe."
+      },
+      {
+       "hi": "याद रखिए: __str__ fallback के रूप में __repr__ को कॉल कर सकता है, लेकिन __repr__ कभी __str__ को fallback नहीं बनाता।",
+       "en": "Yaad rakhiye: __str__ fallback ke roop mein __repr__ ko call kar sakta hai, lekin __repr__ kabhi __str__ ko fallback nahi banata."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Adding __str__ for Clean UI",
+     "lang": "python",
+     "code": "class UPIPayment:\n    def __init__(self, txn_id: str, amount: float):\n        self.txn_id = txn_id\n        self.amount = amount\n\n    def __repr__(self) -> str:\n        return f\"UPIPayment('{self.txn_id}', {self.amount})\"\n\n    def __str__(self) -> str:\n        return f\"UPI Rs.{self.amount} (Ref: {self.txn_id})\"\n\np = UPIPayment(\"TXN1002\", 1299.50)\nprint(str(p))\nprint(repr(p))",
+     "output": "UPI Rs.1299.5 (Ref: TXN1002)\nUPIPayment('TXN1002', 1299.5)",
+     "say": [
+      {
+       "hi": "यहाँ हमने __repr__ के साथ-साथ __str__ method को भी implement किया है।",
+       "en": "Yahan humne __repr__ ke saath-saath __str__ method ko bhi implement kiya hai."
+      },
+      {
+       "hi": "Line 9 में __str__ एक user-friendly summary format return कर रहा है, जैसे: UPI Rs.1299.5।",
+       "en": "Line 9 mein __str__ ek user-friendly summary format return kar raha hai, jaise: UPI Rs.1299.5."
+      },
+      {
+       "hi": "जब आप print(p) या str(p) execute करेंगे, तब Python automatically __str__ को execute करेगा।",
+       "en": "Jab aap print(p) ya str(p) execute karenge, tab Python automatically __str__ ko execute karega."
+      },
+      {
+       "hi": "लेकिन जब developer terminal या logging framework में repr(p) माँगेगा, तो __repr__ वाला exact output मिलेगा।",
+       "en": "Lekin jab developer terminal ya logging framework mein repr(p) mangega, to __repr__ wala exact output milega."
+      },
+      {
+       "hi": "Donon methods ko saath implement karna production standard architecture ka basic rule hai.",
+       "en": "Dono methods ko saath implement karna production standard architecture ka basic rule hai."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Value Comparison with __eq__",
+     "lang": "python",
+     "code": "class UPIPayment:\n    def __init__(self, txn_id: str, amount: float):\n        self.txn_id = txn_id\n        self.amount = amount\n\n    def __eq__(self, other: object) -> bool:\n        if not isinstance(other, UPIPayment):\n            return False\n        return (\n            self.txn_id == other.txn_id and \n            self.amount == other.amount\n        )\n\np1 = UPIPayment(\"TXN55\", 200.0)\np2 = UPIPayment(\"TXN55\", 200.0)\nprint(p1 == p2)",
+     "output": "True",
+     "say": [
+      {
+       "hi": "अब आते हैं तीसरे crucial dunder method पर, जिसका नाम है __eq__, जो == operator का behavior control करता है।",
+       "en": "Ab aate hain teesre crucial dunder method par, jiska naam hai __eq__, jo == operator ka behavior control karta hai."
+      },
+      {
+       "hi": "Default Python behavior में p1 == p2 False देता, क्योंकि दोनों instances heap memory में alag alag memory address पर स्टोर हैं।",
+       "en": "Default Python behavior mein p1 == p2 False deta, kyunki dono instances heap memory mein alag alag memory address par store hain."
+      },
+      {
+       "hi": "Line 6 में देखिए, हमने isinstance check लगाया है ताकि अगर कोई non-UPIPayment object pass करे तो code crash न हो।",
+       "en": "Line 6 mein dekhiye, humne isinstance check lagaya hai taaki agar koi non-UPIPayment object pass kare to code crash na ho."
+      },
+      {
+       "hi": "अगर types match करते हैं, तो हम txn_id aur amount को compare करके True ya False return करते हैं।",
+       "en": "Agar types match karte hain, to hum txn_id aur amount ko compare karke True ya False return karte hain."
+      },
+      {
+       "hi": "अब p1 == p2 run करने पर output True आता है, क्योंकि दोनों का transactional data perfectly match करता है।",
+       "en": "Ab p1 == p2 run karne par output True aata hai, kyunki dono ka transactional data perfectly match karta hai."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Common Galtiyan jo Avoid Karni Hain",
+     "bullets": [
+      "Returning non-string from __str__ or __repr__",
+      "Implementing __str__ without __repr__",
+      "Forgetting isinstance check in __eq__",
+      "Modifying state inside equality checks"
+     ],
+     "say": [
+      {
+       "hi": "Freshers dunder methods likhte waqt kuch fatal galtiyan karte hain jisse production mein unexpected bugs aate hain।",
+       "en": "Freshers dunder methods likhte waqt kuch fatal galtiyan karte hain jisse production mein unexpected bugs aate hain."
+      },
+      {
+       "hi": "पहली गलती: __str__ या __repr__ से integer या None return करना; Python strictly sirf str data type expect karta hai, warna TypeError aayega।",
+       "en": "Pehli galti: __str__ ya __repr__ se integer ya None return karna; Python strictly sirf str data type expect karta hai, warna TypeError aayega."
+      },
+      {
+       "hi": "दूसरी गलती: sirf __str__ implement karke chhod dena; jab bhi objects list ya dictionary mein store honge, default address hi print hoga।",
+       "en": "Doosri galti: sirf __str__ implement karke chhod dena; jab bhi objects list ya dictionary mein store honge, default address hi print hoga."
+      },
+      {
+       "hi": "तीसरी गलती: __eq__ ke andar isinstance guard clause na lagana, jisse p1 == 'random_string' likhne par AttributeError explode kar jaata hai।",
+       "en": "Teesri galti: __eq__ ke andar isinstance guard clause na lagana, jisse p1 == 'random_string' likhne par AttributeError explode kar jaata hai."
+      },
+      {
+       "hi": "चौथी गलती: equality comparison method ke andar object ki state change karna, comparison pure function hona chahiye bina kisi side effects ke।",
+       "en": "Chauthi galti: equality comparison method ke andar object ki state change karna, comparison pure function hona chahiye bina kisi side effects ke."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "bullets",
+     "title": "Interview Focus: Dunder Deep Dive",
+     "bullets": [
+      "Difference: == operator vs 'is' keyword",
+      "Why dict lookup breaks after custom __eq__",
+      "Hashability contract with __hash__ and __eq__",
+      "Container representation uses __repr__ only"
+     ],
+     "say": [
+      {
+       "hi": "Interview mein pehla core question: == aur is keyword ke beech difference kya hai?",
+       "en": "Interview mein pehla core question: == aur is keyword ke beech difference kya hai?"
+      },
+      {
+       "hi": "Clear answer dein: == operator __eq__ method ko invoke karta hai value matching ke liye, jabki is operator memory identity यानी id() check karta hai।",
+       "en": "Clear answer dein: == operator __eq__ method ko invoke karta hai value matching ke liye, jabki is operator memory identity yaani id() check karta hai."
+      },
+      {
+       "hi": "Doosra tricky question: agar class mein __eq__ define kiya, toh object set ya dict key mein use hoga ya nahi?",
+       "en": "Doosra tricky question: agar class mein __eq__ define kiya, toh object set ya dict key mein use hoga ya nahi?"
+      },
+      {
+       "hi": "Senior level answer: jaise hi aap __eq__ implement karte hain, Python automatically __hash__ ko None set kar deta hai, jisse object unhashable ban jaata hai।",
+       "en": "Senior level answer: jaise hi aap __eq__ implement karte hain, Python automatically __hash__ ko None set kar deta hai, jisse object unhashable ban jaata hai."
+      },
+      {
+       "hi": "Agar custom class ko hashable rakhna hai, toh aapko __eq__ ke saath __hash__ bhi explicitly implement karna padega।",
+       "en": "Agar custom class ko hashable rakhna hai, toh aapko __eq__ ke saath __hash__ bhi explicitly implement karna padega."
+      },
+      {
+       "hi": "Ye internal details interviewers ko turant prove kar deti hain ki aapne deep Python runtime internals ko closely samjha hai।",
+       "en": "Ye internal details interviewers ko turant prove kar deti hain ki aapne deep Python runtime internals ko closely samjha hai."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### Dunder Methods: `__str__`, `__repr__`, aur `__eq__`\n\nPython mein 'Dunder' ka matlab hota hai **Double Underscore** methods (jaise `__init__`, `__str__`). Inhe Magic Methods ya Special Methods bhi kaha jaata hai. Inka primary purpose Python ke built-in operators (`print`, `==`, `len`, `+`) ko custom classes ke sath seamlessly integrate karna hai.\n\n---\n\n### 1. `__repr__`: Developer Representation\n- **Target Audience:** Developers, Debuggers, Logging pipelines.\n- **Objective:** Unambiguous description dena. Ideal case mein output valid Python code format mein hona chahiye jo object ko reconstruct kar sake.\n- **Container Behavior:** Jab objects list, tuple, ya dictionary ke andar store hote hain, Python unhe display karne ke liye hamesha `__repr__` use karta hai.\n\n```python\nclass UPIPayment:\n    def __init__(self, txn_id: str, amount: float):\n        self.txn_id = txn_id\n        self.amount = amount\n\n    def __repr__(self) -> str:\n        return f\"UPIPayment(txn_id='{self.txn_id}', amount={self.amount})\"\n```\n\n---\n\n### 2. `__str__`: Human Readable Format\n- **Target Audience:** End-users, UI presentation, reports.\n- **Objective:** Easy-to-read, clean string representation.\n- **Fallback Rule:** Agar class mein `__str__` defined nahi hai, toh Python automatically `__repr__` par fallback karta hai. Lekin iska reverse kabhi nahi hota (`__repr__` never falls back to `__str__`).\n\n```python\nclass UPIPayment:\n    def __init__(self, txn_id: str, amount: float):\n        self.txn_id = txn_id\n        self.amount = amount\n\n    def __repr__(self) -> str:\n        return f\"UPIPayment('{self.txn_id}', {self.amount})\"\n\n    def __str__(self) -> str:\n        return f\"UPI Paid: Rs. {self.amount} (Ref ID: {self.txn_id})\"\n```\n\n---\n\n### 3. `__eq__`: Value Equality\nDefault behavior mein Python do objects ko memory address (`id()`) se match karta hai (`is` comparison). Do alag objects ka data same hote hue bhi `==` False dega jab tak aap `__eq__` implement na karein.\n\n```python\nclass UPIPayment:\n    def __init__(self, txn_id: str, amount: float):\n        self.txn_id = txn_id\n        self.amount = amount\n\n    def __eq__(self, other: object) -> bool:\n        # Guard Clause: Prevent AttributeError if other object is different type\n        if not isinstance(other, UPIPayment):\n            return NotImplemented\n        return self.txn_id == other.txn_id and self.amount == other.amount\n```\n\n> **Note on `NotImplemented`:** `__eq__` mein agar comparison support na ho toh `NotImplemented` return karna recommended hota hai, jisse Python reverse comparison (`other == self`) try kar sake.\n\n---\n\n### Terminal Hands-on Execution\n\n**Windows CMD / PowerShell:**\n```bash\npython -c \"from payment import UPIPayment; p1 = UPIPayment('TX1', 500); p2 = UPIPayment('TX1', 500); print(p1 == p2)\"\n```\n\n**Linux / macOS Terminal:**\n```bash\npython3 -c \"from payment import UPIPayment; p1 = UPIPayment('TX1', 500); p2 = UPIPayment('TX1', 500); print(p1 == p2)\"\n```\n\n**Expected Terminal Output:**\n```text\nTrue\n```\n\n---\n\n### Common Galti\n1. **Returning Non-String:** `__str__` ya `__repr__` se integer ya `None` return karna. `TypeError: __str__ returned non-string (type int)` generate hota hai.\n2. **Skipping `__repr__`:** Sirf `__str__` implement karna aur `__repr__` chhod dena. Jab payment objects list ke andar `[p1, p2]` print honge, toh memory address hi dikhega.\n3. **Missing `isinstance` in `__eq__`:** `isinstance(other, ClassName)` verify kiye bina direct `other.txn_id` access karna. Agar user `p1 == 'TXN1'` compare karega toh crash ho jayega.\n\n---\n\n### Interview Mein\n- **Q: `==` aur `is` mein kya difference hai?**\n  - **Ans:** `==` operator class ke `__eq__` method ko call karta hai value equivalence check karne ke liye. Jabki `is` keyword identity operator hai jo check karta hai ki kya dono references memory mein same object (`id(a) == id(b)`) ko point kar rahe hain.\n- **Q: Agar class mein `__eq__` implement kar dein toh kya object ko dictionary key ya set mein use kar sakte hain?**\n  - **Ans:** Nahi. Jaise hi aap `__eq__` implement karte hain, Python default `__hash__` method ko unbind (`__hash__ = None`) kar deta hai. Agar use set ya dict mein use karna hai, toh immutable attributes ke basis par `__hash__` bhi manually implement karna hoga."
+  },
+  {
+   "point": "dataclasses",
+   "scenes": [
+    {
+     "type": "compare",
+     "title": "Standard Class vs Dataclass",
+     "left": {
+      "head": "Standard Class",
+      "items": [
+       "Manual __init__ boilerplate",
+       "Manual __repr__ printing",
+       "Manual __eq__ comparison",
+       "Zyaada lines of code"
+      ]
+     },
+     "right": {
+      "head": "Dataclass (@dataclass)",
+      "items": [
+       "Auto-generated __init__",
+       "Readable __repr__ by default",
+       "Value-based __eq__ ready",
+       "Clean aur maintainable code"
+      ]
+     },
+     "say": [
+      {
+       "hi": "जब हम Python में data store करने के लिए normal class बनाते हैं, तो हमें बहुत सारा boilerplate code लिखना पड़ता है।",
+       "en": "Jab hum Python mein data store karne ke liye normal class banate hain, to humein bahut sara boilerplate code likhna padta hai."
+      },
+      {
+       "hi": "हर class में बार-बार __init__, __repr__ और __eq__ जैसे dunder methods manually define करने पड़ते हैं।",
+       "en": "Har class mein baar-baar __init__, __repr__ aur __eq__ jaise dunder methods manually define karne padte hain."
+      },
+      {
+       "hi": "अगर class में दस fields हों, तो self.x barabar x लिखने में ही बीस lines waste हो जाती हैं।",
+       "en": "Agar class mein das fields hon, to self.x barabar x likhne mein hi bees lines waste ho jaati hain."
+      },
+      {
+       "hi": "Python 3.7 में dataclasses module introduce किया गया था, ताकि data holder classes को cleanly declare किया जा सके।",
+       "en": "Python 3.7 mein dataclasses module introduce kiya gaya tha, taaki data holder classes ko cleanly declare kiya ja sake."
+      },
+      {
+       "hi": "Dataclass decorator code generation tool की तरह काम करता है और background में ये सारे methods खुद inject कर देता है।",
+       "en": "Dataclass decorator code generation tool ki tarah kaam karta hai aur background mein ye saare methods khud inject kar deta hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "bullets",
+     "title": "Dataclass Core Concepts",
+     "bullets": [
+      "Built-in dataclasses module",
+      "Mandatory type annotations",
+      "Automatic dunder method injection",
+      "Pure Python code generation"
+     ],
+     "say": [
+      {
+       "hi": "Dataclass use करने के लिए हमें dataclasses module से dataclass decorator import करना पड़ता है।",
+       "en": "Dataclass use karne ke liye humein dataclasses module se dataclass decorator import karna padta hai."
+      },
+      {
+       "hi": "यहाँ variable declare करते समय type hints देना mandatory है, बिना type annotation के dataclass field recognize नहीं करता।",
+       "en": "Yahan variable declare karte samay type hints dena mandatory hai, bina type annotation ke dataclass field recognize nahi karta."
+      },
+      {
+       "hi": "यह runtime type validation नहीं करता, यानी type hint सिर्फ schema definition और IDE autocompletion के लिए होता है।",
+       "en": "Yeh runtime type validation nahi karta, yaani type hint sirf schema definition aur IDE autocompletion ke liye hota hai."
+      },
+      {
+       "hi": "Under the hood Python class inspect करता है और runtime पर dynamically methods create करके class object में bind कर देता है।",
+       "en": "Under the hood Python class inspect karta hai aur runtime par dynamically methods create karke class object mein bind kar deta hai."
+      },
+      {
+       "hi": "Production AI pipelines में prompt configs और model metadata track करने के लिए dataclasses standard choice हैं।",
+       "en": "Production AI pipelines mein prompt configs aur model metadata track karne ke liye dataclasses standard choice hain."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Basic Dataclass Definition",
+     "lang": "python",
+     "code": "from dataclasses import dataclass\n\n@dataclass\nclass PaymentTransaction:\n    txn_id: str\n    amount: float\n    currency: str = \"INR\"\n    status: str = \"SUCCESS\"\n\ntxn1 = PaymentTransaction(\"TXN101\", 499.0)\ntxn2 = PaymentTransaction(\"TXN101\", 499.0)\n\nprint(txn1)\nprint(txn1 == txn2)",
+     "output": "PaymentTransaction(txn_id='TXN101', amount=499.0, currency='INR', status='SUCCESS')\nTrue",
+     "say": [
+      {
+       "hi": "Line one पर हमने dataclasses module से dataclass decorator को import किया है।",
+       "en": "Line one par humne dataclasses module se dataclass decorator ko import kiya hai."
+      },
+      {
+       "hi": "Line four से seven तक PaymentTransaction class में txn_id, amount, currency और status fields define किए हैं।",
+       "en": "Line four se seven tak PaymentTransaction class mein txn_id, amount, currency aur status fields define kiye hain."
+      },
+      {
+       "hi": "Currency और status को default values दी गई हैं, जिससे object creation के वक्त इन्हें pass करना optional बन जाता है।",
+       "en": "Currency aur status ko default values di gayi hain, jisse object creation ke waqt inhe pass karna optional ban jaata hai."
+      },
+      {
+       "hi": "जब हमने txn1 print किया, तो automatically clean readable string मिली, क्योंकि __repr__ method automatically generate हो चुका था।",
+       "en": "Jab humne txn1 print kiya, to automatically clean readable string mili, kyonki __repr__ method automatically generate ho chuka tha."
+      },
+      {
+       "hi": "Line twelve पर txn1 double equals txn2 ने True return किया, क्योंकि default __eq__ fields की values compare करता है।",
+       "en": "Line twelve par txn1 double equals txn2 ne True return kiya, kyonki default __eq__ fields ki values compare karta hai."
+      }
+     ]
+    },
+    {
+     "type": "flow",
+     "title": "Dataclass Execution Pipeline",
+     "steps": [
+      "Read Class Annotations",
+      "Generate __init__ Bytecode",
+      "Attach __repr__ & __eq__",
+      "Return Optimized Class"
+     ],
+     "say": [
+      {
+       "hi": "Dataclass internally कैसे काम करती है, इस workflow को step-by-step समझना interview के लिए जरूरी है।",
+       "en": "Dataclass internally kaise kaam karti hai, is workflow ko step-by-step samajhna interview ke liye zaroori hai."
+      },
+      {
+       "hi": "First step में decorator class namespace के __annotations__ attribute को read करके fields identify करता है।",
+       "en": "First step mein decorator class namespace ke __annotations__ attribute ko read karke fields identify karta hai."
+      },
+      {
+       "hi": "Second step में fields के order और default values के base पर Python function string बनाकर dynamic __init__ compile करता है।",
+       "en": "Second step mein fields ke order aur default values ke base par Python function string banakar dynamic __init__ compile karta hai."
+      },
+      {
+       "hi": "Third step में readable __repr__ और tuple-based __eq__ methods generate करके class dictionary में inject किए जाते हैं।",
+       "en": "Third step mein readable __repr__ aur tuple-based __eq__ methods generate karke class dictionary mein inject kiye jaate hain."
+      },
+      {
+       "hi": "Final step में decorator unmodified class object को replace करके new decorated class object return कर देता है।",
+       "en": "Final step mein decorator unmodified class object ko replace karke new decorated class object return kar deta hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Mutable Defaults Trap & field()",
+     "lang": "python",
+     "code": "from dataclasses import dataclass, field\n\n@dataclass\nclass ZomatoCart:\n    user_id: str\n    items: list[str] = field(default_factory=list)\n    metadata: dict = field(default_factory=dict)\n\nc1 = ZomatoCart(\"U1\")\nc1.items.append(\"Biryani\")\nc2 = ZomatoCart(\"U2\")\n\nprint(f\"Cart 1: {c1.items}\")\nprint(f\"Cart 2: {c2.items}\")",
+     "output": "Cart 1: ['Biryani']\nCart 2: []",
+     "say": [
+      {
+       "hi": "Python में mutable objects जैसे list या dict को direct default argument बनाना dangerous bug create करता है।",
+       "en": "Python mein mutable objects jaise list ya dict ko direct default argument banana dangerous bug create karta hai."
+      },
+      {
+       "hi": "अगर आप dataclass में items colon list equals empty list लिखेंगे, तो Python सीधा ValueError throw कर देगा।",
+       "en": "Agar aap dataclass mein items colon list equals empty list likhenge, to Python seedha ValueError throw kar dega."
+      },
+      {
+       "hi": "Line six पर हमने field function और default_factory parameter use करके इस issue को fix किया है।",
+       "en": "Line six par humne field function aur default_factory parameter use karke is issue ko fix kiya hai."
+      },
+      {
+       "hi": "Default factory हर new instance create होते वक्त एक fresh empty list function call करके assign करता है।",
+       "en": "Default factory har new instance create hote waqt ek fresh empty list function call karke assign karta hai."
+      },
+      {
+       "hi": "Output में देख सकते हैं कि Cart one में Biryani add हुई, लेकिन Cart two की list perfectly empty और isolated रही।",
+       "en": "Output mein dekh sakte hain ki Cart one mein Biryani add hui, lekin Cart two ki list perfectly empty aur isolated rahi."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Immutability with Frozen Dataclass",
+     "lang": "python",
+     "code": "from dataclasses import dataclass\n\n@dataclass(frozen=True)\nclass APIKeyConfig:\n    provider: str\n    api_key: str\n\ncfg = APIKeyConfig(\"OpenAI\", \"sk-live-9923\")\nprint(cfg.provider)\n\ntry:\n    cfg.api_key = \"tampered\"\nexcept Exception as err:\n    print(type(err).__name__)",
+     "output": "OpenAI\nFrozenInstanceError",
+     "say": [
+      {
+       "hi": "कई scenarios में हमें objects को read-only या immutable बनाना पड़ता है, जैसे AI application की API keys और credentials।",
+       "en": "Kayi scenarios mein humein objects ko read-only ya immutable banana padta hai, jaise AI application ki API keys aur credentials."
+      },
+      {
+       "hi": "Line three पर हमने dataclass decorator के अंदर frozen barabar True pass किया है।",
+       "en": "Line three par humne dataclass decorator ke andar frozen barabar True pass kiya hai."
+      },
+      {
+       "hi": "Frozen True करने पर dataclass internally __setattr__ और __delattr__ methods को override करके modification disable कर देता है।",
+       "en": "Frozen True karne par dataclass internally __setattr__ aur __delattr__ methods ko override karke modification disable kar deta hai."
+      },
+      {
+       "hi": "जब Line eleven पर हमने api_key modify करने की कोशिश की, तो Python ने FrozenInstanceError raise कर दिया।",
+       "en": "Jab Line eleven par humne api_key modify karne ki koshish ki, to Python ne FrozenInstanceError raise kar diya."
+      },
+      {
+       "hi": "Frozen dataclass का सबसे बड़ा advantage यह है कि ये automatically hashable बन जाती हैं और dict keys में use हो सकती हैं।",
+       "en": "Frozen dataclass ka sabse bada advantage yeh hai ki ye automatically hashable ban jaati hain aur dict keys mein use ho sakti hain."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Post Init Logic with __post_init__",
+     "lang": "python",
+     "code": "from dataclasses import dataclass\n\n@dataclass\nclass IRCTCTicket:\n    train_no: str\n    base_fare: float\n    passengers: int\n    total_fare: float = 0.0\n\n    def __post_init__(self):\n        if self.passengers <= 0:\n            raise ValueError(\"Passengers must be > 0\")\n        self.total_fare = self.base_fare * self.passengers\n\nticket = IRCTCTicket(\"12951\", 1200.0, 3)\nprint(f\"Total Fare: INR {ticket.total_fare}\")",
+     "output": "Total Fare: INR 3600.0",
+     "say": [
+      {
+       "hi": "क्योंकि __init__ method dataclass खुद generate करता है, इसलिए custom initialization logic के लिए __post_init__ hook provide किया गया है।",
+       "en": "Kyonki __init__ method dataclass khud generate karta hai, isliye custom initialization logic ke liye __post_init__ hook provide kiya gaya hai."
+      },
+      {
+       "hi": "Line nine पर __post_init__ define किया गया है, जो generated __init__ method execute होने के तुरंत बाद call होता है।",
+       "en": "Line nine par __post_init__ define kiya gaya hai, jo generated __init__ method execute hone ke turant baad call hota hai."
+      },
+      {
+       "hi": "Line ten पर हमने data validation check लगाया है, ताकि invalid passenger count pass होने पर error throw हो सके।",
+       "en": "Line ten par humne data validation check lagaya hai, taaki invalid passenger count pass hone par error throw ho sake."
+      },
+      {
+       "hi": "Line twelve पर computed field calculate की गई है, जहाँ base fare को passenger count से multiply करके total_fare derive किया गया।",
+       "en": "Line twelve par computed field calculate ki gayi hai, jahan base fare ko passenger count se multiply karke total_fare derive kiya gaya."
+      },
+      {
+       "hi": "इस pattern से आप clean data holding classes में business validation और derived properties safely add कर सकते हैं।",
+       "en": "Is pattern se aap clean data holding classes mein business validation aur derived properties safely add kar sakte hain."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Interview Checklist: Dataclasses",
+     "bullets": [
+      "Dataclass vs Pydantic difference",
+      "slots=True for memory savings",
+      "Mutable default factory rule",
+      "Inheritance field ordering constraint"
+     ],
+     "say": [
+      {
+       "hi": "Interview में सबसे popular question होता है: dataclass और Pydantic BaseModel में क्या difference है।",
+       "en": "Interview mein sabse popular question hota hai: dataclass aur Pydantic BaseModel mein kya difference hai."
+      },
+      {
+       "hi": "Dataclass pure standard library है और runtime validation नहीं करती, जबकि Pydantic strict parsing और validation perform करता है।",
+       "en": "Dataclass pure standard library hai aur runtime validation nahi karti, jabki Pydantic strict parsing aur validation perform karta hai."
+      },
+      {
+       "hi": "Python 3.10 से आप @dataclass(slots=True) pass कर सकते हैं, जिससे instance memory footprint massively reduce हो जाता है।",
+       "en": "Python 3.10 se aap @dataclass(slots=True) pass kar sakte hain, jisse instance memory footprint massively reduce ho jaata hai."
+      },
+      {
+       "hi": "Inheritance के वक्त ध्यान रखें, default value वाली parent field के बाद child class में non-default field allow नहीं होती।",
+       "en": "Inheritance ke waqt dhyan rakhein, default value waali parent field ke baad child class mein non-default field allow nahi hoti."
+      },
+      {
+       "hi": "Internal data modeling और lightweight LLM configs के लिए standard dataclass हमेशा faster और optimal choice होती है।",
+       "en": "Internal data modeling aur lightweight LLM configs ke liye standard dataclass hamesha faster aur optimal choice hoti hai."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### Dataclasses in Python (Built-in module: dataclasses)\n\nDataclasses Python 3.7+ mein introduce hui thi (PEP 557). Iska primary goal data storage classes ke boilerplate code (jaise `__init__`, `__repr__`, `__eq__`) ko automatically generate karna hai.\n\n### Core Syntax\n```python\nfrom dataclasses import dataclass\n\n@dataclass\nclass LLMConfig:\n    model_name: str\n    temperature: float = 0.7\n    max_tokens: int = 1024\n```\n\n### Mutable Defaults Rule: `field(default_factory=...)`\nPython normal classes ki tarah dataclasses mein bhi direct mutable defaults allow nahi karta. Direct `items: list = []` likhne par `ValueError` aata hai.\n\n```python\nfrom dataclasses import dataclass, field\n\n@dataclass\nclass ChatSession:\n    session_id: str\n    messages: list[str] = field(default_factory=list)\n    metadata: dict = field(default_factory=dict)\n```\n\n### Immutability & Hashing (`frozen=True`)\n- Jab object state create hone ke baad change nahi karni ho tab `frozen=True` use karte hain.\n- Frozen dataclasses automatically `__hash__` method implement kar leti hain, jisse unhe `dict` keys ya `set` elements ke roop mein use kiya ja sakta hai.\n\n```python\n@dataclass(frozen=True)\nclass VectorEmbedding:\n    vector_id: str\n    dimension: int\n```\n\n### Custom Logic: `__post_init__`\nGenerated `__init__` ke baad validation ya derived fields calculate karne ke liye `__post_init__` hook use hota hai:\n\n```python\n@dataclass\nclass PromptTemplate:\n    system_prompt: str\n    user_prompt: str\n    full_prompt: str = field(init=False)\n\n    def __post_init__(self):\n        self.full_prompt = f\"{self.system_prompt}\\nUser: {self.user_prompt}\"\n```\n\n### Performance Optimization: `slots=True` (Python 3.10+)\n```python\n@dataclass(slots=True)\nclass MetricPoint:\n    timestamp: float\n    value: float\n```\n`slots=True` lagane se instance per-object `__dict__` allocate nahi karta, jisse memory usage drastically drop hoti hai aur attribute access speed fast hoti hai.\n\n### Common Galti\nParent class mein default field declare karke child class mein non-default field define karna:\n```python\n@dataclass\nclass Base:\n    name: str = \"default\"\n\n# TypeError: non-default argument 'age' follows default argument\n@dataclass\nclass Child(Base):\n    age: int\n```\nSolution: Child class ke sabhi naye fields ko bhi default values provide karo ya parent mein defaults mat rakho.\n\n### Interview Mein\n**Q: Dataclass aur Pydantic BaseModel mein kya farq hai?**\n- **Dataclass:** Standard library feature hai, lightweight hai, runtime par type coercion/validation perform nahi karta (`int` field mein string pass karne par silent allow karega).\n- **Pydantic:** External library hai, runtime validation, parsing aur schema coercion perform karta hai (API validation aur payload handling ke liye best suit hota hai)."
+  },
+  {
+   "point": "@property",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Kyun: Direct Variable Access Problem",
+     "bullets": [
+      "Direct attribute access allows invalid values",
+      "No validation on assignment time",
+      "Breaks encapsulation principles in Python",
+      "Fix requires getter and setter methods"
+     ],
+     "say": [
+      {
+       "hi": "Jab tum class ke variables ko direct access dete ho, to data galat ho sakta hai.",
+       "en": "Jab tum class ke variables ko direct access dete ho, to data galat ho sakta hai."
+      },
+      {
+       "hi": "Jaise UPI payment app mein balance minus mein chale jaye, jo ki error hai.",
+       "en": "Jaise UPI payment app mein balance minus mein chale jaye, jo ki error hai."
+      },
+      {
+       "hi": "Is problem ko solve karne ke liye hamein validation lagani padti hai har assignment par.",
+       "en": "Is problem ko solve karne ke liye hamein validation lagani padti hai har assignment par."
+      },
+      {
+       "hi": "Lekin Java ki tarah get aur set methods likhna Python mein standard nahi maana jata.",
+       "en": "Lekin Java ki tarah get aur set methods likhna Python mein standard nahi maana jata."
+      },
+      {
+       "hi": "Python mein @property decorator ek clean tareeqa deta hai attribute control karne ka.",
+       "en": "Python mein @property decorator ek clean tareeqa deta hai attribute control karne ka."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Kya: Property Decorator Syntax",
+     "lang": "python",
+     "code": "class UPIWallet:\n    def __init__(self, amount):\n        self._balance = amount\n\n    @property\n    def balance(self):\n        return self._balance\n\n    @balance.setter\n    def balance(self, value):\n        if value < 0:\n            raise ValueError(\"No negative\")\n        self._balance = value\n\nw = UPIWallet(100)\nw.balance = 500\nprint(w.balance)",
+     "output": "500",
+     "say": [
+      {
+       "hi": "Yahan code mein humne UPIWallet class banayi hai jismein balance private variable hai.",
+       "en": "Yahan code mein humne UPIWallet class banayi hai jismein balance private variable hai."
+      },
+      {
+       "hi": "@property lagakar humne balance method ko ek attribute ki tarah access karne diya.",
+       "en": "@property lagakar humne balance method ko ek attribute ki tarah access karne diya."
+      },
+      {
+       "hi": "Jab tum w.balance = 500 likhte ho, to @balance.setter method execute ho jata hai.",
+       "en": "Jab tum w.balance = 500 likhte ho, to @balance.setter method execute ho jata hai."
+      },
+      {
+       "hi": "Agar value zero se kam hogi, to ValueError throw hoga aur data safe rahega.",
+       "en": "Agar value zero se kam hogi, to ValueError throw hoga aur data safe rahega."
+      },
+      {
+       "hi": "Terminal output mein tumhein seedha 500 milta hai bina kisi extra function call ke.",
+       "en": "Terminal output mein tumhein seedha 500 milta hai bina kisi extra function call ke."
+      }
+     ]
+    },
+    {
+     "type": "flow",
+     "title": "Kaise: Setter Execution Flow",
+     "steps": [
+      "User assigns value",
+      "Setter triggers check",
+      "Condition validates",
+      "Variable updates"
+     ],
+     "say": [
+      {
+       "hi": "Ab dekhte hain ki assignment ke waqt background mein exact kya process chalta hai.",
+       "en": "Ab dekhte hain ki assignment ke waqt background mein exact kya process chalta hai."
+      },
+      {
+       "hi": "Sabse pehle user object par value assign karta hai jaise w.balance = -50.",
+       "en": "Sabse pehle user object par value assign karta hai jaise w.balance = -50."
+      },
+      {
+       "hi": "Python turant uske corresponding @balance.setter method ko call kar deta hai.",
+       "en": "Python turant uske corresponding @balance.setter method ko call kar deta hai."
+      },
+      {
+       "hi": "Setter ke andar lagi if condition check karti hai ki value valid hai ya nahi.",
+       "en": "Setter ke andar lagi if condition check karti hai ki value valid hai ya nahi."
+      },
+      {
+       "hi": "Agar condition pass hoti hai, tabhi _balance variable mein nayi value store hoti hai.",
+       "en": "Agar condition pass hoti hai, tabhi _balance variable mein nayi value store hoti hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "compare",
+     "title": "Compare: Methods vs Property",
+     "left": {
+      "head": "Traditional Getters/Setters",
+      "items": [
+       "Requires get_balance() and set_balance() calls",
+       "Breaks existing attribute access syntax",
+       "Looks like Java style in Python"
+      ]
+     },
+     "right": {
+      "head": "Python @property",
+      "items": [
+       "Used like normal attributes obj.balance",
+       "Maintains backward compatibility completely",
+       "Cleaner and pythonic syntax style"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Bahut se log traditional getter aur setter methods likhte hain jo Python mein galat lagte hain.",
+       "en": "Bahut se log traditional getter aur setter methods likhte hain jo Python mein galat lagte hain."
+      },
+      {
+       "hi": "Java style mein get aur set likhne se code lamba aur non-pythonic ho jata hai.",
+       "en": "Java style mein get aur set likhne se code lamba aur non-pythonic ho jata hai."
+      },
+      {
+       "hi": "@property use karne ka fayda yeh hai ki syntax bilkul normal variable jaisa rehta hai.",
+       "en": "@property use karne ka fayda yeh hai ki syntax bilkul normal variable jaisa rehta hai."
+      },
+      {
+       "hi": "Agar tum baad mein validation add karna chaho, to clients ka code nahi todna padta.",
+       "en": "Agar tum baad mein validation add karna chaho, to clients ka code nahi todna padta."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Read-Only Property Example",
+     "lang": "python",
+     "code": "class ZomatoOrder:\n    def __init__(self, order_id):\n        self._order_id = order_id\n\n    @property\n    def order_id(self):\n        return self._order_id\n\norder = ZomatoOrder(\"ZOM123\")\nprint(order.order_id)\ntry:\n    order.order_id = \"ZOM999\"\nexcept AttributeError as e:\n    print(\"Error:\", e)",
+     "output": "ZOM123\nError: can't set attribute",
+     "say": [
+      {
+       "hi": "Kai baar hamein kuch attributes ko sirf read-only banana hota hai jismein setter nahi hota.",
+       "en": "Kai baar hamein kuch attributes ko sirf read-only banana hota hai jismein setter nahi hota."
+      },
+      {
+       "hi": "Jaise ZomatoOrder mein order_id ek baar generate hone ke baad change nahi honi chahiye.",
+       "en": "Jaise ZomatoOrder mein order_id ek baar generate hone ke baad change nahi honi chahiye."
+      },
+      {
+       "hi": "Yahan humne sirf @property lagaya hai aur koi @order_id.setter nahi banaya hai.",
+       "en": "Yahan humne sirf @property lagaya hai aur koi @order_id.setter nahi banaya hai."
+      },
+      {
+       "hi": "Jab koi isko modify karne ki koshish karega, Python khud AttributeError dega.",
+       "en": "Jab koi isko modify karne ki koshish karega, Python khud AttributeError dega."
+      },
+      {
+       "hi": "Output mein dekho, pehle ID print hoti hai aur phir setter na hone par error aata hai.",
+       "en": "Output mein dekho, pehle ID print hoti hai aur phir setter na hone par error aata hai."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Common Galti: Underscore Naming",
+     "bullets": [
+      "Naming property and attribute same causes recursion",
+      "Always use leading underscore for internal storage",
+      "Forgetting setter makes attribute read-only permanently",
+      "Directly accessing _balance outside class breaks convention"
+     ],
+     "say": [
+      {
+       "hi": "Ab baat karte hain ek aam galti ki jo sabhi shuruwat karne wale karte hain.",
+       "en": "Ab baat karte hain ek aam galti ki jo sabhi shuruwat karne wale karte hain."
+      },
+      {
+       "hi": "Agar tum property ka naam aur internal variable ka naam same rakh doge, to infinite recursion hoga.",
+       "en": "Agar tum property ka naam aur internal variable ka naam same rakh doge, to infinite recursion hoga."
+      },
+      {
+       "hi": "Hamesha internal variable ke naam se pehle underscore lagana zaroori hai jaise _balance.",
+       "en": "Hamesha internal variable ke naam se pehle underscore lagana zaroori hai jaise _balance."
+      },
+      {
+       "hi": "Doosri galti yeh hai ki bina setter ke tum value assign karne ki koshish karte ho.",
+       "en": "Doosri galti yeh hai ki bina setter ke tum value assign karne ki koshish karte ho."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "bullets",
+     "title": "Interview Mein Kaise Poocha Jaata Hai",
+     "bullets": [
+      "How to add validation without changing API?",
+      "Explain difference between attribute and property",
+      "How to create read-only attributes in classes?",
+      "When to use @property decorator in Python?"
+     ],
+     "say": [
+      {
+       "hi": "Interview mein @property se jude sawaal aksar system design aur Python depth par hote hain.",
+       "en": "Interview mein @property se jude sawaal aksar system design aur Python depth par hote hain."
+      },
+      {
+       "hi": "Interviewee se poocha jata hai ki bina existing code tode validation kaise add karoge.",
+       "en": "Interviewee se poocha jata hai ki bina existing code tode validation kaise add karoge."
+      },
+      {
+       "hi": "Tumhe batana hoga ki property lagane se public API change nahi karni padti.",
+       "en": "Tumhe batana hoga ki property lagane se public API change nahi karni padti."
+      },
+      {
+       "hi": "Read-only attributes aur computed properties ke use cases bhi explain karne padte hain.",
+       "en": "Read-only attributes aur computed properties ke use cases bhi explain karne padte hain."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### Week 2: Python Pro - Day 8: OOP in Python (@property)\n\n### Kyun (@property ki zaroorat)\nJab hum class banate hain aur attributes ko direct access dete hain, to data validation ka koi tareeqa nahi rehta. Real-life mein jaise UPI payment app ka balance minus mein nahi ja sakta, waise hi object attributes ko control karna zaroori hai. Traditional getters aur setters likhna Python mein non-pythonic maana jata hai.\n\n### Kya (Definition & Code)\n`@property` decorator ek built-in feature hai jo methods ko attributes ki tarah access karne ki permission deta hai. Isse hum bina public API badle validation aur logic add kar sakte hain.\n\n```python\nclass UPIWallet:\n    def __init__(self, amount):\n        self._balance = amount\n\n    @property\n    def balance(self):\n        return self._balance\n\n    @balance.setter\n    def balance(self, value):\n        if value < 0:\n            raise ValueError(\"Balance cannot be negative\")\n        self._balance = value\n```\n\n### Kaise (Execution Flow)\n1. User object par `obj.balance = 500` likhta hai.\n2. Python automatically `@balance.setter` method ko trigger karta hai.\n3. Setter method condition check karta hai (`value < 0`).\n4. Valid hone par internal `_balance` variable update ho jata hai.\n\n### Common Galti\nProperty ka naam aur internal variable ka naam same rakhna (`self.balance = balance` property ke andar), jiski wajah se infinite recursion error (`RecursionError: maximum recursion depth exceeded`) aata hai. Hamesha internal variable ke liye underscore (`self._balance`) use karein.\n\n### Interview Mein\nInterviewer pooch sakta hai: \"Agar maine ek class banayi hai jismein `self.age` direct use ho raha hai, aur ab mujhe uspar validation lagani hai bina user ka code tode, toh tum kya karoge?\" \nAnswer: \"Main `age` ko ek `@property` bana dunga aur internal storage ke liye `_age` use karunga taaki baaki sabka code bina kisi change ke chalta rahe aur validation bhi lag jaye.\""
+  }
+ ],
+ "recap": [],
+ "quiz": [
+  {
+   "q": "Python mein 'self' parameter kya represent karta hai?",
+   "options": [
+    "Class ka naam",
+    "Current object ya instance jisko method call kar raha hai",
+    "Python ka koi internal keyword jo error fix karta hai",
+    "Parent class ka reference"
+   ],
+   "answer": 1,
+   "why": "Self current object instance ko point karta hai taaki instance variables ko access kiya ja sake."
+  },
+  {
+   "q": "Instance attribute aur class attribute mein main antar kya hai?",
+   "options": [
+    "Instance attribute sabhi objects ke liye same hota hai, class attribute alag.",
+    "Class attribute sirf ek baar memory leta hai aur sabhi objects share karte hain, instance attribute har object ka apna alag hota hai.",
+    "Dono mein koi antar nahi hai.",
+    "Class attribute ko sirf __init__ ke andar define kar sakte hain."
+   ],
+   "answer": 1,
+   "why": "Class attributes shared hote hain, jabki instance attributes har object ke liye unique hote hain."
+  },
+  {
+   "q": "@dataclass decorator ka use karne ka sabse bada fayda kya hai?",
+   "options": [
+    "Code ki speed 10x ho jati hai",
+    "Boilerplate code jaise __init__ aur __repr__ apne aap generate ho jate hain",
+    "Database connection apne aap ban jata hai",
+    "Memory usage kam ho jata hai"
+   ],
+   "answer": 1,
+   "why": "Dataclass automatically __init__, __repr__, aur __eq__ jaise methods likh deti hai jisse code clean rehta hai."
+  },
+  {
+   "q": "Parent class ke methods ya constructor ko child class se call karne ke liye kis function ka use hota hai?",
+   "options": [
+    "parent()",
+    "base()",
+    "super()",
+    "this()"
+   ],
+   "answer": 2,
+   "why": "super() function parent class ke methods aur __init__ ko access karne ke liye use hota hai."
+  },
+  {
+   "q": "Objects ko print karne par readable string output dene ke liye kaun sa dunder method override kiya jata hai?",
+   "options": [
+    "__init__",
+    "__str__",
+    "__call__",
+    "__del__"
+   ],
+   "answer": 1,
+   "why": "__str__ method user-friendly string representation return karta hai jab object ko print kiya jata hai."
+  }
+ ],
+ "interview": [
+  {
+   "q": "Python mein __str__ aur __repr__ mein kya difference hai?",
+   "a": "__str__ end-user ke liye ek readable string output deta hai jabki __repr__ developer ke liye official aur debugging-friendly representation deta hai jisse object ko recreate kiya ja sake."
+  },
+  {
+   "q": "Class attribute aur Instance attribute ko memory mein kaise manage kiya jata hai?",
+   "a": "Class attribute class ke namespace mein ek hi baar store hota hai aur sabhi instances ise share karte hain. Instance attribute har object ke apne alag __dict__ namespace mein store hota hai."
+  },
+  {
+   "q": "@property decorator ka use kyun kiya jata hai?",
+   "a": "@property ka use karke hum kisi method ko attribute ki tarah access kar sakte hain, jisse getter, setter, aur data validation logic bina public interface badle implement kiya ja sake."
+  }
+ ],
+ "practice": "1. `dataclass` import karo aur `BankAccount` class banao jismein fields hon `account_number: str`, `holder_name: str`, aur `balance: float = 0.0`.\n2. Class ke andar ek method `deposit(amount)` likho jo balance ko update kare.\n3. Ek aur method `withdraw(amount)` likho jo check kare ki balance sufficient hai ya nahi.\n4. Ek object banao aur methods ko test karo, saath hi __str__ ya default repr output verify karo.",
+ "summary": "Aaj humne Python OOP mein class, object, self, inheritance, dunder methods aur dataclasses koDETAIL mein samjha. Kal hum Type hints aur Pydantic padhenge.",
+ "yt_title": "OOP in Python: Class, Inheritance & Dataclasses Sikhlo (Hindi)",
+ "yt_hook": "Python OOP mein master bano! Seekho class, __init__, self, instance vs class attributes, inheritance, aur @dataclass ke real use cases.",
+ "yt_learn": [
+  "Class aur Object banane ka tareeka",
+  "__init__ aur self ka internal mechanism",
+  "Instance vs Class attributes ka antar",
+  "Inheritance aur super() ka use",
+  "Dunder methods (__str__, __repr__, __eq__)",
+  "Modern Python @dataclass ka use",
+  "@property decorator se data control"
+ ],
+ "yt_tags": [
+  "Python OOP in Hindi",
+  "Python Classes and Objects",
+  "Python Inheritance super",
+  "Python dunder methods",
+  "Python Dataclasses",
+  "Python property decorator",
+  "Object Oriented Programming Python",
+  "Python for beginners",
+  "DevDhaaba Python",
+  "Backend development Python",
+  "Python __init__ self",
+  "Python interview questions OOP",
+  "Learn Python in Hindi",
+  "Python class attributes",
+  "Python software engineering course"
+ ]
+}
