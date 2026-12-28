@@ -1,0 +1,1693 @@
+{
+ "day": {
+  "day": 10,
+  "week": 2,
+  "week_title": "Python Pro: OOP, Async aur Tooling",
+  "phase": "Python",
+  "kind": "lesson",
+  "title": "Iterators, generators aur decorators",
+  "points": [
+   "iterator protocol",
+   "yield aur generator",
+   "memory bachana bade data mein",
+   "decorator kaise banta hai",
+   "functools.wraps",
+   "timing aur retry decorator"
+  ],
+  "practice": "retry decorator likho jo 3 baar try kare",
+  "track": "ai",
+  "slot": 3
+ },
+ "sections": [
+  {
+   "point": "iterator protocol",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Kyun: Memory vs Streaming Problem",
+     "bullets": [
+      "10M UPI transactions in RAM crashes",
+      "Python lists store everything upfront",
+      "Iterators load one item at time",
+      "O(1) memory instead of O(N)"
+     ],
+     "say": [
+      {
+       "hi": "अगर तुम IRCTC या UPI के एक करोड़ transactions एक साथ Python list में load करोगे, तो memory crash हो जाएगी।",
+       "en": "Agar tum IRCTC ya UPI ke ek crore transactions ek saath Python list mein load karoge, to memory crash ho jayegi."
+      },
+      {
+       "hi": "List saara data ek hi baar mein RAM ke andar store karti hai, jisse memory usage gigabytes tak chala jaata hai।",
+       "en": "List saara data ek hi baar mein RAM ke andar store karti hai, jisse memory usage gigabytes tak chala jaata hai."
+      },
+      {
+       "hi": "AI applications aur data pipelines mein humein streaming data process karna hota hai, na ki poora collection ek saath।",
+       "en": "AI applications aur data pipelines mein humein streaming data process karna hota hai, na ki poora collection ek saath."
+      },
+      {
+       "hi": "Yahin par Python ka Iterator Protocol kaam aata hai, jo lazy evaluation provide karta hai।",
+       "en": "Yahin par Python ka Iterator Protocol kaam aata hai, jo lazy evaluation provide karta hai."
+      },
+      {
+       "hi": "Iska matlab data tabhi memory mein banta hai jab agle item ki zaroorat hoti hai, pehle se nahi।",
+       "en": "Iska matlab data tabhi memory mein banta hai jab agle item ki zaroorat hoti hai, pehle se nahi."
+      },
+      {
+       "hi": "Iterator use karne se space complexity O(N) se ghat kar direct O(1) ho jaati hai।",
+       "en": "Iterator use karne se space complexity O(N) se ghat kar direct O(1) ho jaati hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "flow",
+     "title": "Kya: Iterator Protocol Cycle",
+     "steps": [
+      "Iterable object",
+      "iter() call",
+      "Iterator object",
+      "next() call",
+      "StopIteration signal"
+     ],
+     "say": [
+      {
+       "hi": "Iterator Protocol Python ka ek formal rule hai jo batata hai ki koi object kaise traverse hoga।",
+       "en": "Iterator Protocol Python ka ek formal rule hai jo batata hai ki koi object kaise traverse hoga."
+      },
+      {
+       "hi": "Is protocol mein do main dunder methods hote hain: dunder iter aur dunder next method।",
+       "en": "Is protocol mein do main dunder methods hote hain: dunder iter aur dunder next method."
+      },
+      {
+       "hi": "Pehle kisi bhi collection par iter function call hota hai, jo humein ek iterator object laakar deta hai।",
+       "en": "Pehle kisi bhi collection par iter function call hota hai, jo humein ek iterator object laakar deta hai."
+      },
+      {
+       "hi": "Uske baad hum us iterator par baar baar next function call karte hain agla item paane ke liye।",
+       "en": "Uske baad hum us iterator par baar baar next function call karte hain agla item paane ke liye."
+      },
+      {
+       "hi": "Jab saare elements khatam ho jaate hain, to iterator StopIteration exception raise kar deta hai।",
+       "en": "Jab saare elements khatam ho jaate hain, to iterator StopIteration exception raise kar deta hai."
+      },
+      {
+       "hi": "Ye cycle Python ke har loop, comprehension aur generator ke peeche automatically chalta hai।",
+       "en": "Ye cycle Python ke har loop, comprehension aur generator ke peeche automatically chalta hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "compare",
+     "title": "Iterable vs Iterator",
+     "left": {
+      "head": "Iterable",
+      "items": [
+       "Implements __iter__()",
+       "Returns new Iterator",
+       "Can loop multiple times",
+       "Examples: list, dict, set"
+      ]
+     },
+     "right": {
+      "head": "Iterator",
+      "items": [
+       "Implements __iter__ & __next__",
+       "Maintains current state",
+       "Exhausts after one pass",
+       "Examples: iter(list), file object"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Fresher interviews mein sabse pehla sawal yahi puchte hain ki Iterable aur Iterator mein kya antar hai।",
+       "en": "Fresher interviews mein sabse pehla sawal yahi puchte hain ki Iterable aur Iterator mein kya antar hai."
+      },
+      {
+       "hi": "Iterable wo object hai jiske paas dunder iter method hota hai aur jise tum loop kar sakte ho।",
+       "en": "Iterable wo object hai jiske paas dunder iter method hota hai aur jise tum loop kar sakte ho."
+      },
+      {
+       "hi": "Jaise Python list ek Iterable hai, tum use chahe das baar iterate karo, data wahi rehta hai।",
+       "en": "Jaise Python list ek Iterable hai, tum use chahe das baar iterate karo, data wahi rehta hai."
+      },
+      {
+       "hi": "Lekin Iterator wo stateful engine hai jiske paas dunder next method hota hai aur jo apna pointer yaad rakhta hai।",
+       "en": "Lekin Iterator wo stateful engine hai jiske paas dunder next method hota hai aur jo apna pointer yaad rakhta hai."
+      },
+      {
+       "hi": "Ek baar agar Iterator aakhri item tak pahunch gaya, to wo consume ho jaata hai aur dobara read nahi hota।",
+       "en": "Ek baar agar Iterator aakhri item tak pahunch gaya, to wo consume ho jaata hai aur dobara read nahi hota."
+      },
+      {
+       "hi": "Dhyan rahe, har Iterator ek Iterable hota hai, lekin har Iterable Iterator nahi hota।",
+       "en": "Dhyan rahe, har Iterator ek Iterable hota hai, lekin har Iterable Iterator nahi hota."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "For Loop Behind the Scenes",
+     "lang": "python",
+     "code": "txns = [\"TXN_101\", \"TXN_102\", \"TXN_103\"]\n\n# How for-loop works internally:\nit = iter(txns)  # Calls txns.__iter__()\nwhile True:\n    try:\n        item = next(it)  # Calls it.__next__()\n        print(f\"Processing: {item}\")\n    except StopIteration:\n        print(\"Stream ended clean\")\n        break",
+     "output": "Processing: TXN_101\nProcessing: TXN_102\nProcessing: TXN_103\nStream ended clean",
+     "say": [
+      {
+       "hi": "Is code ko dhyan se dekho, yahan humne Python ke for loop ka internal working mimic kiya hai।",
+       "en": "Is code ko dhyan se dekho, yahan humne Python ke for loop ka internal working mimic kiya hai."
+      },
+      {
+       "hi": "Line number chaar par humne list par iter function chalaya, jisne humein list ka iterator object diya।",
+       "en": "Line number chaar par humne list par iter function chalaya, jisne humein list ka iterator object diya."
+      },
+      {
+       "hi": "Line number paanch se humne ek infinite while loop shuru kiya aur try block mein next call kiya।",
+       "en": "Line number paanch se humne ek infinite while loop shuru kiya aur try block mein next call kiya."
+      },
+      {
+       "hi": "Next function har call par pointer ko aage badhata hai aur ek ek transaction return karta hai।",
+       "en": "Next function har call par pointer ko aage badhata hai aur ek ek transaction return karta hai."
+      },
+      {
+       "hi": "Jab teesra transaction nikal gaya aur humne dobara next call kiya, to Python ne StopIteration phenka।",
+       "en": "Jab teesra transaction nikal gaya aur humne dobara next call kiya, to Python ne StopIteration phenka."
+      },
+      {
+       "hi": "Except block ne bina crash huye us error ko gracefully catch kiya aur loop break kar diya।",
+       "en": "Except block ne bina crash huye us error ko gracefully catch kiya aur loop break kar diya."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Custom Iterator Class: UPI Streamer",
+     "lang": "python",
+     "code": "class UPITransactionStream:\n    def __init__(self, limit: int):\n        self.limit = limit\n        self.current = 1\n\n    def __iter__(self):\n        return self\n\n    def __next__(self) -> str:\n        if self.current <= self.limit:\n            val = f\"UPI_REF_{self.current:04d}\"\n            self.current += 1\n            return val\n        raise StopIteration",
+     "say": [
+      {
+       "hi": "Ab hum production grade custom iterator banate hain jo dynamically UPI reference IDs stream karega।",
+       "en": "Ab hum production grade custom iterator banate hain jo dynamically UPI reference IDs stream karega."
+      },
+      {
+       "hi": "Constructor mein humne limit store ki aur current counter ko ek par initialize kar diya।",
+       "en": "Constructor mein humne limit store ki aur current counter ko ek par initialize kar diya."
+      },
+      {
+       "hi": "Dunder iter method ke andar humne return self likha, kyunki ye class khud hi iterator hai।",
+       "en": "Dunder iter method ke andar humne return self likha, kyunki ye class khud hi iterator hai."
+      },
+      {
+       "hi": "Dunder next method ke andar humne boundary check lagaya ki current counter limit se chhota hai ya nahi।",
+       "en": "Dunder next method ke andar humne boundary check lagaya ki current counter limit se chhota hai ya nahi."
+      },
+      {
+       "hi": "Jab tak limit ke andar hain, ye formatted UPI string banayega, counter badhayega aur return karega।",
+       "en": "Jab tak limit ke andar hain, ye formatted UPI string banayega, counter badhayega aur return karega."
+      },
+      {
+       "hi": "Jaise hi counter limit paar karega, explicitly raise StopIteration kar ke stream close kar dega।",
+       "en": "Jaise hi counter limit paar karega, explicitly raise StopIteration kar ke stream close kar dega."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Consuming Custom Iterator",
+     "lang": "python",
+     "code": "stream = UPITransactionStream(limit=3)\n\n# Direct loop consumption\nfor txn in stream:\n    print(f\"Settled: {txn}\")\n\n# Attempting second pass\nprint(\"Second pass check:\")\nfor txn in stream:\n    print(txn)\nprint(\"Stream was already empty!\")",
+     "output": "Settled: UPI_REF_0001\nSettled: UPI_REF_0002\nSettled: UPI_REF_0003\nSecond pass check:\nStream was already empty!",
+     "say": [
+      {
+       "hi": "Is code mein hum apne custom UPITransactionStream ko initialize kar ke verify kar rahe hain।",
+       "en": "Is code mein hum apne custom UPITransactionStream ko initialize kar ke verify kar rahe hain."
+      },
+      {
+       "hi": "Pehle for loop ne stream ko bina kisi memory overhead ke zero se teen tak read kar liya।",
+       "en": "Pehle for loop ne stream ko bina kisi memory overhead ke zero se teen tak read kar liya."
+      },
+      {
+       "hi": "Lekin line number aath par jab humne dobara usi stream par loop chalane ki koshish ki, to kuch print nahi hua।",
+       "en": "Lekin line number aath par jab humne dobara usi stream par loop chalane ki koshish ki, to kuch print nahi hua."
+      },
+      {
+       "hi": "Kyunki self dot current already chaar ban chuka tha, isliye pehle hi next call par StopIteration aa gaya।",
+       "en": "Kyunki self dot current already chaar ban chuka tha, isliye pehle hi next call par StopIteration aa gaya."
+      },
+      {
+       "hi": "Ye behavior prove karta hai ki iterators one-way consumable pipelines hote hain, reusable collections nahi।",
+       "en": "Ye behavior prove karta hai ki iterators one-way consumable pipelines hote hain, reusable collections nahi."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Common Galti: Broken Iterator Contracts",
+     "bullets": [
+      "Returning None instead of StopIteration",
+      "Forgetting 'return self' in __iter__",
+      "Trying to index an iterator (it[0])",
+      "Expecting iterator to reset automatically"
+     ],
+     "say": [
+      {
+       "hi": "Sabse badi galti jo freshers karte hain wo hai dunder next ke andar StopIteration raise na karna।",
+       "en": "Sabse badi galti jo freshers karte hain wo hai dunder next ke andar StopIteration raise na karna."
+      },
+      {
+       "hi": "Agar tum return None kar doge, to for loop kabhi nahi rukega aur infinite None print karta rahega।",
+       "en": "Agar tum return None kar doge, to for loop kabhi nahi rukega aur infinite None print karta rahega."
+      },
+      {
+       "hi": "Doosri galti hai dunder iter method ke andar return self likhna bhool jaana, jisse TypeError throw hota hai।",
+       "en": "Doosri galti hai dunder iter method ke andar return self likhna bhool jaana, jisse TypeError throw hota hai."
+      },
+      {
+       "hi": "Teesri galti ye sochna ki iterator ko list ki tarah index kar sakte hain, jaise square bracket zero।",
+       "en": "Teesri galti ye sochna ki iterator ko list ki tarah index kar sakte hain, jaise square bracket zero."
+      },
+      {
+       "hi": "Iterator sequence nahi stream hai; isme index notation unsupported hai aur TypeError deta hai।",
+       "en": "Iterator sequence nahi stream hai; isme index notation unsupported hai aur TypeError deta hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "bullets",
+     "title": "Interview Questions: Iterator Protocol",
+     "bullets": [
+      "How Python for-loop handles StopIteration",
+      "Difference: iter(obj) vs obj.__iter__()",
+      "Converting custom class to Iterable",
+      "Memory profile of list vs iterator"
+     ],
+     "say": [
+      {
+       "hi": "Interview mein pehla sawal aata hai: behind the scenes Python ka for loop termination kaise handle karta hai।",
+       "en": "Interview mein pehla sawal aata hai: behind the scenes Python ka for loop termination kaise handle karta hai."
+      },
+      {
+       "hi": "Tumhe exact answer dena hai ki for loop internally StopIteration exception ko silently suppress karta hai।",
+       "en": "Tumhe exact answer dena hai ki for loop internally StopIteration exception ko silently suppress karta hai."
+      },
+      {
+       "hi": "Doosra sawal: iter function aur dunder iter method mein kya antar hai, direct dunder kyun nahi call karte।",
+       "en": "Doosra sawal: iter function aur dunder iter method mein kya antar hai, direct dunder kyun nahi call karte."
+      },
+      {
+       "hi": "Standard practice built-in iter use karna hai, kyunki ye fallback mein purane sequence protocol dunder getitem ko bhi check karta hai।",
+       "en": "Standard practice built-in iter use karna hai, kyunki ye fallback mein purane sequence protocol dunder getitem ko bhi check karta hai."
+      },
+      {
+       "hi": "Agar tum AI models mein batch data load kar rahe ho, to hamesha iterator pattern hi memory bachaane ke liye prefer kiya jata hai।",
+       "en": "Agar tum AI models mein batch data load kar rahe ho, to hamesha iterator pattern hi memory bachaane ke liye prefer kiya jata hai."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### Week 2, Day 10: Iterators, Generators aur Decorators\n#### Part 1 of 6: Iterator Protocol\n\n---\n\n### 1. Problem Statement: Memory vs Laziness\nJab hum bade datasets ke saath deal karte hain (jaise IRCTC ticket bookings ya UPI daily transactions jisme 50 million rows ho sakti hain), to unhe ek saath RAM mein load karna production server ko crash kar deta hai.\n\n- **Eager Evaluation (Lists, Tuples)**: Saara data turant generate hota hai aur ek saath memory consume karta hai. Space Complexity: `O(N)`.\n- **Lazy Evaluation (Iterators)**: Agla item sirf tab banta ya fetch hota hai jab maanga jaye. Space Complexity: `O(1)`.\n\n---\n\n### 2. Core Definition & The Two Dunder Methods\nPython mein **Iterator Protocol** ek contract hai. Kisi bhi object ko is protocol ko follow karne ke liye do methods implement karne hote hain:\n\n1. `__iter__()`: Ye method iterator object khud return karta hai (`return self`).\n2. `__next__()`: Ye agla item return karta hai. Jab data khatam ho jaye, to isko `StopIteration` exception throw karni hoti hai.\n\n#### Iterable vs Iterator Formula:\n- **Iterable**: Ek object jo `__iter__()` implement karta hai (jaise `list`, `dict`, `str`).\n- **Iterator**: Ek object jo `__iter__()` AUR `__next__()` dono implement karta hai aur iteration state maintain karta hai.\n\n```text\n+-----------------------+              +-----------------------+\n|       Iterable        |              |       Iterator        |\n|  (e.g., list, tuple)  |              |  (Stateful Pointer)   |\n+-----------------------+              +-----------------------+\n            |                                      |\n     calls iter(obj)                         calls next(it)\n            |                                      |\n            v                                      v\n  Returns New Iterator       ------->    Returns Next Value OR\n                                         Raises StopIteration\n```\n\n---\n\n### 3. Environment & Verification Commands\nKoi external library install karne ki zaroorat nahi hai. Ye core Python 3.8+ functionality hai.\n\n```bash\n# Check python version\npython --version\n\n# Run script\npython day10_iterator.py\n```\n\n---\n\n### 4. Implementation: How `for` Loop Works Internally\n\n```python\n# File: day10_iterator.py\n\norders = [\"ZOMATO_ORD_981\", \"ZOMATO_ORD_982\", \"ZOMATO_ORD_983\"]\n\n# Manual emulation of for-loop\norder_iterator = iter(orders)  # Equivalent to orders.__iter__()\n\nwhile True:\n    try:\n        current_order = next(order_iterator)  # Equivalent to order_iterator.__next__()\n        print(f\"Dispatching: {current_order}\")\n    except StopIteration:\n        print(\"All orders dispatched successfully.\")\n        break\n```\n\nTerminal output:\n```text\nDispatching: ZOMATO_ORD_981\nDispatching: ZOMATO_ORD_982\nDispatching: ZOMATO_ORD_983\nAll orders dispatched successfully.\n```\n\n---\n\n### 5. Custom Production-Grade Iterator Class\n\n```python\nclass UPITransactionStream:\n    \"\"\"\n    Simulates lazy-streaming of UPI transactions without storing them in RAM.\n    \"\"\"\n    def __init__(self, total_count: int):\n        self.total_count = total_count\n        self.current = 1\n\n    def __iter__(self):\n        return self\n\n    def __next__(self) -> str:\n        if self.current <= self.total_count:\n            reference_id = f\"UPI_REF_{self.current:06d}\"\n            self.current += 1\n            return reference_id\n        # Mandatory terminal signal\n        raise StopIteration\n\n# Driver execution\nif __name__ == \"__main__\":\n    stream = UPITransactionStream(total_count=3)\n    for ref in stream:\n        print(f\"Processed: {ref}\")\n\n    # Checking exhaustion\n    exhausted_check = list(stream)\n    print(f\"Exhausted iterator converted to list: {exhausted_check}\")\n```\n\nOutput:\n```text\nProcessed: UPI_REF_000001\nProcessed: UPI_REF_000002\nProcessed: UPI_REF_000003\nExhausted iterator converted to list: []\n```\n\n---\n\n### 6. Common Galti\n- **Returning `None` instead of raising `StopIteration`**: Agar tum `__next__` ke end pe `return` likh dete ho bina exception raise kiye, to Python usko `return None` maanta hai. Loop band hone ke bajaye anant (infinite) `None` print karne lagega.\n- **Re-using an exhausted iterator**: Iterator ek baar complete ho gaya to wo reset nahi hota. Usse dobara loop karna chahoge to empty result milega. Fresh iteration ke liye naya instance banana padega.\n\n---\n\n### 7. Interview Mein Kaise Poocha Jaata Hai\n- **Q:** *\"Can you explain the exact sequence of events when Python executes `for x in my_object:`?\"*\n  - **A:** Python pehle `iter(my_object)` call karta hai iterator nikalne ke liye. Phir continuous `next()` call karta hai while loop ke andar. Jaise hi `StopIteration` raise hota hai, loop silently usko catch kar ke break ho jaata hai.\n- **Q:** *\"Why does `iter(stream)` return `self` inside an iterator class?\"*\n  - **A:** Taaki iterator khud bhi ek Iterable ki tarah behave kare aur directly `for` loop ya doosre standard utilities (jaise `zip`, `enumerate`, `map`) ke andar pass kiya ja sake."
+  },
+  {
+   "point": "yield aur generator",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Kyun Chahiye Generator: Memory Problem",
+     "bullets": [
+      "Normal functions return sab data ek-saath",
+      "10M Zomato records memory crash karenge",
+      "RAM limit: Out Of Memory (OOM)",
+      "Lazy evaluation: Data tabhi jab zaroorat",
+      "Yield pause aur resume karta hai"
+     ],
+     "say": [
+      {
+       "hi": "पिछली क्लास में हमने Iterator Protocol देखा, जहाँ dunder iter और dunder next से क्लास बनाई थी।",
+       "en": "Pichhli class mein humne Iterator Protocol dekha, jahan dunder iter aur dunder next se class banayi thi."
+      },
+      {
+       "hi": "लेकिन custom iterator क्लास लिखना काफी लंबा काम है, जिसमें state maintain करने के लिए boilerplate code लगता है।",
+       "en": "Lekin custom iterator class likhna kafi lamba kaam hai, jismein state maintain karne ke liye boilerplate code lagta hai."
+      },
+      {
+       "hi": "मान लीजिए Zomato के एक करोड़ order records प्रोसेस करने हैं, अगर list में लोड किया तो RAM crash हो जाएगी।",
+       "en": "Maan lijiye Zomato ke ek crore order records process karne hain, agar list mein load kiya to RAM crash ho jayegi."
+      },
+      {
+       "hi": "Python में generators हमें lazy evaluation की ताकत देते हैं, जहाँ data memory में ek-saath store नहीं होता।",
+       "en": "Python mein generators humein lazy evaluation ki taakat dete hain, jahan data memory mein ek-saath store nahi hota."
+      },
+      {
+       "hi": "Generator ek simple function hota hai jo yield keyword ka use karke value on-demand generate karta hai।",
+       "en": "Generator ek simple function hota hai jo yield keyword ka use karke value on-demand generate karta hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "compare",
+     "title": "Return vs Yield Execution",
+     "left": {
+      "head": "return Function",
+      "items": [
+       "Poora data memory mein save",
+       "Function frame destroy ho jata hai",
+       "Ek baar mein final execution",
+       "High RAM usage on big data"
+      ]
+     },
+     "right": {
+      "head": "yield Generator",
+      "items": [
+       "Ek time pe sirf ek element",
+       "State aur local variables freeze",
+       "Pause hota hai, agle next par resume",
+       "Constant O(1) memory footprint"
+      ]
+     },
+     "say": [
+      {
+       "hi": "जब आप return keyword use करते हैं, तो function execute होकर stack frame को पूरी तरह destroy कर देता है।",
+       "en": "Jab aap return keyword use karte hain, to function execute hokar stack frame ko poori tarah destroy kar deta hai."
+      },
+      {
+       "hi": "Return ke baad function ki saari local memory wipe out ho jaati hai aur control caller ke paas chala jaata hai।",
+       "en": "Return ke baad function ki saari local memory wipe out ho jaati hai aur control caller ke paas chala jaata hai."
+      },
+      {
+       "hi": "Iske opposite, yield keyword function ke execution ko freeze karta hai aur state ko retain karke value bahar bhejta hai।",
+       "en": "Iske opposite, yield keyword function ke execution ko freeze karta hai aur state ko retain karke value bahar bhejta hai."
+      },
+      {
+       "hi": "Agle call par execution wahi line se resume hota hai jahan yield ne usko pichhli baar roka tha।",
+       "en": "Agle call par execution wahi line se resume hota hai jahan yield ne usko pichhli baar roka tha."
+      },
+      {
+       "hi": "AI pipelines aur LLM streaming me yield hi use hota hai taaki tokens ek-ek karke stream ho sakein।",
+       "en": "AI pipelines aur LLM streaming me yield hi use hota hai taaki tokens ek-ek karke stream ho sakein."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Basic Generator: Yield Ka Behaviour",
+     "lang": "python",
+     "code": "def order_stream():\n    print(\"Order 1 incoming...\")\n    yield \"Zomato: Biryani #101\"\n    print(\"Order 2 incoming...\")\n    yield \"Zomato: Pizza #102\"\n    print(\"Stream finished.\")\n\ngen = order_stream()\nprint(type(gen))\nprint(next(gen))\nprint(next(gen))",
+     "output": "<class 'generator'>\nOrder 1 incoming...\nZomato: Biryani #101\nOrder 2 incoming...\nZomato: Pizza #102",
+     "say": [
+      {
+       "hi": "Code mein dekhiye, humne order_stream function banaya hai jisme return ki jagah yield statement use kiya hai।",
+       "en": "Code mein dekhiye, humne order_stream function banaya hai jisme return ki jagah yield statement use kiya hai."
+      },
+      {
+       "hi": "Jab hum order_stream call karte hain, function ka code execute nahi hota, balki ek generator object return hota hai।",
+       "en": "Jab hum order_stream call karte hain, function ka code execute nahi hota, balki ek generator object return hota hai."
+      },
+      {
+       "hi": "Line nine par jab hum pehla next call karte hain, tab function pehle print se yield tak execute hota hai।",
+       "en": "Line nine par jab hum pehla next call karte hain, tab function pehle print se yield tak execute hota hai."
+      },
+      {
+       "hi": "Yield value throw karta hai aur execution wahi pause ho jaata hai, terminal me output saaf dikh raha hai।",
+       "en": "Yield value throw karta hai aur execution wahi pause ho jaata hai, terminal me output saaf dikh raha hai."
+      },
+      {
+       "hi": "Doosra next call karne par wahi se continue hokar agla order emit hota hai bina initial state khoe।",
+       "en": "Doosra next call karne par wahi se continue hokar agla order emit hota hai bina initial state khoe."
+      }
+     ]
+    },
+    {
+     "type": "flow",
+     "title": "Generator Execution Lifecycle",
+     "steps": [
+      "Function Called",
+      "Returns Generator Object",
+      "next() Invoked",
+      "Executes Till yield",
+      "Freezes State & Pauses",
+      "Raises StopIteration"
+     ],
+     "say": [
+      {
+       "hi": "Generator ke lifecycle ko step-by-step samajhiye taaki debugging karte waqt execution flow bilkul crystal clear rahe।",
+       "en": "Generator ke lifecycle ko step-by-step samajhiye taaki debugging karte waqt execution flow bilkul crystal clear rahe."
+      },
+      {
+       "hi": "Pehle step me function call sirf ek generator object create karta hai, function body execute nahi hoti।",
+       "en": "Pehle step me function call sirf ek generator object create karta hai, function body execute nahi hoti."
+      },
+      {
+       "hi": "Third step me jab caller next function invoke karta hai, code line-by-line yield tak execute hota hai।",
+       "en": "Third step me jab caller next function invoke karta hai, code line-by-line yield tak execute hota hai."
+      },
+      {
+       "hi": "Fifth step me yield aate hi function ki frame memory me freeze ho jaati hai aur control caller ko milta hai।",
+       "en": "Fifth step me yield aate hi function ki frame memory me freeze ho jaati hai aur control caller ko milta hai."
+      },
+      {
+       "hi": "Aakhiri yield ke baad jab next call hoga aur koi code nahi bachega, to StopIteration automatically raise hoga।",
+       "en": "Aakhiri yield ke baad jab next call hoga aur koi code nahi bachega, to StopIteration automatically raise hoga."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Real Production: Batch Processing Logs",
+     "lang": "python",
+     "code": "def process_irctc_logs(total_tickets):\n    ticket_id = 1\n    while ticket_id <= total_tickets:\n        # Simulate fetching and parsing log\n        log_entry = f\"PNR_DATA_VAL_{ticket_id * 79}\"\n        yield log_entry\n        ticket_id += 1\n\nlog_gen = process_irctc_logs(3)\nfor entry in log_gen:\n    print(\"Ingested:\", entry)",
+     "output": "Ingested: PNR_DATA_VAL_79\nIngested: PNR_DATA_VAL_158\nIngested: PNR_DATA_VAL_237",
+     "say": [
+      {
+       "hi": "Real production scenario dekhte hain jahan hum IRCTC ke lakho ticket logs stream processing pipeline me daalte hain।",
+       "en": "Real production scenario dekhte hain jahan hum IRCTC ke lakho ticket logs stream processing pipeline me daalte hain."
+      },
+      {
+       "hi": "Function me ek while loop chal raha hai jo continuous state ticket_id ko maintain karte hue chal raha hai।",
+       "en": "Function me ek while loop chal raha hai jo continuous state ticket_id ko maintain karte hue chal raha hai."
+      },
+      {
+       "hi": "Har iteration me ek single string yield ho rahi hai, yaani pura data structure ek saath RAM me nahi banta।",
+       "en": "Har iteration me ek single string yield ho rahi hai, yaani pura data structure ek saath RAM me nahi banta."
+      },
+      {
+       "hi": "For loop internal level par dunder next call karta rehta hai aur StopIteration par smoothly terminate ho jata hai।",
+       "en": "For loop internal level par dunder next call karta rehta hai aur StopIteration par smoothly terminate ho jata hai."
+      },
+      {
+       "hi": "Total tickets chahe 3 hon ya 300 million, yeh function memory sirf ek single ticket string barabar lega।",
+       "en": "Total tickets chahe 3 hon ya 300 million, yeh function memory sirf ek single ticket string barabar lega."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Memory Benchmark: List vs Generator",
+     "lang": "python",
+     "code": "import sys\n\n# List comprehension creates 1M items at once\nlist_data = [x * 2 for x in range(1000000)]\n\n# Generator expression creates lazy generator\ngen_data = (x * 2 for x in range(1000000))\n\nprint(\"List RAM:\", sys.getsizeof(list_data), \"bytes\")\nprint(\"Gen  RAM:\", sys.getsizeof(gen_data), \"bytes\")",
+     "output": "List RAM: 8448728 bytes\nGen  RAM: 104 bytes",
+     "say": [
+      {
+       "hi": "Generator expression ka syntax bilkul list comprehension jaisa hota hai, bas square bracket ki jagah parenthesis lagte hain।",
+       "en": "Generator expression ka syntax bilkul list comprehension jaisa hota hai, bas square bracket ki jagah parenthesis lagte hain."
+      },
+      {
+       "hi": "Humne sys module ke getsizeof function se dono objects ki RAM memory compare karke terminal par print ki hai।",
+       "en": "Humne sys module ke getsizeof function se dono objects ki RAM memory compare karke terminal par print ki hai."
+      },
+      {
+       "hi": "Terminal output dekhiye: List ne lagbhag 8.4 MegaBytes RAM allocate ki poore 10 lakh numbers store karne ke liye।",
+       "en": "Terminal output dekhiye: List ne lagbhag 8.4 MegaBytes RAM allocate ki poore 10 lakh numbers store karne ke liye."
+      },
+      {
+       "hi": "Wahi generator expression ne sirf 104 bytes liye, kyunki yeh number store nahi karta, calculate karne ka rule rakhta hai।",
+       "en": "Wahi generator expression ne sirf 104 bytes liye, kyunki yeh number store nahi karta, calculate karne ka rule rakhta hai."
+      },
+      {
+       "hi": "Large datasets, embeddings ya CSV processing karte waqt generator memory footprint ko seedha O(1) bana deta hai।",
+       "en": "Large datasets, embeddings ya CSV processing karte waqt generator memory footprint ko seedha O(1) bana deta hai."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Common Mistakes: Generator Exhaustion",
+     "bullets": [
+      "Generators cannot be re-used",
+      "Second loop runs 0 times",
+      "len() function raises TypeError",
+      "Indexed access gen[0] gives TypeError",
+      "List conversion kills memory benefit"
+     ],
+     "say": [
+      {
+       "hi": "Production code me freshers generator ke saath teen sabse badi galtiyaan karte hain jinko samajhna zaroori hai।",
+       "en": "Production code me freshers generator ke saath teen sabse badi galtiyaan karte hain jinko samajhna zaroori hai."
+      },
+      {
+       "hi": "Pehli galti: Generator ko dobara iterate karna; ek baar generator exhaust ho gaya to wo hamesha empty rahega।",
+       "en": "Pehli galti: Generator ko dobara iterate karna; ek baar generator exhaust ho gaya to wo hamesha empty rahega."
+      },
+      {
+       "hi": "Doosri galti: Generator par len function chalana; generator lazy hota hai isliye Python ko iski length pehle se pata nahi hoti।",
+       "en": "Doosri galti: Generator par len function chalana; generator lazy hota hai isliye Python ko iski length pehle se pata nahi hoti."
+      },
+      {
+       "hi": "Teesri galti: Generator par indexing ya slicing gen of zero lagana, yeh seedha runtime TypeError dega।",
+       "en": "Teesri galti: Generator par indexing ya slicing gen of zero lagana, yeh seedha runtime TypeError dega."
+      },
+      {
+       "hi": "Agar generator ko list bracket ke andar wrap kar diya to saari memory bachane ka fayda wahi khatam ho jayega।",
+       "en": "Agar generator ko list bracket ke andar wrap kar diya to saari memory bachane ka fayda wahi khatam ho jayega."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "bullets",
+     "title": "Interview Questions: Yield & Generators",
+     "bullets": [
+      "Difference: Normal vs Generator function",
+      "How yield suspends frame state",
+      "Generator exhaustion handling strategy",
+      "Generators in LLM streaming response",
+      "Difference: yield vs yield from"
+     ],
+     "say": [
+      {
+       "hi": "AI engineer interviews mein technical interviewers generators par deeply conceptual sawal puchte hain।",
+       "en": "AI engineer interviews mein technical interviewers generators par deeply conceptual sawal puchte hain."
+      },
+      {
+       "hi": "Pehla direct sawal: Python internals mein yield function ke stack frame ko heap par kaise save karta hai।",
+       "en": "Pehla direct sawal: Python internals mein yield function ke stack frame ko heap par kaise save karta hai."
+      },
+      {
+       "hi": "Dusra practical sawal: FastAPI me OpenAI API se aane wale streaming response ko client tak stream kaise karoge।",
+       "en": "Dusra practical sawal: FastAPI me OpenAI API se aane wale streaming response ko client tak stream kaise karoge."
+      },
+      {
+       "hi": "Aapka answer hona chahiye: hum yield use karke chunks SSE yaani Server Sent Events ke through emit karenge।",
+       "en": "Aapka answer hona chahiye: hum yield use karke chunks SSE yaani Server Sent Events ke through emit karenge."
+      },
+      {
+       "hi": "Interview mein yield from keyword par bhi sawal aata hai jo sub-generators ko delegate karne ke kaam aata hai।",
+       "en": "Interview mein yield from keyword par bhi sawal aata hai jo sub-generators ko delegate karne ke kaam aata hai."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### Yield aur Generator Deep-Dive\n\n#### 1. Kyun Chahiye Generators?\nNormal functions return statement ke through pura data ek-saath RAM mein load karte hain. Jab aap massive datasets (jaise Zomato logs ya embeddings) process karte hain, memory `MemoryError` ya OOM kill trigger kar sakti hai. Generators **Lazy Evaluation** model follow karte hain: value tabhi compute hogi jab caller mangega.\n\n#### 2. Architecture & Working\n* Ek function jisme `yield` keyword ho, wo **Generator Function** ban jata hai.\n* Function call karne par execution start nahi hota; balki ek **Generator Object** instantiate hota hai.\n* Har `next(gen)` call par execution freeze point se start hota hai aur agle `yield` par pause ho jata hai.\n* Variables aur execution state intact rehti hai.\n* End of stream par generator automatically `StopIteration` raise karta hai.\n\n```python\n# Generator Function Definition\ndef transaction_stream():\n    yield \"TXN_101_SUCCESS\"\n    yield \"TXN_102_PENDING\"\n\nstream = transaction_stream()\nprint(next(stream))  # TXN_101_SUCCESS\nprint(next(stream))  # TXN_102_PENDING\n# print(next(stream)) # Raises StopIteration\n```\n\n#### 3. Generator Expressions vs List Comprehensions\n* **List Comprehension**: `[x * 2 for x in range(1000)]` -> Eager evaluation, immediate memory allocation.\n* **Generator Expression**: `(x * 2 for x in range(1000))` -> Lazy evaluation, zero immediate memory.\n\n```python\nimport sys\n\ng = (x for x in range(1000000))\nl = [x for x in range(1000000)]\n\nprint(sys.getsizeof(g)) # 104 bytes\nprint(sys.getsizeof(l)) # ~8.4 MB\n```\n\n#### Common Galti\n* **Generator Exhaustion**: Generator single-use hota hai. Ek baar iterate hone ke baad dubara iterate karne par empty milega bina kisi error ke.\n* **Indexing/Length**: Generators par `len(gen)` ya `gen[0]` kaam nahi karta (`TypeError`).\n\n#### Interview Mein\n* **Q**: What happens internally when `yield` is encountered?\n* **A**: Python runtime function ke execution frame ko call stack se nikaal kar heap memory mein freeze kar deta hai. Saare local variables aur instruction pointer preserve rehte hain jab tak agla `__next__()` call nahi hota."
+  },
+  {
+   "point": "memory bachana bade data mein",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Kyun: Bade Data Mein Memory Problem",
+     "bullets": [
+      "10 million rows list mein load karna",
+      "RAM usage ekdum se spike hona",
+      "RAM full hone par OS crash",
+      "Bade datasets ke liye list inefficient"
+     ],
+     "say": [
+      {
+       "hi": "Jab tum Zomato ya IRCTC ka ek crore users ka data process karte ho, memory full ho jati hai.",
+       "en": "Jab tum Zomato ya IRCTC ka ek crore users ka data process karte ho, memory full ho jati hai."
+      },
+      {
+       "hi": "Normal list poora data RAM mein ek sath load karti hai jisse system hang ho jata hai.",
+       "en": "Normal list poora data RAM mein ek sath load karti hai jisse system hang ho jata hai."
+      },
+      {
+       "hi": "Isi real-world problem ko solve karne ke liye hum generators aur iterators ka use karte hain.",
+       "en": "Isi real-world problem ko solve karne ke liye hum generators aur iterators ka use karte hain."
+      },
+      {
+       "hi": "Yeh memory bachate hain aur ek time par sirf ek hi item process karte hain.",
+       "en": "Yeh memory bachate hain aur ek time par sirf ek hi item process karte hain."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "flow",
+     "title": "Kya: List vs Generator Memory Flow",
+     "steps": [
+      "Load All Data",
+      "High RAM Usage",
+      "Fetch One By One",
+      "Low Constant RAM"
+     ],
+     "say": [
+      {
+       "hi": "Diagram mein dekho ki normal list aur generator memory mein kaise alag tarike se kaam karte hain.",
+       "en": "Diagram mein dekho ki normal list aur generator memory mein kaise alag tarike se kaam karte hain."
+      },
+      {
+       "hi": "List saare items ko ek sath RAM mein store karti hai, isliye RAM usage badhta jata hai.",
+       "en": "List saare items ko ek sath RAM mein store karti hai, isliye RAM usage badhta jata hai."
+      },
+      {
+       "hi": "Wahi generator sirf current item ko memory mein rakhta hai, baaki data lazily generate hota hai.",
+       "en": "Wahi generator sirf current item ko memory mein rakhta hai, baaki data lazily generate hota hai."
+      },
+      {
+       "hi": "Is lazy evaluation ki wajah se RAM hamesha safe aur low rehti hai production servers par.",
+       "en": "Is lazy evaluation ki wajah se RAM hamesha safe aur low rehti hai production servers par."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Kaise: Memory Comparison Script",
+     "lang": "python",
+     "code": "import sys\n\n# List of 1 million numbers\nlist_nums = [x for x in range(1000000)]\nprint(f\"List size: {sys.getsizeof(list_nums)} bytes\")\n\n# Generator of 1 million numbers\ngen_nums = (x for x in range(1000000))\nprint(f\"Gen size: {sys.getsizeof(gen_nums)} bytes\")",
+     "output": "List size: 8448728 bytes\nGen size: 200 bytes",
+     "say": [
+      {
+       "hi": "Ab hum ek Python script likhenge jisme list aur generator ka exact memory size compare karenge.",
+       "en": "Ab hum ek Python script likhenge jisme list aur generator ka exact memory size compare karenge."
+      },
+      {
+       "hi": "Humne sys module ke getsizeof function ka use karke dono ka RAM footprint nala hai.",
+       "en": "Humne sys module ke getsizeof function ka use karke dono ka RAM footprint nikala hai."
+      },
+      {
+       "hi": "List ne lagbhag 8.4 MB memory li hai kyunki usne saare numbers RAM mein store kiye hain.",
+       "en": "List ne lagbhag 8.4 MB memory li hai kyunki usne saare numbers RAM mein store kiye hain."
+      },
+      {
+       "hi": "Wahi generator ne sirf 200 bytes liye hain kyunki woh sirf ek state object maintain karta hai.",
+       "en": "Wahi generator ne sirf 200 bytes liye hain kyunki woh sirf ek state object maintain karta hai."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "List vs Generator Memory Model",
+     "left": {
+      "head": "List",
+      "items": [
+       "Stores all items in RAM",
+       "High memory consumption",
+       "Fast random access by index",
+       "Can be iterated multiple times"
+      ]
+     },
+     "right": {
+      "head": "Generator",
+      "items": [
+       "Generates items on the fly",
+       "Minimal constant memory",
+       "No random access by index",
+       "Consumed after single iteration"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Dono models ka comparison dekho taaki samajh aaye ki production mein kya choose karna hai.",
+       "en": "Dono models ka comparison dekho taaki samajh aaye ki production mein kya choose karna hai."
+      },
+      {
+       "hi": "List tab use karo jab data chota ho aur baar baar random access ki zarurat ho.",
+       "en": "List tab use karo jab data chota ho aur baar baar random access ki zarurat ho."
+      },
+      {
+       "hi": "Generator tab use karo jab data bahut bada ho aur stream processing karni ho.",
+       "en": "Generator tab use karo jab data bahut bada ho aur stream processing karni ho."
+      },
+      {
+       "hi": "Yaad rakho generator ek hi baar iterate ho sakta hai, dobara chalane par empty milega.",
+       "en": "Yaad rakho generator ek hi baar iterate ho sakta hai, dobara chalane par empty milega."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Kaise: Reading Large File Chunk by Chunk",
+     "lang": "python",
+     "code": "def read_large_file(file_path):\n    with open(file_path, 'r') as f:\n        for line in f:\n            yield line.strip()\n\n# Using the generator for file streaming\nfile_gen = read_large_file('zomato_logs.txt')\nprint(next(file_gen))\nprint(next(file_gen))",
+     "output": "Order ID: 101 Status: Success\nOrder ID: 102 Status: Pending",
+     "say": [
+      {
+       "hi": "Ab ek real world example dekhte hain jahan hum Zomato ki badi log file read karte hain.",
+       "en": "Ab ek real world example dekhte hain jahan hum Zomato ki badi log file read karte hain."
+      },
+      {
+       "hi": "Function ke andar open karke humne loop chalaya hai aur har line ko yield kiya hai.",
+       "en": "Function ke andar open karke humne loop chalaya hai aur har line ko yield kiya hai."
+      },
+      {
+       "hi": "Jab next function call hota hai, file pointer sirf agali line tak move karta hai.",
+       "en": "Jab next function call hota hai, file pointer sirf agali line tak move karta hai."
+      },
+      {
+       "hi": "Isse kitni bhi badi log file ho, RAM hamesha free rehti hai aur application crash nahi hoti.",
+       "en": "Isse kitni bhi badi log file ho, RAM hamesha free rehti hai aur application crash nahi hoti."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Common Galti Aur Interview Tips",
+     "bullets": [
+      "Generator ko dobara iterate karne ki koshish",
+      "len() function generator par use karna",
+      "Interview: Lazy evaluation kaise kaam karta hai",
+      "Interview: Memory profiling python mein explain karna"
+     ],
+     "say": [
+      {
+       "hi": "Developer ek common galti yeh karte hain ki generator object par len function lagane ki koshish karte hain.",
+       "en": "Developer ek common galti yeh karte hain ki generator object par len function lagane ki koshish karte hain."
+      },
+      {
+       "hi": "Kyunki generator ko pata hi nahi hota ki total kitne items honge, isliye TypeError aa jata hai.",
+       "en": "Kyunki generator ko pata hi nahi hota ki total kitne items honge, isliye TypeError aa jata hai."
+      },
+      {
+       "hi": "Interview mein aksar pucha jata hai ki streaming APIs mein memory kaise optimize karte hain.",
+       "en": "Interview mein aksar pucha jata hai ki streaming APIs mein memory kaise optimize karte hain."
+      },
+      {
+       "hi": "Wahan tumhe batana hoga ki hum generators ka use karke O(1) space complexity achieve karte hain.",
+       "en": "Wahan tumhe batana hoga ki hum generators ka use karke O(1) space complexity achieve karte hain."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### Memory Management in Large Datasets (Python Generators)\n\nJab aap AI applications ya backend systems (jaise Zomato, IRCTC, UPI logs processing) banate hain, toh bade datasets ko handle karna sabse bada challenge hota hai. Agar aap 1 crore records ek sath list mein load karenge, toh RAM exhaust ho jayegi aur system Out Of Memory (OOM) error dekar crash ho jayega.\n\n### Kyun Zaroori Hai Memory Bachana?\n- **RAM Limits:** Standard servers par limited RAM hoti hai.\n- **OOM Crashes:** Production applications crash hone se bachane ke liye.\n- **Performance:** Fast response time aur efficient CPU/RAM utilization.\n\n### Kya Hai Lazy Evaluation?\nList saara data ek sath memory mein store karti hai (Eager Evaluation). Wahi generator data ko on-the-fly compute karta hai (Lazy Evaluation). Jab tak aap `next()` call nahi karte ya loop nahi chalate, memory mein kuch store nahi hota.\n\n### Code Example: File Streaming\n```python\ndef read_large_file(file_path):\n    with open(file_path, 'r') as f:\n        for line in f:\n            yield line.strip()\n\n# Using the generator for file streaming\nfile_gen = read_large_file('zomato_logs.txt')\nprint(next(file_gen))\nprint(next(file_gen))\n```\n\n### Common Galti\n- Generator object par `len()` ya indexing (`gen[0]`) use karne ki koshish karna. Generators support nahi karte kyunki unhe length ka pehle se pata nahi hota.\n\n### Interview Mein Kaise Poocha Jaata Hai\n- **Q:** List aur Generator mein kya antar hai memory ke perspective se?\n- **Ans:** List O(N) space leta hai kyunki saare elements RAM mein hote hain, jabki Generator O(1) constant space leta hai kyunki yeh ek time par ek hi element generate karta hai."
+  },
+  {
+   "point": "decorator kaise banta hai",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Kyun: Decorator Ki Zaroorat",
+     "bullets": [
+      "UPI payment logging har function mein",
+      "Code duplication aur maintenance headache",
+      "Single Responsibility Principle ka violation",
+      "Decorator se logic cleanly separate"
+     ],
+     "say": [
+      {
+       "hi": "Production apps mein jaise UPI payment ya Zomato order processing mein hume har function ka execution log chahiye hota hai.",
+       "en": "Production apps mein jaise UPI payment ya Zomato order processing mein hume har function ka execution log chahiye hota hai."
+      },
+      {
+       "hi": "Agar tum har function ke andar print statements ya execution timer manually likhoge, to code ganda aur duplicate ho jayega.",
+       "en": "Agar tum har function ke andar print statements ya execution timer manually likhoge, to code ganda aur duplicate ho jayega."
+      },
+      {
+       "hi": "Is problem ko solve karne ke liye Python mein decorator pattern use hota hai jo original code ko modify kiye bina feature add karta hai.",
+       "en": "Is problem ko solve karne ke liye Python mein decorator pattern use hota hai jo original code ko modify kiye bina feature add karta hai."
+      },
+      {
+       "hi": "Decorator ek aisa function hota hai jo doosre function ko as an argument leta hai aur naya modified function return karta hai.",
+       "en": "Decorator ek aisa function hota hai jo doosre function ko as an argument leta hai aur naya modified function return karta hai."
+      },
+      {
+       "hi": "Aao dekhte hain ki closures ka use karke ek production-grade decorator step by step ground se kaise banta hai.",
+       "en": "Aao dekhte hain ki closures ka use karke ek production-grade decorator step by step ground se kaise banta hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "flow",
+     "title": "Decorator Ka Execution Flow",
+     "steps": [
+      "Original function pass",
+      "Outer closure run",
+      "Wrapper function defined",
+      "Extra logic added",
+      "Wrapper function returned"
+     ],
+     "say": [
+      {
+       "hi": "Decorator ka internal architecture poori tarah se Python closures aur first class functions ke concept par kaam karta hai.",
+       "en": "Decorator ka internal architecture poori tarah se Python closures aur first class functions ke concept par kaam karta hai."
+      },
+      {
+       "hi": "Sabse pehle outer function execute hota hai jisme hamara original target function parameter ki tarah pass kiya jaata hai.",
+       "en": "Sabse pehle outer function execute hota hai jisme hamara original target function parameter ki tarah pass kiya jaata hai."
+      },
+      {
+       "hi": "Uske baad outer function ke andar ek inner function banta hai jise hum standard naming convention mein wrapper kehte hain.",
+       "en": "Uske baad outer function ke andar ek inner function banta hai jise hum standard naming convention mein wrapper kehte hain."
+      },
+      {
+       "hi": "Wrapper function original function ko call karne se pehle aur baad mein extra logic jaise timing ya logging run karta hai.",
+       "en": "Wrapper function original function ko call karne se pehle aur baad mein extra logic jaise timing ya logging run karta hai."
+      },
+      {
+       "hi": "Aakhiri step mein outer function is wrapper function ke object ko return kar deta hai, bina use call kiye.",
+       "en": "Aakhiri step mein outer function is wrapper function ke object ko return kar deta hai, bina use call kiye."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Pehla Basic Decorator",
+     "lang": "python",
+     "code": "def my_logger(func):\n    def wrapper():\n        print(\"[LOG]: Payment verification shuru...\")\n        func()\n        print(\"[LOG]: Payment verification khatam!\")\n    return wrapper\n\ndef verify_upi():\n    print(\"Bank server: PIN verified successfully.\")\n\n# Manual binding\nsecured_verify = my_logger(verify_upi)\nsecured_verify()",
+     "output": "[LOG]: Payment verification shuru...\nBank server: PIN verified successfully.\n[LOG]: Payment verification khatam!",
+     "say": [
+      {
+       "hi": "Screen par dhyan se dekho, yahan humne my_logger naam ka ek outer function banaya hai jo func accept karta hai.",
+       "en": "Screen par dhyan se dekho, yahan humne my_logger naam ka ek outer function banaya hai jo func accept karta hai."
+      },
+      {
+       "hi": "Uske andar wrapper function define kiya hai jo original func ko call karne se pehle aur baad mein log print karta hai.",
+       "en": "Uske andar wrapper function define kiya hai jo original func ko call karne se pehle aur baad mein log print karta hai."
+      },
+      {
+       "hi": "Line number saat par humne wrapper ko bina parentheses ke return kiya hai taaki function object return ho.",
+       "en": "Line number saat par humne wrapper ko bina parentheses ke return kiya hai taaki function object return ho."
+      },
+      {
+       "hi": "Humne verify_upi function ko my_logger mein pass kiya aur result ko secured_verify variable mein store kar liya.",
+       "en": "Humne verify_upi function ko my_logger mein pass kiya aur result ko secured_verify variable mein store kar liya."
+      },
+      {
+       "hi": "Jab secured_verify call hota hai, to original function ke aage-peeche humara logging code automatically execute ho jaata hai.",
+       "en": "Jab secured_verify call hota hai, to original function ke aage-peeche humara logging code automatically execute ho jaata hai."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Manual Call vs @ Syntax Sugar",
+     "left": {
+      "head": "Manual Function Call",
+      "items": [
+       "func = decorator(func)",
+       "Extra variable assignment",
+       "Readability kharab hoti hai",
+       "Beginner samajhne ke liye theek"
+      ]
+     },
+     "right": {
+      "head": "@ Syntax Sugar",
+      "items": [
+       "@decorator function ke upar",
+       "Clean aur Pythonic standard",
+       "Definition time par auto bind",
+       "Industry standard approach"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Python mein at the rate symbol sirf ek syntactic sugar hai jo background mein bilkul wahi manual assignment karta hai.",
+       "en": "Python mein at the rate symbol sirf ek syntactic sugar hai jo background mein bilkul wahi manual assignment karta hai."
+      },
+      {
+       "hi": "Jab tum function definition ke theek upar at the rate my_logger likhte ho, to Python use automatically decorate karta hai.",
+       "en": "Jab tum function definition ke theek upar at the rate my_logger likhte ho, to Python use automatically decorate karta hai."
+      },
+      {
+       "hi": "Iski internal meaning seedhi hai: verify_upi barabar hai my_logger call with argument verify_upi ke.",
+       "en": "Iski internal meaning seedhi hai: verify_upi barabar hai my_logger call with argument verify_upi ke."
+      },
+      {
+       "hi": "Interview mein aksar puchte hain ki at the rate kya karta hai, to clear bolo ki ye sirf assignment ka shorthand notation hai.",
+       "en": "Interview mein aksar puchte hain ki at the rate kya karta hai, to clear bolo ki ye sirf assignment ka shorthand notation hai."
+      },
+      {
+       "hi": "Isse code ki readability badhti hai aur production codebases mein hamesha at the rate syntax hi follow kiya jaata hai.",
+       "en": "Isse code ki readability badhti hai aur production codebases mein hamesha at the rate syntax hi follow kiya jaata hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Universal Decorator (*args, **kwargs)",
+     "lang": "python",
+     "code": "def transaction_audit(func):\n    def wrapper(*args, **kwargs):\n        print(f\"[AUDIT] Calling: {func.__name__}\")\n        result = func(*args, **kwargs)\n        print(f\"[AUDIT] Completed successfully\")\n        return result\n    return wrapper\n\n@transaction_audit\ndef pay_merchant(amount, upi_id):\n    print(f\"Paid Rs.{amount} to {upi_id}\")\n    return f\"TXN_{amount}99\"\n\nstatus = pay_merchant(500, \"zomato@icici\")\nprint(\"Returned:\", status)",
+     "output": "[AUDIT] Calling: pay_merchant\nPaid Rs.500 to zomato@icici\n[AUDIT] Completed successfully\nReturned: TXN_50099",
+     "say": [
+      {
+       "hi": "Pichle example mein problem thi ki wrapper bina arguments waale functions ke alawa kisi aur par kaam nahi karta tha.",
+       "en": "Pichle example mein problem thi ki wrapper bina arguments waale functions ke alawa kisi aur par kaam nahi karta tha."
+      },
+      {
+       "hi": "Production decorator universal hona chahiye jo kitne bhi positional aur keyword arguments ko easily handle kar sake.",
+       "en": "Production decorator universal hona chahiye jo kitne bhi positional aur keyword arguments ko easily handle kar sake."
+      },
+      {
+       "hi": "Isliye wrapper ke parameters mein star args aur double star kwargs lagana compulsory standard mana jaata hai.",
+       "en": "Isliye wrapper ke parameters mein star args aur double star kwargs lagana compulsory standard mana jaata hai."
+      },
+      {
+       "hi": "Line number chaar par original function ko wahi args aur kwargs pass kiye aur return value result variable mein store ki.",
+       "en": "Line number chaar par original function ko wahi args aur kwargs pass kiye aur return value result variable mein store ki."
+      },
+      {
+       "hi": "Sabse critical baat: wrapper se result return karna mat bhoolna, warna caller ko hamesha None milega.",
+       "en": "Sabse critical baat: wrapper se result return karna mat bhoolna, warna caller ko hamesha None milega."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Metadata Preservation: functools.wraps",
+     "lang": "python",
+     "code": "from functools import wraps\n\ndef safe_log(func):\n    @wraps(func)\n    def wrapper(*args, **kwargs):\n        \"\"\"Wrapper docstring\"\"\"\n        return func(*args, **kwargs)\n    return wrapper\n\n@safe_log\ndef transfer(amount):\n    \"\"\"Transfers money via IMPS.\"\"\"\n    return f\"Transferred {amount}\"\n\nprint(\"Name:\", transfer.__name__)\nprint(\"Doc:\", transfer.__doc__)",
+     "output": "Name: transfer\nDoc: Transfers money via IMPS.",
+     "say": [
+      {
+       "hi": "Jab hum kisi function ko decorate karte hain, to original function ka naam aur docstring wrapper function se overwrite ho jaati hai.",
+       "en": "Jab hum kisi function ko decorate karte hain, to original function ka naam aur docstring wrapper function se overwrite ho jaati hai."
+      },
+      {
+       "hi": "Agar tum wraps use nahi karoge, to transfer dot dunder name print karne par wrapper print hoga, jo debugging mein tabahi laata hai.",
+       "en": "Agar tum wraps use nahi karoge, to transfer dot dunder name print karne par wrapper print hoga, jo debugging mein tabahi laata hai."
+      },
+      {
+       "hi": "Is identity crisis ko solve karne ke liye Python standard library se functools module ka wraps decorator import kiya jaata hai.",
+       "en": "Is identity crisis ko solve karne ke liye Python standard library se functools module ka wraps decorator import kiya jaata hai."
+      },
+      {
+       "hi": "Hum wrapper function ke theek upar at the rate wraps func lagate hain jo original metadata ko wrapper par copy kar deta hai.",
+       "en": "Hum wrapper function ke theek upar at the rate wraps func lagate hain jo original metadata ko wrapper par copy kar deta hai."
+      },
+      {
+       "hi": "Production code mein bina wraps ke decorator likhna junior developer ki sabse badi pehchan maani jaati hai.",
+       "en": "Production code mein bina wraps ke decorator likhna junior developer ki sabse badi pehchan maani jaati hai."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Decorator Ki Common Mistakes",
+     "left": null,
+     "bullets": [
+      "Wrapper se return statement bhoolna",
+      "Outer function se wrapper() call karke return karna",
+      "functools.wraps ka use na karna",
+      "*args aur **kwargs miss kar dena"
+     ],
+     "say": [
+      {
+       "hi": "Decorator banate waqt freshers aamtaur par teen ya chaar bohot standard galtiyan karte hain jinhe hume bachana hai.",
+       "en": "Decorator banate waqt freshers aamtaur par teen ya chaar bohot standard galtiyan karte hain jinhe hume bachana hai."
+      },
+      {
+       "hi": "Pehli galti: outer function ke end mein log return wrapper parentheses likh dete hain, jisse decorator definition time par hi execute ho jaata hai.",
+       "en": "Pehli galti: outer function ke end mein log return wrapper parentheses likh dete hain, jisse decorator definition time par hi execute ho jaata hai."
+      },
+      {
+       "hi": "Hamesha wrapper function ka reference return karna hai, function ko call karke uska result return nahi karna hota.",
+       "en": "Hamesha wrapper function ka reference return karna hai, function ko call karke uska result return nahi karna hota."
+      },
+      {
+       "hi": "Doosri galti: wrapper ke andar func call ka output return na karna, jisse caller code ko hamesha None return hota hai.",
+       "en": "Doosri galti: wrapper ke andar func call ka output return na karna, jisse caller code ko hamesha None return hota hai."
+      },
+      {
+       "hi": "Teesri galti: positional aur keyword arguments ko ignore karna, jisse functions parameters pass karte hi crash ho jaate hain.",
+       "en": "Teesri galti: positional aur keyword arguments ko ignore karna, jisse functions parameters pass karte hi crash ho jaate hain."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "compare",
+     "title": "Interview Guide: Decorators",
+     "left": {
+      "head": "Core Mechanism",
+      "items": [
+       "Closures preserve func reference",
+       "First-class function passing",
+       "Executes at module import time",
+       "Wraps target function in memory"
+      ]
+     },
+     "right": {
+      "head": "Real AI/ML Use Cases",
+      "items": [
+       "LLM API retry & rate limiters",
+       "PyTorch model inference timer",
+       "FastAPI auth & input validation",
+       "LangChain tool registration"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Interview mein seedha puchte hain ki decorators internally Python ke kin language features par based hote hain.",
+       "en": "Interview mein seedha puchte hain ki decorators internally Python ke kin language features par based hote hain."
+      },
+      {
+       "hi": "Tumhara clear answer hona chahiye: first class objects, lexical scoping aur closures ka combination hi decorator banata hai.",
+       "en": "Tumhara clear answer hona chahiye: first class objects, lexical scoping aur closures ka combination hi decorator banata hai."
+      },
+      {
+       "hi": "Dusra tricky sawal aata hai: decorator kab execute hota hai, import time par ya function call time par?",
+       "en": "Dusra tricky sawal aata hai: decorator kab execute hota hai, import time par ya function call time par?"
+      },
+      {
+       "hi": "Outer decorator function import time par run hota hai jab function define hota hai, jabki wrapper function call time par chalta hai.",
+       "en": "Outer decorator function import time par run hota hai jab function define hota hai, jabki wrapper function call time par chalta hai."
+      },
+      {
+       "hi": "AI engineering mein decorators ka use OpenAI API calls ke retry logic aur inference latency measure karne ke liye hota hai.",
+       "en": "AI engineering mein decorators ka use OpenAI API calls ke retry logic aur inference latency measure karne ke liye hota hai."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### Decorator Kaise Banta Hai (Deep Dive Notes)\n\nPython mein Decorator ek structural design pattern hai jo runtime par kisi existing function ya method ka behavior bina uske source code ko modify kiye extend karta hai. Ye Python ke do foundational pillars par tika hai: **First-Class Functions** aur **Closures**.\n\n---\n\n### 1. Internal Anatomy of a Decorator\nDecorator hamesha 3 layers par kaam karta hai:\n1. **Outer Function**: Jo target function ko parameter (`func`) ke roop mein receive karta hai.\n2. **Inner Function (`wrapper`)**: Jo actually target function ke invocation se pehle aur baad ka extra logic hold karta hai.\n3. **Return of Wrapper**: Outer function inner function ke reference ko wapas return karta hai bina use execute kiye.\n\n```python\ndef my_decorator(func):\n    def wrapper(*args, **kwargs):\n        # 1. Pre-execution logic (Authentication, Logging, Timing)\n        print(\"Function call shuru\")\n        \n        # 2. Original function execution\n        result = func(*args, **kwargs)\n        \n        # 3. Post-execution logic (Cleanup, Caching)\n        print(\"Function call samapt\")\n        \n        # 4. Return result\n        return result\n    return wrapper  # Note: Parentheses nahi lagane!\n```\n\n---\n\n### 2. Syntactic Sugar (`@` Symbol)\nJab hum kisi function ke upar `@my_decorator` likhte hain:\n\n```python\n@my_decorator\ndef process_refund(order_id):\n    return f\"Refunded order {order_id}\"\n```\n\nPython interpreter internally compile time par ise aise evaluate karta hai:\n```python\nprocess_refund = my_decorator(process_refund)\n```\nIska matlab `process_refund` ab seedha original code ko point nahi karta, balki `wrapper` function object ko point karta hai.\n\n---\n\n### 3. Production Standard: `functools.wraps`\nJab hum kisi function ko wrap karte hain, to Python uske default dunder attributes (`__name__`, `__doc__`, `__annotations__`) ko inner wrapper ke attributes se replace kar deta hai. Isse debugging tools, logging systems, aur Sphinx documentation break ho jaate hain.\n\n`functools.wraps` ek built-in helper decorator hai jo original function ke metadata ko wrapper function par copy kar deta hai.\n\n```python\nfrom functools import wraps\nimport time\n\ndef measure_time(func):\n    @wraps(func)  # Metadata preserve karta hai\n    def wrapper(*args, **kwargs):\n        start = time.perf_counter()\n        result = func(*args, **kwargs)\n        duration = time.perf_counter() - start\n        print(f\"{func.__name__} took {duration:.4f}s\")\n        return result\n    return wrapper\n\n@measure_time\ndef fetch_llm_response(prompt: str) -> str:\n    \"\"\"Simulates calling an LLM inference endpoint.\"\"\"\n    time.sleep(0.5)\n    return f\"Response for: {prompt}\"\n\nprint(fetch_llm_response(\"Explain RAG\"))\nprint(\"Preserved Name:\", fetch_llm_response.__name__)  # Prints: fetch_llm_response\nprint(\"Preserved Doc:\", fetch_llm_response.__doc__)    # Prints: Simulates calling an LLM inference endpoint.\n```\n\n---\n\n### Setup Commands\nDecorators Python ke standard language feature hain, kisi third-party library ki zaroorat nahi hoti.\n\n```bash\n# Verify Python environment\npython --version\n# Python 3.10+ recommended\n\n# Run your decorator script\npython app.py\n```\n\n---\n\n### Common Galti\n* **Missing Return Statement**: Wrapper function ke andar se `return func(*args, **kwargs)` na karna. Agar result return nahi karoge to decorated function hamesha `None` return karega.\n* **Invoking Wrapper on Return**: Outer function ke aakhiri line par `return wrapper()` likh dena. Parentheses lagate hi decorator import/definition time par execute ho kar crash kar jayega.\n\n### Interview Mein\n* **Q: Decorator kab execute hota hai - definition time par ya call time par?**\n  * **A:** Outer decorator function **definition/import time** par chal kar function ko decorate karke wrap karta hai. Inner `wrapper` function har baar **call time** par chalta hai jab decorated function ko invoke kiya jaata hai.\n* **Q: Closures ka decorator mein kya role hai?**\n  * **A:** Wrapper function ek closure banata hai jo apne enclosing scope ke variable `func` ko tab bhi memory mein zinda rakhta hai jab outer decorator function execution complete karke pop ho chuka hota hai."
+  },
+  {
+   "point": "functools.wraps",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Metadata Loss Problem",
+     "bullets": [
+      "Decorators shadow original functions",
+      "Function name becomes wrapper",
+      "Docstrings vanish completely",
+      "Production debugging breaks"
+     ],
+     "say": [
+      {
+       "hi": "जब भी हम Python में custom decorator बनाते हैं, तो पर्दे के पीछे एक गंभीर समस्या पैदा होती है।",
+       "en": "Jab bhi hum Python mein custom decorator banate hain, to parde ke peeche ek gambhir samasya paida hoti hai."
+      },
+      {
+       "hi": "Decorator मूल function को अपने inner wrapper function से replace कर देता है।",
+       "en": "Decorator mool function ko apne inner wrapper function se replace kar deta hai."
+      },
+      {
+       "hi": "परिणामस्वरूप original function का name, docstring और parameter signature पूरी तरह गायब हो जाते हैं।",
+       "en": "Parinaamsvaroop original function ka name, docstring aur parameter signature poori tarah gayab ho jaate hain."
+      },
+      {
+       "hi": "Production logs में हर function का नाम सिर्फ wrapper दिखाई देने लगता है, जिससे tracing नामुमकिन हो जाती है।",
+       "en": "Production logs mein har function ka naam sirf wrapper dikhai dene lagta hai, jisse tracing namumkin ho jaati hai."
+      },
+      {
+       "hi": "APIs और web frameworks जैसे FastAPI इसी metadata का उपयोग करके Swagger documentation बनाते हैं।",
+       "en": "APIs aur web frameworks jaise FastAPI isi metadata ka upayog karke Swagger documentation banate hain."
+      },
+      {
+       "hi": "इस metadata loss को हल करने के लिए Python standard library हमें functools.wraps provide करती है।",
+       "en": "Is metadata loss ko hal karne ke liye Python standard library humein functools.wraps provide karti hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Without functools.wraps",
+     "lang": "python",
+     "code": "def my_logger(func):\n    def wrapper(*args, **kwargs):\n        \"\"\"Wrapper docstring\"\"\"\n        return func(*args, **kwargs)\n    return wrapper\n\n@my_logger\ndef process_payment(amount: float):\n    \"\"\"Process UPI payment transaction.\"\"\"\n    return f\"Paid: {amount}\"\n\nprint(\"Name:\", process_payment.__name__)\nprint(\"Doc:\", process_payment.__doc__)",
+     "output": "Name: wrapper\nDoc: Wrapper docstring",
+     "say": [
+      {
+       "hi": "इस code को ध्यान से देखिए, यहाँ हमने एक साधारण logging decorator बनाया है बिना wraps के।",
+       "en": "Is code ko dhyan se dekhiye, yahan humne ek sadharan logging decorator banaya hai bina wraps ke."
+      },
+      {
+       "hi": "Line number आठ पर हमने process_payment function को @my_logger से decorate किया है।",
+       "en": "Line number aath par humne process_payment function ko @my_logger se decorate kiya hai."
+      },
+      {
+       "hi": "जब हम process_payment.__name__ print करते हैं, तो output में wrapper मिलता है, process_payment नहीं।",
+       "en": "Jab hum process_payment.__name__ print karte hain, to output mein wrapper milta hai, process_payment nahi."
+      },
+      {
+       "hi": "और docstring में भी UPI transaction की docstring के बजाय wrapper docstring print होती है।",
+       "en": "Aur docstring mein bhi UPI transaction ki docstring ke bajay wrapper docstring print hoti hai."
+      },
+      {
+       "hi": "मूल function की पहचान पूरी तरह खत्म हो चुकी है क्योंकि reference wrapper function का है।",
+       "en": "Mool function ki pehchan poori tarah khatam ho chuki hai kyonki reference wrapper function ka hai."
+      },
+      {
+       "hi": "अगर कोई logging tool function name inspect करेगा, तो उसे सिर्फ wrapper ही नजर आएगा।",
+       "en": "Agar koi logging tool function name inspect karega, to use sirf wrapper hi nazar aayega."
+      }
+     ]
+    },
+    {
+     "type": "flow",
+     "title": "Metadata Preservation Flow",
+     "steps": [
+      "Original Target Function",
+      "functools.wraps Decorator",
+      "Copies dunder attributes",
+      "Preserved Wrapper Function"
+     ],
+     "say": [
+      {
+       "hi": "इस flow diagram से समझिए कि functools.wraps background में क्या काम करता है।",
+       "en": "Is flow diagram se samajhiye ki functools.wraps background mein kya kaam karta hai."
+      },
+      {
+       "hi": "functools.wraps खुद एक decorator है जो wrapper function के ऊपर apply किया जाता है।",
+       "en": "functools.wraps khud ek decorator hai jo wrapper function ke upar apply kiya jata hai."
+      },
+      {
+       "hi": "यह original function के internal attributes को read करता है जैसे __name__, __doc__ और __module__।",
+       "en": "Yeh original function ke internal attributes ko read karta hai jaise __name__, __doc__ aur __module__."
+      },
+      {
+       "hi": "फिर यह उन सभी metadata attributes को आपके wrapper function पर copy-paste कर देता है।",
+       "en": "Phir yeh un sabhi metadata attributes ko aapke wrapper function par copy-paste kar deta hai."
+      },
+      {
+       "hi": "इससे wrapper execute तो wrapper logic ही करता है, लेकिन दुनिया के लिए उसकी पहचान original function रहती है।",
+       "en": "Isse wrapper execute to wrapper logic hi karta hai, lekin duniya ke liye uski pehchan original function rehti hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Fixing Metadata with wraps",
+     "lang": "python",
+     "code": "from functools import wraps\n\ndef my_logger(func):\n    @wraps(func)\n    def wrapper(*args, **kwargs):\n        \"\"\"Wrapper docstring\"\"\"\n        return func(*args, **kwargs)\n    return wrapper\n\n@my_logger\ndef process_payment(amount: float):\n    \"\"\"Process UPI payment transaction.\"\"\"\n    return f\"Paid: {amount}\"\n\nprint(\"Name:\", process_payment.__name__)\nprint(\"Doc:\", process_payment.__doc__)",
+     "output": "Name: process_payment\nDoc: Process UPI payment transaction.",
+     "say": [
+      {
+       "hi": "अब देखिए कि functools.wraps का सही syntax क्या है और यह issue कैसे fix होता है।",
+       "en": "Ab dekhiye ki functools.wraps ka sahi syntax kya hai aur yeh issue kaise fix hota hai."
+      },
+      {
+       "hi": "Line number one पर हमने functools module से wraps decorator को import किया है।",
+       "en": "Line number one par humne functools module se wraps decorator ko import kiya hai."
+      },
+      {
+       "hi": "Line number four पर wrapper function के ठीक ऊपर हमने @wraps(func) लगाया है।",
+       "en": "Line number four par wrapper function ke theek upar humne @wraps(func) lagaya hai."
+      },
+      {
+       "hi": "wraps को target function argument के तौर पर पास करना अनिवार्य नियम है।",
+       "en": "wraps ko target function argument ke taur par pass karna anivarya niyam hai."
+      },
+      {
+       "hi": "Terminal output देखिए: अब function name process_payment आया है और docstring भी वही असली वाली है।",
+       "en": "Terminal output dekhiye: Ab function name process_payment aaya hai aur docstring bhi wahi asli wali hai."
+      },
+      {
+       "hi": "इस single line decorator से function की introspection capabilities सुरक्षित हो गई हैं।",
+       "en": "Is single line decorator se function ki introspection capabilities surakshit ho gayi hain."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Metadata Attributes Comparison",
+     "left": {
+      "head": "Without @wraps",
+      "items": [
+       "__name__ is 'wrapper'",
+       "__doc__ points to wrapper",
+       "__annotations__ lost",
+       "inspect.signature gives *args"
+      ]
+     },
+     "right": {
+      "head": "With @wraps(func)",
+      "items": [
+       "__name__ is original name",
+       "__doc__ original preserved",
+       "__annotations__ intact",
+       "inspect.signature is accurate"
+      ]
+     },
+     "say": [
+      {
+       "hi": "यह comparison table decorator के behaviour का clear contrast दिखाती है।",
+       "en": "Yeh comparison table decorator ke behaviour ka clear contrast dikhati hai."
+      },
+      {
+       "hi": "बिना wraps के function name hardcoded wrapper बन जाता है और docstring गायब हो जाती है।",
+       "en": "Bina wraps ke function name hardcoded wrapper ban jata hai aur docstring gayab ho jaati hai."
+      },
+      {
+       "hi": "सबसे खतरनाक बात, type hints और annotations भी wrapper के args और kwargs में बदल जाते हैं।",
+       "en": "Sabse khatarnak baat, type hints aur annotations bhi wrapper ke args aur kwargs mein badal jaate hain."
+      },
+      {
+       "hi": "जब आप wraps लगाते हैं, तो Python का inspect module function की original parameters list देख पाता है।",
+       "en": "Jab aap wraps lagate hain, to Python ka inspect module function ki original parameters list dekh pata hai."
+      },
+      {
+       "hi": "यही कारण है कि production-grade Python libraries में हर decorator पर wraps लगाना compulsory होता है।",
+       "en": "Yahi kaaran hai ki production-grade Python libraries mein har decorator par wraps lagana compulsory hota hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "LLM Tracing Example",
+     "lang": "python",
+     "code": "from functools import wraps\nimport time\n\ndef audit_agent_tool(func):\n    @wraps(func)\n    def wrapper(*args, **kwargs):\n        start = time.perf_counter()\n        result = func(*args, **kwargs)\n        dur = time.perf_counter() - start\n        print(f\"Tool {func.__name__} took {dur:.4f}s\")\n        return result\n    return wrapper\n\n@audit_agent_tool\ndef vector_search(query: str, top_k: int = 3):\n    \"\"\"Query pinecone vector index.\"\"\"\n    return [\"doc1\", \"doc2\"]\n\nvector_search(\"refund policy\")",
+     "output": "Tool vector_search took 0.0001s",
+     "say": [
+      {
+       "hi": "अब AI engineering का practical use case देखिए जहाँ LangChain या LlamaIndex custom tools बनाते हैं।",
+       "en": "Ab AI engineering ka practical use case dekhiye jahan LangChain ya LlamaIndex custom tools banate hain."
+      },
+      {
+       "hi": "यहाँ हमने agent tool calls को measure और audit करने के लिए audit_agent_tool decorator बनाया है।",
+       "en": "Yahan humne agent tool calls ko measure aur audit karne ke liye audit_agent_tool decorator banaya hai."
+      },
+      {
+       "hi": "Line number nine पर func.__name__ dynamically execute हो रहा है और output में vector_search print कर रहा है।",
+       "en": "Line number nine par func.__name__ dynamically execute ho raha hai aur output mein vector_search print kar raha hai."
+      },
+      {
+       "hi": "अगर wraps नहीं होता, तो LLM framework tool का schema और docstring parse नहीं कर पाता।",
+       "en": "Agar wraps nahi hota, to LLM framework tool ka schema aur docstring parse nahi kar pata."
+      },
+      {
+       "hi": "LLM agent function ki docstring पढ़कर ही तय करता है कि किस tool को कब call करना है।",
+       "en": "LLM agent function ki docstring padhkar hi tay karta hai ki kis tool ko kab call karna hai."
+      },
+      {
+       "hi": "अगर wraps छूटा, तो LLM agent tool calling पूरी तरह fail हो जाएगी क्योंकि description wrapper बन चुका होगा।",
+       "en": "Agar wraps chhoota, to LLM agent tool calling poori tarah fail ho jaegi kyonki description wrapper ban chuka hoga."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Bypassing Decorator via __wrapped__",
+     "lang": "python",
+     "code": "from functools import wraps\n\ndef validate_order(func):\n    @wraps(func)\n    def wrapper(order_id: int):\n        if order_id <= 0:\n            raise ValueError(\"Invalid Order ID\")\n        return func(order_id)\n    return wrapper\n\n@validate_order\ndef create_zomato_order(order_id: int):\n    return f\"Order #{order_id} Created\"\n\n# Direct call via unwrap attribute\nraw_fn = create_zomato_order.__wrapped__\nprint(raw_fn(-99))",
+     "output": "Order #-99 Created",
+     "say": [
+      {
+       "hi": "functools.wraps का एक और बहुत शक्तिशाली feature है __wrapped__ attribute।",
+       "en": "functools.wraps ka ek aur bahut shaktishali feature hai __wrapped__ attribute."
+      },
+      {
+       "hi": "जब आप wraps use करते हैं, तो Python decorated function के अंदर original function का reference store करता है।",
+       "en": "Jab aap wraps use karte hain, to Python decorated function ke andar original function ka reference store karta hai."
+      },
+      {
+       "hi": "Line number fifteen पर हमने create_zomato_order.__wrapped__ access किया है।",
+       "en": "Line number fifteen par humne create_zomato_order.__wrapped__ access kiya hai."
+      },
+      {
+       "hi": "यह wrapper logic को completely bypass करके direct original function को invoke करता है।",
+       "en": "Yeh wrapper logic ko completely bypass karke direct original function ko invoke karta hai."
+      },
+      {
+       "hi": "Unit testing में जब आपको decorator logic test नहीं करना होता, सिर्फ core business logic test करनी होती है, तब यह काम आता है।",
+       "en": "Unit testing mein jab aapko decorator logic test nahi karna hota, sirf core business logic test karni hoti hai, tab yeh kaam aata hai."
+      },
+      {
+       "hi": "अगर आपने decorator में wraps नहीं लगाया, तो __wrapped__ attribute exist ही नहीं करेगा और AttributeError आएगा।",
+       "en": "Agar aapne decorator mein wraps nahi lagaya, to __wrapped__ attribute exist hi nahi karega aur AttributeError aayega."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Interview Traps & Best Practices",
+     "bullets": [
+      "wraps copies WRAPPER_ASSIGNMENTS tuple",
+      "Updates __dict__ with WRAPPER_UPDATES",
+      "Never write decorators without wraps",
+      "Crucial for FastAPI OpenAPI schemas"
+     ],
+     "say": [
+      {
+       "hi": "Interview में senior engineers पूछते हैं कि functools.wraps internally किन attributes को copy करता है।",
+       "en": "Interview mein senior engineers poochhte hain ki functools.wraps internally kin attributes ko copy karta hai."
+      },
+      {
+       "hi": "आपको सटीक जवाब देना है कि wraps internally functools.update_wrapper function को call करता है।",
+       "en": "Aapko sateek jawab dena hai ki wraps internally functools.update_wrapper function ko call karta hai."
+      },
+      {
+       "hi": "यह WRAPPER_ASSIGNMENTS tuple से __module__, __name__, __qualname__, __doc__, aur __annotations__ copy karta hai.",
+       "en": "Yeh WRAPPER_ASSIGNMENTS tuple se __module__, __name__, __qualname__, __doc__, aur __annotations__ copy karta hai."
+      },
+      {
+       "hi": "साथ ही WRAPPER_UPDATES के ज़रिए यह function के internal __dict__ object को भी merge karta hai.",
+       "en": "Saath hi WRAPPER_UPDATES ke zariye yeh function ke internal __dict__ object ko bhi merge karta hai."
+      },
+      {
+       "hi": "Production rule याद रखिए: अगर आपने Python में decorator लिखा है, तो पहली line @wraps(func) होनी ही चाहिए।",
+       "en": "Production rule yaad rakhiye: Agar aapne Python mein decorator likha hai, to pehli line @wraps(func) honi hi chahiye."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### functools.wraps: Preserving Metadata in Python Decorators\n\n#### Why Does Metadata Loss Happen?\nJab hum Python mein function decorators define karte hain, to decorator target function ko apne internal `wrapper` function se replace kar deta hai. Python runtime ke liye function ka reference wrapper ban jata hai, jisse original function ke dunder attributes jaise `__name__`, `__doc__`, aur `__annotations__` overwrite ho jate hain.\n\nYeh issue in scenarios mein applications ko tod deta hai:\n1. **Logging aur Tracing:** APM tools (Datadog, OpenTelemetry) function execution logs mein original function name ke bajay `wrapper` record karte hain.\n2. **FastAPI & Flask APIs:** Frameworks route functions ke docstring aur type annotations inspect karke OpenAPI / Swagger specs generate karte hain. Metadata gayab hone se documentation blank aati hai.\n3. **LLM Agent Tools:** LangChain ya LlamaIndex mein custom tool calling decorators function docstrings parse karke LLM ko context dete hain. Agar docstring wrapper ban gayi, agent tool choose nahi kar pata.\n\n---\n\n#### The Solution: `functools.wraps`\n`functools.wraps` Python standard library ka built-in utility decorator hai jo original target function ke metadata ko automatically wrapper function par copy kar deta hai.\n\n```python\nfrom functools import wraps\n\ndef execution_logger(func):\n    @wraps(func)\n    def wrapper(*args, **kwargs):\n        print(f\"Executing: {func.__name__}\")\n        return func(*args, **kwargs)\n    return wrapper\n\n@execution_logger\ndef calculate_tax(income: float) -> float:\n    \"\"\"Compute net income tax according to FY24 slabs.\"\"\"\n    return income * 0.20\n\n# Verification\nprint(calculate_tax.__name__)          # Output: calculate_tax\nprint(calculate_tax.__doc__)           # Output: Compute net income tax according to FY24 slabs.\nprint(calculate_tax.__annotations__)   # Output: {'income': <class 'float'>, 'return': <class 'float'>}\n```\n\n---\n\n#### What Attributes Does `wraps` Copy?\nUnder the hood, `functools.wraps` calls `functools.update_wrapper()`. Yeh do sets of attributes manage karta hai:\n\n1. **`WRAPPER_ASSIGNMENTS` (Direct Overwrite):**\n   - `__module__`\n   - `__name__`\n   - `__qualname__`\n   - `__doc__`\n   - `__annotations__`\n\n2. **`WRAPPER_UPDATES` (Dictionary Merge):**\n   - `__dict__` (Custom attributes attached to the original function)\n\n3. **`__wrapped__` Pointer:**\n   - Original function ka direct reference inject karta hai taaki testing ke waqt decorator bypass kiya ja sake.\n\n---\n\n#### Accessing the Original Function (`__wrapped__`)\nUnit tests likhte waqt authentication, rate-limiting ya caching decorator ko bypass karna padta hai:\n\n```python\nfrom functools import wraps\n\ndef require_admin(func):\n    @wraps(func)\n    def wrapper(user_role: str, *args, **kwargs):\n        if user_role != \"ADMIN\":\n            raise PermissionError(\"Access denied\")\n        return func(user_role, *args, **kwargs)\n    return wrapper\n\n@require_admin\ndef delete_database(user_role: str):\n    return \"Database wiped.\"\n\n# Bypass decorator logic directly in pytest:\nraw_delete = delete_database.__wrapped__\nprint(raw_delete(\"GUEST\"))  # Output: Database wiped. (No PermissionError raised)\n```\n\n---\n\n#### Setup Commands (No Third-Party Packages Needed)\n`functools` standard library ka part hai. Kisi third-party install ki zaroorat nahi hoti.\n\n```bash\n# Verify standard library availability in Python 3.10+\npython -c \"import functools; print(functools.WRAPPER_ASSIGNMENTS)\"\n```\nOutput:\n```text\n('__module__', '__name__', '__qualname__', '__doc__', '__annotations__')\n```\n\n---\n\n#### Common Galti\n- **Galti:** `@wraps` decorator ko argument diye bina use karna ya wrapper ke bahar use karna:\n  ```python\n  # WRONG: Missing target function argument\n  def my_decorator(func):\n      @wraps  # TypeError: wraps() missing 1 required positional argument: 'wrapped'\n      def wrapper(*args, **kwargs):\n          return func(*args, **kwargs)\n      return wrapper\n  ```\n- **Fix:** Always pass `func` to `@wraps(func)` directly above the inner `wrapper` definition.\n\n---\n\n#### Interview Mein\n**Question:** \"Agar aap custom decorator likhte waqt `@wraps(func)` use na karein, to production application mein kya silently fail hoga?\"\n\n**Answer:** \"Bina `@wraps` ke do critical systems silently break hote hain: First, APM aur observability tools (NewRelic, Sentry, OpenTelemetry) function call stack trace mein function ka naam `wrapper` log karenge, jisse specific failure point debug karna impossible ho jayega. Second, reflection aur introspection-based tools jaise FastAPI endpoint schemas, Sphinx auto-documentation, aur LLM tool call bindings fail ho jayenge kyunki original docstrings aur parameter type annotations wrapper ke generic `*args, **kwargs` se replace ho chuke honge.\""
+  },
+  {
+   "point": "timing aur retry decorator",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Production Utilities: Timing & Retry",
+     "bullets": [
+      "Track LLM call latency accurately",
+      "Handle transient network glitches",
+      "Keep business logic clean",
+      "Reusable cross-cutting decorators"
+     ],
+     "say": [
+      {
+       "hi": "Production environment में जब तुम OpenAI API call करते हो, तो latency और network drops आम समस्या हैं।",
+       "en": "Production environment mein jab tum OpenAI API call karte ho, to latency aur network drops aam samasya hain."
+      },
+      {
+       "hi": "अगर हर function के अंदर time tracking और try-except retry loop लिखोगे, तो code unreadable हो जाएगा।",
+       "en": "Agar har function ke andar time tracking aur try-except retry loop likhoge, to code unreadable ho jaayega."
+      },
+      {
+       "hi": "Decorators हमें timing और retry जैसी cross-cutting concerns को reusable utility की तरह attach करने देते हैं।",
+       "en": "Decorators humein timing aur retry jaisi cross-cutting concerns ko reusable utility ki tarah attach karne dete hain."
+      },
+      {
+       "hi": "आज हम benchmark level का timing decorator और configurable retry decorator scratch से build करेंगे।",
+       "en": "Aaj hum benchmark level ka timing decorator aur configurable retry decorator scratch se build karenge."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "flow",
+     "title": "Timing Decorator Flow",
+     "steps": [
+      "Capture start timestamp",
+      "Execute target function",
+      "Capture end timestamp",
+      "Calculate and log elapsed",
+      "Return original result"
+     ],
+     "say": [
+      {
+       "hi": "Timing decorator का flow बिल्कुल सीधा लेकिन precise होना चाहिए।",
+       "en": "Timing decorator ka flow bilkul seedha lekin precise hona chahiye."
+      },
+      {
+       "hi": "Wrapper function execute होते ही system clock से high precision start time capture करता है।",
+       "en": "Wrapper function execute hote hi system clock se high precision start time capture karta hai."
+      },
+      {
+       "hi": "इसके बाद target function call होता है और उसका return value variable में store कर लिया जाता है।",
+       "en": "Iske baad target function call hota hai aur uska return value variable mein store kar liya jaata hai."
+      },
+      {
+       "hi": "फिर end time capture करके elapsed seconds calculate किए जाते हैं और log print होता है।",
+       "en": "Phir end time capture karke elapsed seconds calculate kiye jaate hain aur log print hota hai."
+      },
+      {
+       "hi": "आखिर में original result return किया जाता है ताकि caller code break न हो।",
+       "en": "Aakhir mein original result return kiya jaata hai taaki caller code break na ho."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "High-Precision Timing Decorator",
+     "lang": "python",
+     "code": "import time\nfrom functools import wraps\n\ndef timer(func):\n    @wraps(func)\n    def wrapper(*args, **kwargs):\n        start = time.perf_counter()\n        result = func(*args, **kwargs)\n        elapsed = time.perf_counter() - start\n        print(f\"[METRIC] {func.__name__}: {elapsed:.4f}s\")\n        return result\n    return wrapper\n\n@timer\ndef process_upi_payment(txn_id, amount):\n    time.sleep(0.25)\n    return f\"TXN {txn_id} of INR {amount} verified\"\n\nstatus = process_upi_payment(\"UPI9081\", 1500)\nprint(status)",
+     "output": "[METRIC] process_upi_payment: 0.2504s\nTXN UPI9081 of INR 1500 verified",
+     "say": [
+      {
+       "hi": "Code में हमने time module से perf_counter import किया है, जो benchmarking के लिए standard clock है।",
+       "en": "Code mein humne time module se perf_counter import kiya hai, jo benchmarking ke liye standard clock hai."
+      },
+      {
+       "hi": "time.time use मत करना, क्योंकि system clock update होने पर time.time negative या inaccurate हो सकता है।",
+       "en": "time.time use mat karna, kyunki system clock update hone par time.time negative ya inaccurate ho sakta hai."
+      },
+      {
+       "hi": "wraps decorator target function का metadata intact रखता है, जिससे docstring और function name preserve रहते हैं।",
+       "en": "wraps decorator target function ka metadata intact rakhta hai, jisse docstring aur function name preserve rehte hain."
+      },
+      {
+       "hi": "args और kwargs pass करके wrapper किसी भी signature वाले function को time कर सकता है।",
+       "en": "args aur kwargs pass karke wrapper kisi bhi signature wale function ko time kar sakta hai."
+      },
+      {
+       "hi": "Output में देखो, execution time four decimal places तक precision के साथ print हुआ है।",
+       "en": "Output mein dekho, execution time four decimal places tak precision ke saath print hua hai."
+      }
+     ]
+    },
+    {
+     "type": "flow",
+     "title": "Retry Mechanism Workflow",
+     "steps": [
+      "Invoke function call",
+      "Catch specific exception",
+      "Check retry count left",
+      "Sleep for delay interval",
+      "Raise final exception"
+     ],
+     "say": [
+      {
+       "hi": "अब retry decorator का workflow समझो, जो distributed systems और network APIs की backbone है।",
+       "en": "Ab retry decorator ka workflow samjho, jo distributed systems aur network APIs ki backbone hai."
+      },
+      {
+       "hi": "पहला attempt fail होने पर code crash नहीं होता, बल्कि catch block control ले लेता है।",
+       "en": "Pehla attempt fail hone par code crash nahi hota, balki catch block control le leta hai."
+      },
+      {
+       "hi": "अगर attempts bache हैं, तो thread delay time के लिए sleep करता है और दोबारा attempt करता है।",
+       "en": "Agar attempts bache hain, to thread delay time ke liye sleep karta hai aur dobaara attempt karta hai."
+      },
+      {
+       "hi": "अगर max attempts exhaust हो जाएं, तो final exception re-raise हो जाती है ताकि caller को failure का पता चले।",
+       "en": "Agar max attempts exhaust ho jaayein, to final exception re-raise ho jaati hai taaki caller ko failure ka pata chale."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Configurable Retry Decorator",
+     "lang": "python",
+     "code": "import time\nfrom functools import wraps\n\ndef retry(max_retries=3, delay=1.0):\n    def decorator(func):\n        @wraps(func)\n        def wrapper(*args, **kwargs):\n            for attempt in range(1, max_retries + 1):\n                try:\n                    return func(*args, **kwargs)\n                except ConnectionError as exc:\n                    print(f\"Attempt {attempt} failed: {exc}\")\n                    if attempt == max_retries:\n                        raise\n                    time.sleep(delay)\n        return wrapper\n    return decorator",
+     "say": [
+      {
+       "hi": "Parameters accept करने के लिए हमने decorator factory बनाई है, जिसमें function nesting तीन level गहरी है।",
+       "en": "Parameters accept karne ke liye humne decorator factory banayi hai, jismein function nesting teen level gehri hai."
+      },
+      {
+       "hi": "retry function arguments receive करता है, decorator function actual wrapping logic handle करता है।",
+       "en": "retry function arguments receive karta hai, decorator function actual wrapping logic handle karta hai."
+      },
+      {
+       "hi": "Line 9 में ध्यान दो, हमने sirf ConnectionError catch किया है, generic Exception कभी catch मत करना।",
+       "en": "Line 9 mein dhyaan do, humne sirf ConnectionError catch kiya hai, generic Exception kabhi catch mat karna."
+      },
+      {
+       "hi": "Line 12 में raise keyword original traceback को preserve करते हुए caller को exception bubble up करता है।",
+       "en": "Line 12 mein raise keyword original traceback ko preserve karte hue caller ko exception bubble up karta hai."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Testing Retry with Simulated IRCTC API",
+     "lang": "python",
+     "code": "calls_made = 0\n\n@retry(max_retries=3, delay=0.1)\ndef book_irctc_ticket(pnr):\n    global calls_made\n    calls_made += 1\n    if calls_made < 3:\n        raise ConnectionError(\"IRCTC gateway timeout\")\n    return f\"Ticket for PNR {pnr} confirmed\"\n\nstatus = book_irctc_ticket(\"8451902341\")\nprint(f\"Final result: {status}\")",
+     "output": "Attempt 1 failed: IRCTC gateway timeout\nAttempt 2 failed: IRCTC gateway timeout\nFinal result: Ticket for PNR 8451902341 confirmed",
+     "say": [
+      {
+       "hi": "इस script में हमने transient network failure simulate करने के लिए calls_made variable use किया है।",
+       "en": "Is script mein humne transient network failure simulate karne ke liye calls_made variable use kiya hai."
+      },
+      {
+       "hi": "पहले दो calls पर ConnectionError trigger होता है, decorator error log करके 0.1 second pause करता है।",
+       "en": "Pehle do calls par ConnectionError trigger hota hai, decorator error log karke 0.1 second pause karta hai."
+      },
+      {
+       "hi": "तीसरे attempt पर condition clear हो जाती है और ticket confirmation string return हो जाती है।",
+       "en": "Teesre attempt par condition clear ho jaati hai aur ticket confirmation string return ho jaati hai."
+      },
+      {
+       "hi": "Terminal output में तुम clear sequence देख सकते हो: दो failure logs और फिर final success।",
+       "en": "Terminal output mein tum clear sequence dekh sakte ho: do failure logs aur phir final success."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Custom Retry vs Production Tenacity",
+     "left": {
+      "head": "Custom Retry Decorator",
+      "items": [
+       "Zero third-party dependencies",
+       "Fixed sleep interval",
+       "Best for small scripts",
+       "Manual exponential backoff"
+      ]
+     },
+     "right": {
+      "head": "tenacity Library",
+      "items": [
+       "pip install tenacity",
+       "Built-in exponential jitter",
+       "Production standard for LLM",
+       "Async retry support"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Custom decorator internal tools और simple scripts के लिए perfect है क्योंकि external dependency नहीं चाहिए।",
+       "en": "Custom decorator internal tools aur simple scripts ke liye perfect hai kyunki external dependency nahi chahiye."
+      },
+      {
+       "hi": "लेकिन large production systems और LLM agents के लिए tenacity library standard industry practice है।",
+       "en": "Lekin large production systems aur LLM agents ke liye tenacity library standard industry practice hai."
+      },
+      {
+       "hi": "tenacity exponential backoff aur random jitter provide karti hai taaki server par thundering herd problem na ho.",
+       "en": "tenacity exponential backoff aur random jitter provide karti hai taaki server par thundering herd problem na ho."
+      },
+      {
+       "hi": "Interview में custom decorator code likhna aana chahiye, par production mein tenacity suggest karo.",
+       "en": "Interview mein custom decorator code likhna aana chahiye, par production mein tenacity suggest karo."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "bullets",
+     "title": "Interview Traps & Stacking Order",
+     "bullets": [
+      "Stacking order matters (@timer over @retry)",
+      "Never catch generic BaseException",
+      "Always return inner function result",
+      "Preserve docstrings via functools.wraps"
+     ],
+     "say": [
+      {
+       "hi": "Interviewers ka favorite question hota hai: timing decorator aur retry decorator ko stack kaise karoge?",
+       "en": "Interviewers ka favorite question hota hai: timing decorator aur retry decorator ko stack kaise karoge?"
+      },
+      {
+       "hi": "अगर timer retry ke upar hai, to wo poore process ka total time count karega, including all retries.",
+       "en": "Agar timer retry ke upar hai, to wo poore process ka total time count karega, including all retries."
+      },
+      {
+       "hi": "अगर timer retry ke niche hai, to har individual retry attempt ka alag execution time measure hoga.",
+       "en": "Agar timer retry ke niche hai, to har individual retry attempt ka alag execution time measure hoga."
+      },
+      {
+       "hi": "Common galti yeh hoti hai ki fresher wrapper se return statement lagana bhool jaate hain, jisse None milta hai.",
+       "en": "Common galti yeh hoti hai ki fresher wrapper se return statement lagana bhool jaate hain, jisse None milta hai."
+      },
+      {
+       "hi": "इन dono patterns ko master karo, production Python applications mein inki roz zaroorat padti hai.",
+       "en": "In dono patterns ko master karo, production Python applications mein inki roz zaroorat padti hai."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### Production Decorators: Timing aur Retry Implementation\n\nDistributed systems, AI applications (OpenAI / Anthropic APIs), aur payment gateways (UPI, Stripe) mein do cross-cutting concerns hamesha zaroori hote hain:\n1. **Latency Monitoring**: Function kitna time le raha hai execute hone mein.\n2. **Transient Error Handling**: Temporary network drop ya 429 rate limit par automatically call retry karna.\n\n---\n\n### 1. Timing Decorator (High-Precision Benchmarking)\n\nPython mein execution time measure karne ke liye hamesha `time.perf_counter()` use karo. `time.time()` system clock par depend karta hai jo NTP sync ke waqt drift ho sakta hai.\n\n```python\nimport time\nfrom functools import wraps\n\ndef timer(func):\n    \"\"\"Decorator to measure and log function execution time.\"\"\"\n    @wraps(func)\n    def wrapper(*args, **kwargs):\n        start_time = time.perf_counter()\n        result = func(*args, **kwargs)\n        duration = time.perf_counter() - start_time\n        print(f\"[METRIC] {func.__name__} took {duration:.4f} seconds\")\n        return result\n    return wrapper\n\n@timer\ndef verify_upi_payment(txn_id: str):\n    time.sleep(0.3)  # Simulating network latency\n    return f\"TXN {txn_id}: SUCCESS\"\n\n# Terminal execution\nverify_upi_payment(\"UPI_99218\")\n```\n\n**Output:**\n```text\n[METRIC] verify_upi_payment took 0.3004 seconds\n```\n\n---\n\n### 2. Configurable Retry Decorator\n\nJab decorator ko parameters lene hote hain (jaise `max_retries` aur `delay`), hum **Decorator Factory** banate hain (3-level nested functions):\n\n```python\nimport time\nfrom functools import wraps\n\ndef retry(max_retries: int = 3, delay: float = 1.0, allowed_exceptions=(ConnectionError,)):\n    \"\"\"Decorator factory that retries a function upon specific exceptions.\"\"\"\n    def decorator(func):\n        @wraps(func)\n        def wrapper(*args, **kwargs):\n            for attempt in range(1, max_retries + 1):\n                try:\n                    return func(*args, **kwargs)\n                except allowed_exceptions as err:\n                    print(f\"[RETRY] Attempt {attempt}/{max_retries} failed: {err}\")\n                    if attempt == max_retries:\n                        raise\n                    time.sleep(delay)\n        return wrapper\n    return decorator\n\n# Usage Example: Simulating flaky IRCTC API\nattempt_counter = 0\n\n@retry(max_retries=3, delay=0.2, allowed_exceptions=(ConnectionError, TimeoutError))\ndef fetch_pnr_status(pnr: str):\n    global attempt_counter\n    attempt_counter += 1\n    if attempt_counter < 3:\n        raise ConnectionError(\"IRCTC server not responding\")\n    return f\"PNR {pnr}: BERTH B1-42 (CONFIRMED)\"\n\nprint(fetch_pnr_status(\"1234567890\"))\n```\n\n**Output:**\n```text\n[RETRY] Attempt 1/3 failed: IRCTC server not responding\n[RETRY] Attempt 2/3 failed: IRCTC server not responding\nPNR 1234567890: BERTH B1-42 (CONFIRMED)\n```\n\n---\n\n### 3. Production Standard: `tenacity` Library\n\nProduction LLM apps mein custom retry ke bajaye industry standard library use hoti hai:\n\n```bash\n# Windows / Linux installation\npip install tenacity\n```\n\n```python\nfrom tenacity import retry, stop_after_attempt, wait_exponential, retry_if_exception_type\n\n@retry(\n    stop=stop_after_attempt(4),\n    wait=wait_exponential(multiplier=1, min=1, max=10),\n    retry=retry_if_exception_type(ConnectionError)\n)\ndef call_llm_api(prompt: str):\n    # Automatic exponential backoff with retries\n    pass\n```\n\n---\n\n### 4. Decorator Stacking Order Trap\n\nJab multiple decorators ek function par lagate hain, Python unhe **bottom-to-top** apply karta hai:\n\n```python\n# Case A: Total Time (including retries)\n@timer\n@retry(max_retries=3, delay=1.0)\ndef task_a():\n    pass\n# Execution: timer wraps retry -> Measures complete lifecycle\n\n# Case B: Per-Attempt Time\n@retry(max_retries=3, delay=1.0)\n@timer\ndef task_b():\n    pass\n# Execution: retry wraps timer -> Measures each individual attempt\n```\n\n---\n\n### Common Galti\n* **Silent Swallowing / Broad Except**: Wrapper ke andar `except Exception:` likh kar pass kar dena. Isse `KeyboardInterrupt`, memory issues, ya logical bugs chhip jaate hain. Hamesha specific exceptions catch karo (`ConnectionError`, `TimeoutError`) aur max attempts ke baad original exception `raise` karo.\n* **Missing Return**: Wrapper function ke end mein `return result` na likhna, jisse target function silently `None` return karne lagta hai.\n\n---\n\n### Interview Mein Kaise Poocha Jaata Hai\n* *Q*: \"Ek `@retry` decorator likho jo parameterize ho sake (`max_attempts`, `delay`). Exponential backoff kaise add karoge?\"\n* *Q*: \"Agar ek API function par `@timer` aur `@retry` dono lagane hain, to execution order kya hoga aur dono arrangements ka behavior kaise alag hoga?\""
+  }
+ ],
+ "recap": [],
+ "quiz": [
+  {
+   "q": "Jab ek Iterator ka saara data khatam ho jata hai aur __next__() call kiya jaye, toh Python kaun sa exception raise karta hai?",
+   "options": [
+    "IndexError",
+    "StopIteration",
+    "GeneratorExit",
+    "EOFError"
+   ],
+   "answer": 1,
+   "why": "Python Iterator Protocol ke mutabiq, data exhaust hone par __next__() ko StopIteration raise karna hota hai taaki loops safely terminate ho sakein."
+  },
+  {
+   "q": "Generator function mein 'return' aur 'yield' ke behaviour mein sabse bada farq kya hai?",
+   "options": [
+    "yield function execution ko pause karta hai aur state yaad rakhta hai, return function ko permanently terminate karta hai",
+    "yield sirf integers return kar sakta hai, return koi bhi object bhej sakta hai",
+    "return memory optimise karta hai aur yield RAM full kar deta hai",
+    "Dono bilkul ek jaise hain, yield sirf purana syntax hai"
+   ],
+   "answer": 0,
+   "why": "yield function ke local state aur instruction pointer ko freeze karke agle next() call tak pause rakhta hai, jabki return function stack frame destroy kar deta hai."
+  },
+  {
+   "q": "Custom decorator banate waqt wrapper function ke upar '@functools.wraps(func)' lagana kyun zaroori hai?",
+   "options": [
+    "Taaki function fast run ho sake",
+    "Original function ka original name, docstring aur signature preserve karne ke liye",
+    "Python interpreter bina iske decorators execute nahi karta",
+    "Recursive function calls ko rokne ke liye"
+   ],
+   "answer": 1,
+   "why": "functools.wraps wrapper function par original function ke __name__, __doc__, aur __module__ attributes copy karta hai, jo debugging aur introspection ke liye zaroori hai."
+  },
+  {
+   "q": "Agar hum 1 crore rows wali file read kar rahe hain, toh memory footprint minimize karne ke liye kaun sa approach chunenge?",
+   "options": [
+    "List comprehension: [line for line in file]",
+    "Generator expression: (line for line in file)",
+    "file.readlines() method",
+    "file.read().split('\\n')"
+   ],
+   "answer": 1,
+   "why": "Generator expression parenthesis () ke sath lazy generator object banata hai jo ek time par sirf ek line memory mein rakhta hai, O(1) memory use karta hai."
+  },
+  {
+   "q": "@auth_check decorator likhne par syntactically Python internally kya execute karta hai agar target function 'process_payment' ho?",
+   "options": [
+    "process_payment = auth_check(process_payment)",
+    "auth_check = process_payment(auth_check)",
+    "auth_check.append(process_payment)",
+    "process_payment.decorate(auth_check)"
+   ],
+   "answer": 0,
+   "why": "@auth_check ek syntactic sugar hai jisme target function decorator function ke argument ke taur par pass hoke overwrite ho jata hai: process_payment = auth_check(process_payment)."
+  }
+ ],
+ "interview": [
+  {
+   "q": "Iterable aur Iterator mein architectural difference kya hota hai?",
+   "a": "Iterable ek aisa object hai jo __iter__() implement karta hai aur iter() call karne par iterator return karta hai (jaise list, tuple). Iterator wo stateful object hai jo __next__() implement karta hai, current cursor position yaad rakhta hai, aur data khatam hone par StopIteration raise karta hai."
+  },
+  {
+   "q": "functools.wraps agar decorator se hata diya jaye toh production mein kya runtime problem aayegi?",
+   "a": "Original function ka metadata loose ho jata hai; function.__name__ 'wrapper' ban jayega aur docstrings gayab ho jayengi. Is wajah se logging frameworks, Flask/FastAPI routing endpoints, unit test frameworks aur APM monitoring tools function ko accurately identify ya register nahi kar paate."
+  },
+  {
+   "q": "LLM applications ya Data Engineering pipelines mein Generators ka primary use-case kya hai?",
+   "a": "Token streaming aur heavy dataset processing mein. LLM API responses ko real-time token-by-token client ko stream karne ke liye generators use hote hain, aur multi-gigabyte vector embeddings ya JSON logs ko chunk-by-chunk stream karne se RAM overflow (OOM crash) prevent hota hai."
+  }
+ ],
+ "practice": "### Task: Implement a Production Retry Decorator\nEk reusable `@retry` decorator banao jo transient failures (e.g., network timeout ya payment gateway failure) par function ko automatically 3 baar re-execute kare.\n\n1. **Step 1: Boilerplate Setup**\n   `functools.wraps` import karo. Outer decorator function define karo jo ek target function `func` accept kare, aur uske andar `*args, **kwargs` handle karne wala `wrapper` function banao.\n\n2. **Step 2: Retry Loop Logic**\n   Wrapper ke andar 1 se 3 tak `for attempt in range(1, 4):` loop chalao. Har iteration mein `func(*args, **kwargs)` ko `try` block mein call karo.\n\n3. **Step 3: Exception Handling & Backoff**\n   `except Exception as e:` block lagao. Agar `attempt < 3` hai, toh console par log karo: `f\"Attempt {attempt} failed: {e}. Retrying...\"` aur agle loop pe jao. Agar 3 attempts fail ho jayein, toh original error ko `raise` kar do.\n\n4. **Step 4: Success Return**\n   Agar target function successfully run ho jaye, toh turant result `return` kar do taaki loop break ho jaye aur unnecessary retries na hon.\n\n5. **Step 5: Test Verification**\n   Ek dummy function `verify_upi_txn(txn_id)` banao jo pehle 2 calls par `ConnectionError` raise kare aur 3rd attempt par success return kare. Us par `@retry` laga kar terminal output verify karo.",
+ "summary": "Iterators aur generators lazy evaluation ke zariye Python mein big data processing ki memory cost O(N) se O(1) kar dete hain. Decorators functools.wraps ke sath reusable monitoring, logging aur error-handling logic bina core business code ko alter kiye implement karte hain.",
+ "yt_title": "Python Iterators, Generators & Decorators (Hindi)",
+ "yt_hook": "Python memory optimization seekho! Iterators, Generators aur Custom Decorators production code mein kaise kaam karte hain, real-life examples aur functools.wraps ke sath step-by-step samjho.",
+ "yt_learn": [
+  "Iterator Protocol: __iter__ aur __next__ ka working mechanism",
+  "Generators aur yield: Memory leak aur OOM crashes se bachne ka tareeqa",
+  "Decorator internals: Functions as first-class citizens",
+  "functools.wraps ka production importance",
+  "Real-world Execution Timing aur Retry Decorator banana"
+ ],
+ "yt_tags": [
+  "python iterators",
+  "python generators",
+  "python decorators",
+  "python decorators in hindi",
+  "python yield keyword",
+  "python iterator protocol",
+  "functools wraps python",
+  "lazy evaluation python",
+  "python retry decorator",
+  "python advanced tutorial in hindi",
+  "python for ai engineers",
+  "python memory optimization",
+  "python generator vs list",
+  "python interview questions",
+  "devdhaaba python"
+ ]
+}
