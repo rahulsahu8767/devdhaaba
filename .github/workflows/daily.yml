@@ -47,14 +47,14 @@ jobs:
           for round in 1 2; do
             for T in $TRACKS; do
               echo "::group::$T round $round"
-              rc=0; python -m dd.daily --track $T ${DAY:+--day $DAY} || rc=$?
+              rc=0; python -m dd.daily --track $T ${DAY:+--day $DAY} > >(tee run_$T.log) 2>&1 || rc=$?
               if [ $rc -eq 0 ]; then
                 git add docs && git commit -q -m "$T lesson" && (git pull --rebase -q; git push -q) || true
                 TAG=$(python -c "import json;print(json.load(open('out/$T/meta.json'))['tag'])")
                 gh release delete "$TAG" -y --cleanup-tag 2>/dev/null || true
                 gh release create "$TAG" out/$T/video.mp4 out/$T/thumb.jpg out/$T/meta.json --title "$TAG" --notes "DevDhaaba $TAG" || failed=1
               elif [ $rc -ne 3 ]; then
-                echo "::error::$T lesson failed"; failed=1
+                echo "::error::$T lesson failed: $(grep -vE '^\s*$' run_$T.log | tail -12 | tr '\n' ' ' | cut -c1-1500)"; failed=1
               fi
               rm -rf out/$T/frames
               echo "::endgroup::"
