@@ -1,0 +1,517 @@
+<!DOCTYPE html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Java syntax and collections</title>
+<meta name="claude:search" content="A Hinglish learning page for Java beginners: syntax of data types, operators, if/else, switch, loops, arrays, methods, strings and Scanner, then a deep dive into the Collections framework (Array vs ArrayList, List, Set, Map, Queue, HashMap internals) and threads with synchronization, each with tested code and real output, plus interview questions.">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@800&family=Red+Hat+Text:wght@400;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1433);--ink:light-dark(#0b1433,#eef1ff);--card:light-dark(#f1f3fb,#131d45);--h:light-dark(#3b4fd8,#8fa0ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 'Red Hat Text',system-ui,sans-serif;overflow-x:clip}
+pre,.scroll,table{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:64px}
+header{background:#0b1433;color:#eef1ff;padding:28px 16px 22px}header div,main{max-width:860px;margin:auto}
+h1{font:800 clamp(30px,7vw,46px)/1.05 'Red Hat Display',sans-serif;margin:0 0 10px}header p{margin:0;color:#c7cdf0}
+.back{display:inline-block;margin-top:14px;background:#4fc1c6;color:#0b1433;font-weight:600;padding:10px 16px;border-radius:10px;text-decoration:none}
+nav{display:flex;gap:8px;padding:10px 16px;white-space:nowrap;background:var(--card);overflow-x:auto}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;padding:8px 12px;border-radius:99px;background:var(--bg)}
+@media(min-width:900px){nav{position:sticky;top:0;z-index:2;justify-content:center}}
+main{padding:8px 16px 60px}h2{font:800 26px/1.15 'Red Hat Display',sans-serif;margin:42px 0 10px;color:var(--h)}h3{margin:28px 0 6px;font-size:19px}
+.code{margin:10px 0;border-radius:12px;overflow:hidden;background:#0d1230}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:6px 10px;color:#a9b2d6;font-size:13px;background:#1a2356}
+.cp{font:600 14px 'Red Hat Text';background:#4fc1c6;color:#0b1433;border:0;border-radius:8px;padding:8px 14px;min-height:40px}
+pre{margin:0;padding:14px;color:#eef1ff;font:13.5px/1.55 'JetBrains Mono',monospace}
+pre.tree{background:#0d1230;border-radius:12px;font-size:13px}
+.out{background:#08311f;color:#b9f5cf;padding:8px 14px 12px}.out b{font-size:13px}.out pre{padding:4px 0 0;color:#b9f5cf}
+table{display:block;border-collapse:collapse;margin:8px 0}td,th{border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);padding:6px 10px;text-align:left;vertical-align:top}
+details{background:var(--card);border-radius:10px;margin:8px 0;padding:0 14px}summary{cursor:pointer;font-weight:600;padding:12px 0;min-height:44px}details p{margin:0 0 12px}
+p code{background:var(--card);padding:1px 6px;border-radius:6px}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style></head><body>
+<header><div><h1>Seekho: Java syntax, Collections, Synchronization</h1>
+<p>Zero se samjho: har cheez simple Hinglish mein, aur har code asli mein chala ke uska output diya hai (25 programs).</p>
+<a class="back" href="../">← Interview prep page par wapas</a></div></header>
+<nav><a href="#syntax">Java syntax (code ke statements)</a><a href="#coll">Collections: deep mein</a><a href="#sync">Threads aur synchronization</a><a href="#qa">Interview Q&amp;A</a></nav><main><section id="syntax"><h2>1. Java syntax (code ke statements)</h2><p>Ye woh cheezein hain jo har program mein lagti hain. Har ek ka example chala ke dekha gaya hai, neeche asli output hai. <b>Trick:</b> roz 2 programs bina dekhe likho, 3 din mein syntax haath mein baith jayega.</p><article id="types"><h3>Variables aur data types</h3><p>Java mein har variable ka <b>type</b> pehle likhna padta hai. 8 <b>primitive</b> types hain (seedha value store karte hain), baaki sab <b>objects</b> (String, Integer, ArrayList...).</p><table><tr><th>Type</th><th>Size</th><th>Example</th></tr><tr><td>byte</td><td>1 byte</td><td>byte b = 10;</td></tr><tr><td>short</td><td>2 bytes</td><td>short s = 300;</td></tr><tr><td>int</td><td>4 bytes</td><td>int n = 50000;</td></tr><tr><td>long</td><td>8 bytes</td><td>long big = 9000000000L;</td></tr><tr><td>float</td><td>4 bytes</td><td>float f = 3.5f;</td></tr><tr><td>double</td><td>8 bytes</td><td>double d = 3.14;</td></tr><tr><td>char</td><td>2 bytes</td><td>char c = 'A';</td></tr><tr><td>boolean</td><td>1 bit (JVM dependent)</td><td>boolean ok = true;</td></tr></table><p>Yaad: <b>long</b> ke end mein L, <b>float</b> ke end mein f. char single quote 'A', String double quote "A".</p><div class="code"><div class="bar"><span>Main.java</span><button class="cp">Copy</button></div><pre><code>public class Main {
+    public static void main(String[] args) {
+        int age = 23;
+        long population = 3000000000L;
+        double price = 99.5;
+        char grade = &#x27;A&#x27;;
+        boolean passed = true;
+        String name = &quot;Rahul&quot;;              // String is a class, not a primitive
+
+        int x = (int) price;                // casting: double -&gt; int (decimal cut)
+        double y = age;                     // int -&gt; double happens automatically
+        System.out.println(name + &quot; &quot; + age + &quot; &quot; + population + &quot; &quot; + price + &quot; &quot; + grade + &quot; &quot; + passed);
+        System.out.println(x + &quot; &quot; + y);
+        System.out.println(Integer.MAX_VALUE);
+    }
+}</code></pre><div class="out"><b>Output</b><pre>Rahul 23 3000000000 99.5 A true
+99 23.0
+2147483647</pre></div></div></article><article id="ops"><h3>Operators (++, %, &amp;&amp;, ternary)</h3><p><b>%</b> = remainder (even/odd, digits). <b>i++</b> pehle value use, phir +1. <b>++i</b> pehle +1, phir use. <b>&&</b> = AND, <b>||</b> = OR, <b>!</b> = NOT. <b>Ternary</b>: condition ? agar sach : agar jhooth.</p><div class="code"><div class="bar"><span>Main.java</span><button class="cp">Copy</button></div><pre><code>public class Main {
+    public static void main(String[] args) {
+        int a = 17, b = 5;
+        System.out.println(a / b);      // 3   (int division cuts the decimal)
+        System.out.println(a % b);      // 2   (remainder)
+        System.out.println(a / 2.0);    // 8.5 (one side double -&gt; double result)
+
+        int i = 5;
+        System.out.println(i++);        // prints 5, then i becomes 6
+        System.out.println(++i);        // i becomes 7, then prints 7
+
+        boolean adult = a &gt;= 18 || b == 5;
+        String type = (a % 2 == 0) ? &quot;even&quot; : &quot;odd&quot;;
+        System.out.println(adult + &quot; &quot; + type);
+    }
+}</code></pre><div class="out"><b>Output</b><pre>3
+2
+8.5
+5
+7
+true odd</pre></div></div></article><article id="ifelse"><h3>if / else if / else</h3><p>Upar se neeche check hota hai; jo pehli condition sach ho, wahi block chalta hai, baaki skip.</p><div class="code"><div class="bar"><span>Main.java</span><button class="cp">Copy</button></div><pre><code>public class Main {
+    public static void main(String[] args) {
+        int marks = 72;
+        if (marks &gt;= 90) {
+            System.out.println(&quot;A&quot;);
+        } else if (marks &gt;= 60) {
+            System.out.println(&quot;B&quot;);
+        } else if (marks &gt;= 35) {
+            System.out.println(&quot;C&quot;);
+        } else {
+            System.out.println(&quot;Fail&quot;);
+        }
+    }
+}</code></pre><div class="out"><b>Output</b><pre>B</pre></div></div></article><article id="switch"><h3>switch (purana aur naya tareeka)</h3><p>Purane switch mein har case ke baad <b>break</b> zaroori hai, warna neeche wale case bhi chal jaate hain (fall-through). Naya (Java 14+) arrow switch mein break nahi chahiye aur ye value bhi lauta sakta hai.</p><div class="code"><div class="bar"><span>Main.java</span><button class="cp">Copy</button></div><pre><code>public class Main {
+    public static void main(String[] args) {
+        int day = 3;
+
+        // Old style
+        switch (day) {
+            case 1:
+                System.out.println(&quot;Monday&quot;);
+                break;
+            case 3:
+                System.out.println(&quot;Wednesday&quot;);
+                break;
+            default:
+                System.out.println(&quot;Other day&quot;);
+        }
+
+        // New style (Java 14+): no break, returns a value
+        String name = switch (day) {
+            case 1 -&gt; &quot;Mon&quot;;
+            case 3 -&gt; &quot;Wed&quot;;
+            default -&gt; &quot;Other&quot;;
+        };
+        System.out.println(name);
+    }
+}</code></pre><div class="out"><b>Output</b><pre>Wednesday
+Wed</pre></div></div></article><article id="forloop"><h3>for loop (aur nested for)</h3><p><b>for (shuru; condition; badlav)</b>. Jab pata ho kitni baar chalana hai, tab for. Nested loop = patterns aur 2D array.</p><div class="code"><div class="bar"><span>Main.java</span><button class="cp">Copy</button></div><pre><code>public class Main {
+    public static void main(String[] args) {
+        for (int i = 1; i &lt;= 5; i++) {
+            System.out.print(i + &quot; &quot;);
+        }
+        System.out.println();
+
+        for (int i = 10; i &gt; 0; i -= 3) {     // counting down by 3
+            System.out.print(i + &quot; &quot;);
+        }
+        System.out.println();
+
+        for (int i = 1; i &lt;= 3; i++) {        // nested: table of 1 to 3
+            for (int j = 1; j &lt;= 3; j++) {
+                System.out.print(i * j + &quot;\t&quot;);
+            }
+            System.out.println();
+        }
+    }
+}</code></pre><div class="out"><b>Output</b><pre>1 2 3 4 5 
+10 7 4 1 
+1	2	3	
+2	4	6	
+3	6	9</pre></div></div></article><article id="foreach"><h3>for-each loop</h3><p>Array ya collection ke har element par chalna ho aur index nahi chahiye, tab: <b>for (Type x : collection)</b>.</p><div class="code"><div class="bar"><span>Main.java</span><button class="cp">Copy</button></div><pre><code>import java.util.List;
+
+public class Main {
+    public static void main(String[] args) {
+        int[] nums = {4, 8, 15};
+        int sum = 0;
+        for (int n : nums) {
+            sum += n;
+        }
+        System.out.println(sum);
+
+        List&lt;String&gt; langs = List.of(&quot;Java&quot;, &quot;SQL&quot;, &quot;React&quot;);
+        for (String l : langs) {
+            System.out.println(l);
+        }
+    }
+}</code></pre><div class="out"><b>Output</b><pre>27
+Java
+SQL
+React</pre></div></div></article><article id="while"><h3>while aur do-while</h3><p><b>while</b>: jab tak condition sach hai, chalo (pehle check, phir chalao). Jab pata na ho kitni baar chalega (digits, input). <b>do-while</b>: pehle ek baar chalta hai, phir check. Menu wale programs mein use hota hai.</p><div class="code"><div class="bar"><span>Main.java</span><button class="cp">Copy</button></div><pre><code>public class Main {
+    public static void main(String[] args) {
+        int n = 4721, digits = 0;
+        while (n &gt; 0) {              // check first
+            n = n / 10;
+            digits++;
+        }
+        System.out.println(&quot;Digits: &quot; + digits);
+
+        int k = 10;
+        do {                         // runs at least once
+            System.out.println(&quot;do-while ran with k = &quot; + k);
+            k++;
+        } while (k &lt; 10);
+    }
+}</code></pre><div class="out"><b>Output</b><pre>Digits: 4
+do-while ran with k = 10</pre></div></div></article><article id="breakcont"><h3>break aur continue</h3><p><b>break</b> = loop se bahar nikal jao. <b>continue</b> = ye round chhodo, agle par jao.</p><div class="code"><div class="bar"><span>Main.java</span><button class="cp">Copy</button></div><pre><code>public class Main {
+    public static void main(String[] args) {
+        for (int i = 1; i &lt;= 10; i++) {
+            if (i % 2 == 0) continue;   // skip even numbers
+            if (i &gt; 7) break;           // stop after 7
+            System.out.print(i + &quot; &quot;);
+        }
+    }
+}</code></pre><div class="out"><b>Output</b><pre>1 3 5 7</pre></div></div></article><article id="arrays"><h3>Arrays (1D, 2D) aur Arrays class</h3><p>Array ka size <b>fixed</b> hota hai, banate time dena padta hai. Index 0 se shuru, last index = length - 1. Galat index par <b>ArrayIndexOutOfBoundsException</b>. Array mein <b>.length</b> (bina bracket), String mein <b>.length()</b>.</p><div class="code"><div class="bar"><span>Main.java</span><button class="cp">Copy</button></div><pre><code>import java.util.Arrays;
+
+public class Main {
+    public static void main(String[] args) {
+        int[] a = new int[3];          // {0, 0, 0} default values
+        a[0] = 7;
+        int[] b = {5, 2, 9, 1};        // create with values
+        System.out.println(a.length + &quot; &quot; + Arrays.toString(a));
+
+        Arrays.sort(b);
+        System.out.println(Arrays.toString(b));
+        System.out.println(Arrays.stream(b).sum());
+
+        int[][] grid = {{1, 2}, {3, 4}, {5, 6}};   // 3 rows, 2 columns
+        System.out.println(grid.length + &quot; rows, &quot; + grid[0].length + &quot; cols, grid[2][1] = &quot; + grid[2][1]);
+    }
+}</code></pre><div class="out"><b>Output</b><pre>3 [7, 0, 0]
+[1, 2, 5, 9]
+17
+3 rows, 2 cols, grid[2][1] = 6</pre></div></div></article><article id="methods"><h3>Methods (function) banana</h3><p><b>returnType naam(parameters) { ... return value; }</b>. Kuch na lautaye toh <b>void</b>. main se seedha call karna ho toh <b>static</b>.</p><div class="code"><div class="bar"><span>Main.java</span><button class="cp">Copy</button></div><pre><code>public class Main {
+    static int add(int a, int b) {          // returns int
+        return a + b;
+    }
+
+    static double add(double a, double b) { // overloading: same name, different params
+        return a + b;
+    }
+
+    static void greet(String name) {        // returns nothing
+        System.out.println(&quot;Hello &quot; + name);
+    }
+
+    public static void main(String[] args) {
+        System.out.println(add(2, 3));
+        System.out.println(add(2.5, 1.5));
+        greet(&quot;Rahul&quot;);
+    }
+}</code></pre><div class="out"><b>Output</b><pre>5
+4.0
+Hello Rahul</pre></div></div></article><article id="strings"><h3>String ke zaroori methods</h3><p>String <b>immutable</b> hai: har method naya String deta hai, purana nahi badalta.</p><div class="code"><div class="bar"><span>Main.java</span><button class="cp">Copy</button></div><pre><code>public class Main {
+    public static void main(String[] args) {
+        String s = &quot;  Hello Java World  &quot;;
+        String t = s.trim();
+        System.out.println(t.length());              // 16
+        System.out.println(t.toUpperCase());
+        System.out.println(t.charAt(6));             // J
+        System.out.println(t.indexOf(&quot;Java&quot;));       // 6
+        System.out.println(t.substring(6, 10));      // Java (end index not included)
+        System.out.println(t.contains(&quot;World&quot;));
+        System.out.println(t.replace(&quot;Java&quot;, &quot;Spring&quot;));
+        System.out.println(String.join(&quot;-&quot;, t.split(&quot; &quot;)));
+        System.out.println(&quot;java&quot;.equals(&quot;Java&quot;) + &quot; &quot; + &quot;java&quot;.equalsIgnoreCase(&quot;Java&quot;));
+
+        StringBuilder sb = new StringBuilder(&quot;abc&quot;);
+        sb.append(&quot;def&quot;).insert(0, &quot;X&quot;).reverse();
+        System.out.println(sb);
+    }
+}</code></pre><div class="out"><b>Output</b><pre>16
+HELLO JAVA WORLD
+J
+6
+Java
+true
+Hello Spring World
+Hello-Java-World
+false true
+fedcbaX</pre></div></div></article><article id="scanner"><h3>User se input lena (Scanner)</h3><p>Coding test mein kabhi input lena padta hai. <b>nextInt()</b> number, <b>next()</b> ek word, <b>nextLine()</b> poori line. (Yahan input program ke andar diya hai taaki output dikh sake; asli mein <b>new Scanner(System.in)</b> likhte hain.)</p><div class="code"><div class="bar"><span>Main.java</span><button class="cp">Copy</button></div><pre><code>import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(&quot;5\n10 20 30 40 50\n&quot;);   // real tests: new Scanner(System.in)
+        int n = sc.nextInt();
+        int[] arr = new int[n];
+        for (int i = 0; i &lt; n; i++) {
+            arr[i] = sc.nextInt();
+        }
+        int sum = 0;
+        for (int x : arr) sum += x;
+        System.out.println(&quot;Sum = &quot; + sum);
+        sc.close();
+    }
+}</code></pre><div class="out"><b>Output</b><pre>Sum = 150</pre></div></div></article><article id="wrapper"><h3>Wrapper classes, autoboxing, parse</h3><p>Collections mein primitive (int) nahi, object (Integer) chahiye. Java khud badal deta hai: <b>autoboxing</b> (int → Integer) aur <b>unboxing</b>. String se number: <b>Integer.parseInt("42")</b>.</p><div class="code"><div class="bar"><span>Main.java</span><button class="cp">Copy</button></div><pre><code>import java.util.ArrayList;
+import java.util.List;
+
+public class Main {
+    public static void main(String[] args) {
+        List&lt;Integer&gt; list = new ArrayList&lt;&gt;();
+        list.add(10);                  // autoboxing: int 10 -&gt; Integer
+        int first = list.get(0);       // unboxing: Integer -&gt; int
+
+        int n = Integer.parseInt(&quot;42&quot;);
+        String s = String.valueOf(99);
+        System.out.println(first + n + &quot; &quot; + s + &quot;!&quot;);
+
+        Integer a = 127, b = 127, c = 1000, d = 1000;
+        System.out.println((a == b) + &quot; &quot; + (c == d) + &quot; &quot; + c.equals(d));   // cache trick: use equals
+    }
+}</code></pre><div class="out"><b>Output</b><pre>52 99!
+true false true</pre></div></div></article></section><section id="coll"><h2>2. Collections: deep mein</h2><p>Collections = data ke group ko rakhne aur sambhalne ke ready-made dabbe. Har dabbe ka apna rule hai: order, duplicates, speed.</p><article id="arr_vs_list"><h3>Array vs ArrayList (sabse common confusion)</h3><table><tr><th></th><th>Array</th><th>ArrayList</th></tr><tr><td>Size</td><td>Fixed, banate time</td><td>Dynamic, khud badhta hai</td></tr><tr><td>Kya rakh sakta hai</td><td>Primitive bhi (int[]) aur objects bhi</td><td>Sirf objects (Integer, String)</td></tr><tr><td>Length</td><td>arr.length</td><td>list.size()</td></tr><tr><td>Element lena</td><td>arr[i]</td><td>list.get(i)</td></tr><tr><td>Add / remove</td><td>Nahi ho sakta (naya array banao)</td><td>add(), remove()</td></tr><tr><td>Speed</td><td>Thoda fast</td><td>Thoda slow (objects + resize)</td></tr><tr><td>Kahan se</td><td>Java language ka part</td><td>java.util, Collection framework</td></tr></table><p><b>Andar se ArrayList kya hai?</b> Andar ek normal array hi hota hai. Jab wo bhar jaata hai, ArrayList ~1.5 guna bada naya array banata hai aur purana copy kar deta hai. Isliye get(i) fast (O(1)), beech mein add/remove slow (elements khiskane padte hain, O(n)).</p><div class="code"><div class="bar"><span>Main.java</span><button class="cp">Copy</button></div><pre><code>import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+
+public class Main {
+    public static void main(String[] args) {
+        int[] arr = new int[3];
+        arr[0] = 10; arr[1] = 20; arr[2] = 30;
+        // arr[3] = 40;  -&gt; ArrayIndexOutOfBoundsException (size is fixed)
+        System.out.println(Arrays.toString(arr) + &quot; length=&quot; + arr.length);
+
+        List&lt;Integer&gt; list = new ArrayList&lt;&gt;();
+        list.add(10); list.add(20); list.add(30);
+        list.add(40);                    // grows automatically
+        list.add(1, 15);                 // insert at index 1
+        list.remove(Integer.valueOf(30)); // remove the VALUE 30
+        list.remove(0);                  // remove the element at INDEX 0
+        System.out.println(list + &quot; size=&quot; + list.size() + &quot; get(1)=&quot; + list.get(1));
+        System.out.println(list.contains(40) + &quot; &quot; + list.indexOf(40));
+    }
+}</code></pre><div class="out"><b>Output</b><pre>[10, 20, 30] length=3
+[15, 20, 40] size=3 get(1)=20
+true 2</pre></div></div></article><article id="hierarchy"><h3>Collection framework ki family (ek baar samajh lo, sab clear)</h3><pre class='tree'>Iterable
+ └─ Collection
+     ├─ List   (order + duplicates allowed, index se)
+     │    ├─ ArrayList   (andar array: fast get)
+     │    ├─ LinkedList  (andar nodes: fast add/remove at ends)
+     │    └─ Vector → Stack  (purane, synchronized)
+     ├─ Set    (duplicates NAHI)
+     │    ├─ HashSet        (koi order nahi, sabse fast)
+     │    ├─ LinkedHashSet  (jis order mein daala)
+     │    └─ TreeSet        (sorted)
+     └─ Queue  (line: pehle aaya pehle gaya)
+          ├─ LinkedList
+          ├─ PriorityQueue (sabse chhota pehle)
+          └─ ArrayDeque (Deque: dono taraf se, Stack ki jagah yahi)
+
+Map  (Collection ka child NAHI; key → value)
+ ├─ HashMap        (koi order nahi, fast, 1 null key)
+ ├─ LinkedHashMap  (insertion order)
+ ├─ TreeMap        (keys sorted)
+ ├─ Hashtable      (purana, synchronized, null nahi)
+ └─ ConcurrentHashMap (thread-safe aur fast)</pre><p><b>Interface vs class:</b> List, Set, Map interfaces hain (rules). ArrayList, HashSet, HashMap classes hain (asli implementation). Isliye likhte hain: <b>List&lt;String&gt; list = new ArrayList&lt;&gt;();</b> (left mein interface, right mein class).</p><p><b>Collection vs Collections:</b> Collection = interface (upar wali family). Collections = utility class jisme static methods hain: sort, reverse, max, shuffle, synchronizedList.</p><div class="code"><div class="bar"><span>Main.java</span><button class="cp">Copy</button></div><pre><code>import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        List&lt;String&gt; list = new ArrayList&lt;&gt;(List.of(&quot;b&quot;, &quot;a&quot;, &quot;b&quot;));
+        Set&lt;String&gt; hash = new HashSet&lt;&gt;(list);
+        Set&lt;String&gt; linked = new LinkedHashSet&lt;&gt;(List.of(&quot;b&quot;, &quot;a&quot;, &quot;c&quot;));
+        Set&lt;String&gt; tree = new TreeSet&lt;&gt;(List.of(&quot;b&quot;, &quot;a&quot;, &quot;c&quot;));
+        System.out.println(&quot;List (dups ok): &quot; + list);
+        System.out.println(&quot;HashSet (no dups): &quot; + hash);
+        System.out.println(&quot;LinkedHashSet (insertion order): &quot; + linked);
+        System.out.println(&quot;TreeSet (sorted): &quot; + tree);
+    }
+}</code></pre><div class="out"><b>Output</b><pre>List (dups ok): [b, a, b]
+HashSet (no dups): [a, b]
+LinkedHashSet (insertion order): [b, a, c]
+TreeSet (sorted): [a, b, c]</pre></div></div></article><article id="list_ll"><h3>ArrayList vs LinkedList</h3><table><tr><th></th><th>ArrayList</th><th>LinkedList</th></tr><tr><td>Andar kya</td><td>Dynamic array</td><td>Doubly linked list (har node mein value + aage/peeche ka address)</td></tr><tr><td>get(i)</td><td>Fast O(1)</td><td>Slow O(n) (shuru se chal ke jaana padta hai)</td></tr><tr><td>Shuru/beech mein add/remove</td><td>Slow O(n)</td><td>Fast O(1) (agar node mil gaya)</td></tr><tr><td>Memory</td><td>Kam</td><td>Zyada (har node ke address)</td></tr><tr><td>Kab use</td><td>90% cases (padhna zyada)</td><td>Queue/Deque, baar-baar shuru se add/remove</td></tr></table><div class="code"><div class="bar"><span>Main.java</span><button class="cp">Copy</button></div><pre><code>import java.util.LinkedList;
+
+public class Main {
+    public static void main(String[] args) {
+        LinkedList&lt;String&gt; ll = new LinkedList&lt;&gt;();
+        ll.add(&quot;B&quot;);
+        ll.addFirst(&quot;A&quot;);      // fast at the start
+        ll.addLast(&quot;C&quot;);       // fast at the end
+        System.out.println(ll + &quot; first=&quot; + ll.getFirst() + &quot; last=&quot; + ll.getLast());
+        ll.removeFirst();
+        System.out.println(ll);
+    }
+}</code></pre><div class="out"><b>Output</b><pre>[A, B, C] first=A last=C
+[B, C]</pre></div></div></article><article id="sets"><h3>Set: HashSet, LinkedHashSet, TreeSet</h3><p><b>HashSet andar se HashMap hi hai</b> (values keys ki tarah rakhi jaati hain). Duplicate check <b>hashCode() + equals()</b> se hota hai. TreeSet andar se <b>Red-Black tree</b> (sorted, O(log n)).</p><div class="code"><div class="bar"><span>Main.java</span><button class="cp">Copy</button></div><pre><code>import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        Set&lt;Integer&gt; s = new HashSet&lt;&gt;();
+        System.out.println(s.add(5) + &quot; &quot; + s.add(5));   // second add returns false: duplicate
+        TreeSet&lt;Integer&gt; t = new TreeSet&lt;&gt;(List.of(40, 10, 30, 20));
+        System.out.println(t + &quot; first=&quot; + t.first() + &quot; last=&quot; + t.last() + &quot; ceiling(25)=&quot; + t.ceiling(25));
+    }
+}</code></pre><div class="out"><b>Output</b><pre>true false
+[10, 20, 30, 40] first=10 last=40 ceiling(25)=30</pre></div></div></article><article id="maps"><h3>Map: HashMap, LinkedHashMap, TreeMap</h3><p><b>Map = key → value</b> (jaise dictionary: word → meaning). Key unique, value repeat ho sakti hai. Same key dobara put karo toh purani value replace.</p><p><b>HashMap andar se kaise kaam karta hai (interview favourite):</b> andar ek array of <b>buckets</b> hota hai (default 16). put(key, value) par: 1) key ka <b>hashCode()</b> nikalta hai, 2) usse bucket index banta hai, 3) us bucket mein <b>equals()</b> se same key dhoondta hai: mili toh value replace, nahi toh naya entry. Do keys ek hi bucket mein aayein = <b>collision</b>: wahan linked list banti hai (Java 8+: 8 se zyada hon toh tree). 75% bhar jaane par (<b>load factor 0.75</b>) size double karke sab dobara rakhta hai (<b>rehashing</b>). get/put average <b>O(1)</b>.</p><div class="code"><div class="bar"><span>Main.java</span><button class="cp">Copy</button></div><pre><code>import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        Map&lt;String, Integer&gt; m = new HashMap&lt;&gt;();
+        m.put(&quot;apple&quot;, 3);
+        m.put(&quot;banana&quot;, 5);
+        m.put(&quot;apple&quot;, 10);                         // same key: value replaced
+        System.out.println(m.get(&quot;apple&quot;) + &quot; &quot; + m.getOrDefault(&quot;mango&quot;, 0) + &quot; &quot; + m.containsKey(&quot;banana&quot;));
+
+        for (Map.Entry&lt;String, Integer&gt; e : new TreeMap&lt;&gt;(m).entrySet()) {   // TreeMap = sorted keys
+            System.out.println(e.getKey() + &quot; -&gt; &quot; + e.getValue());
+        }
+        Map&lt;String, Integer&gt; lhm = new LinkedHashMap&lt;&gt;();
+        lhm.put(&quot;z&quot;, 1); lhm.put(&quot;a&quot;, 2);
+        System.out.println(lhm + &quot; keys=&quot; + lhm.keySet() + &quot; values=&quot; + lhm.values());
+    }
+}</code></pre><div class="out"><b>Output</b><pre>10 0 true
+apple -&gt; 10
+banana -&gt; 5
+{z=1, a=2} keys=[z, a] values=[1, 2]</pre></div></div></article><article id="queues"><h3>Queue, PriorityQueue, Deque (aur Stack)</h3><p><b>Queue</b>: FIFO (line mein pehle aaya pehle gaya): offer() daalo, poll() nikalo, peek() dekho. <b>PriorityQueue</b>: sabse chhota (ya comparator ke hisaab se sabse important) pehle nikalta hai (andar heap). <b>Stack</b>: LIFO (plates jaisa): push, pop. Naye code mein Stack class ki jagah <b>ArrayDeque</b> use karo (Stack purana aur synchronized hai).</p><div class="code"><div class="bar"><span>Main.java</span><button class="cp">Copy</button></div><pre><code>import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        Queue&lt;String&gt; q = new LinkedList&lt;&gt;();
+        q.offer(&quot;A&quot;); q.offer(&quot;B&quot;); q.offer(&quot;C&quot;);
+        System.out.println(q.poll() + &quot; &quot; + q.peek() + &quot; &quot; + q);
+
+        PriorityQueue&lt;Integer&gt; pq = new PriorityQueue&lt;&gt;(List.of(30, 10, 20));
+        System.out.print(&quot;PQ: &quot;);
+        while (!pq.isEmpty()) System.out.print(pq.poll() + &quot; &quot;);
+        System.out.println();
+
+        Deque&lt;Integer&gt; stack = new ArrayDeque&lt;&gt;();
+        stack.push(1); stack.push(2); stack.push(3);
+        System.out.println(&quot;pop=&quot; + stack.pop() + &quot; peek=&quot; + stack.peek());
+    }
+}</code></pre><div class="out"><b>Output</b><pre>A B [B, C]
+PQ: 10 20 30 
+pop=3 peek=2</pre></div></div></article><article id="iterator"><h3>Iterator aur ConcurrentModificationException</h3><p>for-each loop ke andar list se <b>remove()</b> karoge toh <b>ConcurrentModificationException</b> aata hai. Sahi tareeka: <b>Iterator.remove()</b> ya <b>removeIf()</b>.</p><div class="code"><div class="bar"><span>Main.java</span><button class="cp">Copy</button></div><pre><code>import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        List&lt;Integer&gt; list = new ArrayList&lt;&gt;(List.of(1, 2, 3, 4, 5, 6));
+        try {
+            for (Integer x : list) if (x == 2) list.remove(x);
+        } catch (ConcurrentModificationException e) {
+            System.out.println(&quot;Error: ConcurrentModificationException&quot;);
+        }
+
+        Iterator&lt;Integer&gt; it = list.iterator();
+        while (it.hasNext()) {
+            if (it.next() % 2 == 0) it.remove();      // safe
+        }
+        System.out.println(list);
+
+        List&lt;Integer&gt; l2 = new ArrayList&lt;&gt;(List.of(10, 15, 20));
+        l2.removeIf(x -&gt; x &gt; 12);                       // Java 8 way
+        System.out.println(l2);
+    }
+}</code></pre><div class="out"><b>Output</b><pre>Error: ConcurrentModificationException
+[1, 3, 5]
+[10]</pre></div></div></article><article id="utils"><h3>Collections aur Arrays utility methods</h3><p>Ye static methods bahut kaam aate hain (coding test mein time bachate hain).</p><div class="code"><div class="bar"><span>Main.java</span><button class="cp">Copy</button></div><pre><code>import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        List&lt;Integer&gt; l = new ArrayList&lt;&gt;(List.of(5, 3, 9, 1));
+        Collections.sort(l);
+        System.out.println(l);
+        Collections.reverse(l);
+        System.out.println(l + &quot; max=&quot; + Collections.max(l) + &quot; min=&quot; + Collections.min(l));
+        l.sort(Comparator.reverseOrder());
+        System.out.println(l + &quot; freq of 9 = &quot; + Collections.frequency(l, 9));
+
+        List&lt;String&gt; fixed = Arrays.asList(&quot;x&quot;, &quot;y&quot;);    // fixed-size list from an array
+        List&lt;String&gt; readOnly = Collections.unmodifiableList(new ArrayList&lt;&gt;(fixed));
+        try { readOnly.add(&quot;z&quot;); } catch (UnsupportedOperationException e) { System.out.println(&quot;read-only!&quot;); }
+    }
+}</code></pre><div class="out"><b>Output</b><pre>[1, 3, 5, 9]
+[9, 5, 3, 1] max=9 min=1
+[9, 5, 3, 1] freq of 9 = 1
+read-only!</pre></div></div></article><article id="eqhash"><h3>equals() aur hashCode(): apni class ko HashSet/HashMap mein</h3><p>Apni class (jaise Employee) ko HashSet ya HashMap key banana ho toh <b>equals() aur hashCode() dono override</b> karo. Warna do same data wale objects alag maane jayenge.</p><div class="code"><div class="bar"><span>Main.java</span><button class="cp">Copy</button></div><pre><code>import java.util.*;
+
+class Emp {
+    int id; String name;
+    Emp(int id, String name) { this.id = id; this.name = name; }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Emp)) return false;
+        return id == ((Emp) o).id;
+    }
+
+    @Override
+    public int hashCode() { return Objects.hash(id); }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Set&lt;Emp&gt; set = new HashSet&lt;&gt;();
+        set.add(new Emp(1, &quot;Asha&quot;));
+        set.add(new Emp(1, &quot;Asha&quot;));      // same id -&gt; treated as duplicate
+        System.out.println(set.size());
+    }
+}</code></pre><div class="out"><b>Output</b><pre>1</pre></div></div></article><h3>Kaunsa collection kab? (seedha jawab)</h3><table class='which'><tr><td>Order chahiye + duplicates chalenge + index se lena</td><td><b>ArrayList</b></td></tr><tr><td>Baar-baar shuru/end se add-remove (queue jaisa)</td><td><b>ArrayDeque / LinkedList</b></td></tr><tr><td>Duplicates nahi chahiye, order ki parwah nahi</td><td><b>HashSet</b></td></tr><tr><td>Duplicates nahi + jis order mein daala wahi</td><td><b>LinkedHashSet</b></td></tr><tr><td>Duplicates nahi + sorted</td><td><b>TreeSet</b></td></tr><tr><td>Key → value (count, lookup), order nahi</td><td><b>HashMap</b></td></tr><tr><td>Key → value + insertion order</td><td><b>LinkedHashMap</b></td></tr><tr><td>Key → value + keys sorted</td><td><b>TreeMap</b></td></tr><tr><td>Sabse chhota / sabse important pehle</td><td><b>PriorityQueue</b></td></tr><tr><td>Undo, brackets, reverse (LIFO)</td><td><b>ArrayDeque (push/pop)</b></td></tr><tr><td>Multiple threads ek map use karein</td><td><b>ConcurrentHashMap</b></td></tr></table></section><section id="sync"><h2>3. Threads aur synchronization</h2><p>Ye samajh liya toh 'synchronized', 'thread-safe', 'Vector vs ArrayList', 'Hashtable vs ConcurrentHashMap' sab clear ho jayega.</p><article id="race"><h3>Race condition: problem kya hai</h3><p><b>Thread</b> = program ke andar ek alag kaam karne wala (jaise ek dukaan mein 2 cashier). Jab 2 threads ek hi variable ko ek saath badlein, toh kuch updates kho jaate hain. Isse <b>race condition</b> kehte hain.</p><p><b>count++</b> ek kaam nahi, 3 kaam hai: value padho → +1 karo → wapas likho. Dono threads ne 5 padha, dono ne 6 likha = ek +1 kho gaya.</p><p>Neeche 2 threads 10,000-10,000 baar count++ karte hain. Sahi jawab 20000 hona chahiye, par bina sync ke aksar kam aata hai, aur har run mein alag number.</p><div class="code"><div class="bar"><span>Main.java</span><button class="cp">Copy</button></div><pre><code>public class Main {
+    static int count = 0;
+
+    public static void main(String[] args) throws InterruptedException {
+        Runnable task = () -&gt; { for (int i = 0; i &lt; 10000; i++) count++; };
+        Thread t1 = new Thread(task), t2 = new Thread(task);
+        t1.start(); t2.start();
+        t1.join(); t2.join();
+        System.out.println(&quot;Expected 20000, got &quot; + count);
+    }
+}</code></pre><div class="out"><b>Output (ek run ka; har baar alag aata hai)</b><pre>Expected 20000, got 12186</pre></div></div></article><article id="synced"><h3>synchronized: ek time par ek hi thread</h3><p><b>synchronized</b> = us method/block par <b>lock</b>. Ek thread andar hai toh doosra bahar wait karega (jaise ek bathroom ki ek chaabi). Isse code <b>thread-safe</b> ho jaata hai, par thoda slow (wait karna padta hai).</p><p>Do tareeke: <b>synchronized method</b> (poora method lock) ya <b>synchronized block</b> (sirf zaroori lines lock: better). Aur aasaan: <b>AtomicInteger</b> (bina lock ke safe counter).</p><div class="code"><div class="bar"><span>Main.java</span><button class="cp">Copy</button></div><pre><code>import java.util.concurrent.atomic.AtomicInteger;
+
+public class Main {
+    static int count = 0;
+    static final Object lock = new Object();
+    static AtomicInteger atomic = new AtomicInteger();
+
+    static synchronized void inc() { count++; }        // synchronized method
+
+    public static void main(String[] args) throws InterruptedException {
+        Runnable task = () -&gt; {
+            for (int i = 0; i &lt; 10000; i++) {
+                inc();
+                atomic.incrementAndGet();               // lock-free, thread-safe
+            }
+        };
+        Thread t1 = new Thread(task), t2 = new Thread(task);
+        t1.start(); t2.start();
+        t1.join(); t2.join();
+        System.out.println(&quot;synchronized: &quot; + count + &quot;, AtomicInteger: &quot; + atomic.get());
+
+        synchronized (lock) {                           // synchronized block
+            System.out.println(&quot;only one thread at a time runs this block&quot;);
+        }
+    }
+}</code></pre><div class="out"><b>Output</b><pre>synchronized: 20000, AtomicInteger: 20000
+only one thread at a time runs this block</pre></div></div></article><article id="synccoll"><h3>Synchronized collections: Vector, Hashtable, ConcurrentHashMap</h3><table><tr><th>Normal (not thread-safe)</th><th>Purana synchronized</th><th>Naya, better</th></tr><tr><td>ArrayList</td><td>Vector (har method synchronized: slow)</td><td>Collections.synchronizedList(...) / CopyOnWriteArrayList</td></tr><tr><td>HashMap</td><td>Hashtable (poora map lock: slow, null nahi)</td><td>ConcurrentHashMap (sirf ek hissa lock: fast)</td></tr></table><p><b>Interview jawab:</b> "HashMap is not synchronized, so it is not thread-safe. Hashtable is synchronized but locks the whole map, so it is slow. ConcurrentHashMap is thread-safe and faster because it locks only the part (bucket) being changed. Single thread mein HashMap use karo; multi-thread mein ConcurrentHashMap."</p><div class="code"><div class="bar"><span>Main.java</span><button class="cp">Copy</button></div><pre><code>import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
+
+public class Main {
+    public static void main(String[] args) throws InterruptedException {
+        Map&lt;String, Integer&gt; chm = new ConcurrentHashMap&lt;&gt;();
+        Runnable task = () -&gt; { for (int i = 0; i &lt; 1000; i++) chm.merge(&quot;hits&quot;, 1, Integer::sum); };
+        Thread t1 = new Thread(task), t2 = new Thread(task);
+        t1.start(); t2.start(); t1.join(); t2.join();
+        System.out.println(&quot;ConcurrentHashMap hits = &quot; + chm.get(&quot;hits&quot;));
+
+        List&lt;Integer&gt; safe = Collections.synchronizedList(new ArrayList&lt;&gt;());
+        safe.add(1);
+        Hashtable&lt;String, Integer&gt; ht = new Hashtable&lt;&gt;();
+        try { ht.put(null, 1); } catch (NullPointerException e) { System.out.println(&quot;Hashtable: null key not allowed&quot;); }
+        HashMap&lt;String, Integer&gt; hm = new HashMap&lt;&gt;();
+        hm.put(null, 1);
+        System.out.println(&quot;HashMap null key ok: &quot; + hm.get(null));
+    }
+}</code></pre><div class="out"><b>Output</b><pre>ConcurrentHashMap hits = 2000
+Hashtable: null key not allowed
+HashMap null key ok: 1</pre></div></div></article></section><section id="qa"><h2>4. Collections + threads: interview sawaal</h2><details><summary>What is the Collection framework?</summary><p>A set of interfaces (List, Set, Queue, Map) and classes (ArrayList, HashSet, HashMap...) in java.util to store and work with groups of objects.</p></details><details><summary>Array vs ArrayList?</summary><p>Array has a fixed size and can hold primitives. ArrayList is resizable, holds only objects, and has methods like add, remove, contains. Internally ArrayList uses an array that grows about 1.5 times when full.</p></details><details><summary>ArrayList vs LinkedList?</summary><p>ArrayList: fast random access get(i), slow insert/delete in the middle. LinkedList: fast insert/delete at the ends, slow get(i). Use ArrayList by default.</p></details><details><summary>ArrayList vs Vector?</summary><p>Both are dynamic arrays. Vector is synchronized (thread-safe but slower) and old. ArrayList is not synchronized and faster.</p></details><details><summary>List vs Set?</summary><p>List keeps order and allows duplicates, access by index. Set does not allow duplicates.</p></details><details><summary>HashSet vs TreeSet vs LinkedHashSet?</summary><p>HashSet: no order, fastest O(1). LinkedHashSet: insertion order. TreeSet: sorted order, O(log n), no null.</p></details><details><summary>How does HashMap work internally?</summary><p>It has an array of buckets. put() uses the key&#x27;s hashCode() to pick a bucket, then equals() to find the same key in that bucket. Collisions are stored as a linked list, or a tree when a bucket has more than 8 entries (Java 8). When 75% full (load factor 0.75) it doubles and rehashes. Average get/put is O(1).</p></details><details><summary>HashMap vs Hashtable?</summary><p>HashMap is not synchronized, allows one null key and many null values, and is faster. Hashtable is synchronized, allows no null key or value, and is legacy.</p></details><details><summary>HashMap vs ConcurrentHashMap?</summary><p>ConcurrentHashMap is thread-safe and locks only the bucket being updated, so many threads can work at the same time. HashMap is not thread-safe.</p></details><details><summary>What is synchronization?</summary><p>A way to allow only one thread at a time to run a block or method on an object, using a lock. It prevents race conditions on shared data.</p></details><details><summary>What is thread-safe?</summary><p>Code or a class that gives correct results even when many threads use it at the same time.</p></details><details><summary>Comparable vs Comparator?</summary><p>Comparable: one natural order inside the class (compareTo). Comparator: separate, many custom orders (compare), e.g. Comparator.comparing(Employee::getSalary).</p></details><details><summary>fail-fast vs fail-safe iterator?</summary><p>Fail-fast (ArrayList, HashMap) throws ConcurrentModificationException if the collection changes during iteration. Fail-safe (ConcurrentHashMap, CopyOnWriteArrayList) works on a copy or allows changes.</p></details><details><summary>Why override equals() and hashCode() together?</summary><p>HashMap and HashSet use hashCode() to find the bucket and equals() to compare. If equal objects have different hash codes, duplicates and failed lookups happen.</p></details><details><summary>Collection vs Collections?</summary><p>Collection is the root interface. Collections is a utility class with static methods like sort, reverse, max, synchronizedList, unmodifiableList.</p></details></section></main>
+<script>{for(const b of document.querySelectorAll('.cp'))b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.closest('.code').querySelector('code').textContent);b.textContent='Copied'}catch(x){b.textContent='Select karke copy karo'}setTimeout(()=>b.textContent='Copy',1800)})}</script>
+</body></html>
