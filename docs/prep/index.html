@@ -1,0 +1,739 @@
+<!DOCTYPE html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Java full stack interview prep</title>
+<meta name="claude:search" content="A mobile interview preparation sheet for a fresher Java full stack developer interview: a self-introduction script, project pitches, core Java, Spring Boot, frontend and HR questions with tap-to-reveal answers, 28 tested Java coding programs with real outputs and 10 SQL queries with result tables. Hinglish notes with English answers.">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@800&family=Red+Hat+Text:wght@400;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1433);--ink:light-dark(#0b1433,#eef1ff);--card:light-dark(#f1f3fb,#131d45);--acc:#e8452c;--h:light-dark(#3b4fd8,#8fa0ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 'Red Hat Text',system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:64px}
+header{background:#0b1433;color:#eef1ff;padding:28px 16px 22px}header div,main{max-width:860px;margin:auto}
+h1{font:800 clamp(30px,7vw,46px)/1.05 'Red Hat Display',sans-serif;margin:0 0 10px}header p{margin:0;color:#c7cdf0}
+nav{display:flex;gap:8px;padding:10px 16px;white-space:nowrap;background:var(--card);overflow-x:auto}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;padding:8px 12px;border-radius:99px;background:var(--bg)}
+@media(min-width:900px){nav{position:sticky;top:0;z-index:2;justify-content:center;flex-wrap:wrap}}
+main{padding:8px 16px 60px}h2{font:800 25px/1.15 'Red Hat Display',sans-serif;margin:40px 0 10px;color:var(--h)}h3{margin:24px 0 6px;font-size:18px}
+.code{margin:10px 0;border-radius:12px;overflow:hidden;background:#0d1230}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:6px 10px;color:#a9b2d6;font-size:13px;background:#1a2356}
+.cp{font:600 14px 'Red Hat Text';background:#4fc1c6;color:#0b1433;border:0;border-radius:8px;padding:8px 14px;min-height:40px}
+pre{margin:0;padding:14px;color:#eef1ff;font:13.5px/1.55 'JetBrains Mono',monospace;white-space:pre}
+.code>pre{white-space:pre}
+.out{background:#08311f;color:#b9f5cf;padding:8px 14px 12px}.out b{font-size:13px}.out pre{padding:4px 0 0;color:#b9f5cf}
+details{background:var(--card);border-radius:10px;margin:8px 0;padding:0 14px}summary{cursor:pointer;font-weight:600;padding:12px 0;min-height:44px}details p{margin:0 0 12px}
+.tip{background:color-mix(in srgb,#f7e463 30%,var(--bg));border-radius:10px;padding:10px 14px}
+.steps{padding-left:20px}.steps li{margin:10px 0}.steps b{display:block}
+table{border-collapse:collapse;margin:6px 0 10px}td,th{border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);padding:6px 12px;text-align:left}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style></head><body>
+<header><div><h1>Java full stack interview: kal ki taiyari</h1>
+<p>Intro, projects, concepts, patterns, 43 coding programs aur 10 SQL queries. Saare programs aur queries asli mein chala kar check kiye gaye hain.</p></div></header>
+<nav><a href="#plan">Plan</a><a href="#intro">Tell me about yourself</a><a href="#projects">Projects</a><a href="#java">Core Java</a><a href="#patterns">Patterns</a><a href="#coding">Basic coding</a><a href="#advanced">Advanced coding</a><a href="#practice">Khud karo</a><a href="#sql">SQL</a><a href="#spring">Spring Boot</a><a href="#front">Frontend</a><a href="#git">Git</a><a href="#hr">HR</a><a href="#ask">Ask them</a></nav><main><section id="plan"><h2>Aaj raat se interview tak</h2><ol class='steps'><li><b>Aaj raat (1.5-2 ghante)</b><span>Tell me about yourself 5 baar bol ke practice karo (zor se). Phir projects. Phir coding programs mein se 10 khud kaagaz par likho: reverse string, palindrome, fibonacci, prime, factorial, duplicates, second largest, anagram, frequency, OOP wala.</span></li><li><b>Raat 11:30 tak so jao</b><span>Neend poori hogi toh dimaag tez chalega. Raat bhar ratta mat maaro.</span></li><li><b>Kal subah (45 min)</b><span>Concepts ki list ek baar padho, SQL queries dekho, 3 programs bina dekhe likho.</span></li><li><b>10:30 tak nikal jao</b><span>11:10 tak pahunch jao. Formal kapde, resume 2 copies, Aadhaar, marksheets/degree photocopy, 2 photo, pen.</span></li><li><b>Interview mein</b><span>Dheere aur saaf bolo. Sawaal samajh na aaye toh: &quot;Sorry, could you please repeat the question?&quot; Sochne ke liye: &quot;Let me think for a moment.&quot; Galat jawab se behtar hai: &quot;I am not sure, but I think...&quot;</span></li></ol></section><section id="intro"><h2>Tell me about yourself (yaad karo, 5 baar bolo)</h2><div class="code"><div class="bar"><span>Bolne ke liye (60-70 second)</span><button class="cp">Copy</button></div><pre><code>Good morning. My name is Rahul Sahu. I am from Nagpur.
+I completed my B.Tech in Computer Science in 2026 with a CGPA of 8.4.
+Right now I am working as a Web Developer at Forerunner Day Care in Nagpur. I handle the company website end to end: the frontend, the backend and the deployment.
+Before that, I did a Java developer internship at Internpe, where I worked on Java and MySQL modules: schema design, CRUD operations and SQL queries.
+My main skills are Java, Spring Boot, REST APIs, MySQL, and HTML, CSS and JavaScript, with basic React.
+I have built projects like a Smart Civic Issue Reporting system using Spring Boot, and a Waste Recycling Tracker with Spring Boot and MySQL.
+I enjoy building complete, working applications, and I am a quick learner.
+I want to grow as a full stack Java developer, and I think the company is a great place to do that.</code></pre></div><p>Har line chhoti hai, ek saans mein boli ja sake. Dheere bolo, ratta jaisa mat lagne do.</p></section><section id="projects"><h2>Apne projects aise samjhao</h2><h3>Smart Civic Issue Reporting (Spring Boot + MongoDB)</h3><div class="code"><div class="bar"><span>Bolne ke liye</span><button class="cp">Copy</button></div><pre><code>This is a web app where citizens can report local problems like potholes, garbage or water issues, and track the status of their complaint. The backend is built with Spring Boot. I created REST APIs to create a complaint, list complaints and update the status. The data is stored in MongoDB. The frontend is HTML, CSS and JavaScript, and it calls the APIs using fetch. I tested the APIs in Postman.</code></pre></div><ul><li>Layers: Controller (handles the HTTP request) → Service (business logic) → Repository (database).</li><li>Endpoints example: POST /api/issues (create), GET /api/issues (list), PUT /api/issues/{id}/status (update status).</li><li>Why MongoDB? Complaints have flexible data (photo, location, description), so a document database was easy.</li><li>Challenge: CORS error when the frontend called the backend. Fixed with @CrossOrigin / a CORS config.</li></ul><h3>Waste Recycling Tracker (Spring Boot + MySQL)</h3><div class="code"><div class="bar"><span>Bolne ke liye</span><button class="cp">Copy</button></div><pre><code>This app records waste collection and recycling data. It has CRUD screens: add, view, update and delete records, and simple reports. I used Spring Boot with Spring Data JPA, and the data is stored in MySQL.</code></pre></div><ul><li>Entity class with @Entity and @Id, a repository interface that extends JpaRepository.</li><li>Reports used SQL queries with GROUP BY, for example total waste per type per month.</li><li>Validation: required fields checked before saving.</li></ul><h3>Forerunner Day Care: company website (current job)</h3><div class="code"><div class="bar"><span>Bolne ke liye</span><button class="cp">Copy</button></div><pre><code>In my current job I own the company website. I design pages, make them responsive for mobile, handle the backend and deploy to the production server. I also do on-page SEO and fix bugs reported by the team.</code></pre></div><ul><li>Real work experience: talking to business users, making changes quickly, keeping the site live.</li><li>Agar poochein kaunsi technology: wahi batao jo sach mein use karte ho (HTML/CSS/JS, PHP/WordPress etc.).</li></ul><h3>Real-time multiplayer web games (JavaScript)</h3><div class="code"><div class="bar"><span>Bolne ke liye</span><button class="cp">Copy</button></div><pre><code>Browser games where up to 4 players join by scanning a QR code and use their phone as a controller. No app install. It uses JavaScript, Three.js for 3D graphics and WebRTC for a real-time connection between the phone and the screen.</code></pre></div><ul><li>Ye project dikhata hai ki tum JavaScript mein kuch naya aur mushkil bana sakte ho.</li></ul></section><section id="java"><h2>Core Java concepts (tap karke jawab dekho)</h2><details><summary>JDK vs JRE vs JVM</summary><p>JVM runs the bytecode. JRE = JVM + libraries (to run Java). JDK = JRE + compiler and tools (to develop Java).</p></details><details><summary>Why is Java platform independent?</summary><p>Java code compiles to bytecode (.class). Any machine with a JVM can run that bytecode: write once, run anywhere.</p></details><details><summary>4 pillars of OOP</summary><p>Encapsulation (data hide karo: private fields + getters/setters), Inheritance (extends: reuse parent code), Polymorphism (one name, many forms: overloading + overriding), Abstraction (show only what is needed: abstract class / interface).</p></details><details><summary>Overloading vs Overriding</summary><p>Overloading: same method name, different parameters, same class (compile time). Overriding: child class gives its own version of a parent method with the same signature (runtime).</p></details><details><summary>Abstract class vs Interface</summary><p>Abstract class can have state (fields), constructors, and both abstract and normal methods; a class extends only one. Interface is a contract; a class can implement many interfaces; since Java 8 it can have default and static methods.</p></details><details><summary>== vs equals()</summary><p>== compares references (same object?). equals() compares content. For Strings always use equals().</p></details><details><summary>Why is String immutable?</summary><p>Once created it cannot change. Safe for the String pool, security (passwords, URLs), thread safety and hashCode caching.</p></details><details><summary>String vs StringBuilder vs StringBuffer</summary><p>String: immutable. StringBuilder: mutable, fast, not thread-safe. StringBuffer: mutable and thread-safe (synchronized), slower.</p></details><details><summary>final, finally, finalize</summary><p>final: constant variable / method cannot be overridden / class cannot be extended. finally: block that always runs after try/catch. finalize: old method called by GC before deleting an object (deprecated).</p></details><details><summary>static keyword</summary><p>Belongs to the class, not to an object. A static variable is shared by all objects; a static method can be called without creating an object (like main).</p></details><details><summary>this vs super</summary><p>this = the current object (e.g. this.name = name). super = the parent class (super() calls the parent constructor, super.method() calls the parent method).</p></details><details><summary>Access modifiers</summary><p>private (same class), default (same package), protected (same package + child classes), public (everywhere).</p></details><details><summary>Constructor</summary><p>A special method with the class name and no return type, called when an object is created with new. Types: default and parameterized. Constructor chaining uses this() or super().</p></details><details><summary>Checked vs Unchecked exceptions</summary><p>Checked: checked at compile time, must be handled or declared with throws (IOException, SQLException). Unchecked: RuntimeException and children, at runtime (NullPointerException, ArithmeticException, ArrayIndexOutOfBounds).</p></details><details><summary>throw vs throws</summary><p>throw: actually throws one exception inside a method. throws: in the method signature, declares that the method may throw exceptions.</p></details><details><summary>ArrayList vs LinkedList</summary><p>ArrayList: dynamic array, fast get(index), slow insert/delete in the middle. LinkedList: nodes, fast insert/delete, slow get(index).</p></details><details><summary>List vs Set vs Map</summary><p>List: ordered, allows duplicates. Set: no duplicates. Map: key-value pairs, keys unique.</p></details><details><summary>HashMap vs Hashtable vs ConcurrentHashMap</summary><p>HashMap: not synchronized, allows one null key. Hashtable: synchronized, no null, old. ConcurrentHashMap: thread-safe and fast (locks part of the map).</p></details><details><summary>How does HashMap work?</summary><p>It uses hashCode() of the key to find a bucket, then equals() to find the exact key in that bucket. Collisions are stored as a linked list (a tree if the bucket gets big). Average get/put is O(1).</p></details><details><summary>equals() and hashCode() contract</summary><p>If two objects are equal by equals(), they must have the same hashCode(). Override both together when objects are used as HashMap keys or in a HashSet.</p></details><details><summary>HashSet vs TreeSet vs LinkedHashSet</summary><p>HashSet: no order. LinkedHashSet: insertion order. TreeSet: sorted order.</p></details><details><summary>Comparable vs Comparator</summary><p>Comparable: natural order inside the class (compareTo). Comparator: separate sorting logic, can have many (compare), e.g. Comparator.comparing(...).</p></details><details><summary>Java 8 features</summary><p>Lambda expressions, Stream API, functional interfaces, default methods in interfaces, Optional, new Date/Time API (LocalDate).</p></details><details><summary>What is a functional interface?</summary><p>An interface with exactly one abstract method, e.g. Runnable, Comparator. It can be implemented with a lambda.</p></details><details><summary>Thread: start() vs run()</summary><p>start() creates a new thread and then calls run(). Calling run() directly just runs it in the same thread.</p></details><details><summary>What is synchronization?</summary><p>Only one thread can run a synchronized block/method on an object at a time. It prevents race conditions on shared data.</p></details><details><summary>Stack vs Heap memory</summary><p>Stack: method calls and local variables, per thread, fast. Heap: objects, shared, cleaned by the Garbage Collector.</p></details><details><summary>What is Garbage Collection?</summary><p>The JVM automatically frees memory of objects that are no longer referenced.</p></details><details><summary>Wrapper classes / autoboxing</summary><p>Wrapper classes (Integer, Double...) wrap primitives as objects. Autoboxing: int to Integer automatically; unboxing: Integer to int.</p></details><details><summary>Can main() be overloaded? Why is main static?</summary><p>Yes, it can be overloaded, but the JVM calls only public static void main(String[] args). It is static so the JVM can call it without creating an object.</p></details></section><section id="patterns"><h2>Coding ke patterns aur tricks (ye pehle padho)</h2><details><summary>Sawaal mile toh pehle ye 4 steps</summary><p>1) Sawaal apne shabdon mein dohraao aur ek chhota example lo. 2) Input/output ka type socho (String? int[]?). 3) Pehle simple (brute force) tareeka bolo, phir better. 4) Code likho, phir example se dry run karo (har line par variables kya hain).</p></details><details><summary>FREQUENCY MAP (HashMap)</summary><p>Jab sawaal mein &#x27;count&#x27;, &#x27;duplicate&#x27;, &#x27;first non-repeating&#x27;, &#x27;anagram&#x27;, &#x27;most frequent&#x27; aaye. map.put(x, map.getOrDefault(x, 0) + 1).</p></details><details><summary>HASHSET (seen)</summary><p>Jab &#x27;pehle dekha hai kya?&#x27; chahiye: duplicates, unique, two sum (HashMap), contains. set.add(x) false = pehle se tha.</p></details><details><summary>TWO POINTERS</summary><p>Jab array/string sorted ho ya dono taraf se kaam ho: palindrome, reverse, move zeros, merge sorted arrays, pair with sum in sorted array. i = 0, j = n-1, beech ki taraf chalo.</p></details><details><summary>SLIDING WINDOW</summary><p>Jab &#x27;consecutive / subarray / substring of size k&#x27; ya &#x27;longest substring&#x27; aaye. Window ka sum/map rakho; aage badhao, peeche se hatao.</p></details><details><summary>PREFIX SUM</summary><p>Jab baar-baar range ka sum chahiye. pre[i+1] = pre[i] + a[i]; sum(l..r) = pre[r+1] - pre[l].</p></details><details><summary>STACK</summary><p>Jab &#x27;matching / balanced / undo / next greater / reverse&#x27; ho: brackets, reverse a string using stack. Java mein ArrayDeque use karo.</p></details><details><summary>DIGITS (% 10, / 10)</summary><p>Number ke har sawaal mein: reverse, palindrome number, sum of digits, Armstrong, count digits.</p></details><details><summary>SORT FIRST</summary><p>Bahut sawaal sort karne ke baad aasaan ho jaate hain: anagram, duplicates side-by-side, kth largest. Arrays.sort() = O(n log n).</p></details><details><summary>RECURSION</summary><p>Bada sawaal = chhota wahi sawaal + ek step. Hamesha pehle BASE CASE likho (factorial, fibonacci, gcd, power).</p></details><details><summary>STRING TRICKS</summary><p>toCharArray(), charAt(i), StringBuilder (append, reverse, insert), split(&quot;\\s+&quot;), trim(), toLowerCase(), equals() (kabhi == nahi).</p></details><details><summary>Complexity bolna seekho</summary><p>Ek loop = O(n). Loop ke andar loop = O(n²). Sort = O(n log n). HashMap get/put = O(1). Binary search = O(log n). Interviewer poochega: &#x27;Can you do better?&#x27; Jawab aksar HashMap ya two pointers hota hai.</p></details><details><summary>Edge cases (hamesha bolo)</summary><p>Khali string/array, ek hi element, sab same elements, negative numbers, bahut bada number (int overflow → long).</p></details></section><section id="coding"><h2>Basic coding programs (28), sab compile + run karke check kiye</h2><p>Neeche har program ka <b>asli output</b> diya hai (Java 11 par chala). Kaagaz par likhne ki practice karo: class, main, loop, print. Interviewer aksar bolta hai: "without using built-in methods", toh loop wala tareeka yaad rakho.</p><h3>1. Reverse a String</h3><p>2 tareeke: StringBuilder (asaan) aur loop (interviewer yahi maangta hai).</p><div class="code"><div class="bar"><span>Main.java</span><button class="cp">Copy</button></div><pre><code>public class Main {
+    public static void main(String[] args) {
+        String s = &quot;Nagpur&quot;;
+
+        // Way 1: StringBuilder
+        String r1 = new StringBuilder(s).reverse().toString();
+
+        // Way 2: loop from the last character
+        String r2 = &quot;&quot;;
+        for (int i = s.length() - 1; i &gt;= 0; i--) {
+            r2 = r2 + s.charAt(i);
+        }
+        System.out.println(r1);
+        System.out.println(r2);
+    }
+}</code></pre><div class="out"><b>Output</b><pre>rupgaN
+rupgaN</pre></div></div><h3>2. Palindrome String</h3><p>Shuru aur end se compare karo, beech tak.</p><div class="code"><div class="bar"><span>Main.java</span><button class="cp">Copy</button></div><pre><code>public class Main {
+    static boolean isPalindrome(String s) {
+        int i = 0, j = s.length() - 1;
+        while (i &lt; j) {
+            if (s.charAt(i) != s.charAt(j)) return false;
+            i++;
+            j--;
+        }
+        return true;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(isPalindrome(&quot;madam&quot;));
+        System.out.println(isPalindrome(&quot;java&quot;));
+    }
+}</code></pre><div class="out"><b>Output</b><pre>true
+false</pre></div></div><h3>3. Reverse a Number + Palindrome Number</h3><p>% 10 = last digit, / 10 = last digit hatao.</p><div class="code"><div class="bar"><span>Main.java</span><button class="cp">Copy</button></div><pre><code>public class Main {
+    public static void main(String[] args) {
+        int n = 12321, original = n, rev = 0;
+        while (n &gt; 0) {
+            int digit = n % 10;      // last digit
+            rev = rev * 10 + digit;  // add it to rev
+            n = n / 10;              // remove last digit
+        }
+        System.out.println(&quot;Reverse: &quot; + rev);
+        System.out.println(&quot;Palindrome: &quot; + (rev == original));
+    }
+}</code></pre><div class="out"><b>Output</b><pre>Reverse: 12321
+Palindrome: true</pre></div></div><h3>4. Fibonacci Series</h3><p>Har number = pichhle 2 ka sum.</p><div class="code"><div class="bar"><span>Main.java</span><button class="cp">Copy</button></div><pre><code>public class Main {
+    public static void main(String[] args) {
+        int n = 10, a = 0, b = 1;
+        for (int i = 1; i &lt;= n; i++) {
+            System.out.print(a + &quot; &quot;);
+            int next = a + b;
+            a = b;
+            b = next;
+        }
+    }
+}</code></pre><div class="out"><b>Output</b><pre>0 1 1 2 3 5 8 13 21 34</pre></div></div><h3>5. Factorial (loop + recursion)</h3><p>Recursion: function khud ko call karta hai, base case zaroori.</p><div class="code"><div class="bar"><span>Main.java</span><button class="cp">Copy</button></div><pre><code>public class Main {
+    static long factLoop(int n) {
+        long f = 1;
+        for (int i = 2; i &lt;= n; i++) f *= i;
+        return f;
+    }
+
+    static long factRec(int n) {
+        if (n &lt;= 1) return 1;          // base case
+        return n * factRec(n - 1);
+    }
+
+    public static void main(String[] args) {
+        System.out.println(factLoop(5));
+        System.out.println(factRec(10));
+    }
+}</code></pre><div class="out"><b>Output</b><pre>120
+3628800</pre></div></div><h3>6. Prime Number + primes up to N</h3><p>Sirf sqrt(n) tak check karna kaafi hai.</p><div class="code"><div class="bar"><span>Main.java</span><button class="cp">Copy</button></div><pre><code>public class Main {
+    static boolean isPrime(int n) {
+        if (n &lt; 2) return false;
+        for (int i = 2; i * i &lt;= n; i++) {
+            if (n % i == 0) return false;
+        }
+        return true;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(isPrime(29));
+        for (int i = 1; i &lt;= 30; i++) {
+            if (isPrime(i)) System.out.print(i + &quot; &quot;);
+        }
+    }
+}</code></pre><div class="out"><b>Output</b><pre>true
+2 3 5 7 11 13 17 19 23 29</pre></div></div><h3>7. Swap two numbers without a third variable</h3><div class="code"><div class="bar"><span>Main.java</span><button class="cp">Copy</button></div><pre><code>public class Main {
+    public static void main(String[] args) {
+        int a = 10, b = 20;
+        a = a + b;   // 30
+        b = a - b;   // 10
+        a = a - b;   // 20
+        System.out.println(&quot;a = &quot; + a + &quot;, b = &quot; + b);
+    }
+}</code></pre><div class="out"><b>Output</b><pre>a = 20, b = 10</pre></div></div><h3>8. Count vowels and consonants</h3><div class="code"><div class="bar"><span>Main.java</span><button class="cp">Copy</button></div><pre><code>public class Main {
+    public static void main(String[] args) {
+        String s = &quot;the company Systems&quot;.toLowerCase();
+        int vowels = 0, consonants = 0;
+        for (char c : s.toCharArray()) {
+            if (&quot;aeiou&quot;.indexOf(c) != -1) vowels++;
+            else if (c &gt;= &#x27;a&#x27; &amp;&amp; c &lt;= &#x27;z&#x27;) consonants++;
+        }
+        System.out.println(&quot;Vowels: &quot; + vowels + &quot;, Consonants: &quot; + consonants);
+    }
+}</code></pre><div class="out"><b>Output</b><pre>Vowels: 4, Consonants: 10</pre></div></div><h3>9. Character frequency (HashMap)</h3><p>getOrDefault yaad rakho, bahut kaam aata hai.</p><div class="code"><div class="bar"><span>Main.java</span><button class="cp">Copy</button></div><pre><code>import java.util.LinkedHashMap;
+import java.util.Map;
+
+public class Main {
+    public static void main(String[] args) {
+        String s = &quot;programming&quot;;
+        Map&lt;Character, Integer&gt; count = new LinkedHashMap&lt;&gt;();   // keeps insertion order
+        for (char c : s.toCharArray()) {
+            count.put(c, count.getOrDefault(c, 0) + 1);
+        }
+        System.out.println(count);
+    }
+}</code></pre><div class="out"><b>Output</b><pre>{p=1, r=2, o=1, g=2, a=1, m=2, i=1, n=1}</pre></div></div><h3>10. Find duplicate elements in an array</h3><p>HashSet.add() false deta hai agar element pehle se hai.</p><div class="code"><div class="bar"><span>Main.java</span><button class="cp">Copy</button></div><pre><code>import java.util.HashSet;
+import java.util.Set;
+
+public class Main {
+    public static void main(String[] args) {
+        int[] arr = {4, 2, 7, 2, 9, 4, 1};
+        Set&lt;Integer&gt; seen = new HashSet&lt;&gt;();
+        Set&lt;Integer&gt; dups = new HashSet&lt;&gt;();
+        for (int x : arr) {
+            if (!seen.add(x)) dups.add(x);
+        }
+        System.out.println(&quot;Duplicates: &quot; + dups);
+    }
+}</code></pre><div class="out"><b>Output</b><pre>Duplicates: [2, 4]</pre></div></div><h3>11. Largest and second largest in an array</h3><p>Ek hi loop, sort ki zaroorat nahi.</p><div class="code"><div class="bar"><span>Main.java</span><button class="cp">Copy</button></div><pre><code>public class Main {
+    public static void main(String[] args) {
+        int[] arr = {12, 45, 7, 45, 33, 9};
+        int first = Integer.MIN_VALUE, second = Integer.MIN_VALUE;
+        for (int x : arr) {
+            if (x &gt; first) {
+                second = first;
+                first = x;
+            } else if (x &gt; second &amp;&amp; x != first) {
+                second = x;
+            }
+        }
+        System.out.println(&quot;Largest: &quot; + first + &quot;, Second: &quot; + second);
+    }
+}</code></pre><div class="out"><b>Output</b><pre>Largest: 45, Second: 33</pre></div></div><h3>12. Bubble sort (and Arrays.sort)</h3><p>Har pass mein sabse bada element end mein chala jaata hai.</p><div class="code"><div class="bar"><span>Main.java</span><button class="cp">Copy</button></div><pre><code>import java.util.Arrays;
+
+public class Main {
+    public static void main(String[] args) {
+        int[] arr = {5, 1, 4, 2, 8};
+        for (int i = 0; i &lt; arr.length - 1; i++) {
+            for (int j = 0; j &lt; arr.length - 1 - i; j++) {
+                if (arr[j] &gt; arr[j + 1]) {
+                    int t = arr[j];
+                    arr[j] = arr[j + 1];
+                    arr[j + 1] = t;
+                }
+            }
+        }
+        System.out.println(Arrays.toString(arr));
+
+        int[] b = {9, 3, 6};
+        Arrays.sort(b);                       // built-in
+        System.out.println(Arrays.toString(b));
+    }
+}</code></pre><div class="out"><b>Output</b><pre>[1, 2, 4, 5, 8]
+[3, 6, 9]</pre></div></div><h3>13. Binary search</h3><p>Sirf sorted array par. Har step mein aadha hissa hatao: O(log n).</p><div class="code"><div class="bar"><span>Main.java</span><button class="cp">Copy</button></div><pre><code>public class Main {
+    static int binarySearch(int[] arr, int key) {
+        int low = 0, high = arr.length - 1;
+        while (low &lt;= high) {
+            int mid = (low + high) / 2;
+            if (arr[mid] == key) return mid;
+            if (arr[mid] &lt; key) low = mid + 1;
+            else high = mid - 1;
+        }
+        return -1;
+    }
+
+    public static void main(String[] args) {
+        int[] arr = {2, 5, 8, 12, 16, 23, 38};
+        System.out.println(binarySearch(arr, 23));
+        System.out.println(binarySearch(arr, 7));
+    }
+}</code></pre><div class="out"><b>Output</b><pre>5
+-1</pre></div></div><h3>14. Anagram check</h3><p>Dono ko sort karo, same hon toh anagram.</p><div class="code"><div class="bar"><span>Main.java</span><button class="cp">Copy</button></div><pre><code>import java.util.Arrays;
+
+public class Main {
+    static boolean isAnagram(String a, String b) {
+        char[] x = a.toLowerCase().toCharArray();
+        char[] y = b.toLowerCase().toCharArray();
+        Arrays.sort(x);
+        Arrays.sort(y);
+        return Arrays.equals(x, y);
+    }
+
+    public static void main(String[] args) {
+        System.out.println(isAnagram(&quot;Listen&quot;, &quot;Silent&quot;));
+        System.out.println(isAnagram(&quot;Java&quot;, &quot;Code&quot;));
+    }
+}</code></pre><div class="out"><b>Output</b><pre>true
+false</pre></div></div><h3>15. Armstrong number</h3><p>153 = 1³ + 5³ + 3³.</p><div class="code"><div class="bar"><span>Main.java</span><button class="cp">Copy</button></div><pre><code>public class Main {
+    public static void main(String[] args) {
+        int n = 153, temp = n, sum = 0;
+        int digits = String.valueOf(n).length();
+        while (temp &gt; 0) {
+            int d = temp % 10;
+            sum += (int) Math.pow(d, digits);
+            temp /= 10;
+        }
+        System.out.println(n + (sum == n ? &quot; is Armstrong&quot; : &quot; is not Armstrong&quot;));
+    }
+}</code></pre><div class="out"><b>Output</b><pre>153 is Armstrong</pre></div></div><h3>16. Reverse words + count words</h3><p>split(&quot;\\s+&quot;) = ek ya zyada spaces par todo.</p><div class="code"><div class="bar"><span>Main.java</span><button class="cp">Copy</button></div><pre><code>public class Main {
+    public static void main(String[] args) {
+        String s = &quot;Java is fun to learn&quot;;
+        String[] words = s.trim().split(&quot;\\s+&quot;);
+        System.out.println(&quot;Word count: &quot; + words.length);
+
+        StringBuilder sb = new StringBuilder();
+        for (int i = words.length - 1; i &gt;= 0; i--) {
+            sb.append(words[i]);
+            if (i &gt; 0) sb.append(&quot; &quot;);
+        }
+        System.out.println(sb);
+    }
+}</code></pre><div class="out"><b>Output</b><pre>Word count: 5
+learn to fun is Java</pre></div></div><h3>17. Missing number in 1..N</h3><p>Formula: n*(n+1)/2 minus array ka sum.</p><div class="code"><div class="bar"><span>Main.java</span><button class="cp">Copy</button></div><pre><code>public class Main {
+    public static void main(String[] args) {
+        int[] arr = {1, 2, 4, 5, 6};   // numbers 1..6, one missing
+        int n = 6;
+        int expected = n * (n + 1) / 2;
+        int sum = 0;
+        for (int x : arr) sum += x;
+        System.out.println(&quot;Missing: &quot; + (expected - sum));
+    }
+}</code></pre><div class="out"><b>Output</b><pre>Missing: 3</pre></div></div><h3>18. Two Sum (HashMap)</h3><p>Har number ke liye dekho (target - number) pehle aaya tha kya. O(n).</p><div class="code"><div class="bar"><span>Main.java</span><button class="cp">Copy</button></div><pre><code>import java.util.Arrays;
+import java.util.HashMap;
+import java.util.Map;
+
+public class Main {
+    static int[] twoSum(int[] nums, int target) {
+        Map&lt;Integer, Integer&gt; seen = new HashMap&lt;&gt;();   // value -&gt; index
+        for (int i = 0; i &lt; nums.length; i++) {
+            int need = target - nums[i];
+            if (seen.containsKey(need)) return new int[]{seen.get(need), i};
+            seen.put(nums[i], i);
+        }
+        return new int[]{-1, -1};
+    }
+
+    public static void main(String[] args) {
+        System.out.println(Arrays.toString(twoSum(new int[]{2, 7, 11, 15}, 9)));
+    }
+}</code></pre><div class="out"><b>Output</b><pre>[0, 1]</pre></div></div><h3>19. Remove duplicates from a list (keep order)</h3><p>LinkedHashSet = no duplicates + order same.</p><div class="code"><div class="bar"><span>Main.java</span><button class="cp">Copy</button></div><pre><code>import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.LinkedHashSet;
+import java.util.List;
+
+public class Main {
+    public static void main(String[] args) {
+        List&lt;Integer&gt; list = Arrays.asList(3, 1, 3, 5, 1, 7);
+        List&lt;Integer&gt; unique = new ArrayList&lt;&gt;(new LinkedHashSet&lt;&gt;(list));
+        System.out.println(unique);
+    }
+}</code></pre><div class="out"><b>Output</b><pre>[3, 1, 5, 7]</pre></div></div><h3>20. FizzBuzz</h3><p>Pehle 15 (dono) check karo, phir 3, phir 5.</p><div class="code"><div class="bar"><span>Main.java</span><button class="cp">Copy</button></div><pre><code>public class Main {
+    public static void main(String[] args) {
+        for (int i = 1; i &lt;= 15; i++) {
+            if (i % 15 == 0) System.out.print(&quot;FizzBuzz &quot;);
+            else if (i % 3 == 0) System.out.print(&quot;Fizz &quot;);
+            else if (i % 5 == 0) System.out.print(&quot;Buzz &quot;);
+            else System.out.print(i + &quot; &quot;);
+        }
+    }
+}</code></pre><div class="out"><b>Output</b><pre>1 2 Fizz 4 Buzz Fizz 7 8 Fizz Buzz 11 Fizz 13 14 FizzBuzz</pre></div></div><h3>21. Star pyramid pattern</h3><p>Bahar ka loop = rows, andar: pehle spaces, phir stars.</p><div class="code"><div class="bar"><span>Main.java</span><button class="cp">Copy</button></div><pre><code>public class Main {
+    public static void main(String[] args) {
+        int n = 4;
+        for (int i = 1; i &lt;= n; i++) {
+            for (int s = 1; s &lt;= n - i; s++) System.out.print(&quot; &quot;);
+            for (int j = 1; j &lt;= 2 * i - 1; j++) System.out.print(&quot;*&quot;);
+            System.out.println();
+        }
+    }
+}</code></pre><div class="out"><b>Output</b><pre>   *
+  ***
+ *****
+*******</pre></div></div><h3>22. Java 8 Streams: filter, map, sum</h3><p>filter = chuno, map = badlo, collect = list banao.</p><div class="code"><div class="bar"><span>Main.java</span><button class="cp">Copy</button></div><pre><code>import java.util.Arrays;
+import java.util.List;
+import java.util.stream.Collectors;
+
+public class Main {
+    public static void main(String[] args) {
+        List&lt;Integer&gt; nums = Arrays.asList(1, 2, 3, 4, 5, 6);
+
+        List&lt;Integer&gt; evens = nums.stream().filter(n -&gt; n % 2 == 0).collect(Collectors.toList());
+        List&lt;Integer&gt; squares = nums.stream().map(n -&gt; n * n).collect(Collectors.toList());
+        int sum = nums.stream().mapToInt(Integer::intValue).sum();
+
+        System.out.println(evens);
+        System.out.println(squares);
+        System.out.println(sum);
+    }
+}</code></pre><div class="out"><b>Output</b><pre>[2, 4, 6]
+[1, 4, 9, 16, 25, 36]
+21</pre></div></div><h3>23. OOP in one program: class, inheritance, overriding, interface</h3><p>4 pillars ek saath: encapsulation, inheritance, polymorphism, abstraction.</p><div class="code"><div class="bar"><span>Main.java</span><button class="cp">Copy</button></div><pre><code>interface Payable {                          // abstraction
+    double salary();
+}
+
+class Employee implements Payable {
+    private String name;                     // encapsulation (private + getter)
+    protected double base;
+
+    Employee(String name, double base) {     // constructor
+        this.name = name;
+        this.base = base;
+    }
+
+    public String getName() { return name; }
+
+    public double salary() { return base; }
+}
+
+class Manager extends Employee {             // inheritance
+    Manager(String name, double base) {
+        super(name, base);                   // calls the parent constructor
+    }
+
+    @Override
+    public double salary() { return base + 5000; }   // polymorphism (overriding)
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Payable[] staff = { new Employee(&quot;Asha&quot;, 20000), new Manager(&quot;Ravi&quot;, 30000) };
+        for (Payable p : staff) {
+            Employee e = (Employee) p;
+            System.out.println(e.getName() + &quot; -&gt; &quot; + p.salary());
+        }
+    }
+}</code></pre><div class="out"><b>Output</b><pre>Asha -&gt; 20000.0
+Ravi -&gt; 35000.0</pre></div></div><h3>24. Sort objects with Comparator</h3><p>comparing(...).thenComparing(...) = multi-level sort.</p><div class="code"><div class="bar"><span>Main.java</span><button class="cp">Copy</button></div><pre><code>import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+
+class Student {
+    String name;
+    int marks;
+    Student(String name, int marks) { this.name = name; this.marks = marks; }
+    public String toString() { return name + &quot;(&quot; + marks + &quot;)&quot;; }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        List&lt;Student&gt; list = new ArrayList&lt;&gt;();
+        list.add(new Student(&quot;Rahul&quot;, 82));
+        list.add(new Student(&quot;Asha&quot;, 91));
+        list.add(new Student(&quot;Ravi&quot;, 82));
+
+        // marks high to low, then name A to Z
+        list.sort(Comparator.comparingInt((Student s) -&gt; s.marks).reversed()
+                            .thenComparing(s -&gt; s.name));
+        System.out.println(list);
+    }
+}</code></pre><div class="out"><b>Output</b><pre>[Asha(91), Rahul(82), Ravi(82)]</pre></div></div><h3>25. Custom exception + try/catch/finally</h3><p>finally hamesha chalta hai (exception aaye ya na aaye).</p><div class="code"><div class="bar"><span>Main.java</span><button class="cp">Copy</button></div><pre><code>class InsufficientBalanceException extends Exception {
+    InsufficientBalanceException(String msg) { super(msg); }
+}
+
+public class Main {
+    static double balance = 1000;
+
+    static void withdraw(double amount) throws InsufficientBalanceException {
+        if (amount &gt; balance) {
+            throw new InsufficientBalanceException(&quot;Balance too low: &quot; + balance);
+        }
+        balance -= amount;
+    }
+
+    public static void main(String[] args) {
+        try {
+            withdraw(300);
+            withdraw(900);
+        } catch (InsufficientBalanceException e) {
+            System.out.println(&quot;Error: &quot; + e.getMessage());
+        } finally {
+            System.out.println(&quot;Final balance: &quot; + balance);
+        }
+    }
+}</code></pre><div class="out"><b>Output</b><pre>Error: Balance too low: 700.0
+Final balance: 700.0</pre></div></div><h3>26. Singleton class</h3><p>private constructor + static method jo ek hi object deta hai.</p><div class="code"><div class="bar"><span>Main.java</span><button class="cp">Copy</button></div><pre><code>class Config {
+    private static Config instance;
+
+    private Config() { }                      // nobody outside can call new Config()
+
+    public static Config getInstance() {
+        if (instance == null) instance = new Config();
+        return instance;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Config a = Config.getInstance();
+        Config b = Config.getInstance();
+        System.out.println(a == b);           // same object
+    }
+}</code></pre><div class="out"><b>Output</b><pre>true</pre></div></div><h3>27. == vs equals() (sabse common trick question)</h3><p>== reference compare karta hai, equals() content.</p><div class="code"><div class="bar"><span>Main.java</span><button class="cp">Copy</button></div><pre><code>public class Main {
+    public static void main(String[] args) {
+        String a = &quot;java&quot;;
+        String b = &quot;java&quot;;               // same object from the String pool
+        String c = new String(&quot;java&quot;);   // new object on the heap
+
+        System.out.println(a == b);
+        System.out.println(a == c);
+        System.out.println(a.equals(c));
+    }
+}</code></pre><div class="out"><b>Output</b><pre>true
+false
+true</pre></div></div><h3>28. Thread basics (Runnable)</h3><div class="code"><div class="bar"><span>Main.java</span><button class="cp">Copy</button></div><pre><code>public class Main {
+    public static void main(String[] args) throws InterruptedException {
+        Runnable task = () -&gt; System.out.println(&quot;Running in: &quot; + Thread.currentThread().getName());
+        Thread t = new Thread(task, &quot;worker-1&quot;);
+        t.start();        // start() creates a new thread; run() would not
+        t.join();         // wait for it to finish
+        System.out.println(&quot;Main done&quot;);
+    }
+}</code></pre><div class="out"><b>Output</b><pre>Running in: worker-1
+Main done</pre></div></div></section><section id="advanced"><h2>Advanced / pattern wale programs (15)</h2><p>Har program ke upar likha hai ki kaunsa <b>pattern</b> lagta hai. Pehle khud socho, phir code dekho.</p><h3>1. First non-repeating character</h3><p>Pattern: FREQUENCY MAP. Pehle count karo, phir order mein pehla count==1 dhoondo.</p><div class="code"><div class="bar"><span>Main.java</span><button class="cp">Copy</button></div><pre><code>import java.util.LinkedHashMap;
+import java.util.Map;
+
+public class Main {
+    public static void main(String[] args) {
+        String s = &quot;swiss&quot;;
+        Map&lt;Character, Integer&gt; count = new LinkedHashMap&lt;&gt;();
+        for (char c : s.toCharArray()) count.put(c, count.getOrDefault(c, 0) + 1);
+        for (Map.Entry&lt;Character, Integer&gt; e : count.entrySet()) {
+            if (e.getValue() == 1) {
+                System.out.println(e.getKey());
+                break;
+            }
+        }
+    }
+}</code></pre><div class="out"><b>Output</b><pre>w</pre></div></div><h3>2. Move all zeros to the end</h3><p>Pattern: TWO POINTERS. &#x27;pos&#x27; batata hai agla non-zero kahan rakhna hai.</p><div class="code"><div class="bar"><span>Main.java</span><button class="cp">Copy</button></div><pre><code>import java.util.Arrays;
+
+public class Main {
+    public static void main(String[] args) {
+        int[] a = {0, 1, 0, 3, 12};
+        int pos = 0;
+        for (int i = 0; i &lt; a.length; i++) {
+            if (a[i] != 0) {
+                int t = a[pos]; a[pos] = a[i]; a[i] = t;   // swap
+                pos++;
+            }
+        }
+        System.out.println(Arrays.toString(a));
+    }
+}</code></pre><div class="out"><b>Output</b><pre>[1, 3, 12, 0, 0]</pre></div></div><h3>3. Reverse an array in place</h3><p>Pattern: TWO POINTERS (left aur right ek doosre ki taraf).</p><div class="code"><div class="bar"><span>Main.java</span><button class="cp">Copy</button></div><pre><code>import java.util.Arrays;
+
+public class Main {
+    public static void main(String[] args) {
+        int[] a = {1, 2, 3, 4, 5};
+        int l = 0, r = a.length - 1;
+        while (l &lt; r) {
+            int t = a[l]; a[l] = a[r]; a[r] = t;
+            l++;
+            r--;
+        }
+        System.out.println(Arrays.toString(a));
+    }
+}</code></pre><div class="out"><b>Output</b><pre>[5, 4, 3, 2, 1]</pre></div></div><h3>4. Rotate array right by k</h3><p>Trick: poora reverse, phir pehle k reverse, phir baaki reverse.</p><div class="code"><div class="bar"><span>Main.java</span><button class="cp">Copy</button></div><pre><code>import java.util.Arrays;
+
+public class Main {
+    static void reverse(int[] a, int l, int r) {
+        while (l &lt; r) { int t = a[l]; a[l] = a[r]; a[r] = t; l++; r--; }
+    }
+
+    public static void main(String[] args) {
+        int[] a = {1, 2, 3, 4, 5, 6, 7};
+        int k = 3 % a.length;
+        reverse(a, 0, a.length - 1);
+        reverse(a, 0, k - 1);
+        reverse(a, k, a.length - 1);
+        System.out.println(Arrays.toString(a));
+    }
+}</code></pre><div class="out"><b>Output</b><pre>[5, 6, 7, 1, 2, 3, 4]</pre></div></div><h3>5. Merge two sorted arrays</h3><p>Pattern: TWO POINTERS, ek-ek array par. Chhota wala pehle daalo.</p><div class="code"><div class="bar"><span>Main.java</span><button class="cp">Copy</button></div><pre><code>import java.util.Arrays;
+
+public class Main {
+    public static void main(String[] args) {
+        int[] a = {1, 4, 7}, b = {2, 3, 8, 9};
+        int[] res = new int[a.length + b.length];
+        int i = 0, j = 0, k = 0;
+        while (i &lt; a.length &amp;&amp; j &lt; b.length) {
+            res[k++] = (a[i] &lt;= b[j]) ? a[i++] : b[j++];
+        }
+        while (i &lt; a.length) res[k++] = a[i++];
+        while (j &lt; b.length) res[k++] = b[j++];
+        System.out.println(Arrays.toString(res));
+    }
+}</code></pre><div class="out"><b>Output</b><pre>[1, 2, 3, 4, 7, 8, 9]</pre></div></div><h3>6. Maximum subarray sum (Kadane)</h3><p>Trick: current sum negative ho jaye toh 0 se dobara shuru karo.</p><div class="code"><div class="bar"><span>Main.java</span><button class="cp">Copy</button></div><pre><code>public class Main {
+    public static void main(String[] args) {
+        int[] a = {-2, 1, -3, 4, -1, 2, 1, -5, 4};
+        int best = a[0], cur = 0;
+        for (int x : a) {
+            cur = Math.max(x, cur + x);   // continue or start fresh
+            best = Math.max(best, cur);
+        }
+        System.out.println(best);
+    }
+}</code></pre><div class="out"><b>Output</b><pre>6</pre></div></div><h3>7. Max sum of k consecutive elements</h3><p>Pattern: SLIDING WINDOW. Naya element jodo, purana ghatao.</p><div class="code"><div class="bar"><span>Main.java</span><button class="cp">Copy</button></div><pre><code>public class Main {
+    public static void main(String[] args) {
+        int[] a = {2, 1, 5, 1, 3, 2};
+        int k = 3, sum = 0;
+        for (int i = 0; i &lt; k; i++) sum += a[i];
+        int best = sum;
+        for (int i = k; i &lt; a.length; i++) {
+            sum += a[i] - a[i - k];   // slide: add new, remove old
+            best = Math.max(best, sum);
+        }
+        System.out.println(best);
+    }
+}</code></pre><div class="out"><b>Output</b><pre>9</pre></div></div><h3>8. Longest substring without repeating characters</h3><p>Pattern: SLIDING WINDOW + HashMap (last index of each char).</p><div class="code"><div class="bar"><span>Main.java</span><button class="cp">Copy</button></div><pre><code>import java.util.HashMap;
+import java.util.Map;
+
+public class Main {
+    public static void main(String[] args) {
+        String s = &quot;abcabcbb&quot;;
+        Map&lt;Character, Integer&gt; last = new HashMap&lt;&gt;();
+        int start = 0, best = 0;
+        for (int i = 0; i &lt; s.length(); i++) {
+            char c = s.charAt(i);
+            if (last.containsKey(c) &amp;&amp; last.get(c) &gt;= start) start = last.get(c) + 1;
+            last.put(c, i);
+            best = Math.max(best, i - start + 1);
+        }
+        System.out.println(best);
+    }
+}</code></pre><div class="out"><b>Output</b><pre>3</pre></div></div><h3>9. Balanced parentheses</h3><p>Pattern: STACK. Khulne wala push, band wala aaye toh pop karke match karo.</p><div class="code"><div class="bar"><span>Main.java</span><button class="cp">Copy</button></div><pre><code>import java.util.ArrayDeque;
+import java.util.Deque;
+
+public class Main {
+    static boolean balanced(String s) {
+        Deque&lt;Character&gt; st = new ArrayDeque&lt;&gt;();
+        for (char c : s.toCharArray()) {
+            if (c == &#x27;(&#x27; || c == &#x27;{&#x27; || c == &#x27;[&#x27;) st.push(c);
+            else {
+                if (st.isEmpty()) return false;
+                char o = st.pop();
+                if ((c == &#x27;)&#x27; &amp;&amp; o != &#x27;(&#x27;) || (c == &#x27;}&#x27; &amp;&amp; o != &#x27;{&#x27;) || (c == &#x27;]&#x27; &amp;&amp; o != &#x27;[&#x27;)) return false;
+            }
+        }
+        return st.isEmpty();
+    }
+
+    public static void main(String[] args) {
+        System.out.println(balanced(&quot;{[()]}&quot;));
+        System.out.println(balanced(&quot;([)]&quot;));
+    }
+}</code></pre><div class="out"><b>Output</b><pre>true
+false</pre></div></div><h3>10. String compression (aaabbc -&gt; a3b2c1)</h3><p>Pattern: COUNT RUNS. Same char tak count badhao, badle toh likh do.</p><div class="code"><div class="bar"><span>Main.java</span><button class="cp">Copy</button></div><pre><code>public class Main {
+    public static void main(String[] args) {
+        String s = &quot;aaabbc&quot;;
+        StringBuilder sb = new StringBuilder();
+        int count = 1;
+        for (int i = 1; i &lt;= s.length(); i++) {
+            if (i &lt; s.length() &amp;&amp; s.charAt(i) == s.charAt(i - 1)) count++;
+            else {
+                sb.append(s.charAt(i - 1)).append(count);
+                count = 1;
+            }
+        }
+        System.out.println(sb);
+    }
+}</code></pre><div class="out"><b>Output</b><pre>a3b2c1</pre></div></div><h3>11. Range sum with prefix sums</h3><p>Pattern: PREFIX SUM. pre[i] = pehle i elements ka sum; sum(l..r) = pre[r+1] - pre[l].</p><div class="code"><div class="bar"><span>Main.java</span><button class="cp">Copy</button></div><pre><code>public class Main {
+    public static void main(String[] args) {
+        int[] a = {3, 1, 4, 1, 5, 9};
+        int[] pre = new int[a.length + 1];
+        for (int i = 0; i &lt; a.length; i++) pre[i + 1] = pre[i] + a[i];
+        System.out.println(pre[5] - pre[1]);   // sum of a[1..4] = 1+4+1+5
+    }
+}</code></pre><div class="out"><b>Output</b><pre>11</pre></div></div><h3>12. Matrix transpose + sum of diagonals</h3><p>2D array: a[row][col]. Transpose mein row aur col badal do.</p><div class="code"><div class="bar"><span>Main.java</span><button class="cp">Copy</button></div><pre><code>public class Main {
+    public static void main(String[] args) {
+        int[][] m = {{1, 2, 3}, {4, 5, 6}, {7, 8, 9}};
+        int n = m.length, diag = 0;
+        int[][] t = new int[n][n];
+        for (int i = 0; i &lt; n; i++) {
+            for (int j = 0; j &lt; n; j++) t[j][i] = m[i][j];
+            diag += m[i][i] + m[i][n - 1 - i];
+        }
+        if (n % 2 == 1) diag -= m[n / 2][n / 2];   // the middle was counted twice
+        for (int[] row : t) System.out.println(java.util.Arrays.toString(row));
+        System.out.println(&quot;Diagonal sum: &quot; + diag);
+    }
+}</code></pre><div class="out"><b>Output</b><pre>[1, 4, 7]
+[2, 5, 8]
+[3, 6, 9]
+Diagonal sum: 25</pre></div></div><h3>13. GCD and LCM</h3><p>Euclid: gcd(a, b) = gcd(b, a % b). LCM = a*b / gcd.</p><div class="code"><div class="bar"><span>Main.java</span><button class="cp">Copy</button></div><pre><code>public class Main {
+    static int gcd(int a, int b) { return b == 0 ? a : gcd(b, a % b); }
+
+    public static void main(String[] args) {
+        int a = 12, b = 18;
+        System.out.println(&quot;GCD: &quot; + gcd(a, b));
+        System.out.println(&quot;LCM: &quot; + (a * b / gcd(a, b)));
+    }
+}</code></pre><div class="out"><b>Output</b><pre>GCD: 6
+LCM: 36</pre></div></div><h3>14. Sum of digits + count digits</h3><p>Pattern: DIGITS (% 10 aur / 10), har number wale sawaal mein.</p><div class="code"><div class="bar"><span>Main.java</span><button class="cp">Copy</button></div><pre><code>public class Main {
+    public static void main(String[] args) {
+        int n = 98765, sum = 0, count = 0;
+        while (n &gt; 0) {
+            sum += n % 10;
+            count++;
+            n /= 10;
+        }
+        System.out.println(&quot;Sum: &quot; + sum + &quot;, Digits: &quot; + count);
+    }
+}</code></pre><div class="out"><b>Output</b><pre>Sum: 35, Digits: 5</pre></div></div><h3>15. Streams: group words by length, count chars</h3><p>Collectors.groupingBy aur counting: Java 8 ke advanced sawaal.</p><div class="code"><div class="bar"><span>Main.java</span><button class="cp">Copy</button></div><pre><code>import java.util.Arrays;
+import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
+import java.util.function.Function;
+import java.util.stream.Collectors;
+
+public class Main {
+    public static void main(String[] args) {
+        List&lt;String&gt; words = Arrays.asList(&quot;java&quot;, &quot;sql&quot;, &quot;spring&quot;, &quot;react&quot;, &quot;git&quot;, &quot;html&quot;);
+        Map&lt;Integer, List&lt;String&gt;&gt; byLen = words.stream()
+                .collect(Collectors.groupingBy(String::length, TreeMap::new, Collectors.toList()));
+        System.out.println(byLen);
+
+        Map&lt;Character, Long&gt; chars = &quot;banana&quot;.chars().mapToObj(c -&gt; (char) c)
+                .collect(Collectors.groupingBy(Function.identity(), TreeMap::new, Collectors.counting()));
+        System.out.println(chars);
+    }
+}</code></pre><div class="out"><b>Output</b><pre>{3=[sql, git], 4=[java, html], 5=[react], 6=[spring]}
+{a=3, b=1, n=2}</pre></div></div></section><section id="practice"><h2>Khud karo (bina solution ke)</h2><p>Ye 12 sawaal khud likho. Upar ke patterns se ban jayenge. Atko toh chat mein mujhse poocho.</p><ol><li>Count how many times each word appears in a sentence.</li><li>Check if two strings are rotations of each other (&quot;abcd&quot;, &quot;cdab&quot;). Hint: (a + a).contains(b).</li><li>Find the kth largest element in an array.</li><li>Print all pairs in an array whose sum equals a target.</li><li>Find the intersection of two arrays.</li><li>Check if a number is a perfect number (sum of divisors = number).</li><li>Convert a decimal number to binary without Integer.toBinaryString.</li><li>Capitalize the first letter of every word.</li><li>Find the longest word in a sentence.</li><li>Print the number triangle: 1 / 1 2 / 1 2 3 / 1 2 3 4.</li><li>Remove all spaces and special characters from a string.</li><li>Write a class BankAccount with deposit/withdraw and a custom exception for low balance.</li></ol></section><section id="sql"><h2>SQL queries (asli output ke saath)</h2><p>Ye tables hain (inpe saari queries chali):</p><div class="code"><div class="bar"><span>Tables</span><button class="cp">Copy</button></div><pre><code>CREATE TABLE department (id INT PRIMARY KEY, name VARCHAR(50));
+CREATE TABLE employee (id INT PRIMARY KEY, name VARCHAR(50), salary INT, dept_id INT,
+                       FOREIGN KEY (dept_id) REFERENCES department(id));
+INSERT INTO department VALUES (1, &#x27;IT&#x27;), (2, &#x27;HR&#x27;), (3, &#x27;Sales&#x27;);
+INSERT INTO employee VALUES (1, &#x27;Asha&#x27;, 60000, 1), (2, &#x27;Ravi&#x27;, 45000, 1), (3, &#x27;Neha&#x27;, 52000, 2),
+                            (4, &#x27;Amit&#x27;, 60000, 3), (5, &#x27;Kiran&#x27;, 38000, NULL), (6, &#x27;Ravi&#x27;, 41000, 2);</code></pre></div><p class='tip'>Dhyaan do: do log ki salary 60000 hai, isliye second highest <b>52000</b> aata hai. Ye interviewer ka favourite trick hai. WHERE rows filter karta hai GROUP BY se <b>pehle</b>, HAVING groups filter karta hai GROUP BY ke <b>baad</b>.</p><h3>Second highest salary (subquery)</h3><div class="code"><div class="bar"><span>SQL</span><button class="cp">Copy</button></div><pre><code>SELECT MAX(salary) AS second_highest FROM employee
+WHERE salary &lt; (SELECT MAX(salary) FROM employee);</code></pre></div><div class='scroll'><table><thead><tr><th>second_highest</th></tr></thead><tbody><tr><td>52000</td></tr></tbody></table></div><h3>Second highest salary (LIMIT / OFFSET)</h3><div class="code"><div class="bar"><span>SQL</span><button class="cp">Copy</button></div><pre><code>SELECT DISTINCT salary FROM employee
+ORDER BY salary DESC
+LIMIT 1 OFFSET 1;</code></pre></div><div class='scroll'><table><thead><tr><th>salary</th></tr></thead><tbody><tr><td>52000</td></tr></tbody></table></div><h3>INNER JOIN: employee with department name</h3><div class="code"><div class="bar"><span>SQL</span><button class="cp">Copy</button></div><pre><code>SELECT e.name, d.name AS dept
+FROM employee e
+INNER JOIN department d ON e.dept_id = d.id;</code></pre></div><div class='scroll'><table><thead><tr><th>name</th><th>dept</th></tr></thead><tbody><tr><td>Asha</td><td>IT</td></tr><tr><td>Ravi</td><td>IT</td></tr><tr><td>Neha</td><td>HR</td></tr><tr><td>Amit</td><td>Sales</td></tr><tr><td>Ravi</td><td>HR</td></tr></tbody></table></div><h3>LEFT JOIN: everyone, even without a department</h3><div class="code"><div class="bar"><span>SQL</span><button class="cp">Copy</button></div><pre><code>SELECT e.name, d.name AS dept
+FROM employee e
+LEFT JOIN department d ON e.dept_id = d.id;</code></pre></div><div class='scroll'><table><thead><tr><th>name</th><th>dept</th></tr></thead><tbody><tr><td>Asha</td><td>IT</td></tr><tr><td>Ravi</td><td>IT</td></tr><tr><td>Neha</td><td>HR</td></tr><tr><td>Amit</td><td>Sales</td></tr><tr><td>Kiran</td><td>NULL</td></tr><tr><td>Ravi</td><td>HR</td></tr></tbody></table></div><h3>GROUP BY: count + average per department</h3><div class="code"><div class="bar"><span>SQL</span><button class="cp">Copy</button></div><pre><code>SELECT d.name, COUNT(*) AS total, AVG(e.salary) AS avg_salary
+FROM employee e
+JOIN department d ON e.dept_id = d.id
+GROUP BY d.name;</code></pre></div><div class='scroll'><table><thead><tr><th>name</th><th>total</th><th>avg_salary</th></tr></thead><tbody><tr><td>HR</td><td>2</td><td>46500.0</td></tr><tr><td>IT</td><td>2</td><td>52500.0</td></tr><tr><td>Sales</td><td>1</td><td>60000.0</td></tr></tbody></table></div><h3>HAVING: departments with more than 1 employee</h3><div class="code"><div class="bar"><span>SQL</span><button class="cp">Copy</button></div><pre><code>SELECT dept_id, COUNT(*) AS total
+FROM employee
+GROUP BY dept_id
+HAVING COUNT(*) &gt; 1;</code></pre></div><div class='scroll'><table><thead><tr><th>dept_id</th><th>total</th></tr></thead><tbody><tr><td>1</td><td>2</td></tr><tr><td>2</td><td>2</td></tr></tbody></table></div><h3>Duplicate names</h3><div class="code"><div class="bar"><span>SQL</span><button class="cp">Copy</button></div><pre><code>SELECT name, COUNT(*) AS times
+FROM employee
+GROUP BY name
+HAVING COUNT(*) &gt; 1;</code></pre></div><div class='scroll'><table><thead><tr><th>name</th><th>times</th></tr></thead><tbody><tr><td>Ravi</td><td>2</td></tr></tbody></table></div><h3>Salary above the average</h3><div class="code"><div class="bar"><span>SQL</span><button class="cp">Copy</button></div><pre><code>SELECT name, salary FROM employee
+WHERE salary &gt; (SELECT AVG(salary) FROM employee);</code></pre></div><div class='scroll'><table><thead><tr><th>name</th><th>salary</th></tr></thead><tbody><tr><td>Asha</td><td>60000</td></tr><tr><td>Neha</td><td>52000</td></tr><tr><td>Amit</td><td>60000</td></tr></tbody></table></div><h3>Top 3 salaries</h3><div class="code"><div class="bar"><span>SQL</span><button class="cp">Copy</button></div><pre><code>SELECT name, salary FROM employee
+ORDER BY salary DESC
+LIMIT 3;</code></pre></div><div class='scroll'><table><thead><tr><th>name</th><th>salary</th></tr></thead><tbody><tr><td>Asha</td><td>60000</td></tr><tr><td>Amit</td><td>60000</td></tr><tr><td>Neha</td><td>52000</td></tr></tbody></table></div><h3>Names starting with &#x27;A&#x27; (LIKE)</h3><div class="code"><div class="bar"><span>SQL</span><button class="cp">Copy</button></div><pre><code>SELECT name FROM employee WHERE name LIKE &#x27;A%&#x27;;</code></pre></div><div class='scroll'><table><thead><tr><th>name</th></tr></thead><tbody><tr><td>Asha</td></tr><tr><td>Amit</td></tr></tbody></table></div></section><section id="spring"><h2>Spring Boot + REST</h2><details><summary>What is Spring Boot?</summary><p>A framework on top of Spring that makes it fast to build production-ready apps: auto-configuration, embedded Tomcat server, starter dependencies, no XML.</p></details><details><summary>Dependency Injection / IoC</summary><p>Spring creates objects (beans) and gives them to the classes that need them, instead of using new. IoC = Inversion of Control: Spring controls object creation. Best way: constructor injection.</p></details><details><summary>@Component, @Service, @Repository, @Controller</summary><p>All make a class a Spring bean. @Service = business logic, @Repository = database layer (also translates DB exceptions), @Controller/@RestController = web layer.</p></details><details><summary>@Controller vs @RestController</summary><p>@RestController = @Controller + @ResponseBody: methods return data (JSON) directly instead of a view (HTML page).</p></details><details><summary>@Autowired</summary><p>Tells Spring to inject a bean. With a single constructor, Spring injects automatically even without @Autowired.</p></details><details><summary>@RequestParam vs @PathVariable vs @RequestBody</summary><p>@PathVariable: from the URL path /users/5. @RequestParam: from the query string /users?city=Nagpur. @RequestBody: JSON body converted to a Java object.</p></details><details><summary>GET vs POST vs PUT vs PATCH vs DELETE</summary><p>GET read, POST create, PUT replace/update whole, PATCH partial update, DELETE remove. GET, PUT and DELETE are idempotent (same result if repeated).</p></details><details><summary>HTTP status codes</summary><p>200 OK, 201 Created, 204 No Content, 400 Bad Request, 401 Unauthorized, 403 Forbidden, 404 Not Found, 409 Conflict, 500 Internal Server Error.</p></details><details><summary>What is REST?</summary><p>An architecture style for APIs: resources identified by URLs, standard HTTP methods, stateless requests, data usually in JSON.</p></details><details><summary>What is JPA / Hibernate?</summary><p>JPA is the specification for ORM (mapping Java objects to tables). Hibernate is the most used implementation. Spring Data JPA gives ready repositories (JpaRepository: save, findById, findAll, deleteById).</p></details><details><summary>@Entity, @Id, @GeneratedValue</summary><p>@Entity: the class is a table. @Id: primary key. @GeneratedValue(strategy = GenerationType.IDENTITY): auto-increment id.</p></details><details><summary>application.properties</summary><p>Configuration file: server.port, database URL/username/password, spring.jpa.hibernate.ddl-auto, logging.</p></details><details><summary>Exception handling in Spring Boot</summary><p>@RestControllerAdvice + @ExceptionHandler methods: one central place that returns proper error JSON and status codes.</p></details><details><summary>What is CORS?</summary><p>The browser blocks calls from one origin (e.g. localhost:3000) to another (localhost:8080) unless the server allows it. Fix with @CrossOrigin or a WebMvcConfigurer CORS mapping.</p></details><details><summary>What is Maven / pom.xml?</summary><p>A build tool. pom.xml lists dependencies and build settings; Maven downloads the jars and builds the project (mvn clean install, mvn spring-boot:run).</p></details><h3>Ek CRUD API ka code (yaad rakhne layak)</h3><div class="code"><div class="bar"><span>EmployeeController.java</span><button class="cp">Copy</button></div><pre><code>@RestController
+@RequestMapping(&quot;/api/employees&quot;)
+public class EmployeeController {
+
+    private final EmployeeService service;
+
+    public EmployeeController(EmployeeService service) {   // constructor injection
+        this.service = service;
+    }
+
+    @GetMapping                                  // GET /api/employees
+    public List&lt;Employee&gt; all() {
+        return service.findAll();
+    }
+
+    @GetMapping(&quot;/{id}&quot;)                         // GET /api/employees/5
+    public Employee one(@PathVariable Long id) {
+        return service.findById(id);
+    }
+
+    @PostMapping                                 // POST /api/employees  (JSON body)
+    @ResponseStatus(HttpStatus.CREATED)          // 201
+    public Employee create(@RequestBody Employee e) {
+        return service.save(e);
+    }
+
+    @DeleteMapping(&quot;/{id}&quot;)                      // DELETE /api/employees/5
+    @ResponseStatus(HttpStatus.NO_CONTENT)       // 204
+    public void delete(@PathVariable Long id) {
+        service.delete(id);
+    }
+}
+
+// Entity + Repository
+@Entity
+public class Employee {
+    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+    private String name;
+    private double salary;
+    // getters and setters
+}
+
+public interface EmployeeRepository extends JpaRepository&lt;Employee, Long&gt; {
+    List&lt;Employee&gt; findBySalaryGreaterThan(double salary);   // derived query
+}</code></pre></div></section><section id="front"><h2>HTML, CSS, JavaScript, React</h2><details><summary>let vs const vs var</summary><p>var: function-scoped, old. let: block-scoped, can change. const: block-scoped, cannot be reassigned.</p></details><details><summary>== vs === in JavaScript</summary><p>== compares after type conversion (&#x27;5&#x27; == 5 is true). === compares value AND type (&#x27;5&#x27; === 5 is false). Always use ===.</p></details><details><summary>What is the DOM?</summary><p>Document Object Model: the browser&#x27;s tree of the HTML page. JavaScript changes the page through it (document.getElementById, querySelector).</p></details><details><summary>fetch / async-await</summary><p>fetch(url) returns a Promise. With async/await: const res = await fetch(url); const data = await res.json();</p></details><details><summary>Flexbox vs Grid</summary><p>Flexbox: layout in one direction (row or column). Grid: two-dimensional layout (rows and columns).</p></details><details><summary>Responsive design</summary><p>The page adapts to screen size: meta viewport, % / flexible widths, media queries (@media (max-width: 600px)).</p></details><details><summary>React: component, props, state</summary><p>Component: a function that returns JSX. Props: data passed from parent (read-only). State (useState): data inside the component; changing it re-renders the UI.</p></details><details><summary>useEffect</summary><p>Runs side effects (like fetching data) after render. useEffect(() =&gt; {...}, []) runs once after the first render.</p></details><details><summary>Why key in a list?</summary><p>React uses key to identify each item when the list changes, so it updates only what changed.</p></details></section><section id="git"><h2>Git commands</h2><details><summary>git init / clone</summary><p>Start a repo / copy a remote repo.</p></details><details><summary>git status, git add ., git commit -m &quot;msg&quot;</summary><p>See changes, stage them, save a snapshot.</p></details><details><summary>git push / git pull</summary><p>Send commits to GitHub / bring the latest changes.</p></details><details><summary>git branch feature-x, git checkout feature-x (or git switch)</summary><p>Create and move to a branch.</p></details><details><summary>git merge feature-x</summary><p>Merge a branch into the current one. A merge conflict = the same lines changed in both; fix the file, then add and commit.</p></details></section><section id="hr"><h2>HR sawaal (sach bolo, simple English)</h2><details><summary>Why do you want to leave your current job?</summary><p>My current company is small and I am the only developer, so I learn mostly by myself. I want to work in a professional software team, learn from senior developers and work on bigger projects in Java full stack.</p></details><details><summary>Why the company?</summary><p>the company is an established software company in Nagpur that works with international clients. I want to grow in Java full stack development, and I can stay in Nagpur and work with a strong team.</p></details><details><summary>What are your strengths?</summary><p>I am a quick learner and I finish what I start. I have built and deployed complete applications myself, from database to deployment.</p></details><details><summary>What is your weakness?</summary><p>My spoken English is not very fluent yet, so I sometimes speak slowly. I am improving it by practising every day, and my written communication is clear.</p></details><details><summary>Your resume says you use AI tools. Can you code without them?</summary><p>Yes. I use AI tools like Copilot to work faster, for example for boilerplate code and documentation, but I understand and review every line. I write core logic myself, and I am happy to write code here without any tools. (Sach bolo, aur phir program likh ke dikhao.)</p></details><details><summary>Are you okay with a bond / probation?</summary><p>Pehle poochho: kitne mahine, kitne paise. Probation normal hai. Bond ho toh likhit mein details maango aur ghar aake socho. Koi bhi FEE dene ko bolein toh mana karo.</p></details><details><summary>When can you join?</summary><p>Sach bolo: Forerunner mein notice period kitna hai. &quot;I can join within 15 days / immediately after serving my notice.&quot;</p></details><details><summary>Where do you see yourself in 5 years?</summary><p>I see myself as a strong full stack developer, handling modules on my own and helping new team members.</p></details></section><section id="ask"><h2>Aakhir mein tum ye poochna</h2><ul><li>What will my day-to-day work be in this role, and which technologies will I use?</li><li>Is there any training for freshers?</li><li>What is the team size, and who will I report to?</li><li>What is the salary structure and the probation period?</li><li>Is there any bond or agreement? (fee ho toh mana)</li><li>What are the next steps in the process?</li></ul><p class='tip'>Interview ke baad: "Thank you for your time." bolo, smile karo. Result ka wait karo, 2-3 din baad follow-up mail kar sakte ho.</p></section></main>
+<script>{for(const b of document.querySelectorAll('.cp'))b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.closest('.code').querySelector('code').textContent);b.textContent='Copied'}catch(x){b.textContent='Select karke copy karo'}setTimeout(()=>b.textContent='Copy',1800)})}</script>
+</body></html>
