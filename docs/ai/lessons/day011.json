@@ -1,0 +1,1518 @@
+{
+ "day": {
+  "day": 11,
+  "week": 2,
+  "week_title": "Python Pro: OOP, Async aur Tooling",
+  "phase": "Python",
+  "kind": "lesson",
+  "title": "Async Python",
+  "points": [
+   "sync vs async",
+   "asyncio, async/await",
+   "event loop",
+   "asyncio.gather",
+   "httpx async client",
+   "kab async faydemand (I/O) aur kab nahi (CPU)"
+  ],
+  "practice": "10 URLs async fetch karo aur time compare karo",
+  "track": "ai",
+  "slot": 4
+ },
+ "sections": [
+  {
+   "point": "sync vs async",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Sync Execution: Real Problem",
+     "bullets": [
+      "Sequential execution blocks CPU",
+      "Network I/O causes long idle time",
+      "AI API calls wait 2-5 seconds",
+      "Single thread sits completely idle"
+     ],
+     "say": [
+      {
+       "hi": "Production AI applications में सबसे बड़ी performance bottleneck CPU नहीं बल्कि network I/O wait time होती है।",
+       "en": "Production AI applications mein sabse badi performance bottleneck CPU nahi balki network I/O wait time hoti hai."
+      },
+      {
+       "hi": "जब आप OpenAI API या HuggingFace endpoint को call करते हैं, तो response आने में दो से पाँच second लगते हैं।",
+       "en": "Jab aap OpenAI API ya HuggingFace endpoint ko call karte hain, to response aane mein do se paanch second lagte hain."
+      },
+      {
+       "hi": "Synchronous architecture में आपका Python program उस response के इंतज़ार में बिल्कुल freeze होकर बैठ जाता है।",
+       "en": "Synchronous architecture mein aapka Python program us response ke intezar mein bilkul freeze hokar baith jaata hai."
+      },
+      {
+       "hi": "अगर आपको दस users के prompts process करने हैं, तो total time सीधे पचास seconds तक पहुँच जाता है।",
+       "en": "Agar aapko das users ke prompts process karne hain, to total time seedhe pachaas seconds tak pahunch jaata hai."
+      },
+      {
+       "hi": "इस idle waiting problem को solve करने के लिए asynchronous programming का core concept समझना ज़रूरी है।",
+       "en": "Is idle waiting problem ko solve karne ke liye asynchronous programming ka core concept samajhna zaroori hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "flow",
+     "title": "Sync API Pipeline Flow",
+     "steps": [
+      "Send Request 1",
+      "Wait for Response",
+      "Send Request 2",
+      "Wait for Response",
+      "Total Latency Adds"
+     ],
+     "say": [
+      {
+       "hi": "Synchronous execution का सीधा मतलब है sequential processing, जहाँ step two step one के खत्म होने के बाद चलेगा।",
+       "en": "Synchronous execution ka seedha matlab hai sequential processing, jahan step two step one ke khatam hone ke baad chalega."
+      },
+      {
+       "hi": "जैसे IRCTC tatkal booking पर payment gateway के response तक पूरा web page block रहता है।",
+       "en": "Jaise IRCTC tatkal booking par payment gateway ke response tak poora web page block rehta hai."
+      },
+      {
+       "hi": "Diagram में देखिए, Request one network पर भेजी गई और Python thread idle wait state में चली गई।",
+       "en": "Diagram mein dekhiye, Request one network par bheji gayi aur Python thread idle wait state mein chali gayi."
+      },
+      {
+       "hi": "जब तक server response नहीं लौटाता, Request two शुरू ही नहीं हो सकती चाहे network bandwidth खाली हो।",
+       "en": "Jab tak server response nahi lautata, Request two shuru hi nahi ho sakti chahe network bandwidth khaali ho."
+      },
+      {
+       "hi": "हर network call का latency overhead linearly add होता रहता है, जिससे throughput drastically drop हो जाती है।",
+       "en": "Har network call ka latency overhead linearly add hota rehta hai, jisse throughput drastically drop ho jaati hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Synchronous Blocking Code",
+     "lang": "python",
+     "code": "import time\n\ndef fetch_llm(prompt_id):\n    print(f\"Start prompt {prompt_id}\")\n    time.sleep(2)\n    print(f\"End prompt {prompt_id}\")\n\nstart = time.perf_counter()\nfor i in range(1, 4):\n    fetch_llm(i)\n\ntotal = time.perf_counter() - start\nprint(f\"Total time: {total:.2f}s\")",
+     "output": "Start prompt 1\nEnd prompt 1\nStart prompt 2\nEnd prompt 2\nStart prompt 3\nEnd prompt 3\nTotal time: 6.01s",
+     "say": [
+      {
+       "hi": "इस standard Python script में हमने time sleep two से network API call के latency delay को simulate किया है।",
+       "en": "Is standard Python script mein humne time sleep two se network API call ke latency delay ko simulate kiya hai."
+      },
+      {
+       "hi": "Loop के अंदर fetch LLM function को sequentially teen baar call किया गया है।",
+       "en": "Loop ke andar fetch LLM function ko sequentially teen baar call kiya gaya hai."
+      },
+      {
+       "hi": "Line five पर time sleep CPU execution को two seconds के लिए completely freeze कर देता है।",
+       "en": "Line five par time sleep CPU execution ko two seconds ke liye completely freeze kar deta hai."
+      },
+      {
+       "hi": "Output screen पर देखिए, prompt one finish हुआ, फिर prompt two start हुआ, फिर prompt three।",
+       "en": "Output screen par dekhiye, prompt one finish hua, phir prompt two start hua, phir prompt three."
+      },
+      {
+       "hi": "Teen requests jinhe do-do seconds lage, total execution time exactly six seconds निकल कर आया।",
+       "en": "Teen requests jinhe do-do seconds lage, total execution time exactly six seconds nikal kar aaya."
+      },
+      {
+       "hi": "CPU ninety-nine percent time bilkul idle tha, sirf network bytes ka wait kar raha tha।",
+       "en": "CPU ninety-nine percent time bilkul idle tha, sirf network bytes ka wait kar raha tha."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Async Concept: Non-Blocking I/O",
+     "bullets": [
+      "Single thread handles concurrent tasks",
+      "Yields control during I/O wait",
+      "Event loop switches active tasks",
+      "Massive throughput for I/O bound"
+     ],
+     "say": [
+      {
+       "hi": "Asynchronous programming multi-threading नहीं है, बल्कि single thread पर cooperative multitasking का design pattern है।",
+       "en": "Asynchronous programming multi-threading nahi hai, balki single thread par cooperative multitasking ka design pattern hai."
+      },
+      {
+       "hi": "जब कोई function network I/O wait में जाता है, तो वो thread ka control voluntarily yield कर देता है।",
+       "en": "Jab koi function network I/O wait mein jaata hai, to wo thread ka control voluntarily yield kar deta hai."
+      },
+      {
+       "hi": "एक centralized manager जिसे Event Loop कहते हैं, तुरंत दूसरे ready task को CPU execution सौंप देता है।",
+       "en": "Ek centralized manager jise Event Loop kehte hain, turant doosre ready task ko CPU execution saump deta hai."
+      },
+      {
+       "hi": "जैसे Zomato delivery agent एक restaurant में order pack होने के wait के दौरान दूसरा order pickup कर लेता है।",
+       "en": "Jaise Zomato delivery agent ek restaurant mein order pack hone ke wait ke dauran doosra order pickup kar leta hai."
+      },
+      {
+       "hi": "इससे single process बिना thread context switching overhead के हजारों concurrent network connections sustain कर सकता है।",
+       "en": "Isse single process bina thread context switching overhead ke hazaron concurrent network connections sustain kar sakta hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "compare",
+     "title": "Sync vs Async Comparison",
+     "left": {
+      "head": "Synchronous Model",
+      "items": [
+       "One task at a time",
+       "Blocks on network I/O",
+       "Cumulative latency (T1 + T2)",
+       "Simple linear debugging"
+      ]
+     },
+     "right": {
+      "head": "Asynchronous Model",
+      "items": [
+       "Interleaved concurrency",
+       "Non-blocking I/O operations",
+       "Max task latency max(T1, T2)",
+       "Requires Event Loop control"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Sync model में total execution time हर task ke individual waiting times का simple sum होता है।",
+       "en": "Sync model mein total execution time har task ke individual waiting times ka simple sum hota hai."
+      },
+      {
+       "hi": "Async model में total execution time longest running task के duration के equal होता है।",
+       "en": "Async model mein total execution time longest running task ke duration ke equal hota hai."
+      },
+      {
+       "hi": "Sync execution memory footprint mein safe dikhta hai par throughput scale par completely collapse ho jata hai।",
+       "en": "Sync execution memory footprint mein safe dikhta hai par throughput scale par completely collapse ho jata hai."
+      },
+      {
+       "hi": "Async model low RAM consumption ke sath thousands of concurrent AI agent requests gracefully handle karta hai।",
+       "en": "Async model low RAM consumption ke sath thousands of concurrent AI agent requests gracefully handle karta hai."
+      },
+      {
+       "hi": "Lekin async code trace karna thoda complex hota hai kyunki sequential stack trace directly predict nahi hota।",
+       "en": "Lekin async code trace karna thoda complex hota hai kyunki sequential stack trace directly predict nahi hota."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Asynchronous Non-blocking Code",
+     "lang": "python",
+     "code": "import asyncio\nimport time\n\nasync def fetch_llm(prompt_id):\n    print(f\"Start prompt {prompt_id}\")\n    await asyncio.sleep(2)\n    print(f\"End prompt {prompt_id}\")\n\nasync def main():\n    tasks = [fetch_llm(i) for i in range(1, 4)]\n    await asyncio.gather(*tasks)\n\nstart = time.perf_counter()\nasyncio.run(main())\nprint(f\"Total: {time.perf_counter() - start:.2f}s\")",
+     "output": "Start prompt 1\nStart prompt 2\nStart prompt 3\nEnd prompt 1\nEnd prompt 2\nEnd prompt 3\nTotal: 2.01s",
+     "say": [
+      {
+       "hi": "अब उसी code को standard library asyncio का use करके asynchronous paradigm में rewrite किया गया है।",
+       "en": "Ab usi code ko standard library asyncio ka use karke asynchronous paradigm mein rewrite kiya gaya hai."
+      },
+      {
+       "hi": "Line four पर हमने async def keyword use किया है, जिससे यह regular function नहीं balki coroutine बन गया।",
+       "en": "Line four par humne async def keyword use kiya hai, jisse yeh regular function nahi balki coroutine ban gaya."
+      },
+      {
+       "hi": "Line six पर await asyncio sleep two लिखा है, जो Event Loop को signal deta hai ki control release karo।",
+       "en": "Line six par await asyncio sleep two likha hai, jo Event Loop ko signal deta hai ki control release karo."
+      },
+      {
+       "hi": "Line ten par asyncio gather teeno coroutines ko concurrently schedule karke unka wait karta hai।",
+       "en": "Line ten par asyncio gather teeno coroutines ko concurrently schedule karke unka wait karta hai."
+      },
+      {
+       "hi": "Output dekhiye, Prompt one, two, aur three lagbhag simultaneously start hue aur exactly two seconds mein complete hue।",
+       "en": "Output dekhiye, Prompt one, two, aur three lagbhag simultaneously start hue aur exactly two seconds mein complete hue."
+      },
+      {
+       "hi": "Jahan pehle six seconds lage the, wahi kaam concurrent I/O overlap ki wajah se do second mein ho gaya।",
+       "en": "Jahan pehle six seconds lage the, wahi kaam concurrent I/O overlap ki wajah se do second mein ho gaya."
+      }
+     ]
+    },
+    {
+     "type": "flow",
+     "title": "Async Concurrency Execution Flow",
+     "steps": [
+      "Prompt 1 starts & yields",
+      "Prompt 2 starts & yields",
+      "Prompt 3 starts & yields",
+      "Timers run parallel",
+      "Event loop wakes tasks"
+     ],
+     "say": [
+      {
+       "hi": "Is flow diagram ko dhyan se samajhiye ki single thread par background mein kya hua।",
+       "en": "Is flow diagram ko dhyan se samajhiye ki single thread par background mein kya hua."
+      },
+      {
+       "hi": "Jaise hi Prompt one ne await encounter kiya, usne event loop ko pause point submit kar diya।",
+       "en": "Jaise hi Prompt one ne await encounter kiya, usne event loop ko pause point submit kar diya."
+      },
+      {
+       "hi": "Event loop ne microsecond mein Prompt two ko trigger kiya, phir wahi cycle Prompt three ke sath hua।",
+       "en": "Event loop ne microsecond mein Prompt two ko trigger kiya, phir wahi cycle Prompt three ke sath hua."
+      },
+      {
+       "hi": "OS kernel level par teeno network timers concurrently tick kar rahe the, single thread idle nahi baitha।",
+       "en": "OS kernel level par teeno network timers concurrently tick kar rahe the, single thread idle nahi baitha."
+      },
+      {
+       "hi": "Do second hote hi loop ne har task ko resume kiya aur response pipeline process complete kar di।",
+       "en": "Do second hote hi loop ne har task ko resume kiya aur response pipeline process complete kar di."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "bullets",
+     "title": "Common Pitfalls: Sync inside Async",
+     "bullets": [
+      "time.sleep blocks event loop",
+      "requests library blocks async code",
+      "Use httpx or aiohttp instead",
+      "Async is not multi-threading"
+     ],
+     "say": [
+      {
+       "hi": "Freshers ki sabse badi galti hoti hai async function ke andar blocking code jaise time sleep call kar dena।",
+       "en": "Freshers ki sabse badi galti hoti hai async function ke andar blocking code jaise time sleep call kar dena."
+      },
+      {
+       "hi": "Agar aapne async def ke andar time sleep chalaya, to poora event loop freeze ho jayega aur baki tasks block ho jayenge।",
+       "en": "Agar aapne async def ke andar time sleep chalaya, to poora event loop freeze ho jayega aur baki tasks block ho jayenge."
+      },
+      {
+       "hi": "Isi tarah popular library requests purely synchronous hai, jo async FastAPI application ka performance barbad kar deti hai।",
+       "en": "Isi tarah popular library requests purely synchronous hai, jo async FastAPI application ka performance barbad kar deti hai."
+      },
+      {
+       "hi": "Production code mein hamesha non-blocking libraries jaise httpx ya aiohttp ka upyog karna mandatory hota hai।",
+       "en": "Production code mein hamesha non-blocking libraries jaise httpx ya aiohttp ka upyog karna mandatory hota hai."
+      },
+      {
+       "hi": "Hamesha rule yaad rakhiye: Async codebase ke andar ek bhi blocking function call pore throughput ko sync bana deta hai।",
+       "en": "Hamesha rule yaad rakhiye: Async codebase ke andar ek bhi blocking function call poore throughput ko sync bana deta hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "compare",
+     "title": "When to Use Async vs Sync?",
+     "left": {
+      "head": "I/O Bound (Use Async)",
+      "items": [
+       "OpenAI / LLM API calls",
+       "Database queries (asyncpg)",
+       "Web crawling & scraping",
+       "Microservices HTTP calls"
+      ]
+     },
+     "right": {
+      "head": "CPU Bound (Do NOT use Async)",
+      "items": [
+       "Matrix math & embeddings",
+       "PyTorch model inference",
+       "Heavy JSON data parsing",
+       "Video / Image processing"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Interviewers aksar puchte hain ki kya async use karne se machine learning model ki training fast ho jayegi?",
+       "en": "Interviewers aksar puchte hain ki kya async use karne se machine learning model ki training fast ho jayegi?"
+      },
+      {
+       "hi": "Aapka direct aur crisp answer hona chahiye: bilkul nahi, async sirf I/O bound operations ke liye effective hai।",
+       "en": "Aapka direct aur crisp answer hona chahiye: bilkul nahi, async sirf I/O bound operations ke liye effective hai."
+      },
+      {
+       "hi": "CPU bound tasks jaise tensor dot products ya image resizing mein CPU already fully occupied rehta hai।",
+       "en": "CPU bound tasks jaise tensor dot products ya image resizing mein CPU already fully occupied rehta hai."
+      },
+      {
+       "hi": "Wahan task yield karne ka koi waiting time nahi hota, isliye async se ulta event loop ka overhead jud jayega।",
+       "en": "Wahan task yield karne ka koi waiting time nahi hota, isliye async se ulta event loop ka overhead jud jayega."
+      },
+      {
+       "hi": "AI engineering mein Async LLM API calls, embeddings indexing, aur vector DB queries ke liye golden standard hai।",
+       "en": "AI engineering mein Async LLM API calls, embeddings indexing, aur vector DB queries ke liye golden standard hai."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### Week 2 - Day 11 (Part 1/6): Synchronous vs Asynchronous in Python\n\nAI applications (RAG systems, LLM agent workflows, vector database retrievers) spend over 80-90% of their execution time waiting on network calls over HTTP/REST or gRPC. Understanding synchronous versus asynchronous code is critical to scaling these systems without blowing up infrastructure costs.\n\n---\n\n### 1. Kyun? (The Real Problem)\nSynchronous execution follows a strict sequential order:\n- **Thread Blocking:** When an I/O operation (API call, DB fetch) starts, the running thread freezes until data arrives from the socket.\n- **Linear Latency Accumulation:** If 10 LLM prompts take 2 seconds each, total time = $10 \\times 2 = 20$ seconds.\n- **Poor Resource Utilization:** CPU utilization stays near 0-1% while the server is stalled waiting on external services.\n\n---\n\n### 2. Kya? (Core Definition)\n- **Synchronous (Sync):** Blocking execution. Statement `B` cannot execute until Statement `A` completes and returns control.\n- **Asynchronous (Async):** Non-blocking cooperative concurrency on a single thread. When a coroutine hits an `await` point (I/O wait), it yields execution back to the **Event Loop**, allowing other ready tasks to execute.\n\n#### Sync vs Async Latency Comparison\n| Feature | Synchronous | Asynchronous |\n| :--- | :--- | :--- |\n| **Concurrency** | One task per thread | Many tasks interleaved on single thread |\n| **I/O Handling** | Thread blocks (sleeps) | Non-blocking via OS event demultiplexer |\n| **Latency (N calls)** | $T_1 + T_2 + \\dots + T_N$ | $\\max(T_1, T_2, \\dots, T_N)$ |\n| **Best for** | Simple CLI scripts, CPU tasks | API calls, Web scraping, RAG pipelines |\n\n---\n\n### 3. Setup Commands (Windows & Linux)\nEnsure Python 3.10+ is installed.\n\n```bash\n# Check python version\npython --version\n\n# Create a dedicated virtual environment\n# Windows\npython -m venv venv\n.\\venv\\Scripts\\activate\n\n# Linux / macOS\npython3 -m venv venv\nsource venv/bin/activate\n\n# Install non-blocking HTTP client\npip install httpx asyncio\n```\n\n---\n\n### 4. Kaise? (Code Demonstration)\n\n#### A. The Synchronous Blocking Way (Anti-pattern for I/O)\n```python\nimport time\n\ndef fetch_user_data(user_id: int):\n    print(f\"[Sync] Starting request for user {user_id}\")\n    time.sleep(2)  # Simulates 2s LLM/Network latency\n    print(f\"[Sync] Completed request for user {user_id}\")\n\nstart_time = time.perf_counter()\nfor uid in range(1, 4):\n    fetch_user_data(uid)\n\nprint(f\"Sync Total Time: {time.perf_counter() - start_time:.2f}s\")\n# Output: 6.01s\n```\n\n#### B. The Asynchronous Non-blocking Way\n```python\nimport asyncio\nimport time\n\nasync def fetch_user_data_async(user_id: int):\n    print(f\"[Async] Starting request for user {user_id}\")\n    await asyncio.sleep(2)  # Non-blocking yield to Event Loop\n    print(f\"[Async] Completed request for user {user_id}\")\n\nasync def main():\n    # Schedule tasks concurrently\n    tasks = [fetch_user_data_async(uid) for uid in range(1, 4)]\n    await asyncio.gather(*tasks)\n\nstart_time = time.perf_counter()\nasyncio.run(main())\nprint(f\"Async Total Time: {time.perf_counter() - start_time:.2f}s\")\n# Output: 2.01s\n```\n\n---\n\n### 5. Common Galti\n* **Galti:** Async function ke andar blocking library use karna jaise `requests.get()` ya `time.sleep()`.\n* **Consequence:** `time.sleep()` pure OS thread ko lock kar deta hai. Event Loop freeze ho jata hai, aur saare concurrent tasks pause ho jaate hain.\n* **Fix:** `time.sleep()` ki jagah `await asyncio.sleep()`, aur `requests` ki jagah `httpx.AsyncClient` use karein.\n\n---\n\n### 6. Interview Mein\n* **Question:** *\"Kya async Python multi-core parallelism provide karta hai? Kya ye CPU-bound computations ko fast karega?\"*\n* **Answer:** *\"Nahi. Async Python (`asyncio`) single-threaded cooperative multitasking model par kaam karta hai jo Python ke GIL (Global Interpreter Lock) ke under single core par chalta hai. Ye I/O-bound operations (network latency, disk read) ko concurrent banata hai. CPU-bound tasks (tensor operations, matrix multiplication) ke liye hume `multiprocessing` ya ProcessPoolExecutor use karna padta hai.\"*"
+  },
+  {
+   "point": "asyncio, async/await",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Asyncio aur Async/Await Introduction",
+     "bullets": [
+      "Python ka async framework",
+      "Non-blocking I/O operations",
+      "Single-threaded concurrent execution",
+      "Event loop core mechanism"
+     ],
+     "say": [
+      {
+       "hi": "अब हम asyncio aur async/await keywords ke core concepts ko detail mein samjhenge।",
+       "en": "Ab hum asyncio aur async/await keywords ke core concepts ko detail mein samjhenge."
+      },
+      {
+       "hi": "Python mein single thread par multiple tasks chalane ke liye ye sabse important tool hai.",
+       "en": "Python mein single thread par multiple tasks chalane ke liye ye sabse important tool hai."
+      },
+      {
+       "hi": "Jab program kisi slow network call par rukta hai, toh event loop doosra task utha leta hai.",
+       "en": "Jab program kisi slow network call par rukta hai, toh event loop doosra task utha leta hai."
+      },
+      {
+       "hi": "Isse hamara CPU idle nahi baithta aur resources ka efficient use hota hai.",
+       "en": "Isse hamara CPU idle nahi baithta aur resources ka efficient use hota hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "flow",
+     "title": "Event Loop Execution Flow",
+     "steps": [
+      "Start Event Loop",
+      "Schedule Async Tasks",
+      "Await I/O Block",
+      "Switch Task Context",
+      "Complete All Tasks"
+     ],
+     "say": [
+      {
+       "hi": "Ye diagram dekho, event loop kaise kaam karta hai ye samajhne ke liye.",
+       "en": "Ye diagram dekho, event loop kaise kaam karta hai ye samajhne ke liye."
+      },
+      {
+       "hi": "Sabse pehle event loop start hota hai aur task schedule kiye jaate hain.",
+       "en": "Sabse pehle event loop start hota hai aur task schedule kiye jaate hain."
+      },
+      {
+       "hi": "Jaise hi koi task await keyword par rukta hai, loop turant doosre task par switch kar jata hai.",
+       "en": "Jaise hi koi task await keyword par rukta hai, loop turant doosre task par switch kar jata hai."
+      },
+      {
+       "hi": "Jab pehla task ka I/O complete hota hai, wo wapas queue mein aa jata hai.",
+       "en": "Jab pehla task ka I/O complete hota hai, wo wapas queue mein aa jata hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Basic Async Function Setup",
+     "lang": "python",
+     "code": "import asyncio\n\nasync def fetch_data():\n    print(\"Fetching...\")\n    await asyncio.sleep(2)\n    print(\"Received!\")\n    return {\"data\": 100}\n\nasync def main():\n    result = await fetch_data()\n    print(result)\n\nasyncio.run(main())",
+     "output": "Fetching...\nReceived!\n{'data': 100}",
+     "say": [
+      {
+       "hi": "Yahan humne ek basic async function banaya hai async def keyword ka use karke.",
+       "en": "Yahan humne ek basic async function banaya hai async def keyword ka use karke."
+      },
+      {
+       "hi": "Aise function ko coroutine kehte hain, jo seedhe call karne par execute nahi hota.",
+       "en": "Aise function ko coroutine kehte hain, jo seedhe call karne par execute nahi hota."
+      },
+      {
+       "hi": "Await keyword batata hai ki yahan program ruk sakta hai jab tak data na aaye.",
+       "en": "Await keyword batata hai ki yahan program ruk sakta hai jab tak data na aaye."
+      },
+      {
+       "hi": "Last mein asyncio.run(main()) is poore event loop ko start karta hai.",
+       "en": "Last mein asyncio.run(main()) is poore event loop ko start karta hai."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Real Life UPI API Example",
+     "bullets": [
+      "Multiple bank API calls",
+      "Check SBI, HDFC, ICICI balance",
+      "Concurrent execution saves time",
+      "Handle responses asynchronously"
+     ],
+     "say": [
+      {
+       "hi": "Chalo ek real life UPI payment example dekhte hain jahan multiple banks se balance check karna hai.",
+       "en": "Chalo ek real life UPI payment example dekhte hain jahan multiple banks se balance check karna hai."
+      },
+      {
+       "hi": "Agar hum sync tareeqe se karein, toh ek ke baad ek bank check hoga, time zyaada lagega.",
+       "en": "Agar hum sync tareeqe se karein, toh ek ke baad ek bank check hoga, time zyaada lagega."
+      },
+      {
+       "hi": "Async se hum sabhi banks ko ek sath request bhej sakte hain.",
+       "en": "Async se hum sabhi banks ko ek sath request bhej sakte hain."
+      },
+      {
+       "hi": "Isse user ka UPI app super fast response deta hai.",
+       "en": "Isse user ka UPI app super fast response deta hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Concurrent UPI Balance Check",
+     "lang": "python",
+     "code": "import asyncio\n\nasync def check_bank(name, delay):\n    print(f\"Checking {name}...\")\n    await asyncio.sleep(delay)\n    print(f\"{name} checked!\")\n    return f\"{name}: Success\"\n\nasync def main():\n    results = await asyncio.gather(\n        check_bank(\"SBI\", 2),\n        check_bank(\"HDFC\", 1),\n        check_bank(\"ICICI\", 3)\n    )\n    print(results)\n\nasyncio.run(main())",
+     "output": "Checking SBI...\nChecking HDFC...\nChecking ICICI...\nHDFC checked!\nSBI checked!\nICICI checked!\n['SBI: Success', 'HDFC: Success', 'ICICI: Success']",
+     "say": [
+      {
+       "hi": "Is code mein humne asyncio.gather() ka use kiya hai multiple coroutines ko ek sath chalane ke liye.",
+       "en": "Is code mein humne asyncio.gather() ka use kiya hai multiple coroutines ko ek sath chalane ke liye."
+      },
+      {
+       "hi": "HDFC 1 second mein, SBI 2 seconds mein, aur ICICI 3 seconds mein response deta hai.",
+       "en": "HDFC 1 second mein, SBI 2 seconds mein, aur ICICI 3 seconds mein response deta hai."
+      },
+      {
+       "hi": "Output dekho, sabhi banks ki checking ek sath shuru hui hai.",
+       "en": "Output dekho, sabhi banks ki checking ek sath shuru hui hai."
+      },
+      {
+       "hi": "Poora kaam sirf 3 seconds mein ho gaya, na ki 2 plus 1 plus 3 yani 6 seconds mein.",
+       "en": "Poora kaam sirf 3 seconds mein ho gaya, na ki 2 plus 1 plus 3 yani 6 seconds mein."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Sync vs Async UPI Execution",
+     "left": {
+      "head": "Synchronous (Blocking)",
+      "items": [
+       "Sequential execution flow",
+       "One bank at a time",
+       "Total time 6 seconds",
+       "Wastes CPU waiting time"
+      ]
+     },
+     "right": {
+      "head": "Asynchronous (Non-Blocking)",
+      "items": [
+       "Concurrent execution flow",
+       "All banks checked together",
+       "Total time 3 seconds",
+       "Optimal resource utilization"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Is comparison table se clear ho jata hai ki async approach kitna behtar hai.",
+       "en": "Is comparison table se clear ho jata hai ki async approach kitna behtar hai."
+      },
+      {
+       "hi": "Sync code line by line chalta hai, jab tak ek bank ka data na aaye, doosra shuru nahi hota.",
+       "en": "Sync code line by line chalta hai, jab tak ek bank ka data na aaye, doosra shuru nahi hota."
+      },
+      {
+       "hi": "Async code event loop ki madad se sabhi requests ko parallelly process karta hai.",
+       "en": "Async code event loop ki madad se sabhi requests ko parallelly process karta hai."
+      },
+      {
+       "hi": "Production level AI apps aur LLM agent systems mein humesha async code hi use hota hai.",
+       "en": "Production level AI apps aur LLM agent systems mein humesha async code hi use hota hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Handling Exceptions in Async",
+     "lang": "python",
+     "code": "import asyncio\n\nasync def faulty_api():\n    await asyncio.sleep(1)\n    raise ValueError(\"API Down\")\n\nasync def main():\n    try:\n        await faulty_api()\n    except ValueError as e:\n        print(f\"Caught error: {e}\")\n\nasyncio.run(main())",
+     "output": "Caught error: API Down",
+     "say": [
+      {
+       "hi": "Production code mein errors aa sakte hain, isliye async code mein try-except block lagana zaroori hai.",
+       "en": "Production code mein errors aa sakte hain, isliye async code mein try-except block lagana zaroori hai."
+      },
+      {
+       "hi": "Yahan faulty_api function ek ValueError raise karta hai 1 second ke baad.",
+       "en": "Yahan faulty_api function ek ValueError raise karta hai 1 second ke baad."
+      },
+      {
+       "hi": "Humne await expression ko try block ke andar rakha hai taaki error catch ho sake.",
+       "en": "Humne await expression ko try block ke andar rakha hai taaki error catch ho sake."
+      },
+      {
+       "hi": "Yehi tarika hai robust AI applications banane ka jisme network failures handle ho sakein.",
+       "en": "Yehi tarika hai robust AI applications banane ka jisme network failures handle ho sakein."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Summary aur Best Practices",
+     "bullets": [
+      "Always use async for network I/O",
+      "Never block event loop with sync code",
+      "Use asyncio.gather for multiple tasks",
+      "Handle exceptions properly with try-except"
+     ],
+     "say": [
+      {
+       "hi": "Aaj ke session mein humne asyncio aur async/await syntax ko poori detail mein samajh liya hai.",
+       "en": "Aaj ke session mein humne asyncio aur async/await syntax ko poori detail mein samajh liya hai."
+      },
+      {
+       "hi": "Yaad rakho, async code likhte waqt kabhi bhi blocking sync libraries use mat karo.",
+       "en": "Yaad rakho, async code likhte waqt kabhi bhi blocking sync libraries use mat karo."
+      },
+      {
+       "hi": "Agar blocking code chalana hi pade, toh run_in_executor ka use karna padta hai.",
+       "en": "Agar blocking code chalana hi pade, toh run_in_executor ka use karna padta hai."
+      },
+      {
+       "hi": "Ab agle hisse mein hum advanced concurrency patterns aur queues ke baare mein padhenge.",
+       "en": "Ab agle hisse mein hum advanced concurrency patterns aur queues ke baare mein padhenge."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### Week 2: Python Pro - Day 11: Async Python (asyncio, async/await)\n\n### Introduction to Asyncio\nPython's `asyncio` is a library to write concurrent code using the `async/await` syntax. It serves as a foundation for multiple Python asynchronous frameworks that provide high-performance network and web-servers, database connection libraries, distributed task queues, etc.\n\n### Core Concepts\n- **Coroutine**: A function defined with `async def` that can be paused and resumed.\n- **Event Loop**: The central execution device in `asyncio` that manages and distributes the execution of different tasks.\n- **Await**: An expression that pauses the execution of the coroutine until the result is ready, allowing other tasks to run.\n\n### Code Example: Basic Coroutine\n```python\nimport asyncio\n\nasync def fetch_data():\n    print(\"Fetching...\")\n    await asyncio.sleep(2)\n    print(\"Received!\")\n    return {\"data\": 100}\n\nasync def main():\n    result = await fetch_data()\n    print(result)\n\nasyncio.run(main())\n```\n\n### Real-life Example: Concurrent UPI Payment Check\n```python\nimport asyncio\n\nasync def check_bank(name, delay):\n    print(f\"Checking {name}...\")\n    await asyncio.sleep(delay)\n    print(f\"{name} checked!\")\n    return f\"{name}: Success\"\n\nasync def main():\n    results = await asyncio.gather(\n        check_bank(\"SBI\", 2),\n        check_bank(\"HDFC\", 1),\n        check_bank(\"ICICI\", 3)\n    )\n    print(results)\n\nasyncio.run(main())\n```\n\n### Common Galti\n- **Blocking the Event Loop**: Using synchronous blocking functions (like standard `time.sleep()` or heavy CPU loops) inside an async function. Always use `asyncio.sleep()` and async libraries (like `httpx` instead of `requests`).\n\n### Interview Mein Kaise Poocha Jaata Hai\n- **Q**: What is the difference between `asyncio.gather()` and `asyncio.create_task()`?\n- **Answer**: `asyncio.gather()` is used to run multiple coroutines concurrently and wait for all of them to complete, returning a list of results. `asyncio.create_task()` is used to schedule a coroutine immediately as a Task in the background while the event loop continues to execute other code statements."
+  },
+  {
+   "point": "event loop",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Event Loop Kya Hai",
+     "bullets": [
+      "Core engine of async python",
+      "Single threaded execution model",
+      "Manages task queue continuously",
+      "Swaps tasks during I/O wait"
+     ],
+     "say": [
+      {
+       "hi": "Event loop async Python ka central engine hota hai jo saare tasks ko manage karta hai.",
+       "en": "Event loop async Python ka central engine hota hai jo saare tasks ko manage karta hai."
+      },
+      {
+       "hi": "Ye ek single thread par kaam karta hai par blocking operations hone par doosre task par switch ho jata hai.",
+       "en": "Ye ek single thread par kaam karta hai par blocking operations hone par doosre task par switch ho jata hai."
+      },
+      {
+       "hi": "Jab Zomato API ka response aana baaki hota hai, event loop baaki orders process kar raha hota hai.",
+       "en": "Jab Zomato API ka response aana baaki hota hai, event loop baaki orders process kar raha hota hai."
+      },
+      {
+       "hi": "Isi mechanism ko hum non-blocking I/O aur cooperative multitasking kehte hain.",
+       "en": "Isi mechanism ko hum non-blocking I/O aur cooperative multitasking kehte hain."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "flow",
+     "title": "Event Loop Cycle",
+     "steps": [
+      "Get Next Task",
+      "Execute Until Yield",
+      "Check I/O Ready",
+      "Resume Task"
+     ],
+     "say": [
+      {
+       "hi": "Event loop ka kaam ek infinite loop ki tarah chalta rehta hai jab tak program chal raha hai.",
+       "en": "Event loop ka kaam ek infinite loop ki tarah chalta rehta hai jab tak program chal raha hai."
+      },
+      {
+       "hi": "Pehle ye queue se agla task uthata hai aur usse execute karna shuru karta hai.",
+       "en": "Pehle ye queue se agla task uthata hai aur usse execute karna shuru karta hai."
+      },
+      {
+       "hi": "Jaise hi await keyword milta hai, loop us task ko pause karke doosre task par chala jata hai.",
+       "en": "Jaise hi await keyword milta hai, loop us task ko pause karke doosre task par chala jata hai."
+      },
+      {
+       "hi": "Jab I/O operation complete ho jata hai, task ko wapas queue mein daal diya jata hai.",
+       "en": "Jab I/O operation complete ho jata hai, task ko wapas queue mein daal diya jata hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Running Event Loop Explicitly",
+     "lang": "python",
+     "code": "import asyncio\n\nasync def fetch_data():\n    print('Fetching...')\n    await asyncio.sleep(1)\n    print('Received')\n    return {'status': 200}\n\nloop = asyncio.get_event_loop()\nres = loop.run_until_complete(\n    fetch_data()\n)\nprint(res)",
+     "output": "Fetching...\nReceived\n{'status': 200}",
+     "say": [
+      {
+       "hi": "Purane Python versions mein event loop ko manually get karna padta tha.",
+       "en": "Purane Python versions mein event loop ko manually get karna padta tha."
+      },
+      {
+       "hi": "Yahan asyncio.get_event_loop() se hum current loop ka reference lete hain.",
+       "en": "Yahan asyncio.get_event_loop() se hum current loop ka reference lete hain."
+      },
+      {
+       "hi": "loop.run_until_complete() method coroutine ko run karta hai aur loop tab tak chalta hai jab tak task khatam na ho.",
+       "en": "loop.run_until_complete() method coroutine ko run karta hai aur loop tab tak chalta hai jab tak task khatam na ho."
+      },
+      {
+       "hi": "Modern Python 3.7+ mein asyncio.run() use hota hai jo ye sab andar se khud manage kar leta hai.",
+       "en": "Modern Python 3.7+ mein asyncio.run() use hota hai jo ye sab andar se khud manage kar leta hai."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "asyncio.run() vs get_event_loop()",
+     "left": {
+      "head": "asyncio.run()",
+      "items": [
+       "Python 3.7+",
+       "Creates new loop",
+       "Closes loop automatically",
+       "Recommended approach"
+      ]
+     },
+     "right": {
+      "head": "get_event_loop()",
+      "items": [
+       "Legacy approach",
+       "Deprecation warnings in 3.10+",
+       "Manual management needed",
+       "Used in libraries"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Dono tareeqon mein kya farq hai, ye samajhna interview ke liye zaroori hai.",
+       "en": "Dono tareeqon mein kya farq hai, ye samajhna interview ke liye zaroori hai."
+      },
+      {
+       "hi": "asyncio.run() ek high level API hai jo naya event loop banata hai, task run karta hai aur loop close bhi karta hai.",
+       "en": "asyncio.run() ek high level API hai jo naya event loop banata hai, task run karta hai aur loop close bhi karta hai."
+      },
+      {
+       "hi": "get_event_loop() low level tareeqa hai jo ab deprecated ho raha hai kuch scenarios mein.",
+       "en": "get_event_loop() low level tareeqa hai jo ab deprecated ho raha hai kuch scenarios mein."
+      },
+      {
+       "hi": "Hamesha modern code likhte waqt asyncio.run() ka hi use karna chahiye.",
+       "en": "Hamesha modern code likhte waqt asyncio.run() ka hi use karna chahiye."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Multiple Tasks in Event Loop",
+     "lang": "python",
+     "code": "import asyncio\n\nasync def task_one():\n    await asyncio.sleep(2)\n    print('Task 1 done')\n\nasync def task_two():\n    await asyncio.sleep(1)\n    print('Task 2 done')\n\nasync def main():\n    t1 = asyncio.create_task(task_one())\n    t2 = asyncio.create_task(task_two())\n    await t1\n    await t2\n\nasyncio.run(main())",
+     "output": "Task 2 done\nTask 1 done",
+     "say": [
+      {
+       "hi": "Ab dekhte hain ki event loop ek sath multiple tasks ko kaise schedule karta hai.",
+       "en": "Ab dekhte hain ki event loop ek sath multiple tasks ko kaise schedule karta hai."
+      },
+      {
+       "hi": "asyncio.create_task() function coroutine ko ek background task mein convert kar deta hai.",
+       "en": "asyncio.create_task() function coroutine ko ek background task mein convert kar deta hai."
+      },
+      {
+       "hi": "Task 1 ko 2 second ka sleep diya hai aur Task 2 ko 1 second ka.",
+       "en": "Task 1 ko 2 second ka sleep diya hai aur Task 2 ko 1 second ka."
+      },
+      {
+       "hi": "Output mein Task 2 pehle print hota hai kyunki uska sleep time kam tha, yehi non-blocking magic hai.",
+       "en": "Output mein Task 2 pehle print hota hai kyunki uska sleep time kam tha, yehi non-blocking magic hai."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Common Galti in Event Loop",
+     "bullets": [
+      "Blocking calls inside async function",
+      "Using time.sleep instead of asyncio.sleep",
+      "Forgetting to await coroutines",
+      "Creating tasks without running loop"
+     ],
+     "say": [
+      {
+       "hi": "Event loop ke sath kaam karte waqt developers aksar kuch common galtiyan kar dete hain.",
+       "en": "Event loop ke sath kaam karte waqt developers aksar kuch common galtiyan kar dete hain."
+      },
+      {
+       "hi": "Agar tum async function ke andar standard time.sleep() use karoge toh poora thread block ho jayega.",
+       "en": "Agar tum async function ke andar standard time.sleep() use karoge toh poora thread block ho jayega."
+      },
+      {
+       "hi": "Hamesha asyncio.sleep() ka use karna chahiye taaki event loop baaki tasks ko chala sake.",
+       "en": "Hamesha asyncio.sleep() ka use karna chahiye taaki event loop baaki tasks ko chala sake."
+      },
+      {
+       "hi": "Dusri galti coroutine ko call karke await na lagana hai, jisse RuntimeWarning milta hai.",
+       "en": "Dusri galti coroutine ko call karke await na lagana hai, jisse RuntimeWarning milta hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "bullets",
+     "title": "Interview Question on Event Loop",
+     "bullets": [
+      "Q: How does event loop achieve concurrency?",
+      "A: Single threaded cooperative multitasking",
+      "Q: Can it speed up CPU bound tasks?",
+      "A: No, use multiprocessing instead"
+     ],
+     "say": [
+      {
+       "hi": "Interview mein event loop par aksar yeh sawaal pucha jata hai ki kya ye CPU bound tasks fast karta hai.",
+       "en": "Interview mein event loop par aksar yeh sawaal pucha jata hai ki kya ye CPU bound tasks fast karta hai."
+      },
+      {
+       "hi": "Iska jawab hai ki event loop sirf I/O bound tasks ke liye hota hai, jaise database queries ya API calls.",
+       "en": "Iska jawab hai ki event loop sirf I/O bound tasks ke liye hota hai, jaise database queries ya API calls."
+      },
+      {
+       "hi": "CPU bound tasks ke liye, jaise heavy machine learning computations, hume multiprocessing use karni padti hai.",
+       "en": "CPU bound tasks ke liye, jaise heavy machine learning computations, hume multiprocessing use karni padti hai."
+      },
+      {
+       "hi": "Ye clear conceptual clarity hona ek senior AI engineer ke liye bahut zaroori hai.",
+       "en": "Ye clear conceptual clarity hona ek senior AI engineer ke liye bahut zaroori hai."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### Day 11: Async Python - Event Loop\n\nEvent loop is the core engine of Python's `asyncio` library. It manages and distributes the execution of different tasks on a single thread using cooperative multitasking.\n\n### Key Concepts\n- **Single Threaded Concurrency**: No actual parallel CPU threads are created; instead, execution switches during I/O waits.\n- **Task Queue**: Maintains a queue of tasks ready to run or waiting for I/O.\n- **Cooperative Multitasking**: Tasks explicitly yield control using `await`.\n\n### Code Example: Multiple Tasks\n```python\nimport asyncio\n\nasync def fetch_user():\n    await asyncio.sleep(1)\n    return \"User data fetched\"\n\nasync def fetch_orders():\n    await asyncio.sleep(2)\n    return \"Orders fetched\"\n\nasync def main():\n    t1 = asyncio.create_task(fetch_user())\n    t2 = asyncio.create_task(fetch_orders())\n    \n    res1 = await t1\n    res2 = await t2\n    print(res1, res2)\n\nasyncio.run(main())\n```\n\n### Setup Commands (Windows / Linux)\n```bash\n# Python installation check\npython --version\n\n# Run async script\npython script.py\n```\n\n### Common Galti\nUsing synchronous blocking libraries (like standard `requests` or `time.sleep()`) inside an async function. This blocks the entire event loop, defeating the purpose of asynchronous programming.\n\n### Interview Mein Kaise Poocha Jaata Hai\n**Q:** How does the event loop handle concurrency without multiple threads?\n**Ans:** The event loop runs in a single thread and uses non-blocking I/O operations along with the `await` keyword. When a task hits an I/O wait, it yields control back to the event loop, which immediately switches to execute another ready task in the queue."
+  },
+  {
+   "point": "asyncio.gather",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Kyun Zaroorat Hai asyncio.gather ki",
+     "bullets": [
+      "Multiple API calls ek saath karni hain",
+      "Akele await lagane se kaam slow hota hai",
+      "Zomato multiple restaurants se data laana hai",
+      "Sequential execution time waste karta hai production mein"
+     ],
+     "say": [
+      {
+       "hi": "Jab tumhe Zomato ke liye ek saath teen restaurants se menu fetch karna ho, toh akele await se kaam nahi chalega.",
+       "en": "Jab tumhe Zomato ke liye ek saath teen restaurants se menu fetch karna ho, toh akele await se kaam nahi chalega."
+      },
+      {
+       "hi": "Agar tum ek ke baad ek await karoge, toh time teen guna lag jayega aur user wait karega.",
+       "en": "Agar tum ek ke baad ek await karoge, toh time teen guna lag jayega aur user wait karega."
+      },
+      {
+       "hi": "Real production systems mein hume saari asynchronous coroutines ko parallel mein run karna padta hai.",
+       "en": "Real production systems mein hume saari asynchronous coroutines ko parallel mein run karna padta hai."
+      },
+      {
+       "hi": "Yahi problem solve karne ke liye Python mein asyncio.gather ka use kiya jata hai.",
+       "en": "Yahi problem solve karne ke liye Python mein asyncio.gather ka use kiya jata hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "flow",
+     "title": "asyncio.gather Execution Flow",
+     "steps": [
+      "Create Coroutines",
+      "Pass to gather",
+      "Run Concurrently",
+      "Collect Results List"
+     ],
+     "say": [
+      {
+       "hi": "Ab samajhte hain ki asyncio.gather internally kaise execute hota hai step by step.",
+       "en": "Ab samajhte hain ki asyncio.gather internally kaise execute hota hai step by step."
+      },
+      {
+       "hi": "Pehle tum multiple coroutine objects create karte ho bina await lagaye.",
+       "en": "Pehle tum multiple coroutine objects create karte ho bina await lagaye."
+      },
+      {
+       "hi": "Phir un sabhi coroutines ko asyncio.gather ke andar as arguments pass kar dete ho.",
+       "en": "Phir un sabhi coroutines ko asyncio.gather ke andar as arguments pass kar dete ho."
+      },
+      {
+       "hi": "Event loop unhe concurrently run karta hai aur saare results ki list ek saath return hoti hai.",
+       "en": "Event loop unhe concurrently run karta hai aur saare results ki list ek saath return hoti hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Zomato Restaurant Data Fetch Example",
+     "lang": "python",
+     "code": "import asyncio\nimport time\n\nasync def fetch_menu(rest_id):\n    print(f\"Fetching {rest_id}\")\n    await asyncio.sleep(1)\n    return f\"Menu from {rest_id}\"\n\nasync def main():\n    start = time.time()\n    results = await asyncio.gather(\n        fetch_menu(\"R1\"),\n        fetch_menu(\"R2\"),\n        fetch_menu(\"R3\")\n    )\n    print(results)\n    print(f\"Time: {time.time() - start:.2f}s\")\n\nasyncio.run(main())",
+     "output": "Fetching R1\nFetching R2\nFetching R3\n['Menu from R1', 'Menu from R2', 'Menu from R3']\nTime: 1.00s",
+     "say": [
+      {
+       "hi": "Yahan code mein dekho, humne fetch_menu naam ka ek async function banaya hai jo ek second wait karta hai.",
+       "en": "Yahan code mein dekho, humne fetch_menu naam ka ek async function banaya hai jo ek second wait karta hai."
+      },
+      {
+       "hi": "Main function ke andar humne asyncio.gather ke andar teen alag restaurants pass kiye hain.",
+       "en": "Main function ke andar humne asyncio.gather ke andar teen alag restaurants pass kiye hain."
+      },
+      {
+       "hi": "Awaited gather function saare tasks ko ek saath event loop par dal deta hai.",
+       "en": "Awaited gather function saare tasks ko ek saath event loop par dal deta hai."
+      },
+      {
+       "hi": "Output mein dekho, teenon ek second mein execute ho gaye aur total time sirf ek second aaya.",
+       "en": "Output mein dekho, teenon ek second mein execute ho gaye aur total time sirf ek second aaya."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Sequential vs asyncio.gather",
+     "left": {
+      "head": "Sequential Await",
+      "items": [
+       "One by one execution",
+       "Time takes sum of all",
+       "Slower for API calls",
+       "No concurrency gain"
+      ]
+     },
+     "right": {
+      "head": "asyncio.gather",
+      "items": [
+       "Concurrent execution",
+       "Time takes max of all",
+       "Fast for API calls",
+       "Returns ordered results list"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Sequential await aur asyncio.gather mein yehi bada fark hai jo tumhari application ki speed decide karta hai.",
+       "en": "Sequential await aur asyncio.gather mein yehi bada fark hai jo tumhari application ki speed decide karta hai."
+      },
+      {
+       "hi": "Sequential tarike mein har API call ke khatam hone ka wait karna padta hai.",
+       "en": "Sequential tarike mein har API call ke khatam hone ka wait karna padta hai."
+      },
+      {
+       "hi": "Gather ka use karne se saari I/O operations parallel mein execute hoti hain.",
+       "en": "Gather ka use karne se saari I/O operations parallel mein execute hoti hain."
+      },
+      {
+       "hi": "Isliye production grade LLM applications aur microservices mein gather standard practice hai.",
+       "en": "Isliye production grade LLM applications aur microservices mein gather standard practice hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Running and Testing the Script",
+     "lang": "bash",
+     "code": "python3 -m venv venv\nsource venv/bin/activate\npython zomato_gather.py",
+     "output": "Fetching R1\nFetching R2\nFetching R3\n['Menu from R1', 'Menu from R2', 'Menu from R3']\nTime: 1.00s",
+     "say": [
+      {
+       "hi": "Ab terminal par is code ko run karke dekhte hain ki ye kaise execute hota hai.",
+       "en": "Ab terminal par is code ko run karke dekhte hain ki ye kaise execute hota hai."
+      },
+      {
+       "hi": "Pehle apna virtual environment activate karo taaki clean dependencies bani rahein.",
+       "en": "Pehle apna virtual environment activate karo taaki clean dependencies bani rahein."
+      },
+      {
+       "hi": "Uske baad python script ko run karo jisme asyncio.gather likha hua hai.",
+       "en": "Uske baad python script ko run karo jisme asyncio.gather likha hua hai."
+      },
+      {
+       "hi": "Terminal output mein exact result dikh raha hai ki saari requests ek sath complete hui hain.",
+       "en": "Terminal output mein exact result dikh raha hai ki saari requests ek sath complete hui hain."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Common Galti in asyncio.gather",
+     "bullets": [
+      "Coroutine function ko bina call kiye pass karna",
+      "await lagana bhul jana gather ke aage",
+      "Exception handling ignore karna return_exceptions=True ke bina",
+      "Synchronous blocking code ko async maan lena"
+     ],
+     "say": [
+      {
+       "hi": "Developers gather use karte waqt sabse badi galti ye karte hain ki coroutine ko call karna bhul jate hain.",
+       "en": "Developers gather use karte waqt sabse badi galti ye karte hain ki coroutine ko call karna bhul jate hain."
+      },
+      {
+       "hi": "Tumhe fetch_menu() likhna hai parenthesis ke sath, sirf fetch_menu likhoge toh error aayega.",
+       "en": "Tumhe fetch_menu() likhna hai parenthesis ke sath, sirf fetch_menu likhoge toh error aayega."
+      },
+      {
+       "hi": "Dusri galti ye hoti hai ki agar ek bhi task fail ho gaya, toh poora gather crash ho jata hai.",
+       "en": "Dusri galti ye hoti hai ki agar ek bhi task fail ho gaya, toh poora gather crash ho jata hai."
+      },
+      {
+       "hi": "Isse bachne ke liye return_exceptions=True parameter ka use kiya jata hai production code mein.",
+       "en": "Isse bachne ke liye return_exceptions=True parameter ka use kiya jata hai production code mein."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "bullets",
+     "title": "Interview Mein Kaise Poocha Jaata Hai",
+     "bullets": [
+      "How do you run tasks concurrently in Python?",
+      "Difference between asyncio.gather and asyncio.wait",
+      "What happens if one task fails in gather?",
+      "How to handle exceptions insidegather gracefully"
+     ],
+     "say": [
+      {
+       "hi": "Interview mein senior AI engineer role ke liye aksar concurrency par ye sawal pucha jata hai.",
+       "en": "Interview mein senior AI engineer role ke liye aksar concurrency par ye sawal pucha jata hai."
+      },
+      {
+       "hi": "Interviewer puch sakta hai ki gather aur wait mein kya difference hai Python asyncio module ke andar.",
+       "en": "Interviewer puch sakta hai ki gather aur wait mein kya difference hai Python asyncio module ke andar."
+      },
+      {
+       "hi": "Tumhe batana hoga ki gather ordered results return karta hai aur wait zyada control deta hai.",
+       "en": "Tumhe batana hoga ki gather ordered results return karta hai aur wait zyada control deta hai."
+      },
+      {
+       "hi": "Exceptions handling ke baare mein zaroor batana ki return_exceptions true karne se app crash nahi hoti.",
+       "en": "Exceptions handling ke baare mein zaroor batana ki return_exceptions true karne se app crash nahi hoti."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### Day 11: Async Python - asyncio.gather\n\nIn this lesson, we explored how to run multiple coroutines concurrently using `asyncio.gather`. This is essential for building high-performance AI applications, RAG pipelines, and API integrations where multiple network requests must be made simultaneously.\n\n### Why use asyncio.gather?\nWhen building applications like Zomato or multi-agent LLM systems, waiting for network calls sequentially destroys performance. `asyncio.gather` allows us to schedule multiple coroutines concurrently and wait for all of them to finish efficiently.\n\n### Code Example\n```python\nimport asyncio\nimport time\n\nasync def fetch_menu(rest_id):\n    print(f\"Fetching {rest_id}\")\n    await asyncio.sleep(1)\n    return f\"Menu from {rest_id}\"\n\nasync def main():\n    start = time.time()\n    results = await asyncio.gather(\n        fetch_menu(\"R1\"),\n        fetch_menu(\"R2\"),\n        fetch_menu(\"R3\")\n    )\n    print(results)\n    print(f\"Time: {time.time() - start:.2f}s\")\n\nasyncio.run(main())\n```\n\n### Setup Commands (Windows & Linux)\n```bash\npython3 -m venv venv\nsource venv/bin/activate  # On Windows use: venv\\Scripts\\activate\npython zomato_gather.py\n```\n\n### Common Galti\n- Passing the coroutine function without calling it (`fetch_menu` instead of `fetch_menu()`).\n- Forgetting to put `await` before `asyncio.gather(...)`.\n- Not handling exceptions which can crash the entire gather batch if one API fails.\n\n### Interview Mein\n**Q:** How do you execute multiple asynchronous tasks concurrently and handle failures without crashing the batch?\n**Answer:** Use `asyncio.gather(*tasks, return_exceptions=True)`. This ensures that even if one coroutine raises an exception, it is returned as an exception object in the results list rather than crashing the entire event loop execution."
+  },
+  {
+   "point": "httpx async client",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Kyun: Multiple API Calls Ki Problem",
+     "bullets": [
+      "Zomato jaise apps mein lagta hai time",
+      "Synchronous code ek ke baad ek chalta hai",
+      "Ek API fail hui toh sab rukta hai",
+      "System resources waste hote hain idle time pe"
+     ],
+     "say": [
+      {
+       "hi": "Zomato ya IRCTC jaise system mein ek sath multiple external services ko call karna padta hai.",
+       "en": "Zomato ya IRCTC jaise system mein ek sath multiple external services ko call karna padta hai."
+      },
+      {
+       "hi": "Agar hum normal synchronous requests use karenge, toh ek request khatam hone ka wait karna padega.",
+       "en": "Agar hum normal synchronous requests use karenge, toh ek request khatam hone ka wait karna padega."
+      },
+      {
+       "hi": "Ye hamare AI agent ya backend service ko bahut slow bana deta hai production environment mein.",
+       "en": "Ye hamare AI agent ya backend service ko bahut slow bana deta hai production environment mein."
+      },
+      {
+       "hi": "Isliye humein chahiye ek aisa client jo network wait time mein dusre tasks run kar sake.",
+       "en": "Isliye humein chahiye ek aisa client jo network wait time mein dusre tasks run kar sake."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Setup: Install httpx Library",
+     "lang": "bash",
+     "code": "pip install httpx[http2]\npython -c \"import httpx; print(httpx.__version__)\"",
+     "output": "Collecting httpx\nSuccessfully installed httpx-0.27.0\n0.27.0",
+     "say": [
+      {
+       "hi": "Pehle terminal khol kar httpx library install karo jo async requests natively support karti hai.",
+       "en": "Pehle terminal khol kar httpx library install karo jo async requests natively support karti hai."
+      },
+      {
+       "hi": "Windows CMD ya Linux terminal mein pip install httpx command run karo exact version ke liye.",
+       "en": "Windows CMD ya Linux terminal mein pip install httpx command run karo exact version ke liye."
+      },
+      {
+       "hi": "Ye http2 support ke sath install hoga jo performance ko aur behtar bana deta hai.",
+       "en": "Ye http2 support ke sath install hoga jo performance ko aur behtar bana deta hai."
+      },
+      {
+       "hi": "Version check karne ke liye python command run karke verify kar lo installation.",
+       "en": "Version check karne ke liye python command run karke verify kar lo installation."
+      }
+     ]
+    },
+    {
+     "type": "flow",
+     "title": "Kya: AsyncClient Process",
+     "steps": [
+      "Create AsyncClient",
+      "Send Async Request",
+      "Await Response",
+      "Process Data"
+     ],
+     "say": [
+      {
+       "hi": "Ab dekhte hain ki httpx ka AsyncClient kaise kaam karta hai internal architecture level par.",
+       "en": "Ab dekhte hain ki httpx ka AsyncClient kaise kaam karta hai internal architecture level par."
+      },
+      {
+       "hi": "Sabse pehle hum AsyncClient ka ek instance banate hain context manager ke andar.",
+       "en": "Sabse pehle hum AsyncClient ka ek instance banate hain context manager ke andar."
+      },
+      {
+       "hi": "Uske baad get ya post method ko await keyword ke sath call kiya jata hai.",
+       "en": "Uske baad get ya post method ko await keyword ke sath call kiya jata hai."
+      },
+      {
+       "hi": "Control event loop ko wapas mil jata hai jab tak network response nahi aata.",
+       "en": "Control event loop ko wapas mil jata hai jab tak network response nahi aata."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Kaise: Basic Async GET Request",
+     "lang": "python",
+     "code": "import asyncio\nimport httpx\n\nasync def fetch_status():\n    async with httpx.AsyncClient() as client:\n        res = await client.get(\n            \"https://httpbin.org/get\"\n        )\n        print(res.status_code)\n\nasyncio.run(fetch_status())",
+     "output": "200",
+     "say": [
+      {
+       "hi": "Ye raha sabse pehla async request likhne ka tarika Python mein httpx use karke.",
+       "en": "Ye raha sabse pehla async request likhne ka tarika Python mein httpx use karke."
+      },
+      {
+       "hi": "Async def ke sath humne function banaya aur async with se client initialize kiya.",
+       "en": "Async def ke sath humne function banaya aur async with se client initialize kiya."
+      },
+      {
+       "hi": "Client dot get method ke pehle await lagana zaroori hai nahi toh runtime error aayega.",
+       "en": "Client dot get method ke pehle await lagana zaroori hai nahi toh runtime error aayega."
+      },
+      {
+       "hi": "End mein asyncio run function se hum is coroutine ko event loop mein execute karte hain.",
+       "en": "End mein asyncio run function se hum is coroutine ko event loop mein execute karte hain."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Kaise: Concurrent API Calls with asyncio.gather",
+     "lang": "python",
+     "code": "import asyncio\nimport httpx\n\nasync def call(client, url):\n    r = await client.get(url)\n    return r.status_code\n\nasync def main():\n    urls = [\n        \"https://httpbin.org/delay/1\",\n        \"https://httpbin.org/delay/1\"\n    ]\n    async with httpx.AsyncClient() as c:\n        tasks = [call(c, u) for u in urls]\n        res = await asyncio.gather(*tasks)\n        print(res)\n\nasyncio.run(main())",
+     "output": "[200, 200]",
+     "say": [
+      {
+       "hi": "Asli power tab dikhti hai jab hum ek sath multiple API calls execute karte hain.",
+       "en": "Asli power tab dikhti hai jab hum ek sath multiple API calls execute karte hain."
+      },
+      {
+       "hi": "Humne call function banaya jo URL fetch karke status code return karta hai.",
+       "en": "Humne call function banaya jo URL fetch karke status code return karta hai."
+      },
+      {
+       "hi": "List comprehension se sabhi coroutines ki list banai aur asyncio gather pass kiya.",
+       "en": "List comprehension se sabhi coroutines ki list banai aur asyncio gather pass kiya."
+      },
+      {
+       "hi": "Dono requests parallel run hongi aur total time sirf ek request jitna lagega.",
+       "en": "Dono requests parallel run hongi aur total time sirf ek request jitna lagega."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Compare: requests vs httpx.AsyncClient",
+     "left": {
+      "head": "requests (Sync)",
+      "items": [
+       "Blocking network calls",
+       "No native async support",
+       "Slower for multiple APIs",
+       "Simple for single scripts"
+      ]
+     },
+     "right": {
+      "head": "httpx.AsyncClient",
+      "items": [
+       "Non-blocking I/O operations",
+       "Native async and await",
+       "Extremely fast concurrency",
+       "HTTP/2 protocol support"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Chaliye ab compare karte hain traditional requests library ko httpx AsyncClient ke sath.",
+       "en": "Chaliye ab compare karte hain traditional requests library ko httpx AsyncClient ke sath."
+      },
+      {
+       "hi": "Requests library blocking hoti hai matlab jab tak response nahi aata execution ruk jati hai.",
+       "en": "Requests library blocking hoti hai matlab jab tak response nahi aata execution ruk jati hai."
+      },
+      {
+       "hi": "Wahi httpx AsyncClient non-blocking hai aur event loop ko efficiently utilize karta hai.",
+       "en": "Wahi httpx AsyncClient non-blocking hai aur event loop ko efficiently utilize karta hai."
+      },
+      {
+       "hi": "AI agents mein jahan LLM aur multiple tools ko call karna hota hai, httpx best hai.",
+       "en": "AI agents mein jahan LLM aur multiple tools ko call karna hota hai, httpx best hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "bullets",
+     "title": "Common Galti Aur Interview Sawaal",
+     "bullets": [
+      "Client ko har request pe dobara mat banao",
+      "Await lagana mat bhoolo method call par",
+      "Connection pooling reuse karna zaroori hai",
+      "Interview: How httpx handles connection reuse"
+     ],
+     "say": [
+      {
+       "hi": "Ab baat karte hain un galtiyo ki jo developer production mein aksar kar dete hain.",
+       "en": "Ab baat karte hain un galtiyo ki jo developer production mein aksar kar dete hain."
+      },
+      {
+       "hi": "Sabse badi galti ye hoti hai ki har function call ke andar naya AsyncClient banate hain.",
+       "en": "Sabse badi galti ye hoti hai ki har function call ke andar naya AsyncClient banate hain."
+      },
+      {
+       "hi": "Isse connection pooling ka fayda nahi milta aur TCP handshakes bar bar repeat hote hain.",
+       "en": "Isse connection pooling ka fayda nahi milta aur TCP handshakes bar bar repeat hote hain."
+      },
+      {
+       "hi": "Interview mein aksar pucha jata hai ki async client performance kaise improve karta hai.",
+       "en": "Interview mein aksar pucha jata hai ki async client performance kaise improve karta hai."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### Week 2: Python Pro - Day 11: Async Python (httpx async client)\n\n### 1. Kyun (Real Problem)\nJab hum AI agents ya backend services banate hain jo multiple external APIs (jaise LLM providers, payment gateways, Zomato/IRCTC microservices) ko call karte hain, toh synchronous requests (`requests` library) system ko block kar deti hain. Ek request complete hone ke baad hi doosri shuru hoti hai, jisse total latency bahut badh jaati hai.\n\n### 2. Kya (Definition & Architecture)\n`httpx.AsyncClient` ek modern asynchronous HTTP client hai jo Python ke `asyncio` event loop ke sath non-blocking network I/O perform karta hai. Ye connection pooling aur HTTP/2 ko natively support karta hai.\n\n### 3. Setup Commands\nTerminal mein niche diyecommands run karein:\n```bash\npip install httpx[http2]\npython -c \"import httpx; print(httpx.__version__)\"\n```\n\n### 4. Code Example (Concurrent Requests)\n```python\nimport asyncio\nimport httpx\n\nasync def fetch_data(client, url):\n    response = await client.get(url)\n    return response.json()\n\nasync def main():\n    urls = [\n        \"https://httpbin.org/json\",\n        \"https://httpbin.org/uuid\"\n    ]\n    async with httpx.AsyncClient() as client:\n        tasks = [fetch_data(client, url) for url in urls]\n        results = await asyncio.gather(*tasks)\n        print(results)\n\nasyncio.run(main())\n```\n\n### 5. Common Galti\n- **Galti:** Har API call ke liye naya `httpx.AsyncClient()` instance banana.\n- **Sahi Tarika:** Ek single client instance (global ya lifespan-managed) use karein taaki connection pooling aur TCP reuse ka fayda mil sake.\n\n### 6. Interview Mein Kaise Poocha Jaata Hai\n**Q:** How does `httpx.AsyncClient` improve performance compared to standard `requests` in an AI agent architecture?\n**Ans:** `httpx.AsyncClient` uses non-blocking I/O with Python's `asyncio` event loop. When waiting for network responses from multiple LLM endpoints or tool APIs, it yields control back to the event loop instead of blocking the thread. Combined with `asyncio.gather`, it executes concurrent requests over shared connection pools, significantly reducing overall latency."
+  },
+  {
+   "point": "kab async faydemand (I/O) aur kab nahi (CPU)",
+   "scenes": [
+    {
+     "type": "compare",
+     "title": "I/O Bound vs CPU Bound Tasks",
+     "left": {
+      "head": "I/O Bound (Async Best)",
+      "items": [
+       "Waiting for network API",
+       "Database query waiting",
+       "File reading from disk",
+       "Zomato payment gateway call"
+      ]
+     },
+     "right": {
+      "head": "CPU Bound (Async Fail)",
+      "items": [
+       "Heavy ML model inference",
+       "Large matrix multiplication",
+       "Complex regex matching",
+       "Video encoding/decoding"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Aaj hum samjhenge ki kab async python ka use karna faydemand hota hai aur kab bilkul nahi.",
+       "en": "Aaj hum samjhenge ki kab async python ka use karna faydemand hota hai aur kab bilkul nahi."
+      },
+      {
+       "hi": "Real system design mein ye decide karna sabse important step hota hai.",
+       "en": "Real system design mein ye decide karna sabse important step hota hai."
+      },
+      {
+       "hi": "Left side mein I/O bound tasks hain jahan program sirf network ya disk response ka wait karta hai.",
+       "en": "Left side mein I/O bound tasks hain jahan program sirf network ya disk response ka wait karta hai."
+      },
+      {
+       "hi": "Right side mein CPU bound tasks hain jahan processor lagataar heavy math calculation karta rehta hai.",
+       "en": "Right side mein CPU bound tasks hain jahan processor lagataar heavy math calculation karta rehta hai."
+      },
+      {
+       "hi": "Yahi farak decide karega ki async event loop tumhari application ko fast banayega ya slow.",
+       "en": "Yahi farak decide karega ki async event loop tumhari application ko fast banayega ya slow."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "flow",
+     "title": "Zomato UPI Payment Flow (I/O Bound)",
+     "steps": [
+      "Send UPI request",
+      "Wait for Bank API",
+      "Receive payment status",
+      "Update order database"
+     ],
+     "say": [
+      {
+       "hi": "Ek real life example lete hain Zomato order par payment processing ka.",
+       "en": "Ek real life example lete hain Zomato order par payment processing ka."
+      },
+      {
+       "hi": "Jab tum UPI payment trigger karte ho, code bank server ko request bhejta hai.",
+       "en": "Jab tum UPI payment trigger karte ho, code bank server ko request bhejta hai."
+      },
+      {
+       "hi": "Is process mein 99 percent time sirf bank ke response ka wait karne mein jata hai.",
+       "en": "Is process mein 99 percent time sirf bank ke response ka wait karne mein jata hai."
+      },
+      {
+       "hi": "CPU yahan bilkul free baitha hota hai, wo koi math calculation nahi kar raha.",
+       "en": "CPU yahan bilkul free baitha hota hai, wo koi math calculation nahi kar raha."
+      },
+      {
+       "hi": "Yahi wo jagah hai jahan async await lagane se hamara server hazaron concurrent requests handle kar leta hai.",
+       "en": "Yahi wo jagah hai jahan async await lagane se hamara server hazaron concurrent requests handle kar leta hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Comparing I/O vs CPU Execution",
+     "lang": "python",
+     "code": "import asyncio\nimport time\n\nasync def fetch_api():\n    await asyncio.sleep(1)\n    return \"Data\"\n\ndef heavy_math():\n    total = 0\n    for i in range(10**7):\n        total += i\n    return total\n\nasync def main():\n    start = time.time()\n    res = await fetch_api()\n    print(f\"Time: {time.time()-start:.2f}s\")\n\nasyncio.run(main())",
+     "output": "Time: 1.00s",
+     "say": [
+      {
+       "hi": "Is python code mein humne fetch_api function banaya hai jo I/O wait simulate karta hai.",
+       "en": "Is python code mein humne fetch_api function banaya hai jo I/O wait simulate karta hai."
+      },
+      {
+       "hi": "Dusri taraf heavy_math function ek badi loop chala kar CPU ko fully busy rakhta hai.",
+       "en": "Dusri taraf heavy_math function ek badi loop chala kar CPU ko fully busy rakhta hai."
+      },
+      {
+       "hi": "Jab hum await asyncio.sleep chalate hain, event loop turant control dusre task ko de deta hai.",
+       "en": "Jab hum await asyncio.sleep chalate hain, event loop turant control dusre task ko de deta hai."
+      },
+      {
+       "hi": "Lekin agar yahan heavy_math ko bina async banaye chalayein, to poora event loop block ho jayega.",
+       "en": "Lekin agar yahan heavy_math ko bina async banaye chalayein, to poora event loop block ho jayega."
+      },
+      {
+       "hi": "Terminal output mein tum dekh sakte ho ki asyncio.sleep exact ek second mein non-blocking tareeqe se execute hota hai.",
+       "en": "Terminal output mein tum dekh sakte ho ki asyncio.sleep exact ek second mein non-blocking tareeqe se execute hota hai."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Asyncio vs Multiprocessing",
+     "left": {
+      "head": "Asyncio (Concurrency)",
+      "items": [
+       "Single core single thread",
+       "Best for network waiting",
+       "Low memory footprint",
+       "Cooperative multitasking"
+      ]
+     },
+     "right": {
+      "head": "Multiprocessing (Parallelism)",
+      "items": [
+       "Multiple CPU cores",
+       "Best for heavy math/ML",
+       "High memory footprint",
+       "True parallel execution"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Yahan hume asyncio aur multiprocessing ka clear comparison samajhna chahiye.",
+       "en": "Yahan hume asyncio aur multiprocessing ka clear comparison samajhna chahiye."
+      },
+      {
+       "hi": "Asyncio concurrency deta hai jahan ek hi core par task switch karke kaam hota hai.",
+       "en": "Asyncio concurrency deta hai jahan ek hi core par task switch karke kaam hota hai."
+      },
+      {
+       "hi": "Multiprocessing actual parallelism deta hai jahan alag alag CPU cores alag alag process chalate hain.",
+       "en": "Multiprocessing actual parallelism deta hai jahan alag alag CPU cores alag alag process chalate hain."
+      },
+      {
+       "hi": "Agar tum LLM application mein vector embeddings generate kar rahe ho jo CPU heavy hain, async mat lagao.",
+       "en": "Agar tum LLM application mein vector embeddings generate kar rahe ho jo CPU heavy hain, async mat lagao."
+      },
+      {
+       "hi": "Wahi agar FastAPI mein OpenAI API ko calls bhej rahe ho, tab asyncio hi best choice hai.",
+       "en": "Wahi agar FastAPI mein OpenAI API ko calls bhej rahe ho, tab asyncio hi best choice hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "flow",
+     "title": "Production AI App Decision Flow",
+     "steps": [
+      "Analyze task type",
+      "Is it network/DB call?",
+      "Yes: Use Asyncio",
+      "No: Use Multiprocessing"
+     ],
+     "say": [
+      {
+       "hi": "Production level AI application design karte waqt ye simple decision flow follow karna hota hai.",
+       "en": "Production level AI application design karte waqt ye simple decision flow follow karna hota hai."
+      },
+      {
+       "hi": "Sabse pehle apne task ko analyze karo ki wo kis category mein aata hai.",
+       "en": "Sabse pehle apne task ko analyze karo ki wo kis category mein aata hai."
+      },
+      {
+       "hi": "Agar wo kisi external API jaise Anthropic ya Pinecone vector database ko call kar raha hai.",
+       "en": "Agar wo kisi external API jaise Anthropic ya Pinecone vector database ko call kar raha hai."
+      },
+      {
+       "hi": "To bina soche asyncio aur httpx client ka use karo.",
+       "en": "To bina soche asyncio aur httpx client ka use karo."
+      },
+      {
+       "hi": "Aur agar heavy data processing ya model training hai, tab multiprocessing select karo.",
+       "en": "Aur agar heavy data processing ya model training hai, tab multiprocessing select karo."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### Week 2: Python Pro - Day 11: Async Python (Part 6: When Async is Beneficial vs When It Fails)\n\nIn this final part of our Async Python module, we look at the core architectural decision every senior AI engineer must make: **When to use Asyncio (I/O Bound) vs when to avoid it (CPU Bound).**\n\n### 1. I/O Bound vs CPU Bound Tasks\n- **I/O Bound Tasks:** Operations where the program spends most of its time waiting for external systems (Network requests, Database queries, Disk read/write, calling LLM APIs like OpenAI/Anthropic).\n- **CPU Bound Tasks:** Operations where the CPU is constantly crunching numbers (Matrix multiplications, heavy math loops, ML model inference, token embeddings calculation).\n\n### 2. Why Async Works for I/O Bound\nAsyncio uses cooperative multitasking. When your code encounters an `await` keyword (like waiting for a Zomato payment gateway API response), the event loop pauses that task and immediately switches to execute other pending tasks. The CPU is not wasted.\n\n```python\nimport asyncio\nimport time\n\nasync def fetch_payment_status(order_id):\n    print(f\"Checking payment for order {order_id}...\")\n    await asyncio.sleep(2) # Simulating network delay\n    return \"SUCCESS\"\n\nasync def main():\n    start = time.time()\n    results = await asyncio.gather(\n        fetch_payment_status(101),\n        fetch_payment_status(102),\n        fetch_payment_status(103)\n    )\n    print(f\"All payments processed in {time.time() - start:.2f} seconds: {results}\")\n\nasyncio.run(main())\n```\n\n### 3. Why Async Fails for CPU Bound Tasks\nPython runs its event loop on a single OS thread. If you run a heavy CPU task (like `range(10**8)` loop) inside an async function without an `await`, it blocks the entire thread. The event loop cannot switch context, rendering your async application completely synchronous and blocked.\n\n### Setup Commands (Windows & Linux)\n```bash\n# Create virtual environment\npython -m venv venv\n\n# Activate on Windows\n.\\venv\\Scripts\\activate\n\n# Activate on Linux / Mac\nsource venv/bin/activate\n\n# Install required libraries\npip install httpx asyncio\n```\n\n### Common Galti\nMixing synchronous blocking libraries (like standard `requests` or blocking SQL drivers like `psycopg2`) inside an `async def` function. This freezes the entire event loop. Always use async-native drivers like `httpx` or `asyncpg`.\n\n### Interview Mein\n**Q:** \"Can you use asyncio to speed up heavy LLM embedding generation in a Python script?\"\n**Ans:** No. Embedding generation is a CPU/GPU intensive task. Using asyncio will not make it faster because there is no I/O waiting period; the CPU is fully occupied doing matrix math. For such tasks, we must use `multiprocessing` or dedicated background workers like Celery."
+  }
+ ],
+ "recap": [],
+ "quiz": [
+  {
+   "q": "Python mein event loop ko manage karne ke liye kaun sa standard library module use hota hai?",
+   "options": [
+    "threading",
+    "asyncio",
+    "multiprocessing",
+    "subprocess"
+   ],
+   "answer": 1,
+   "why": "asyncio Python ka built-in module hai jo asynchronous programming aur event loops ko manage karta hai."
+  },
+  {
+   "q": "asyncio.gather() ka main use kya hota hai?",
+   "options": [
+    "Ek hi task ko bar bar chalana",
+    "Multiple coroutines ko ek sath concurrently run karna",
+    "CPU intensive tasks ko fast karna",
+    "Database connection band karna"
+   ],
+   "answer": 1,
+   "why": "asyncio.gather multiple coroutines ko ek sath schedule karta hai aur sabke complete hone ka wait karta hai."
+  },
+  {
+   "q": "Async Python sabse zyada kiske liye faydemand hai?",
+   "options": [
+    "CPU bound math calculations",
+    "I/O bound network requests aur API calls",
+    "Memory management",
+    "File compression"
+   ],
+   "answer": 1,
+   "why": "Async I/O bound tasks ke liye best hai jahan waiting time zyada hota hai jaise network ya API calls."
+  },
+  {
+   "q": "Agar aap CPU bound heavy calculation async mein chalaoge toh kya hoga?",
+   "options": [
+    "Code 10x fast ho jayega",
+    "Event loop block ho jayega kyunki CPU task non-preemptive hota hai",
+    "Python crash ho jayega",
+    "Koi farak nahi padega"
+   ],
+   "answer": 1,
+   "why": "CPU bound tasks event loop ko block karte hain kyunki Python mein async cooperative multitasking par kaam karta hai."
+  },
+  {
+   "q": "httpx library ka async client use karne ke liye kis keyword ka use hota hai?",
+   "options": [
+    "async with",
+    "import sync",
+    "thread.run",
+    "await request()"
+   ],
+   "answer": 0,
+   "why": "httpx.AsyncClient ko context manager ke sath 'async with' likh kar use kiya jata hai."
+  }
+ ],
+ "interview": [
+  {
+   "q": "Sync aur Async Python mein kya antar hai aur event loop kaise kaam karta hai?",
+   "a": "Sync code line by line sequentially execute hota hai jisme blocking calls par program ruk jata hai. Async mein event loop non-blocking operations ko manage karta hai, jab ek task I/O wait state mein hota hai toh loop dusre task ko execute karta hai."
+  },
+  {
+   "q": "Aap kab decide karoge ki async use karna hai ya multiprocessing?",
+   "a": "Jab hamara application I/O-bound (jaise network calls, API requests, database queries) ho tab Async use karte hain. Jab application CPU-bound (jaise heavy math, image processing) ho tab Multiprocessing use karte hain taaki multiple CPU cores ka use ho sake."
+  },
+  {
+   "q": "asyncio.gather aur asyncio.as_completed mein kya fark hai?",
+   "a": "asyncio.gather saare tasks ko ek sath run karta hai aur ek list mein saare results return karta hai jab sabhi khatam ho jaate hain. asyncio.as_completed ek iterator return karta hai jo task ke khatam hone par result deta hai (jo task pehle complete ho, uska result pehle milta hai)."
+  }
+ ],
+ "practice": "1. Ek script banao jisme 10 dummy URLs ki list ho (jaise JSONPlaceholder APIs).\n2. httpx.AsyncClient ka use karke ek async function likho jo ek URL se data fetch kare.\n3. asyncio.gather() ka use karke saare 10 requests ek sath fire karo.\n4. time module ka use karke total execution time measure karo.\n5. Is result ko synchronous requests ke time ke sath compare karke dekho ki async kitna fast hai.",
+ "summary": "Aaj humne Async Python aur asyncio seekha, jisme event loop aur httpx client se I/O bound operations ko fast karna samjha.",
+ "yt_title": "Async Python in Hindi: Event Loop & httpx API Calls",
+ "yt_hook": "Async Python kaise kaam karta hai? Seekho asyncio, event loop, aur httpx async client se 10x fast I/O requests banana step-by-step Hindi mein.",
+ "yt_learn": [
+  "Sync vs Async Python core difference",
+  "Asyncio module aur event loop ki working",
+  "async aur await keywords ka sahi use",
+  "asyncio.gather se concurrent tasks chalana",
+  "httpx async client se API calls fetch karna",
+  "Kab async use karein aur kab nahi (I/O vs CPU)"
+ ],
+ "yt_tags": [
+  "async python in hindi",
+  "asyncio python tutorial",
+  "python async await",
+  "event loop python",
+  "httpx async client python",
+  "sync vs async python",
+  "python concurrent programming",
+  "devdhaaba python",
+  "asyncio gather python",
+  "i/o bound vs cpu bound python",
+  "python backend engineering",
+  "asynchronous python tutorial for beginners",
+  "python api calls async",
+  "senior python engineer course",
+  "devdhaaba ai engineering"
+ ]
+}
