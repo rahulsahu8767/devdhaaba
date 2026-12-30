@@ -6,7 +6,8 @@ on:
     - cron: "45 0 * * *"   # 06:15 IST
     - cron: "45 4 * * *"   # 10:15 IST retry
     - cron: "45 8 * * *"   # 14:15 IST retry
-    - cron: "45 11 * * *"  # 17:15 IST last retry
+    - cron: "45 11 * * *"  # 17:15 IST retry
+    - cron: "45 13 * * *"  # 19:15 IST last retry (Story Coding builds after 13:45 IST)
   workflow_dispatch:
 permissions:
   contents: write

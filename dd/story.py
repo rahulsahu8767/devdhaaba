@@ -39,7 +39,7 @@ TRACK = {"name": "Story Coding Questions", "prefix": "Story Coding Day",
                           "Coding round, online assessment aur interview ke liye logic building, Hinglish mein.",
          "keywords": ["coding interview questions hindi", "dsa in hindi", "leetcode in hindi", "logic building",
                       "java python c++ coding", "online assessment questions", "coding round preparation"]}
-START = "2027-01-01"  # day 1 goes live on this date (IST); set when the playlist goes live
+START = "2026-12-31"  # day 1 goes live on this date (IST)
 BUFFER = 2
 STRICT = bool(shutil.which("g++"))  # CI has g++; a laptop without it checks Java + Python only
 
@@ -347,18 +347,22 @@ def teach(p: dict, qi: int) -> tuple[list[dict], list[tuple[int, str]]]:
                        {"hi": "पहले story समझेंगे, फिर हाथ से solve करेंगे, फिर तीनों languages में code।",
                         "en": "Pehle story samjhenge, phir haath se solve karenge, phir teeno languages mein code."}]})
     sc.append({"type": "problem", "title": p["name"], "story": p["story"], "examples": p["examples"][:2], "say": say(t["story_say"])})
-    b = t["breakdown"]
-    sc.append({"type": "bullets", "title": "Sawaal ko todo: Input / Output", "bullets": [str(x)[:60] for x in b["bullets"][:5]], "say": say(b["say"])})
+    t = {k: (v if v else {}) for k, v in t.items()} if isinstance(t, dict) else {}
+    b = t.get("breakdown") or {}
+    for k in ("brute", "idea", "pseudo"):
+        t[k] = t.get(k) if isinstance(t.get(k), dict) else {}
+    sc.append({"type": "bullets", "title": "Sawaal ko todo: Input / Output", "bullets": [str(x)[:60] for x in (b.get("bullets") or [p["task"]])[:5]], "say": say(b.get("say"))})
     ch.append((len(sc), f"Q{qi}: haath se dry run"))
     ms = t.get("manual_say") or []
     for k, st in enumerate(p["trace"]):
         sc.append({"type": "trace", "title": f"Dry run: step {k + 1} / {len(p['trace'])}", "state": st,
                    "input": ex["input"].strip(), "say": say(ms[k] if k < len(ms) else [st["note"]])})
-    sc.append({"type": "bullets", "title": f"Brute force ({p['complexity']['brute'][:24]})", "bullets": [str(x)[:60] for x in t["brute"]["bullets"][:4]],
-               "say": say(t["brute"]["say"])})
+    sc.append({"type": "bullets", "title": f"Brute force ({p['complexity']['brute'][:24]})", "bullets": [str(x)[:60] for x in (t["brute"].get("bullets") or ["Har possibility check karo"])[:4]],
+               "say": say(t["brute"].get("say"))})
     ch.append((len(sc), f"Q{qi}: optimal logic"))
-    sc.append({"type": "flow", "title": "Optimal soch, step by step", "steps": [str(x)[:28] for x in t["idea"]["steps"][:6]], "say": say(t["idea"]["say"])})
-    sc.append({"type": "code", "title": "Pseudocode", "lang": "text", "code": t["pseudo"]["code"], "say": say(t["pseudo"]["say"])})
+    sc.append({"type": "flow", "title": "Optimal soch, step by step", "steps": [str(x)[:28] for x in (t["idea"].get("steps") or ["Input padho", "Logic lagao", "Answer print"])[:6]],
+               "say": say(t["idea"].get("say"))})
+    sc.append({"type": "code", "title": "Pseudocode", "lang": "text", "code": str(t["pseudo"].get("code") or p["task"]), "say": say(t["pseudo"].get("say"))})
     for lang, label in LANGS:
         code = p["py"] if lang == "python" else p[lang]
         c = cached(f"q{qi}_{lang}", lambda: ask(CODE.format(rules=VOICE_RULES, name=p["name"], task=p["task"], pattern=p["pattern"],
@@ -373,9 +377,9 @@ def teach(p: dict, qi: int) -> tuple[list[dict], list[tuple[int, str]]]:
                        "bullets": [str(x)[:60] for x in it["bullets"][:5]], "say": say(it.get("say"))})
     ch.append((len(sc), f"Q{qi}: complexity + trick"))
     sc.append({"type": "compare", "title": "Time aur space", "left": {"head": "Brute force", "items": [p["complexity"]["brute"]]},
-               "right": {"head": "Optimal", "items": [p["complexity"]["optimal"]]}, "say": say(t["complexity_say"])})
+               "right": {"head": "Optimal", "items": [p["complexity"]["optimal"]]}, "say": say(t.get("complexity_say"))})
     sc.append({"type": "trick", "title": p["trick"]["title"], "signal": p["trick"]["signal"], "steps": p["trick"]["steps"][:4],
-               "level": lvl, "say": say(t["trick_say"])})
+               "level": lvl, "say": say(t.get("trick_say"))})
     for s in sc:
         s["chapter"] = f"{tag} • {lvl}"
     return sc, ch
@@ -391,14 +395,14 @@ def build(day: int) -> dict:
                       for i, p in enumerate(probs, 1))
     h = cached("hook", lambda: ask(HOOK.format(rules=VOICE_RULES, day=day, items=items), 5000))
     cards = [{"level": LEVELS[p["level"]], "name": p["name"], "trick": p["trick"]["title"]} for p in probs]
-    scenes = [{"type": "hook", "title": f"Day {day}: 3 story sawaal, 3 speed tricks", "cards": cards, "chapter": "Hook", "say": say(h["hook_say"])}]
+    scenes = [{"type": "hook", "title": f"Day {day}: 3 story sawaal, 3 speed tricks", "cards": cards, "chapter": "Hook", "say": say(h.get("hook_say"))}]
     chapters = [(0, "Aaj ke 3 sawaal + tricks")]
     for qi, p in enumerate(probs, 1):
         sc, ch = teach(p, qi)
         chapters += [(len(scenes) + i, name) for i, name in ch]
         scenes += sc
     chapters.append((len(scenes), "Recap: teeno tricks"))
-    scenes.append({"type": "hook", "title": "Recap: aaj ki 3 tricks", "cards": cards, "reveal": True, "chapter": "Recap", "say": say(h["outro_say"])})
+    scenes.append({"type": "hook", "title": "Recap: aaj ki 3 tricks", "cards": cards, "reveal": True, "chapter": "Recap", "say": say(h.get("outro_say"))})
     return {"day": day, "problems": probs, "hook": h, "scenes": scenes, "chapters": chapters}
 
 
@@ -465,6 +469,8 @@ def main() -> None:
                          "  •  ".join(LEVELS[p["level"]].title() + ": " + p["pattern"].split("(")[0].strip()[:18] for p in data["problems"]),
                          out / "thumb.jpg", track="Java • Python • C++")
         meta.update(seo(data, timings), minutes=round(timings[-1][-1] / 60, 1))
+        if meta["minutes"] < 15 or not (out / "video.mp4").exists() or (out / "video.mp4").stat().st_size < 20_000_000:
+            raise SystemExit(f"quality gate: video too short/small ({meta['minutes']} min), not releasing")
     (out / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
     if a.day is None:
         DOCS.mkdir(parents=True, exist_ok=True)

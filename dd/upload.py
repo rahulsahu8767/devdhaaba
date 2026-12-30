@@ -125,7 +125,9 @@ def main() -> None:
     if not isinstance(rels, list):
         print("no releases yet:", str(rels)[:120])
         return
-    todo = [r for r in rels if "-day" in r["tag_name"] and r["tag_name"] not in state["done"]]
+    paused = {"ai"}  # AI (Python) playlist paused 2026-12-30: Story Coding took its daily slot
+    todo = [r for r in rels if "-day" in r["tag_name"] and r["tag_name"] not in state["done"]
+            and r["tag_name"].split("-day")[0] not in paused]
     # oldest day first, one per track per run (quota: shared with other channels on this Google project)
     # Per track per IST day: the intro (day 0) plus at most one lesson. Several runs a day retry until it is up.
     import datetime as dt

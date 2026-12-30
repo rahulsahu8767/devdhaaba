@@ -1,10 +1,16 @@
 name: story-coding
 # Story Coding track (dd/story.py): 3 verified story problems per video, Java + Python + C++.
-# SAMPLE mode (push to .github/kick-story, or dispatch with sample=true): builds a day and puts it in a
-# release named story-sample-N, which the YouTube uploader ignores (it only takes "-day" tags).
+# DAILY (schedule): builds the next day (docs/story/state.json, up to BUFFER days ahead) as release
+# story-dayNNN; the youtube-upload workflow puts one a day on the channel. Every finished AI step is
+# committed, so a run that hits the free quota is resumed by the next run.
+# SAMPLE mode (push to .github/kick-story, or dispatch with sample=true): release story-sample-N, which the
+# uploader ignores (it only takes "-day" tags).
 on:
   schedule:
-    - cron: "15 8 31 12 *"   # one-off sample retry right after the free Gemini quota resets (13:45 IST, 31 Dec)
+    - cron: "15 8 * * *"    # 13:45 IST, right after the free Gemini quota resets
+    - cron: "0 12 * * *"    # 17:30 IST resume
+    - cron: "0 16 * * *"    # 21:30 IST resume
+    - cron: "0 20 * * *"    # 01:30 IST resume
   push:
     paths: [".github/kick-story"]
   workflow_dispatch:
@@ -37,22 +43,33 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           GH_TOKEN: ${{ github.token }}
           DAY: ${{ inputs.day || '1' }}
+          SAMPLE: ${{ github.event_name == 'push' || inputs.sample == 'true' }}
         run: |
           set +e
-          python -m dd.story --day "$DAY" 2>&1 | tee run.log; rc=${PIPESTATUS[0]}
+          if [ "$SAMPLE" = "true" ]; then
+            python -m dd.story --day "$DAY" 2>&1 | tee run.log; rc=${PIPESTATUS[0]}
+          else
+            python -m dd.story 2>&1 | tee run.log; rc=${PIPESTATUS[0]}
+          fi
           set -e
           grep -E "verified|check failed" run.log | while read -r l; do echo "::notice::$(echo "$l" | cut -c1-900)"; done || true
           # keep every finished AI step, so the next run resumes instead of starting again
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if [ -d docs/story/work ]; then
-            git add docs/story/work && git commit -q -m "story: saved steps" && for i in 1 2 3; do git pull --rebase -q -X theirs && git push -q && break; sleep 5; done || true
+          if [ -d docs/story ]; then
+            git add docs/story && git commit -q -m "story: saved steps" && for i in 1 2 3; do git pull --rebase -q -X theirs && git push -q && break; sleep 5; done || true
           fi
+          if [ $rc -eq 3 ]; then echo "::notice::days ready ahead, nothing to build"; exit 0; fi
           if [ $rc -ne 0 ]; then
             echo "::error::story failed: $(grep -vE '^\s*$' run.log | tail -14 | tr '\n' ' ' | cut -c1-1800)"; exit 1
           fi
           grep -o '"minutes": [0-9.]*' out/story/meta.json | sed 's/^/::notice::/' || true
-          TAG="story-sample-${{ github.run_number }}"
           cp run.log out/story/run.log
-          gh release create "$TAG" out/story/video.mp4 out/story/thumb.jpg out/story/meta.json out/story/lesson.json out/story/run.log \
-            --title "$TAG" --notes "Story Coding sample (not uploaded to YouTube)" --prerelease
+          if [ "$SAMPLE" = "true" ]; then
+            TAG="story-sample-${{ github.run_number }}"
+            gh release create "$TAG" out/story/video.mp4 out/story/thumb.jpg out/story/meta.json out/story/lesson.json out/story/run.log \
+              --title "$TAG" --notes "Story Coding sample (not uploaded to YouTube)" --prerelease
+          else
+            TAG=$(python -c "import json;print(json.load(open('out/story/meta.json'))['tag'])")
+            gh release create "$TAG" out/story/video.mp4 out/story/thumb.jpg out/story/meta.json --title "$TAG" --notes "DevDhaaba $TAG"
+          fi
           echo "::notice::release $TAG"
