@@ -1,0 +1,51 @@
+name: story-coding
+# Story Coding track (dd/story.py): 3 verified story problems per video, Java + Python + C++.
+# SAMPLE mode (push to .github/kick-story, or dispatch with sample=true): builds a day and puts it in a
+# release named story-sample-N, which the YouTube uploader ignores (it only takes "-day" tags).
+on:
+  push:
+    paths: [".github/kick-story"]
+  workflow_dispatch:
+    inputs:
+      day:
+        description: "Day number"
+        default: "1"
+      sample:
+        description: "Sample only (no YouTube)"
+        default: "true"
+permissions:
+  contents: write
+concurrency: story
+jobs:
+  story:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "21" }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg g++
+      - run: pip install -q -r requirements.txt
+      - name: Make the video
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          GH_TOKEN: ${{ github.token }}
+          DAY: ${{ inputs.day || '1' }}
+        run: |
+          set +e
+          python -m dd.story --day "$DAY" 2>&1 | tee run.log; rc=${PIPESTATUS[0]}
+          set -e
+          grep -E "verified|check failed" run.log | while read -r l; do echo "::notice::$(echo "$l" | cut -c1-900)"; done || true
+          if [ $rc -ne 0 ]; then
+            echo "::error::story failed: $(grep -vE '^\s*$' run.log | tail -14 | tr '\n' ' ' | cut -c1-1800)"; exit 1
+          fi
+          grep -o '"minutes": [0-9.]*' out/story/meta.json | sed 's/^/::notice::/' || true
+          TAG="story-sample-${{ github.run_number }}"
+          cp run.log out/story/run.log
+          gh release create "$TAG" out/story/video.mp4 out/story/thumb.jpg out/story/meta.json out/story/lesson.json out/story/run.log \
+            --title "$TAG" --notes "Story Coding sample (not uploaded to YouTube)" --prerelease
+          echo "::notice::release $TAG"

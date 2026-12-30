@@ -1,0 +1,87 @@
+# DevDhaaba "Story Coding" bank: 3 problems per day (easy, medium, hard), in order.
+# level | pattern | core task (the AI wraps it in an ORIGINAL Hinglish story; never copy a LeetCode statement)
+# When this list ends, dd/story.py asks the AI for new ideas and rejects any pattern+task already used.
+E | Frequency count (HashMap) | find the item that appears most times in a list; ties go to the smaller value
+M | Two pointers on sorted array | count pairs (i<j) whose sum equals a target in a sorted array with duplicates
+H | Sliding window (variable) | longest contiguous part of an array of positive numbers whose sum is at most K
+E | Running minimum | best profit from one buy then one later sell, given prices of each day (0 if no profit)
+M | Prefix sum + HashMap | count contiguous subarrays whose sum is exactly K (numbers can be negative)
+H | Monotonic stack | largest rectangle area in a histogram of bar heights
+E | Two pointers on string | check if a sentence is a palindrome ignoring spaces, punctuation and case
+M | Stack | minimum number of brackets to add to make a bracket string of ( and ) valid
+H | Binary search + patience sorting | length of the longest strictly increasing subsequence in O(n log n)
+E | Prefix sum | answer many range-sum queries [L, R] on an array quickly
+M | Sort + merge intervals | merge all overlapping time intervals and print how many remain and their total covered length
+H | Min-heap of end times | minimum number of rooms needed so that no two overlapping meetings share a room
+E | Math / XOR | find the one missing number from 1..N given N-1 distinct numbers
+M | Binary search (lower bound) | for each query x, count how many array values are less than or equal to x
+H | Binary search on answer | minimum truck capacity to deliver packages in order within D days
+E | Counting array of 26 | check whether two words are anagrams of each other
+M | Hashing a sorted key | group words that are anagrams and print the size of the biggest group
+H | Sliding window + counts | length of the shortest substring of S that contains every character of T (with counts)
+E | Single pass with two variables | find the second largest distinct value, or -1 if it does not exist
+M | Kadane's algorithm | maximum sum of a non-empty contiguous subarray
+H | Kadane on circular array | maximum sum of a non-empty contiguous part of a circular array
+E | String scanning | count words and vowels in a sentence
+M | Reversal trick | rotate an array to the right by K steps in place
+H | Two pointers with left/right max | total rain water trapped between bars of given heights
+E | 1D DP | number of ways to climb N stairs taking 1 or 2 steps (mod 1e9+7)
+M | Unbounded knapsack DP | minimum number of coins to make amount A, or -1 if impossible
+H | 2D DP on strings | minimum insert/delete/replace operations to turn word A into word B
+E | Matrix traversal | sum of both diagonals of a square matrix without counting the centre twice
+M | BFS on grid | shortest number of steps from top-left to bottom-right in a grid with walls, or -1
+H | Multi-source BFS | minutes until every fresh cell becomes rotten when rot spreads to 4 neighbours each minute, or -1
+E | Set / HashSet | check if any value appears more than once
+M | HashSet sequence building | length of the longest run of consecutive integers (in any order) in an array
+H | Sorting + greedy | minimum number of arrows (points) to hit all intervals on a line
+E | Stack | check if a string of (), [], {} brackets is balanced
+M | Monotonic stack | for each day, how many days until a warmer temperature (0 if never)
+H | Monotonic deque | maximum of every window of size K
+E | Simulation | final position after a list of moves U/D/L/R on a grid starting at (0,0)
+M | Greedy | minimum number of jumps to reach the last index, where a[i] is the max jump from i (always reachable)
+H | DP + binary search | maximum total profit from non-overlapping jobs with start, end and profit
+E | Prefix maximum | count elements that are strictly greater than every element before them
+M | Sorting + two pointers | count triplets with sum exactly zero (distinct value triplets)
+H | Union-Find | number of connected groups after a list of friendships, then size of the largest group
+E | Bit manipulation | count set bits of every number from 0 to N and print their total
+M | HashMap of prefix XOR | count subarrays whose XOR equals K
+H | Bitmask DP | minimum cost to visit every city exactly once starting at city 0 and returning (N <= 10)
+E | Sorting | minimum absolute difference between any two values
+M | Greedy with sort | maximum number of meetings one person can attend (no overlap)
+H | Topological sort (Kahn) | an order of courses to finish given prerequisites, or IMPOSSIBLE if there is a cycle
+E | String building | compress a string like aaabcc into a3b1c2
+M | Sliding window fixed size | maximum number of vowels in any substring of length K
+H | Dijkstra | shortest travel time from city 1 to every city on a weighted road map (-1 if unreachable)
+E | Linear search with condition | first index where the running sum becomes negative, or -1
+M | Binary search on rotated array | find the minimum value in a rotated sorted array of distinct numbers
+H | DP on intervals | minimum cost to cut a rod at given positions where a cut costs the current piece length
+E | Counting | how many students scored above the class average
+M | Matrix prefix sums | answer many sub-rectangle sum queries on a grid
+H | DP on grid with obstacles | number of paths from top-left to bottom-right moving right/down avoiding blocked cells (mod 1e9+7)
+E | Two arrays merge | merge two sorted arrays into one sorted array
+M | Heap (top K) | the K most frequent values, highest frequency first, ties by smaller value
+H | Two heaps | running median after each new number
+E | Digits math | check if a number is an Armstrong number
+M | Backtracking | print all subsets of distinct numbers whose sum equals a target, in lexicographic order
+H | Backtracking with pruning | count ways to place N queens on an N x N board (N <= 10)
+E | String reverse by words | reverse the order of words in a sentence
+M | HashMap + sliding window | length of the longest substring without repeating characters
+H | DP (0/1 knapsack) | maximum value of items with weights and values that fit in a bag of capacity W
+E | GCD | GCD and LCM of two numbers using Euclid's method
+M | Sieve of Eratosthenes | count prime numbers up to N
+H | DP on partitions | can the array be split into two parts with equal sum (subset sum)
+E | Array counting | count even and odd numbers and print their sums
+M | Greedy gas station | starting index to complete a circular route given gas and cost, or -1
+H | Stack + greedy | smallest number possible after removing K digits from a number string
+E | Frequency array | first non-repeating character in a string, or -1
+M | Spiral traversal | print a matrix in spiral order
+H | DFS on grid with memo | longest strictly increasing path in a matrix moving in 4 directions
+E | Running sum | the day on which total savings first reach a goal, or -1
+M | Difference array | apply many range-add updates, then print the final array
+H | Segment / Fenwick tree | count pairs i<j with a[i] > a[j] (inversions)
+E | Leap year and dates | count leap years between two years inclusive
+M | Sorting with custom comparator | arrange numbers to form the largest possible number
+H | DP on strings (LCS) | length of the longest common subsequence of two strings
+E | Pattern printing | print a number triangle of N rows
+M | Cyclic sort | find all numbers in 1..N that appear twice in an array of size N
+H | Greedy + heap | minimum cost to connect all ropes when joining two ropes costs their total length
