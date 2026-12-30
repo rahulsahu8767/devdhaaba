@@ -1,0 +1,204 @@
+{
+ "story_say": [
+  {
+   "hi": "FreshKart supermarket mein checkout ke waqt har scanned grocery item ka product ID ek digital ledger mein record hota hai.",
+   "en": "At FreshKart supermarket, every scanned grocery item ID is recorded in a digital ledger during checkout."
+  },
+  {
+   "hi": "Inventory manager ko subah ke shift ka sabse popular product dobara stock karna hai.",
+   "en": "The inventory manager wants to restock the most popular product from the morning shift."
+  },
+  {
+   "hi": "Yani hamein woh product ID dhoondhna hai jo sabse zyada baar scan hua ho.",
+   "en": "That means we need to find the product ID that was scanned the most number of times."
+  },
+  {
+   "hi": "Lekin yahan ek twist hai, agar do ya do se zyada products ki frequency same ho...",
+   "en": "But there is a twist here, if two or more products have the same frequency..."
+  },
+  {
+   "hi": "...toh jis product ID ki value choti hogi, hum usse pehle restock karenge.",
+   "en": "...then the product ID with the smaller value will be restocked first."
+  },
+  {
+   "hi": "Iska matlab asal kaam yeh hai ki array mein sabse zyada frequency wala element nikalein...",
+   "en": "This means the actual task is to find the element with the highest frequency in the array..."
+  },
+  {
+   "hi": "...aur tie hone par chote ID ko final answer banayein.",
+   "en": "...and in case of a tie, pick the smaller ID as the final answer."
+  }
+ ],
+ "breakdown": {
+  "bullets": [
+   "Input: N scanned items ki count aur uske space-separated product IDs.",
+   "Output: Jis product ID ko restock karna hai, sirf woh single integer print karo.",
+   "Asli sawaal: Maximum frequency wala element nikalo, tie hone par chota ID chuno.",
+   "Constraint hint: N ki value 10^5 tak hai, isliye O(N^2) brute force TLE dega."
+  ],
+  "say": [
+   {
+    "hi": "Input mein pehli line mein total items N milte hain, aur agli line mein saare product IDs hote hain.",
+    "en": "In the input, the first line gives total items N, and the next line contains all product IDs."
+   },
+   {
+    "hi": "Output mein hamein bas ek single integer print karna hai jo restock hone wala item hai.",
+    "en": "In the output, we just need to print a single integer which is the item to restock."
+   },
+   {
+    "hi": "Constraints dekhein toh N ki value 10^5 tak ja sakti hai.",
+    "en": "Looking at the constraints, N can go up to 10^5."
+   },
+   {
+    "hi": "Itne bade input ke liye O(N^2) approach kaam nahi karegi, hamein O(N) solution chahiye.",
+    "en": "For such a large input, an O(N^2) approach won't work, we need an O(N) solution."
+   }
+  ]
+ },
+ "manual_say": [
+  [
+   {
+    "hi": "Shuruwat mein sabhi variables khali hain aur counting karne ke liye map empty hai.",
+    "en": "Initially all variables are empty and the map is empty for counting."
+   }
+  ],
+  [
+   {
+    "hi": "Pehla element 102 dekha, iska count 1 hua aur ise abhi tak ka best item bana diya.",
+    "en": "Saw the first element 102, its count became 1 and it is set as the current best."
+   }
+  ],
+  [
+   {
+    "hi": "Agla element 205 dekha, iska count 1 hua lekin max frequency abhi bhi 1 hi hai, best 102 raha.",
+    "en": "Saw the next element 205, its count is 1 but max frequency is still 1, best remains 102."
+   }
+  ],
+  [
+   {
+    "hi": "Dobara 102 mila, iska count badh kar 2 ho gaya aur max frequency bhi update ho gayi.",
+    "en": "Got 102 again, its count increased to 2 and max frequency also got updated."
+   }
+  ],
+  [
+   {
+    "hi": "Ab 301 dekha, count 1 hai, isse hamara best 102 hi rahega kyunki frequency kam hai.",
+    "en": "Now saw 301, count is 1, our best remains 102 because frequency is less."
+   }
+  ],
+  [
+   {
+    "hi": "Phir se 205 aaya, count 2 ho gaya, lekin frequency 2 hai jo ki 102 ke barabar hai, tie ho gaya.",
+    "en": "205 came again, count became 2, but frequency is 2 which equals 102's frequency, creating a tie."
+   }
+  ],
+  [
+   {
+    "hi": "Aakhri element 102 mila, count badh kar 3 ho gaya jo ki sabse zyada hai.",
+    "en": "Got the last element 102, count increased to 3 which is the highest."
+   }
+  ],
+  [
+   {
+    "hi": "Saari processing ke baad final answer 102 milta hai jiski frequency 3 hai.",
+    "en": "After all processing, the final answer is 102 with a frequency of 3."
+   }
+  ]
+ ],
+ "brute": {
+  "bullets": [
+   "Har element ke liye poora array dubara traverse karo.",
+   "Count calculate karo aur maximum frequency track karo.",
+   "Tie hone par chote ID ko choose karo."
+  ],
+  "say": [
+   {
+    "hi": "Seedha tareeka yeh hai ki har ek element ko pakdein aur poore array mein check karein woh kitni baar aaya hai.",
+    "en": "The straightforward way is to pick each element and check how many times it appears in the entire array."
+   },
+   {
+    "hi": "Isme har element ke liye loop chalega, jisse time complexity O(N^2) ho jayegi.",
+    "en": "This requires a loop for every element, making the time complexity O(N^2)."
+   },
+   {
+    "hi": "Kyunki N ki value 10^5 tak di gayi hai, yeh method Time Limit Exceeded dega.",
+    "en": "Since N is given up to 10^5, this method will give a Time Limit Exceeded error."
+   }
+  ]
+ },
+ "idea": {
+  "steps": [
+   "Use HashMap for counts",
+   "Iterate unique items",
+   "Track max frequency",
+   "Apply min tie-break"
+  ],
+  "say": [
+   {
+    "hi": "Optimal soch yeh hai ki hum har element ka count baar-baar ginne ki bajaye ek hi baar mein HashMap mein store kar lein.",
+    "en": "The optimal thought is instead of counting every element repeatedly, we store counts in a HashMap in a single pass."
+   },
+   {
+    "hi": "Ek dictionary ya Counter use karke sabhi product IDs ki frequencies turant nikal aati hain.",
+    "en": "Using a dictionary or Counter, frequencies of all product IDs are retrieved instantly."
+   },
+   {
+    "hi": "Ab hum is map par loop chalayenge aur check karenge ki kis item ka count sabse zyada hai.",
+    "en": "Now we loop through this map and check which item has the highest count."
+   },
+   {
+    "hi": "Agar do items ka count barabar ho, toh hum condition check karke chote ID wale item ko select kar lenge.",
+    "en": "If two items have the same count, we check the condition and select the item with the smaller ID."
+   }
+  ]
+ },
+ "pseudo": {
+  "code": "counts = Counter(items)\nbest_item = None\nmax_freq = -1\nfor item, freq in counts.items():\n    if freq > max_freq or (freq == max_freq and item < best_item):\n        max_freq = freq\n        best_item = item\nprint(best_item)",
+  "say": [
+   {
+    "hi": "Sabse pehle Counter ka use karke sabhi elements ki frequencies ek hi baar mein count kar lete hain.",
+    "en": "First we use Counter to count frequencies of all elements in one go."
+   },
+   {
+    "hi": "Fir max_freq ko -1 aur best_item ko None se initialize karte hain.",
+    "en": "Then we initialize max_freq to -1 and best_item to None."
+   },
+   {
+    "hi": "Map ke har item aur freq par loop chala kar check karte hain ki kya naya frequency zyada hai.",
+    "en": "We loop through each item and freq in the map to check if the new frequency is higher."
+   },
+   {
+    "hi": "Agar frequency barabar ho, toh chote item ID ko priority dete hue best_item update kar dete hain.",
+    "en": "If frequencies are equal, we update best_item by giving priority to the smaller item ID."
+   }
+  ]
+ },
+ "complexity_say": [
+  {
+   "hi": "Brute force approach mein har element ke liye nested loop lagane se time complexity O(N^2) ho jaati hai.",
+   "en": "In the brute force approach, using a nested loop for every element makes the time complexity O(N^2)."
+  },
+  {
+   "hi": "Optimal approach mein hum HashMap ka use karte hain, jisse counting O(N) time mein ho jaati hai.",
+   "en": "In the optimal approach we use a HashMap, which does the counting in O(N) time."
+  },
+  {
+   "hi": "Space complexity O(N) hogi kyunki humein map mein unique elements store karne padte hain.",
+   "en": "The space complexity will be O(N) because we need to store unique elements in the map."
+  }
+ ],
+ "trick_say": [
+  {
+   "hi": "Jab bhi kisi problem mein maximum frequency puchi ho aur tie-breaker mein minimum ya maximum value mangi ho...",
+   "en": "Whenever a problem asks for maximum frequency and requires minimum or maximum value as a tie-breaker..."
+  },
+  {
+   "hi": "...toh turant samajh jao ki yeh HashMap ya Frequency Count ka standard pattern hai.",
+   "en": "...then immediately understand that this is the standard HashMap or Frequency Count pattern."
+  },
+  {
+   "hi": "Pehle paas mein saare elements ki frequency map mein bharo, phir ek baar iterate karke ans nikal lo.",
+   "en": "Fill the frequency of all elements in a map in the first pass, then iterate once to get the answer."
+  }
+ ]
+}

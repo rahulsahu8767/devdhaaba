@@ -1,0 +1,278 @@
+{
+ "name": "Most Popular Grocery Item",
+ "story": "At the FreshKart supermarket, every scanned grocery item during checkout logs its unique product ID into a digital ledger. The inventory manager wants to restock the most popular product from today's morning shift. If two or more products share the highest scan count, store policy dictates restocking the one with the smaller product ID first to clear older inventory lines. Help the store manager determine which product ID to restock.",
+ "task": "Find the element with the highest frequency in an array, picking the smaller value in case of a tie.",
+ "input_format": [
+  "Line 1: An integer N representing the number of scanned items.",
+  "Line 2: N space-separated integers representing the product IDs."
+ ],
+ "output_format": "Print a single integer denoting the product ID to restock.",
+ "constraints": [
+  "1 <= N <= 10^5",
+  "1 <= product ID <= 10^9"
+ ],
+ "examples": [
+  {
+   "input": "6\n102 205 102 301 205 102\n",
+   "output": "102",
+   "why": "Product 102 appears 3 times, 205 appears 2 times, and 301 appears 1 time. 102 has the highest frequency."
+  },
+  {
+   "input": "4\n50 20 50 20\n",
+   "output": "20",
+   "why": "Both 20 and 50 appear 2 times. We choose 20 because it has the smaller ID."
+  }
+ ],
+ "complexity": {
+  "brute": "O(N^2) time, O(1) space",
+  "optimal": "O(N) time, O(N) space"
+ },
+ "trick": {
+  "title": "HashMap Count with Min Tie-Break",
+  "signal": "Most frequent item pucha ho aur tie-breaker minimum ya maximum value ho.",
+  "steps": [
+   "1 pass mein har element ka count hashmap / dictionary mein store karo.",
+   "Max count aur best item maintain karke map iterate karo.",
+   "Tie hone par (cnt == max_cnt) smaller ID ko select karo."
+  ]
+ },
+ "tags": [
+  "hash-table",
+  "frequency-count",
+  "arrays",
+  "counting"
+ ],
+ "brute_py": "import sys\n\ndef main():\n    data = sys.stdin.read().split()\n    if not data:\n        return\n    n = int(data[0])\n    arr = [int(x) for x in data[1:n+1]]\n    best_item = arr[0]\n    max_cnt = 0\n    for x in arr:\n        cnt = arr.count(x)\n        if cnt > max_cnt:\n            max_cnt = cnt\n            best_item = x\n        elif cnt == max_cnt and x < best_item:\n            best_item = x\n    print(best_item)\n\nmain()",
+ "py": "import sys\nfrom collections import Counter\n\ndef solve():\n    data = sys.stdin.read().split()\n    if not data:\n        return\n    n = int(data[0])\n    items = [int(x) for x in data[1:n+1]]\n    counts = Counter(items)\n    best_item = None\n    max_freq = -1\n    for item, freq in counts.items():\n        if freq > max_freq or (freq == max_freq and item < best_item):\n            max_freq = freq\n            best_item = item\n    print(best_item)\n\nsolve()",
+ "gen_py": "def gen(rng):\n    n = rng.randint(1, 8)\n    pool = [rng.randint(1, 20) for _ in range(rng.randint(1, 4))]\n    arr = [rng.choice(pool) for _ in range(n)]\n    return f\"{n}\\n\" + \" \".join(map(str, arr)) + \"\\n\"",
+ "trace_py": "def trace(inp):\n    tokens = inp.split()\n    if not tokens:\n        return []\n    n = int(tokens[0])\n    arr = [int(x) for x in tokens[1:n+1]]\n    states = []\n    freq = {}\n    best_item = None\n    max_freq = 0\n\n    states.append({\n        \"arr\": arr,\n        \"hl\": [],\n        \"ptr\": {},\n        \"vars\": {\"best\": \"None\", \"max_freq\": 0},\n        \"aux\": {\"name\": \"map\", \"items\": []},\n        \"note\": \"Initial state: counting shuru karenge\"\n    })\n\n    for i, x in enumerate(arr):\n        freq[x] = freq.get(x, 0) + 1\n        c = freq[x]\n        if c > max_freq or (c == max_freq and (best_item is None or x < best_item)):\n            max_freq = c\n            best_item = x\n            note_str = f\"{x} dekha, new best set to {best_item}\"\n        else:\n            note_str = f\"{x} dekha, current best remains {best_item}\"\n        \n        aux_items = [f\"{k}:{v}\" for k, v in freq.items()]\n        states.append({\n            \"arr\": arr,\n            \"hl\": [i],\n            \"ptr\": {\"curr\": i},\n            \"vars\": {\"curr_val\": x, \"best\": best_item, \"max_freq\": max_freq},\n            \"aux\": {\"name\": \"map\", \"items\": aux_items},\n            \"note\": note_str[:60]\n        })\n\n    states.append({\n        \"arr\": arr,\n        \"hl\": [],\n        \"ptr\": {},\n        \"vars\": {\"ans\": best_item, \"max_freq\": max_freq},\n        \"aux\": {\"name\": \"map\", \"items\": [f\"{k}:{v}\" for k, v in freq.items()]},\n        \"note\": f\"Final answer: {best_item} with frequency {max_freq}\"\n    })\n    return states",
+ "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        solve();\n    }\n\n    public static void solve() {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int n = sc.nextInt();\n        Map<Long, Integer> counts = new HashMap<>();\n        for (int i = 0; i < n; i++) {\n            long item = sc.nextLong();\n            counts.put(item, counts.getOrDefault(item, 0) + 1);\n        }\n        long bestItem = -1;\n        int maxFreq = -1;\n        for (Map.Entry<Long, Integer> entry : counts.entrySet()) {\n            long item = entry.getKey();\n            int freq = entry.getValue();\n            if (freq > maxFreq || (freq == maxFreq && (bestItem == -1 || item < bestItem))) {\n                maxFreq = freq;\n                bestItem = item;\n            }\n        }\n        System.out.println(bestItem);\n        sc.close();\n    }\n}",
+ "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nvoid solve() {\n    int n;\n    if (!(cin >> n)) return;\n    map<long long, int> counts;\n    for (int i = 0; i < n; ++i) {\n        long long item;\n        cin >> item;\n        counts[item]++;\n    }\n    long long best_item = -1;\n    int max_freq = -1;\n    for (auto const& [item, freq] : counts) {\n        if (freq > max_freq || (freq == max_freq && item < best_item)) {\n            max_freq = freq;\n            best_item = item;\n        }\n    }\n    cout << best_item << \"\\n\";\n}\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n    solve();\n    return 0;\n}",
+ "trace": [
+  {
+   "note": "Initial state: counting shuru karenge",
+   "arr": [
+    "102",
+    "205",
+    "102",
+    "301",
+    "205",
+    "102"
+   ],
+   "hl": [],
+   "ptr": {},
+   "vars": {
+    "best": "None",
+    "max_freq": "0"
+   },
+   "aux": {
+    "name": "map",
+    "items": []
+   }
+  },
+  {
+   "note": "102 dekha, new best set to 102",
+   "arr": [
+    "102",
+    "205",
+    "102",
+    "301",
+    "205",
+    "102"
+   ],
+   "hl": [
+    0
+   ],
+   "ptr": {
+    "curr": 0
+   },
+   "vars": {
+    "curr_val": "102",
+    "best": "102",
+    "max_freq": "1"
+   },
+   "aux": {
+    "name": "map",
+    "items": [
+     "102:1"
+    ]
+   }
+  },
+  {
+   "note": "205 dekha, current best remains 102",
+   "arr": [
+    "102",
+    "205",
+    "102",
+    "301",
+    "205",
+    "102"
+   ],
+   "hl": [
+    1
+   ],
+   "ptr": {
+    "curr": 1
+   },
+   "vars": {
+    "curr_val": "205",
+    "best": "102",
+    "max_freq": "1"
+   },
+   "aux": {
+    "name": "map",
+    "items": [
+     "102:1",
+     "205:1"
+    ]
+   }
+  },
+  {
+   "note": "102 dekha, new best set to 102",
+   "arr": [
+    "102",
+    "205",
+    "102",
+    "301",
+    "205",
+    "102"
+   ],
+   "hl": [
+    2
+   ],
+   "ptr": {
+    "curr": 2
+   },
+   "vars": {
+    "curr_val": "102",
+    "best": "102",
+    "max_freq": "2"
+   },
+   "aux": {
+    "name": "map",
+    "items": [
+     "102:2",
+     "205:1"
+    ]
+   }
+  },
+  {
+   "note": "301 dekha, current best remains 102",
+   "arr": [
+    "102",
+    "205",
+    "102",
+    "301",
+    "205",
+    "102"
+   ],
+   "hl": [
+    3
+   ],
+   "ptr": {
+    "curr": 3
+   },
+   "vars": {
+    "curr_val": "301",
+    "best": "102",
+    "max_freq": "2"
+   },
+   "aux": {
+    "name": "map",
+    "items": [
+     "102:2",
+     "205:1",
+     "301:1"
+    ]
+   }
+  },
+  {
+   "note": "205 dekha, current best remains 102",
+   "arr": [
+    "102",
+    "205",
+    "102",
+    "301",
+    "205",
+    "102"
+   ],
+   "hl": [
+    4
+   ],
+   "ptr": {
+    "curr": 4
+   },
+   "vars": {
+    "curr_val": "205",
+    "best": "102",
+    "max_freq": "2"
+   },
+   "aux": {
+    "name": "map",
+    "items": [
+     "102:2",
+     "205:2",
+     "301:1"
+    ]
+   }
+  },
+  {
+   "note": "102 dekha, new best set to 102",
+   "arr": [
+    "102",
+    "205",
+    "102",
+    "301",
+    "205",
+    "102"
+   ],
+   "hl": [
+    5
+   ],
+   "ptr": {
+    "curr": 5
+   },
+   "vars": {
+    "curr_val": "102",
+    "best": "102",
+    "max_freq": "3"
+   },
+   "aux": {
+    "name": "map",
+    "items": [
+     "102:3",
+     "205:2",
+     "301:1"
+    ]
+   }
+  },
+  {
+   "note": "Final answer: 102 with frequency 3",
+   "arr": [
+    "102",
+    "205",
+    "102",
+    "301",
+    "205",
+    "102"
+   ],
+   "hl": [],
+   "ptr": {},
+   "vars": {
+    "ans": "102",
+    "max_freq": "3"
+   },
+   "aux": {
+    "name": "map",
+    "items": [
+     "102:3",
+     "205:2",
+     "301:1"
+    ]
+   }
+  }
+ ],
+ "level": "E",
+ "pattern": "Frequency count (HashMap)",
+ "idea": "find the item that appears most times in a list; ties go to the smaller value"
+}

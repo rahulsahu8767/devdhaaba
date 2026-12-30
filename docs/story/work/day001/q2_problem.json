@@ -1,0 +1,126 @@
+{
+ "name": "Hostel Mess Equal Portions",
+ "story": "At the hostel mess, students are served food in portions represented by integer weights, lined up in a strictly sorted queue from lightest to heaviest. The mess manager wants to find how many unique pairs of students at distinct queue positions (i < j) have their portion weights sum up to an exact target value T. Since multiple students can have identical portion weights, duplicates must be correctly handled to count all valid pairs. Given the sorted array of portion weights and the target sum, determine the total number of valid pairs.",
+ "task": "Count the number of index pairs (i < j) such that arr[i] + arr[j] equals a given target in a sorted array.",
+ "input_format": [
+  "Line 1: Two integers N and T, separated by a space (number of elements and target sum).",
+  "Line 2: N space-separated integers representing the sorted portion weights."
+ ],
+ "output_format": "A single integer representing the number of valid pairs whose sum equals T.",
+ "constraints": [
+  "1 <= N <= 10^5",
+  "1 <= arr[i], T <= 10^9",
+  "arr is sorted in non-decreasing order"
+ ],
+ "examples": [
+  {
+   "input": "6 8\n2 2 3 5 5 6\n",
+   "output": "4",
+   "why": "Pairs summing to 8 are: (2 at index 0, 6 at index 5), (2 at index 1, 6 at index 5), (3 at index 2, 5 at index 3), (3 at index 2, 5 at index 4). Total 4 pairs."
+  },
+  {
+   "input": "4 8\n4 4 4 4\n",
+   "output": "6",
+   "why": "All 4 elements are equal to 4, and target is 8. All 6 possible pairs sum to 8."
+  }
+ ],
+ "brute_py": "import sys\ndef solve():\n    lines = sys.stdin.read().split()\n    if not lines: return\n    n = int(lines[0])\n    t = int(lines[1])\n    arr = [int(x) for x in lines[2:]]\n    ans = 0\n    for i in range(n):\n        for j in range(i + 1, n):\n            if arr[i] + arr[j] == t:\n                ans += 1\n    print(ans)\nsolve()",
+ "py": "import sys\nfrom collections import Counter\n\ndef solve():\n    data = sys.stdin.read().split()\n    if not data:\n        return\n    n = int(data[0])\n    t = int(data[1])\n    arr = [int(x) for x in data[2:]]\n    counts = Counter(arr)\n    ans = 0\n    seen = set()\n    for x in arr:\n        if x in seen:\n            continue\n        seen.add(x)\n        y = t - x\n        if y in counts:\n            if x == y:\n                ans += counts[x] * (counts[x] - 1) // 2\n            elif x < y:\n                ans += counts[x] * counts[y]\n    print(ans)\n\nsolve()",
+ "gen_py": "import random\ndef gen(rng):\n    n = rng.randint(2, 8)\n    t = rng.randint(4, 12)\n    arr = sorted([rng.randint(1, t - 1) for _ in range(n)])\n    return f\"{n} {t}\\n\" + \" \".join(map(str, arr)) + \"\\n\"",
+ "trace_py": "def trace(inp):\n    parts = inp.strip().split()\n    n = int(parts[0])\n    t = int(parts[1])\n    arr = [int(x) for x in parts[2:]]\n    states = []\n    left = 0\n    right = n - 1\n    ans = 0\n    states.append({\n        \"arr\": arr,\n        \"hl\": [left, right],\n        \"ptr\": {\"left\": left, \"right\": right},\n        \"vars\": {\"ans\": ans, \"target\": t},\n        \"note\": \"Initialise left at start and right at end of sorted array.\"\n    })\n    while left < right and len(states) < 8:\n        s = arr[left] + arr[right]\n        if s == t:\n            if arr[left] == arr[right]:\n                cnt = right - left + 1\n                add = cnt * (cnt - 1) // 2\n                ans += add\n                states.append({\n                    \"arr\": arr,\n                    \"hl\": list(range(left, right + 1)),\n                    \"ptr\": {\"left\": left, \"right\": right},\n                    \"vars\": {\"ans\": ans, \"target\": t},\n                    \"note\": \"Equal elements found, added combinations.\"\n                })\n                break\n            else:\n                c1, c2 = 1, 1\n                while left + 1 < right and arr[left] == arr[left + 1]:\n                    c1 += 1\n                    left += 1\n                while right - 1 > left and arr[right] == arr[right - 1]:\n                    c2 += 1\n                    right -= 1\n                ans += c1 * c2\n                left += 1\n                right -= 1\n                states.append({\n                    \"arr\": arr,\n                    \"hl\": [left, right],\n                    \"ptr\": {\"left\": left, \"right\": right},\n                    \"vars\": {\"ans\": ans, \"target\": t},\n                    \"note\": \"Sum matches target, counted duplicates and moved pointers.\"\n                })\n        elif s < t:\n            left += 1\n            states.append({\n                \"arr\": arr,\n                \"hl\": [left, right],\n                \"ptr\": {\"left\": left, \"right\": right},\n                \"vars\": {\"ans\": ans, \"target\": t},\n                \"note\": \"Sum is less than target, move left pointer right.\"\n            })\n        else:\n            right -= 1\n            states.append({\n                \"arr\": arr,\n                \"hl\": [left, right],\n                \"ptr\": {\n                    \"left\": left,\n                    \"right\": right\n                },\n                \"vars\": {\n                    \"ans\": ans,\n                    \"target\": t\n                },\n                \"note\": \"Sum is greater than target, move right pointer left.\"\n            })\n    return states",
+ "complexity": {
+  "brute": "O(n^2) time, O(1) space",
+  "optimal": "O(n) time, O(n) space"
+ },
+ "trick": {
+  "title": "Sorted array pair sum with duplicates",
+  "signal": "Sorted array, pair sum, counting combinations with duplicates.",
+  "steps": [
+   "Check if array is sorted.",
+   "Use frequency map or two pointers.",
+   "Handle duplicate frequencies using combinatorics (nC2 or product)."
+  ]
+ },
+ "tags": [
+  "Two Pointers",
+  "Array",
+  "Hash Table",
+  "Combinatorics"
+ ],
+ "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int n = sc.nextInt();\n        long t = sc.nextLong();\n        long[] arr = new long[n];\n        Map<Long, Long> counts = new HashMap<>();\n        for (int i = 0; i < n; i++) {\n            arr[i] = sc.nextLong();\n            counts.put(arr[i], counts.getOrDefault(arr[i], 0L) + 1);\n        }\n        long ans = 0;\n        Set<Long> seen = new HashSet<>();\n        for (long x : arr) {\n            if (seen.contains(x)) continue;\n            seen.add(x);\n            long y = t - x;\n            if (counts.containsKey(y)) {\n                if (x == y) {\n                    long c = counts.get(x);\n                    ans += c * (c - 1) / 2;\n                } else if (x < y) {\n                    ans += counts.get(x) * counts.get(y);\n                }\n            }\n        }\n        System.out.println(ans);\n    }\n}",
+ "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n    int n;\n    long long t;\n    if (!(cin >> n >> t)) return 0;\n    vector<long long> arr(n);\n    map<long long, long long> counts;\n    for (int i = 0; i < n; i++) {\n        cin >> arr[i];\n        counts[arr[i]]++;\n    }\n    long long ans = 0;\n    set<long long> seen;\n    for (long long x : arr) {\n        if (seen.count(x)) continue;\n        seen.insert(x);\n        long long y = t - x;\n        if (counts.count(y)) {\n            if (x == y) {\n                long long c = counts[x];\n                ans += c * (c - 1) / 2;\n            } else if (x < y) {\n                ans += counts[x] * counts[y];\n            }\n        }\n    }\n    cout << ans << \"\\n\";\n    return 0;\n}",
+ "trace": [
+  {
+   "note": "Initialise left at start and right at end of sorted array.",
+   "arr": [
+    "2",
+    "2",
+    "3",
+    "5",
+    "5",
+    "6"
+   ],
+   "hl": [
+    0,
+    5
+   ],
+   "ptr": {
+    "left": 0,
+    "right": 5
+   },
+   "vars": {
+    "ans": "0",
+    "target": "8"
+   }
+  },
+  {
+   "note": "Sum matches target, counted duplicates and moved pointers.",
+   "arr": [
+    "2",
+    "2",
+    "3",
+    "5",
+    "5",
+    "6"
+   ],
+   "hl": [
+    2,
+    4
+   ],
+   "ptr": {
+    "left": 2,
+    "right": 4
+   },
+   "vars": {
+    "ans": "2",
+    "target": "8"
+   }
+  },
+  {
+   "note": "Sum matches target, counted duplicates and moved pointers.",
+   "arr": [
+    "2",
+    "2",
+    "3",
+    "5",
+    "5",
+    "6"
+   ],
+   "hl": [
+    3,
+    2
+   ],
+   "ptr": {
+    "left": 3,
+    "right": 2
+   },
+   "vars": {
+    "ans": "4",
+    "target": "8"
+   }
+  }
+ ],
+ "level": "M",
+ "pattern": "Two pointers on sorted array",
+ "idea": "count pairs (i<j) whose sum equals a target in a sorted array with duplicates"
+}

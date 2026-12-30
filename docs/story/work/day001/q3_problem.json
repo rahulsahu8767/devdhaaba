@@ -1,0 +1,168 @@
+{
+ "name": "Maximum Flash Sale Window",
+ "story": "During a midnight flash sale, an e-commerce platform displays a sequential list of item discounts in dollars. A bargain hunter wants to pick the longest continuous sequence of items to purchase such that the total sum of their discounts does not exceed a strict promotional limit $K$. Since the customer cannot jump over items and must buy a continuous block, they need your help to find the maximum possible number of items they can buy within the budget $K$. Given an array of positive integers representing item discounts and an integer $K$, compute the length of the longest contiguous subarray whose sum is less than or equal to $K$.",
+ "task": "Find the length of the longest contiguous subarray with a sum at most K.",
+ "input_format": [
+  "Line 1: Two integers N and K, separated by a space",
+  "Line 2: N space-separated positive integers representing the array elements"
+ ],
+ "output_format": "A single integer representing the maximum length of the contiguous subarray.",
+ "constraints": [
+  "1 <= N <= 10^5",
+  "1 <= K <= 10^9",
+  "1 <= array[i] <= 10^4"
+ ],
+ "examples": [
+  {
+   "input": "5 10\n2 5 1 3 4\n",
+   "output": "3",
+   "why": "The longest subarray with sum <= 10 is [5, 1, 3] which has sum 9 and length 3."
+  },
+  {
+   "input": "4 6\n7 8 9 10\n",
+   "output": "0",
+   "why": "Every single element is greater than K=6, so no subarray has sum <= 6."
+  }
+ ],
+ "brute_py": "import sys\ndef solve():\n    lines = sys.stdin.read().split()\n    if not lines: return\n    n = int(lines[0])\n    k = int(lines[1])\n    arr = [int(x) for x in lines[2:]]\n    ans = 0\n    for i in range(n):\n        s = 0\n        for j in range(i, n):\n            s += arr[j]\n            if s <= k:\n                ans = max(ans, j - i + 1)\n    print(ans)\nif __name__ == '__main__':\n    solve()",
+ "py": "import sys\ndef solve():\n    data = sys.stdin.read().split()\n    if not data: return\n    n, k = int(data[0]), int(data[1])\n    arr = [int(x) for x in data[2:]]\n    left = 0\n    curr_sum = 0\n    max_len = 0\n    for right in range(n):\n        curr_sum += arr[right]\n        while curr_sum > k:\n            curr_sum -= arr[left]\n            left += 1\n        max_len = max(max_len, right - left + 1)\n    print(max_len)\nif __name__ == '__main__':\n    solve()",
+ "gen_py": "import random\ndef gen(rng):\n    n = rng.randint(1, 8)\n    k = rng.randint(5, 20)\n    arr = [rng.randint(1, 8) for _ in range(n)]\n    return f\"{n} {k}\\n\" + \" \".join(map(str, arr)) + \"\\n\"",
+ "trace_py": "def trace(inp):\n    parts = inp.strip().split()\n    n = int(parts[0])\n    k = int(parts[1])\n    arr = [int(x) for x in parts[2:]]\n    states = []\n    left = 0\n    curr_sum = 0\n    max_len = 0\n    for right in range(n):\n        curr_sum += arr[right]\n        while curr_sum > k:\n            curr_sum -= arr[left]\n            left += 1\n        max_len = max(max_len, right - left + 1)\n        states.append({\n            'arr': [str(x) for x in arr],\n            'hl': list(range(left, right + 1)),\n            'ptr': {'left': left, 'right': right},\n            'vars': {'sum': curr_sum, 'max_len': max_len},\n            'note': f'Window expanded to right {right}, current sum {curr_sum}'\n        })\n        if len(states) >= 10:\n            break\n    return states",
+ "complexity": {
+  "brute": "O(n^2) time, O(1) space",
+  "optimal": "O(n) time, O(1) space"
+ },
+ "trick": {
+  "title": "Sliding window for subarray sum constraint",
+  "signal": "Sawaal mein positive numbers aur longest contiguous subarray sum <= K dikhe toh variable sliding window lagao.",
+  "steps": [
+   "Right pointer ko aage badhao aur sum mein element add karo.",
+   "Agar sum K se zyada ho jaye, toh left pointer ko tab tak aage badhao jab tak sum <= K na ho.",
+   "Har valid window ke liye maximum length update karo."
+  ]
+ },
+ "tags": [
+  "sliding-window",
+  "two-pointers",
+  "array"
+ ],
+ "java": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        solve();\n    }\n    public static void solve() {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int n = sc.nextInt();\n        long k = sc.nextLong();\n        long[] arr = new long[n];\n        for (int i = 0; i < n; i++) {\n            arr[i] = sc.nextLong();\n        }\n        int left = 0;\n        long currSum = 0;\n        int maxLen = 0;\n        for (int right = 0; right < n; right++) {\n            currSum += arr[right];\n            while (currSum > k) {\n                currSum -= arr[left];\n                left++;\n            }\n            maxLen = Math.max(maxLen, right - left + 1);\n        }\n        System.out.println(maxLen);\n    }\n}",
+ "cpp": "#include <bits/stdc++.h>\nusing namespace std;\nvoid solve() {\n    int n;\n    long long k;\n    if (!(cin >> n >> k)) return;\n    vector<long long> arr(n);\n    for (int i = 0; i < n; i++) {\n        cin >> arr[i];\n    }\n    int left = 0;\n    long long curr_sum = 0;\n    int max_len = 0;\n    for (int right = 0; right < n; right++) {\n        curr_sum += arr[right];\n        while (curr_sum > k) {\n            curr_sum -= arr[left];\n            left++;\n        }\n        max_len = max(max_len, right - left + 1);\n    }\n    cout << max_len << \"\\n\";\n}\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n    solve();\n    return 0;\n}",
+ "trace": [
+  {
+   "note": "Window expanded to right 0, current sum 2",
+   "arr": [
+    "2",
+    "5",
+    "1",
+    "3",
+    "4"
+   ],
+   "hl": [
+    0
+   ],
+   "ptr": {
+    "left": 0,
+    "right": 0
+   },
+   "vars": {
+    "sum": "2",
+    "max_len": "1"
+   }
+  },
+  {
+   "note": "Window expanded to right 1, current sum 7",
+   "arr": [
+    "2",
+    "5",
+    "1",
+    "3",
+    "4"
+   ],
+   "hl": [
+    0,
+    1
+   ],
+   "ptr": {
+    "left": 0,
+    "right": 1
+   },
+   "vars": {
+    "sum": "7",
+    "max_len": "2"
+   }
+  },
+  {
+   "note": "Window expanded to right 2, current sum 8",
+   "arr": [
+    "2",
+    "5",
+    "1",
+    "3",
+    "4"
+   ],
+   "hl": [
+    0,
+    1,
+    2
+   ],
+   "ptr": {
+    "left": 0,
+    "right": 2
+   },
+   "vars": {
+    "sum": "8",
+    "max_len": "3"
+   }
+  },
+  {
+   "note": "Window expanded to right 3, current sum 9",
+   "arr": [
+    "2",
+    "5",
+    "1",
+    "3",
+    "4"
+   ],
+   "hl": [
+    1,
+    2,
+    3
+   ],
+   "ptr": {
+    "left": 1,
+    "right": 3
+   },
+   "vars": {
+    "sum": "9",
+    "max_len": "3"
+   }
+  },
+  {
+   "note": "Window expanded to right 4, current sum 8",
+   "arr": [
+    "2",
+    "5",
+    "1",
+    "3",
+    "4"
+   ],
+   "hl": [
+    2,
+    3,
+    4
+   ],
+   "ptr": {
+    "left": 2,
+    "right": 4
+   },
+   "vars": {
+    "sum": "8",
+    "max_len": "3"
+   }
+  }
+ ],
+ "level": "H",
+ "pattern": "Sliding window (variable)",
+ "idea": "longest contiguous part of an array of positive numbers whose sum is at most K"
+}

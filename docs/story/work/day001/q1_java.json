@@ -1,0 +1,126 @@
+{
+ "segments": [
+  {
+   "lines": [
+    1,
+    3
+   ],
+   "say": [
+    {
+     "hi": "लाइन 1 से 3 तक हम standard packages import कर रहे हैं और Main class बना रहे हैं।",
+     "en": "Lines 1 se 3 tak hum standard packages import kar rahe hain aur Main class bana rahe hain."
+    }
+   ]
+  },
+  {
+   "lines": [
+    4,
+    6
+   ],
+   "say": [
+    {
+     "hi": "लाइन 4 से 6 में main method है जो program execution शुरू करता है और solve method को call करता है।",
+     "en": "Lines 4 se 6 mein main method hai jo program execution shuru karta hai aur solve method ko call karta hai."
+    }
+   ]
+  },
+  {
+   "lines": [
+    8,
+    11
+   ],
+   "say": [
+    {
+     "hi": "लाइन 8 से 11 में हम Scanner object बनाते हैं input लेने के लिए और check करते हैं कि array का size मौजूद है या नहीं।",
+     "en": "Lines 8 se 11 mein hum Scanner object banate hain input لینے ke liye aur check karte hain ki array ka size maujood hai ya nahi."
+    }
+   ]
+  },
+  {
+   "lines": [
+    12,
+    12
+   ],
+   "say": [
+    {
+     "hi": "लाइन 12 पर हमने एक HashMap बनाया है जो हर item की frequency count store करेगा।",
+     "en": "Line 12 par humne ek HashMap banaya hai jo har item ki frequency count store karega."
+    }
+   ]
+  },
+  {
+   "lines": [
+    13,
+    16
+   ],
+   "say": [
+    {
+     "hi": "लाइन 13 से 16 तक loop चलता है जो सारे items को read करके HashMap में उनकी frequency update करता है।",
+     "en": "Lines 13 se 16 tak loop chalta hai jo sare items ko read karke HashMap mein unki frequency update karta hai."
+    }
+   ]
+  },
+  {
+   "lines": [
+    17,
+    18
+   ],
+   "say": [
+    {
+     "hi": "लाइन 17 और 18 पर हमने bestItem और maxFreq variables को initialize किया है सबसे popular item ट्रैक करने के लिए।",
+     "en": "Line 17 aur 18 par humne bestItem aur maxFreq variables ko initialize kiya hai sabse popular item track karne ke liye."
+    }
+   ]
+  },
+  {
+   "lines": [
+    19,
+    26
+   ],
+   "say": [
+    {
+     "hi": "लाइन 19 से 26 तक हम HashMap के हर entry पर iterate करते हैं और max frequency वाला item ढूंढते हैं tie होने पर smaller value चुनकर।",
+     "en": "Lines 19 se 26 tak hum HashMap ke har entry par iterate karte hain aur max frequency wala item dhundhte hain tie hone par smaller value chunkar."
+    }
+   ]
+  },
+  {
+   "lines": [
+    27,
+    30
+   ],
+   "say": [
+    {
+     "hi": "आखिरकार लाइन 27 पर हम result print करते हैं और लाइन 28 पर Scanner close करके program finish करते हैं।",
+     "en": "Aakhirkar line 27 par hum result print karte hain aur line 28 par Scanner close karke program finish karte hain."
+    }
+   ]
+  }
+ ],
+ "internals": {
+  "title": "Java mein HashMap andar se",
+  "bullets": [
+   "HashMap internal array of buckets use karta hai hashing technique ke sath.",
+   "Key-value pairs ko store karne ke liye hashCode() calculate hota hai average O(1) time complexity ke liye.",
+   "Frequency counting problems ke liye HashMap sabse best choice hai unvisited elements ko efficiently track karne ke liye."
+  ],
+  "say": [
+   {
+    "hi": "इस problem में हमने HashMap का इस्तेमाल किया है क्योंकि हमें हर grocery item की frequency count करनी थी।",
+    "en": "Is problem mein humne HashMap ka istemal kiya hai kyunki humein har grocery item ki frequency count karni thi."
+   },
+   {
+    "hi": "HashMap internally hashing use karta hai jisse hume insertion aur lookup O(1) average time mein milta hai.",
+    "en": "HashMap internally hashing use karta hai jisse hume insertion aur lookup O(1) average time mein milta hai."
+   },
+   {
+    "hi": "जब हम counts.put करते हैं, तो key ka hashCode calculate hota hai aur wo specific bucket mein store ho jati hai.",
+    "en": "Jab hum counts.put karte hain, toh key ka hashCode calculate hota hai aur wo specific bucket mein store ho jati hai."
+   },
+   {
+    "hi": "इसी efficient data structure ki wajah se hum large arrays ko bhi seconds mein process kar pate hain.",
+    "en": "Isi efficient data structure ki wajah se hum large arrays ko bhi seconds mein process kar pate hain."
+   }
+  ]
+ }
+}

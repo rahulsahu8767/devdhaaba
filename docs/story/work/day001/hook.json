@@ -1,0 +1,77 @@
+{
+ "hook_say": [
+  {
+   "hi": "Coding round mein jab lambi si story wala question aata hai, toh dimaag pehle hi blank ho jaata hai na?",
+   "en": "Coding round mein jab lambi si story wala question aata hai, toh dimaag pehle hi blank ho jaata hai na?"
+  },
+  {
+   "hi": "Aaj hum DevDhaaba ke Story Coding Day 1 mein aise hi teen real-world problems ko todna seekhenge.",
+   "en": "Aaj hum DevDhaaba ke Story Coding Day 1 mein aise hi teen real-world problems ko todna seekhenge."
+  },
+  {
+   "hi": "Pehla sawaal hai Most Popular Grocery Item, jisme hum frequency count ke sath HashMap ka use karenge.",
+   "en": "Pehla sawaal hai Most Popular Grocery Item, jisme hum frequency count ke sath HashMap ka use karenge."
+  },
+  {
+   "hi": "Isme trick yeh hai ki tie-breaker ke waqt minimum ya maximum value ko kaise handle karna hai.",
+   "en": "Isme trick yeh hai ki tie-breaker ke waqt minimum ya maximum value ko kaise handle karna hai."
+  },
+  {
+   "hi": "Dusra medium level sawaal hai Hostel Mess Equal Portions, jisme sorted array par two pointers lagana hai.",
+   "en": "Dusra medium level sawaal hai Hostel Mess Equal Portions, jisme sorted array par two pointers lagana hai."
+  },
+  {
+   "hi": "Aur teesra hard sawaal hai Maximum Flash Sale Window, jisme variable sliding window ki trick kaam aayegi.",
+   "en": "Aur teesra hard sawaal hai Maximum Flash Sale Window, jisme variable sliding window ki trick kaam aayegi."
+  },
+  {
+   "hi": "Agar video ko end tak dekhoge, toh kisi bhi complex story sawaal ko minute mein solve karna aa jayega.",
+   "en": "Agar video ko end tak dekhoge, toh kisi bhi complex story sawaal ko minute mein solve karna aa jayega."
+  }
+ ],
+ "outro_say": [
+  {
+   "hi": "Toh aaj humne frequency count HashMap, sorted two pointers aur variable sliding window ki teen powerful tricks seekhi.",
+   "en": "Toh aaj humne frequency count HashMap, sorted two pointers aur variable sliding window ki teen powerful tricks seekhi."
+  },
+  {
+   "hi": "Inhi teeno tricks ko yaad rakho kyunki interview mein story-based sawaal hamesha inhi patterns par bante hain.",
+   "en": "Inhi teeno tricks ko yaad rakho kyunki interview mein story-based sawaal hamesha inhi patterns par bante hain."
+  },
+  {
+   "hi": "Kal hum fir milenge 3 naye story coding questions aur unke hidden patterns ke sath.",
+   "en": "Kal hum fir milenge 3 naye story coding questions aur unke hidden patterns ke sath."
+  },
+  {
+   "hi": "Tab tak video band karke teeno sawaal ka code khud bina solution dekhe likhne ki koshish karo.",
+   "en": "Tab tak video band karke teeno sawaal ka code khud bina solution dekhe likhne ki koshish karo."
+  }
+ ],
+ "yt_title": "Story Coding Interview Questions: HashMap, Two Pointers, Sliding Window",
+ "yt_hook": "Master story-based coding interview questions in Hindi. Learn HashMap frequency count, sorted array two pointers, and variable sliding window tricks easily.",
+ "yt_learn": [
+  "How to solve story-based coding interview questions step by step",
+  "HashMap frequency count with min tie-break trick",
+  "Two pointers approach on sorted arrays with duplicates",
+  "Variable sliding window technique for subarray sum constraints",
+  "Writing clean and optimized code for fresher interviews"
+ ],
+ "yt_tags": [
+  "story coding questions",
+  "coding interview preparation",
+  "hashmap frequency count",
+  "two pointers algorithm",
+  "sliding window technique",
+  "devdhaaba coding",
+  "hindi coding tutorials",
+  "data structures and algorithms",
+  "interview coding patterns",
+  "array problems in interview",
+  "fresher coding round",
+  "problem solving skills",
+  "leetcode story problems",
+  "competitive programming hindi",
+  "placement preparation"
+ ],
+ "thumb_title": "Story Questions Tod Do"
+}
