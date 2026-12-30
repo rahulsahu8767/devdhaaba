@@ -11,14 +11,15 @@
   "ai-day004",
   "java-day004",
   "ai-day005",
-  "java-day005"
+  "java-day005",
+  "java-day006"
  ],
  "playlists": {
   "AI Engineer Roadmap 2027 (Hindi) | Python, LLM, RAG, Agents | DevDhaaba": "PLeZcoi5RbJf4",
   "Java Full Stack + AI Developer Roadmap (Hindi) | DevDhaaba": "PLdA_eyH7z_Ac"
  },
  "last": {
-  "java": "2026-12-30",
+  "java": "2026-12-31",
   "ai": "2026-12-30"
  }
 }
