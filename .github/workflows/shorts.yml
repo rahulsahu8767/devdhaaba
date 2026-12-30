@@ -1,0 +1,45 @@
+name: shorts
+# Two DevDhaaba Shorts a day (dd/shorts.py): releases shortam-dayNNN (goes live 08:30 IST) and
+# shortpm-dayNNN (19:30 IST) via publishAt; youtube-upload uploads them as scheduled videos.
+on:
+  schedule:
+    - cron: "5 8 * * *"    # 13:35 IST, right after the free Gemini quota resets
+    - cron: "30 11 * * *"  # 17:00 IST retry
+    - cron: "30 15 * * *"  # 21:00 IST retry
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: shorts
+jobs:
+  shorts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "21" }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: pip install -q -r requirements.txt
+      - name: Make
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set +e
+          python -m dd.shorts 2>&1 | tee run.log; rc=${PIPESTATUS[0]}
+          set -e
+          grep -E "short |try " run.log | while read -r l; do echo "::notice::$(echo "$l" | cut -c1-900)"; done || true
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/shorts && git commit -q -m "shorts: saved" && for i in 1 2 3; do git pull --rebase -q -X theirs && git push -q && break; sleep 5; done || true
+          for T in shortam shortpm; do
+            if [ -f out/$T/meta.json ]; then
+              TAG=$(python -c "import json;print(json.load(open('out/$T/meta.json'))['tag'])")
+              gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" out/$T/video.mp4 out/$T/meta.json --title "$TAG" --notes "DevDhaaba $TAG"
+            fi
+          done
+          if [ $rc -eq 3 ]; then echo "::notice::nothing to build"; exit 0; fi
+          if [ $rc -ne 0 ]; then echo "::error::shorts failed: $(grep -vE '^\s*$' run.log | tail -14 | tr '\n' ' ' | cut -c1-1800)"; exit 1; fi

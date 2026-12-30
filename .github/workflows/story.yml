@@ -7,10 +7,10 @@ name: story-coding
 # uploader ignores (it only takes "-day" tags).
 on:
   schedule:
-    - cron: "15 8 * * *"    # 13:45 IST, right after the free Gemini quota resets
-    - cron: "0 12 * * *"    # 17:30 IST resume
-    - cron: "0 16 * * *"    # 21:30 IST resume
-    - cron: "0 20 * * *"    # 01:30 IST resume
+    - cron: "15 8 * * 1-6"    # 13:45 IST, right after the free Gemini quota resets (Sunday's quota is the MCQ video's)
+    - cron: "0 12 * * 1-6"    # 17:30 IST resume
+    - cron: "0 16 * * 1-6"    # 21:30 IST resume
+    - cron: "0 20 * * 6,0-4"  # 01:30 IST (next IST day) resume
   push:
     paths: [".github/kick-story"]
   workflow_dispatch:

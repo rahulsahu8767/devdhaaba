@@ -1,0 +1,41 @@
+name: mcq-sunday
+# Sunday: "<Role>: 60 Must-Do Technical MCQs" (dd/mcq.py, roles in syllabus/mcq_roles.txt) -> release mcq-dayNNN,
+# which youtube-upload puts on the channel the same day. Finished steps are committed, so a retry resumes.
+on:
+  schedule:
+    - cron: "15 8 * * 0"   # 13:45 IST Sunday, right after the free Gemini quota resets
+    - cron: "0 11 * * 0"   # 16:30 IST resume
+    - cron: "0 15 * * 0"   # 20:30 IST resume
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: mcq
+jobs:
+  mcq:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "21" }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: pip install -q -r requirements.txt
+      - name: Make
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set +e
+          python -m dd.mcq 2>&1 | tee run.log; rc=${PIPESTATUS[0]}
+          set -e
+          grep -E "dropped|done mcq" run.log | while read -r l; do echo "::notice::$(echo "$l" | cut -c1-900)"; done || true
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/mcq && git commit -q -m "mcq: saved" && for i in 1 2 3; do git pull --rebase -q -X theirs && git push -q && break; sleep 5; done || true
+          if [ $rc -eq 3 ]; then echo "::notice::nothing to build"; exit 0; fi
+          if [ $rc -ne 0 ]; then echo "::error::mcq failed: $(grep -vE '^\s*$' run.log | tail -14 | tr '\n' ' ' | cut -c1-1800)"; exit 1; fi
+          TAG=$(python -c "import json;print(json.load(open('out/mcq/meta.json'))['tag'])")
+          gh release create "$TAG" out/mcq/video.mp4 out/mcq/thumb.jpg out/mcq/meta.json --title "$TAG" --notes "DevDhaaba $TAG"

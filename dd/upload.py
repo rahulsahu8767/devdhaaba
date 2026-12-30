@@ -68,6 +68,10 @@ def upload_one(yt, rel: dict, state: dict) -> None:
     body = {"snippet": {"title": clean(meta["title"])[:100], "description": clean(meta.get("description", "")),
                         "tags": meta.get("tags", []), "categoryId": "27", "defaultLanguage": "hi", "defaultAudioLanguage": "hi"},
             "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True}}
+    import datetime as dt
+    when = meta.get("publish_at")
+    if when and dt.datetime.fromisoformat(when.replace("Z", "+00:00")) > dt.datetime.now(dt.timezone.utc) + dt.timedelta(minutes=15):
+        body["status"].update(privacyStatus="private", publishAt=when)  # Shorts go live at their slot time
     req = yt.videos().insert(part="snippet,status", body=body,
                              media_body=MediaFileUpload(str(files["video.mp4"]), mimetype="video/mp4", resumable=True, chunksize=16 << 20))
     resp = None
@@ -133,7 +137,10 @@ def main() -> None:
     import datetime as dt
     today = (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=5, minutes=30)).date().isoformat()
     picks = []
+    sunday = (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=5, minutes=30)).weekday() == 6
     for track in sorted({r["tag_name"].split("-day")[0] for r in todo}):
+        if track == "story" and sunday:  # Sunday belongs to the MCQ video
+            continue
         mine = sorted((r for r in todo if r["tag_name"].startswith(track + "-day")), key=lambda r: int(r["tag_name"].split("-day")[1]))
         for r in mine:
             day = int(r["tag_name"].split("-day")[1])

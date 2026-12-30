@@ -1,0 +1,19 @@
+# Sunday "Must-Do Technical MCQs" roles, in rotation order (one per week, ~60 MCQs each).
+# After the last role, the list starts again as Part 2, 3... with only new questions (history-checked).
+# role | stack areas the 60 questions are spread over
+Java Full Stack Developer | Core Java, OOP, Collections, Java 8 streams, guess the output, Spring Boot, REST, JPA/Hibernate, SQL, React, Git
+AI Engineer | Python, LLM basics, prompt engineering, embeddings, RAG, vector DB, LangChain, agents, evaluation, FastAPI, API cost/latency
+Python Developer | Python core, guess the output, OOP, data structures, exceptions, generators, Django/FastAPI, SQL, testing, Git
+Frontend Developer (React) | HTML, CSS, JavaScript, guess the output, DOM, React hooks, state, routing, performance, browser, accessibility
+AI/ML Developer | Python, NumPy, Pandas, statistics, ML algorithms, model evaluation, overfitting, scikit-learn, deep learning basics, MLOps
+Backend Developer (Node.js) | JavaScript, async/await, event loop, guess the output, Node.js, Express, REST, auth (JWT), MongoDB, SQL, caching
+Forward Deployed Engineer (FDE) | Python/JS, APIs and integration, SQL, debugging, Linux, cloud basics, LLM apps, data pipelines, customer scenarios
+SQL / Database Developer | SQL queries, joins, group by, subqueries, window functions, indexes, normalization, transactions, NoSQL basics
+Data Scientist | statistics, probability, Python, Pandas, feature engineering, ML models, metrics, A/B testing, SQL
+Cloud / DevOps Engineer | Linux, networking, Git, Docker, Kubernetes, CI/CD, AWS basics, Terraform, monitoring
+Data Engineer | SQL, Python, ETL, data warehouse, Spark, Kafka, Airflow, data modelling, cloud storage
+MERN Stack Developer | MongoDB, Express, React, Node.js, JavaScript, REST, auth, deployment
+QA / Automation Tester | testing types, test cases, SDLC/STLC, Selenium, Java/Python for testing, API testing (Postman), SQL, bug life cycle
+Data Analyst | Excel, SQL, statistics, Python/Pandas, Power BI/Tableau, data cleaning, business case questions
+Android Developer | Kotlin, Java, Android components, lifecycle, Jetpack, layouts, APIs, storage
+Cyber Security Analyst | networking, OS basics, common attacks, OWASP Top 10, cryptography basics, firewalls, security tools

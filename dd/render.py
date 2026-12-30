@@ -291,11 +291,11 @@ def render(scenes: list[dict], timings: list[list[float]], wav: Path, out: Path,
                     "-crf", "20", "-c:a", "aac", "-b:a", "128k", "-shortest", "-movflags", "+faststart", str(out)], check=True)
 
 
-def thumbnail(day: int, title: str, tag: str, out: Path, track: str = "") -> None:
+def thumbnail(day: int, title: str, tag: str, out: Path, track: str = "", label: str = "") -> None:
     img = background()
     d = ImageDraw.Draw(img)
     big = font("Montserrat-ExtraBold.ttf", 150)
-    label = "INTRO" if day == 0 else f"DAY {day}"
+    label = label or ("INTRO" if day == 0 else f"DAY {day}")
     lw = d.textlength(label, font=big)
     d.rounded_rectangle([80, 90, 160 + lw, 330], 40, fill=SAFFRON)
     d.text((120, 115), label, font=big, fill=(20, 14, 8))

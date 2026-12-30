@@ -229,4 +229,57 @@ def draw_trick(img, s, k, p):
         y += 100
 
 
-R.DRAW.update({"hook": draw_hook, "problem": draw_problem, "trace": draw_trace, "explain": draw_explain, "trick": draw_trick})
+def _pill(d, x, y, text, col, dark=True):
+    w = d.textlength(text, font=FT["small"]) + 40
+    d.rounded_rectangle([x, y, x + w, y + 50], 14, fill=col)
+    d.text((x + 20, y + 8), text, font=FT["small"], fill=(18, 14, 10) if dark else CREAM)
+    return x + w + 14
+
+
+def draw_mcq(img, s, k, p):
+    d = ImageDraw.Draw(img)
+    lvl = str(s.get("level", "")).upper()
+    x = _pill(d, 120, 116, f"Q {s['no']} / {s['total']}", SAFFRON)
+    x = _pill(d, x, 116, s["area"][:34], (52, 44, 38), dark=False)
+    if lvl:
+        _pill(d, x, 116, lvl, LVL_COL.get(lvl, CHAI))
+    f, lines = _fit(d, s["q"], "Montserrat-Bold.ttf", 46, W - 240, 3, 28)
+    for i, ln in enumerate(lines):
+        d.text((120, 190 + i * (f.size + 10)), ln, font=f, fill=CREAM)
+    top = 200 + len(lines) * (f.size + 10) + 20
+    shown, think = k >= s["reveal"], k == s["reveal"] - 1
+    if s.get("code"):
+        code_lines = R._tokens(s["code"].rstrip("\n"), {"javascript": "js"}.get(s.get("lang"), s.get("lang") or "text"))
+        fs = 30 if len(code_lines) <= 10 else 24
+        lh = fs + 10
+        mf = font(MONO, fs)
+        d.rounded_rectangle([120, top, 1080, 860], 20, fill=(22, 22, 30), outline=(60, 60, 78), width=2)
+        for li, ln in enumerate(code_lines[: int((860 - top - 30) // lh)]):
+            cx = 146
+            for text, col in ln:
+                d.text((cx, top + 18 + li * lh), text, font=mf, fill=col)
+                cx += d.textlength(text, font=mf)
+        boxes = [(1110, top + i * ((860 - top) / 4), W - 120, top + (i + 1) * ((860 - top) / 4) - 16) for i in range(4)]
+    else:
+        bw, bh = (W - 240 - 40) / 2, (860 - top - 30) / 2
+        boxes = [(120 + c * (bw + 40), top + r * (bh + 30), 120 + c * (bw + 40) + bw, top + r * (bh + 30) + bh) for r in range(2) for c in range(2)]
+    for i, (x0, y0, x1, y1) in enumerate(boxes):
+        right = i == s["answer"]
+        fill, out = (32, 26, 22), (70, 60, 52)
+        if shown:
+            fill, out = ((16, 60, 40), GREEN) if right else ((24, 20, 18), (45, 38, 33))
+        d.rounded_rectangle([x0, y0, x1, y1], 18, fill=fill, outline=out, width=4 if shown and right else 2)
+        d.text((x0 + 22, y0 + 14), "ABCD"[i], font=FT["h2"], fill=GREEN if shown and right else SAFFRON)
+        of, ol = _fit(d, s["options"][i], "Montserrat-Bold.ttf", 36, x1 - x0 - 100, 2 if y1 - y0 < 150 else 3, 22)
+        for j, ln in enumerate(ol):
+            d.text((x0 + 80, y0 + 18 + j * (of.size + 6)), ln, font=of, fill=CREAM if not shown or right else MUTED)
+    if think:
+        d.ellipse([W - 300, 100, W - 130, 270], fill=SAFFRON)
+        tw = d.textlength("5s", font=FT["title"])
+        d.text((W - 215 - tw / 2, 140), "5s", font=FT["title"], fill=(18, 14, 10))
+    if shown and s.get("concept"):
+        c = f"Concept: {s['concept']}"[:48]
+        d.text((W - 120 - d.textlength(c, font=FT["small"]), 126), c, font=FT["small"], fill=GREEN)
+
+
+R.DRAW.update({"mcq": draw_mcq, "hook": draw_hook, "problem": draw_problem, "trace": draw_trace, "explain": draw_explain, "trick": draw_trick})
