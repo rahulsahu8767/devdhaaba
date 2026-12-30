@@ -50,27 +50,26 @@ Example: {"hi": "अब हम हर element को एक-एक करके 
 Har line 8-20 words, bolne jaisi natural. Ek PROFESSIONAL teacher jaise, ekdam simple, jaise fresher ko samjha rahe ho jise
 ye sawaal pehli baar dikha hai. Faltu filler nahi ("doston", "subscribe", mazak nahi)."""
 
-PROB = """Tum ek coding-interview problem setter ho. Ek ORIGINAL story-wala coding sawaal banao, bilkul waisa jaisa
-company ke online assessment mein aata hai: ek lambi si story jisme asli kaam chhupa hota hai.
-LeetCode/HackerRank/GFG ka text COPY NAHI karna: nayi Indian story (dukaan, train, cricket, chai stall, college fest, gaon ka mela...).
-Level: {level}. Pattern: {pattern}. Core task: {task}.
-Story 5-8 sentences, Roman Hinglish (English letters), simple shabd. Input stdin se, output stdout par, format simple
-(jaise pehli line N, doosri line N space-separated numbers). Agar output mein string hai to exact likho.
+PROB = """You are a coding-interview problem setter. Write ONE ORIGINAL problem in clear professional ENGLISH, in the
+exact style of a LeetCode / company online-assessment problem: a short real-world story (3-6 sentences) that hides the
+real task, then a precise statement. Do NOT copy any LeetCode/HackerRank/GFG statement: new story, new wording.
+Story setting: {setting}. Level: {level}. Pattern: {pattern}. Core task: {task}.
+Input comes from stdin, output goes to stdout, simple format (e.g. first line N, second line N space-separated integers).
 
 Reply with ONLY JSON:
-{{"name": "story ka chhota naam, max 40 chars",
- "story": "...",
- "task": "1 seedhi line: asal mein kya karna hai",
+{{"name": "English title like a LeetCode problem, max 40 chars",
+ "story": "English: the story + the precise statement of what to compute",
+ "task": "English, 1 line: the real task in plain words",
  "input_format": ["Line 1: ...", "Line 2: ..."],
- "output_format": "...",
- "constraints": ["1 <= N <= 100000", "..."],
- "examples": [{{"input": "5\\n1 6 2 3 4\\n", "output": "2", "why": "1-2 line kyun"}}, {{"input": "...", "output": "...", "why": "..."}}],
- "brute_py": "complete Python 3 program (stdin -> stdout): sabse seedha tareeka, slow ho sakta hai par 100% sahi",
- "py": "complete Python 3 program, OPTIMAL: def solve(...) + neeche input padhna aur print. Saaf variable names, max 30 lines, comments nahi",
+ "output_format": "English",
+ "constraints": ["1 <= N <= 10^5", "..."],
+ "examples": [{{"input": "5\\n1 6 2 3 4\\n", "output": "2", "why": "English explanation, 1-2 lines"}}, {{"input": "...", "output": "...", "why": "..."}}],
+ "brute_py": "complete Python 3 program (stdin -> stdout): the simplest possible method, may be slow but 100% correct",
+ "py": "complete Python 3 program, OPTIMAL: def solve(...) + input reading and print below. Clear variable names, max 30 lines, no comments",
  "gen_py": "Python code with def gen(rng): returns ONE random valid input string (newlines included) with SMALL sizes (N <= 8, small values) so brute force is fast; sometimes edge cases (N=1, all equal, answer -1/0)",
- "trace_py": "Python code with def trace(inp): runs the OPTIMAL idea on the input string and returns a list of 4-12 states for a visual dry run. State keys: arr (list of values/chars, optional), grid (list of lists, optional), hl (list of highlighted indices in arr), ptr (dict pointer name -> index in arr), vars (dict, max 4 short items), aux (optional dict {{name: 'stack'/'map'/'heap'/'set', items: [short strings]}}), note (max 60 chars Roman Hinglish: is step mein kya hua). The last state shows the final answer.",
+ "trace_py": "Python code with def trace(inp): runs the OPTIMAL idea on the input string and returns a list of 4-12 states for a visual dry run. State keys: arr (list of values/chars, optional), grid (list of lists, optional), hl (list of highlighted indices in arr), ptr (dict pointer name -> index in arr), vars (dict, max 4 short items), aux (optional dict {{name: 'stack'/'map'/'heap'/'set', items: [short strings]}}), note (max 60 chars, simple Roman Hinglish: is step mein kya hua). The last state shows the final answer.",
  "complexity": {{"brute": "O(n^2) time, O(1) space", "optimal": "O(n) time, O(n) space"}},
- "trick": {{"title": "max 6 words", "signal": "sawaal mein kaunse words/hint dikhe to yahi pattern (1 line)", "steps": ["3-4 chhote steps: test mein jaldi kaise solve karein"]}},
+ "trick": {{"title": "max 6 words, Roman Hinglish/English", "signal": "Roman Hinglish: sawaal mein kaunse words/hint dikhe to yahi pattern (1 line)", "steps": ["3-4 short Roman Hinglish steps: test mein jaldi kaise solve karein"]}},
  "tags": ["pattern keywords"]}}"""
 
 PORT = """Ye Python solution test se pass ho chuka hai:
@@ -92,8 +91,8 @@ Galti dhoondh ke theek karo. Wahi keys wapas do (sirf jo badla woh bhi chalega),
 
 TEACH = """{rules}
 
-Sawaal ({level}, pattern: {pattern}): "{name}"
-Story: {story}
+Sawaal ({level}, pattern: {pattern}): "{name}" (screen par English mein likha hai, tum Hinglish mein samjhao)
+Problem (English): {story}
 Asli kaam: {task}
 Input: {fmt}. Output: {out}. Constraints: {cons}
 Example 1: input {ex_in!r} -> output {ex_out!r} ({why})
@@ -107,7 +106,7 @@ Dry run ke {k} steps (ye states asli code chala ke nikle hain):
 Trick: {trick}
 
 Is sawaal ka "samjhana" wala hissa likho. Reply with ONLY JSON:
-{{"story_say": [6-10 lines: story apne shabdon mein, phir saaf bolo ki asal mein kya poocha hai],
+{{"story_say": [6-10 lines: screen par likhe English problem ko Hinglish mein simple karke samjhao, mushkil English words ka matlab bhi batao, phir saaf bolo ki asal mein kya poocha hai],
  "breakdown": {{"bullets": ["Input: ...", "Output: ...", "Asli sawaal: ...", "Constraint hint: ..."], "say": [5-8 lines: input/output kaise padhein, constraints se kya pata chalta hai (n bada hai to O(n^2) nahi chalega)]}},
  "manual_say": [[1-3 lines] for EACH of the {k} dry-run steps, in order: insaan haath se kaise karega, kya dekha, kya badla],
  "brute": {{"bullets": ["2-4 short bullets"], "say": [5-7 lines: seedha tareeka kya hai, kyun sahi hai, kyun slow hai]}},
@@ -266,9 +265,18 @@ def clean_state(s: dict) -> dict:
     return out
 
 
-def make_problem(lv: str, pattern: str, task: str) -> dict:
+SETTINGS = ["a railway station and train coaches", "a street cricket tournament", "a college tech fest", "a village fair",
+            "a grocery shop's accounts", "a food delivery app", "school exam results", "a city bus depot", "wedding catering",
+            "a mobile recharge shop", "a college library", "a farmer and the vegetable market", "a metro rail network",
+            "a cricket player auction", "a hospital queue", "a mall parking lot", "a courier company", "a kite festival",
+            "a hostel mess", "a delivery rider's route", "an online exam portal", "cinema hall seats", "a gym",
+            "a tiffin delivery network", "an election booth", "bank ATMs", "a sweet shop during Diwali", "an e-commerce sale",
+            "a coaching institute's test series", "a power grid"]
+
+
+def make_problem(lv: str, pattern: str, task: str, setting: str = "an everyday Indian place") -> dict:
     for attempt in range(3):
-        p = ask(PROB.format(level=LEVELS[lv], pattern=pattern, task=task), 9000)
+        p = ask(PROB.format(level=LEVELS[lv], pattern=pattern, task=task, setting=setting), 9000)
         fmt = " / ".join(p.get("input_format", []))
         p.update(ask(PORT.format(py=p["py"], fmt=fmt), 6000))
         for fix in range(3):
@@ -376,7 +384,9 @@ def teach(p: dict, qi: int) -> tuple[list[dict], list[tuple[int, str]]]:
 def build(day: int) -> dict:
     WORK["dir"] = DOCS / "work" / f"day{day:03d}"
     ideas = cached("ideas", lambda: ideas_for(day))
-    probs = [cached(f"q{i}_problem", lambda lv=lv, pt=pt, tk=tk: make_problem(lv, pt, tk)) for i, (lv, pt, tk) in enumerate(ideas, 1)]
+    places = random.Random(day).sample(SETTINGS, 3)  # 3 different worlds a day, so stories never feel the same
+    probs = [cached(f"q{i}_problem", lambda lv=lv, pt=pt, tk=tk, pl=pl: make_problem(lv, pt, tk, pl))
+             for i, ((lv, pt, tk), pl) in enumerate(zip(ideas, places), 1)]
     items = "\n".join(f"{i}. {LEVELS[p['level']]}: {p['name']} ({p['pattern']}). Trick: {p['trick']['title']}: {p['trick']['signal']}"
                       for i, p in enumerate(probs, 1))
     h = cached("hook", lambda: ask(HOOK.format(rules=VOICE_RULES, day=day, items=items), 5000))

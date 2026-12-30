@@ -3,6 +3,8 @@ name: story-coding
 # SAMPLE mode (push to .github/kick-story, or dispatch with sample=true): builds a day and puts it in a
 # release named story-sample-N, which the YouTube uploader ignores (it only takes "-day" tags).
 on:
+  schedule:
+    - cron: "15 8 31 12 *"   # one-off sample retry right after the free Gemini quota resets (13:45 IST, 31 Dec)
   push:
     paths: [".github/kick-story"]
   workflow_dispatch:

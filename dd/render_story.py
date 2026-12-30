@@ -53,7 +53,7 @@ def draw_hook(img, s, k, p):
 
 def draw_problem(img, s, k, p):
     d = ImageDraw.Draw(img)
-    d.text((120, 120), "THE STORY", font=FT["small"], fill=SAFFRON)
+    d.text((120, 120), "PROBLEM", font=FT["small"], fill=SAFFRON)
     f, lines = _fit(d, s["title"], "Montserrat-ExtraBold.ttf", 56, 1050, 1)
     d.text((120, 156), lines[0], font=f, fill=CREAM)
     d.rounded_rectangle([120, 240, 1200, 860], 26, fill=(30, 24, 20), outline=CHAI, width=3)
