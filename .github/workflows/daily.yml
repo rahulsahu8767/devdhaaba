@@ -47,7 +47,7 @@ jobs:
           for round in 1 2; do
             for T in $TRACKS; do
               echo "::group::$T round $round"
-              rc=0; python -m dd.daily --track $T ${DAY:+--day $DAY} > >(tee run_$T.log) 2>&1 || rc=$?
+              set +e; python -m dd.daily --track $T ${DAY:+--day $DAY} 2>&1 | tee run_$T.log; rc=${PIPESTATUS[0]}; set -e
               if [ $rc -eq 0 ]; then
                 git add docs && git commit -q -m "$T lesson" && (git pull --rebase -q; git push -q) || true
                 TAG=$(python -c "import json;print(json.load(open('out/$T/meta.json'))['tag'])")
