@@ -144,6 +144,22 @@ Reply with ONLY JSON:
  "thumb_title": "max 5 words, jaise 'Story Questions Tod Do'"}}"""
 
 
+WORK: dict = {"dir": None}
+
+
+def cached(key: str, fn):
+    """Each finished AI step is saved (docs/story/work/dayNNN/), so a run that runs out of free quota
+    resumes from there next time instead of starting again."""
+    path = WORK["dir"] / f"{key}.json" if WORK["dir"] else None
+    if path and path.exists():
+        return json.loads(path.read_text(encoding="utf-8"))
+    out = fn()
+    if path:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+    return out
+
+
 def load_bank() -> list[tuple[str, str, str]]:
     rows = []
     for raw in BANK.read_text(encoding="utf-8").splitlines():
@@ -309,11 +325,11 @@ def segments(raw: list, code: str) -> list[dict]:
 def teach(p: dict, qi: int) -> tuple[list[dict], list[tuple[int, str]]]:
     ex = p["examples"][0]
     steps = "\n".join(f"{k + 1}. {json.dumps(s, ensure_ascii=False)}" for k, s in enumerate(p["trace"]))
-    t = ask(TEACH.format(rules=VOICE_RULES, level=LEVELS[p["level"]], pattern=p["pattern"], name=p["name"], story=p["story"],
+    t = cached(f"q{qi}_teach", lambda: ask(TEACH.format(rules=VOICE_RULES, level=LEVELS[p["level"]], pattern=p["pattern"], name=p["name"], story=p["story"],
                          task=p["task"], fmt=" / ".join(p["input_format"]), out=p["output_format"], cons=", ".join(p["constraints"]),
                          ex_in=ex["input"], ex_out=ex["output"], why=ex.get("why", ""), brute_c=p["complexity"]["brute"],
                          opt_c=p["complexity"]["optimal"], py=p["py"], k=len(p["trace"]), steps=steps,
-                         trick=json.dumps(p["trick"], ensure_ascii=False)), 9000)
+                         trick=json.dumps(p["trick"], ensure_ascii=False)), 9000))
     lvl, tag = LEVELS[p["level"]], f"Q{qi}"
     sc, ch = [], []
     ch.append((0, f"Q{qi} {lvl}: {p['name']}"))
@@ -337,8 +353,8 @@ def teach(p: dict, qi: int) -> tuple[list[dict], list[tuple[int, str]]]:
     sc.append({"type": "code", "title": "Pseudocode", "lang": "text", "code": t["pseudo"]["code"], "say": say(t["pseudo"]["say"])})
     for lang, label in LANGS:
         code = p["py"] if lang == "python" else p[lang]
-        c = ask(CODE.format(rules=VOICE_RULES, name=p["name"], task=p["task"], pattern=p["pattern"], lang=label,
-                            numbered=numbered(code), n=len(code.rstrip().splitlines())), 9000)
+        c = cached(f"q{qi}_{lang}", lambda: ask(CODE.format(rules=VOICE_RULES, name=p["name"], task=p["task"], pattern=p["pattern"],
+                                                            lang=label, numbered=numbered(code), n=len(code.rstrip().splitlines())), 9000))
         ch.append((len(sc), f"Q{qi}: {label} code"))
         for sg in segments(c.get("segments"), code):
             sc.append({"type": "explain", "title": f"{label} code, line by line", "lang": lang, "code": code,
@@ -358,12 +374,12 @@ def teach(p: dict, qi: int) -> tuple[list[dict], list[tuple[int, str]]]:
 
 
 def build(day: int) -> dict:
-    probs = []
-    for lv, pattern, task in ideas_for(day):
-        probs.append(make_problem(lv, pattern, task))
+    WORK["dir"] = DOCS / "work" / f"day{day:03d}"
+    ideas = cached("ideas", lambda: ideas_for(day))
+    probs = [cached(f"q{i}_problem", lambda lv=lv, pt=pt, tk=tk: make_problem(lv, pt, tk)) for i, (lv, pt, tk) in enumerate(ideas, 1)]
     items = "\n".join(f"{i}. {LEVELS[p['level']]}: {p['name']} ({p['pattern']}). Trick: {p['trick']['title']}: {p['trick']['signal']}"
                       for i, p in enumerate(probs, 1))
-    h = ask(HOOK.format(rules=VOICE_RULES, day=day, items=items), 5000)
+    h = cached("hook", lambda: ask(HOOK.format(rules=VOICE_RULES, day=day, items=items), 5000))
     cards = [{"level": LEVELS[p["level"]], "name": p["name"], "trick": p["trick"]["title"]} for p in probs]
     scenes = [{"type": "hook", "title": f"Day {day}: 3 story sawaal, 3 speed tricks", "cards": cards, "chapter": "Hook", "say": say(h["hook_say"])}]
     chapters = [(0, "Aaj ke 3 sawaal + tricks")]

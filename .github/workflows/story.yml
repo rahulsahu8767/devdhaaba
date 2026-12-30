@@ -40,6 +40,11 @@ jobs:
           python -m dd.story --day "$DAY" 2>&1 | tee run.log; rc=${PIPESTATUS[0]}
           set -e
           grep -E "verified|check failed" run.log | while read -r l; do echo "::notice::$(echo "$l" | cut -c1-900)"; done || true
+          # keep every finished AI step, so the next run resumes instead of starting again
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -d docs/story/work ]; then
+            git add docs/story/work && git commit -q -m "story: saved steps" && for i in 1 2 3; do git pull --rebase -q -X theirs && git push -q && break; sleep 5; done || true
+          fi
           if [ $rc -ne 0 ]; then
             echo "::error::story failed: $(grep -vE '^\s*$' run.log | tail -14 | tr '\n' ' ' | cut -c1-1800)"; exit 1
           fi
