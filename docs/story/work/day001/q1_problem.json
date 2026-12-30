@@ -1,0 +1,272 @@
+{
+ "name": "Gupta Ji Ki Chai Patti",
+ "story": "Gupta ji apne gaon ke sabse mashhoor chai wale hain aur roz subah alag-alag brand ki chai patti ke packet mangwate hain. Unke customers bade shaukeen hain aur har koi apna pasandida brand hi mangta hai. Gupta ji ke munshi ji ne saare din mein bikne wale packets ke code ek register mein likh liye hain. Ab Gupta ji ko pata lagana hai ki aaj sabse zyada kaunsa code bika hai taaki wo wahi maal zyada order kar sakein. Agar do ya usse zyada codes ki bikri barabar hui, toh Gupta ji chote code wale packet ko chunenge.",
+ "task": "Diye gaye list mein sabse zyada baar aane wala number nikalo, aur agar tie ho toh chota number chuno.",
+ "input_format": [
+  "Pehli line mein ek integer N hoga jo total packets ki sankhya batata hai.",
+  "Doosri line mein N space-separatedintegers honge jo chai patti ke code hain."
+ ],
+ "output_format": "Sabse zyada frequency wala number print karo. Tie hone par sabse chota number print karo.",
+ "constraints": [
+  "1 <= N <= 100000",
+  "1 <= Code value <= 1000000"
+ ],
+ "examples": [
+  {
+   "input": "6\n4 2 4 1 2 4\n",
+   "output": "4",
+   "why": "Yahan code 4 teen baar aaya hai, code 2 do baar, aur code 1 ek baar. Isliye sabse zyada baar 4 bika hai."
+  },
+  {
+   "input": "4\n5 3 3 5\n",
+   "output": "3",
+   "why": "Yahan code 3 aur 5 dono do-do baar aaye hain (tie). Lekin chota number 3 hai, isliye answer 3 hoga."
+  }
+ ],
+ "brute_py": "import sys\ndef solve():\n    lines = sys.stdin.read().split()\n    if not lines:\n        return\n    n = int(lines[0])\n    arr = [int(x) for x in lines[1:n+1]]\n    max_count = 0\n    best_val = float('inf')\n    for x in arr:\n        count = arr.count(x)\n        if count > max_count or (count == max_count and x < best_val):\n            max_count = count\n            best_val = x\n    print(best_val)\nif __name__ == '__main__':\n    solve()",
+ "py": "import sys\nfrom collections import Counter\ndef solve():\n    input_data = sys.stdin.read().split()\n    if not input_data:\n        return\n    n = int(input_data[0])\n    arr = [int(x) for x in input_data[1:n+1]]\n    freq = Counter(arr)\n    max_count = max(freq.values())\n    candidates = [k for k, v in freq.items() if v == max_count]\n    print(min(candidates))\nif __name__ == '__main__':\n    solve()",
+ "gen_py": "import random\ndef gen(rng):\n    n = rng.randint(1, 8)\n    arr = [rng.randint(1, 6) for _ in range(n)]\n    return f\"{n}\\n\" + \" \".join(map(str, arr)) + \"\\n\"",
+ "trace_py": "import sys\nfrom collections import Counter\ndef trace(inp):\n    lines = inp.strip().split()\n    if not lines:\n        return []\n    n = int(lines[0])\n    arr = [int(x) for x in lines[1:n+1]]\n    states = []\n    freq = {}\n    states.append({\"arr\": [str(x) for x in arr], \"hl\": [], \"ptr\": {}, \"vars\": {\"max_c\": 0, \"ans\": \"-\"}, \"aux\": {\"name\": \"map\", \"items\": []}, \"note\": \"Shuruat karte hain, frequency map khali hai.\"})\n    for i, x in enumerate(arr):\n        freq[x] = freq.get(x, 0) + 1\n        items = [f\"{k}:{v}\" for k, v in freq.items()]\n        states.append({\"arr\": [str(val) for val in arr], \"hl\": [i], \"ptr\": {\"i\": i}, \"vars\": {\"val\": x, \"freq\": freq[x]}, \"aux\": {\"name\": \"map\", \"items\": items}, \"note\": f\"Element {x} ki count badhakar {freq[x]} kar di.\"})\n    max_count = max(freq.values())\n    best_val = min([k for k, v in freq.items() if v == max_count])\n    states.append({\"arr\": [str(val) for val in arr], \"hl\": [], \"ptr\": {},\n                   \"vars\": {\"max_c\": max_count, \"ans\": best_val},\n                   \"aux\": {\"name\": \"map\", \"items\": [f\"{k}:{v}\" for k, v in freq.items()]},\n                   \"note\": f\"Sabse zyada frequency wala aur tie hone par sabse chota code {best_val} mila.\"})\n    return states",
+ "complexity": {
+  "brute": "O(n^2) time, O(1) space",
+  "optimal": "O(n) time, O(n) space"
+ },
+ "trick": {
+  "title": "Frequency Counting aur Tie-breaker",
+  "signal": "sawaal mein 'most times', 'maximum frequency' aur 'tie mein chota/bada' dikhe",
+  "steps": [
+   "HashMap ya Counter ka use karke har element ki frequency gino.",
+   "Max frequency nikal lo.",
+   "Saare max frequency wale elements mein se min/max select karo."
+  ]
+ },
+ "tags": [
+  "HashMap",
+  "Frequency Count",
+  "Counter",
+  "Tie-breaker"
+ ],
+ "java": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        solve();\n    }\n    public static void solve() {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int n = sc.nextInt();\n        Map<Long, Integer> freq = new HashMap<>();\n        int maxCount = 0;\n        for (int i = 0; i < n; i++) {\n            long x = sc.nextLong();\n            int count = freq.getOrDefault(x, 0) + 1;\n            freq.put(x, count);\n            if (count > maxCount) {\n                maxCount = count;\n            }\n        }\n        long minCandidate = Long.MAX_VALUE;\n        for (Map.Entry<Long, Integer> entry : freq.entrySet()) {\n            if (entry.getValue() == maxCount) {\n                if (entry.getKey() < minCandidate) {\n                    minCandidate = entry.getKey();\n                }\n            }\n        }\n        System.out.println(minCandidate);\n    }\n}",
+ "cpp": "#include <bits/stdc++.h>\nusing namespace std;\nvoid solve() {\n    int n;\n    if (!(cin >> n)) return;\n    map<long long, int> freq;\n    int max_count = 0;\n    for (int i = 0; i < n; i++) {\n        long long x;\n        cin >> x;\n        freq[x]++;\n        max_count = max(max_count, freq[x]);\n    }\n    long long min_candidate = -1;\n    for (auto& pair : freq) {\n        if (pair.second == max_count) {\n            min_candidate = pair.first;\n            break;\n        }\n    }\n    cout << min_candidate << \"\\n\";\n}\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n    solve();\n    return 0;\n}",
+ "trace": [
+  {
+   "note": "Shuruat karte hain, frequency map khali hai.",
+   "arr": [
+    "4",
+    "2",
+    "4",
+    "1",
+    "2",
+    "4"
+   ],
+   "hl": [],
+   "ptr": {},
+   "vars": {
+    "max_c": "0",
+    "ans": "-"
+   },
+   "aux": {
+    "name": "map",
+    "items": []
+   }
+  },
+  {
+   "note": "Element 4 ki count badhakar 1 kar di.",
+   "arr": [
+    "4",
+    "2",
+    "4",
+    "1",
+    "2",
+    "4"
+   ],
+   "hl": [
+    0
+   ],
+   "ptr": {
+    "i": 0
+   },
+   "vars": {
+    "val": "4",
+    "freq": "1"
+   },
+   "aux": {
+    "name": "map",
+    "items": [
+     "4:1"
+    ]
+   }
+  },
+  {
+   "note": "Element 2 ki count badhakar 1 kar di.",
+   "arr": [
+    "4",
+    "2",
+    "4",
+    "1",
+    "2",
+    "4"
+   ],
+   "hl": [
+    1
+   ],
+   "ptr": {
+    "i": 1
+   },
+   "vars": {
+    "val": "2",
+    "freq": "1"
+   },
+   "aux": {
+    "name": "map",
+    "items": [
+     "4:1",
+     "2:1"
+    ]
+   }
+  },
+  {
+   "note": "Element 4 ki count badhakar 2 kar di.",
+   "arr": [
+    "4",
+    "2",
+    "4",
+    "1",
+    "2",
+    "4"
+   ],
+   "hl": [
+    2
+   ],
+   "ptr": {
+    "i": 2
+   },
+   "vars": {
+    "val": "4",
+    "freq": "2"
+   },
+   "aux": {
+    "name": "map",
+    "items": [
+     "4:2",
+     "2:1"
+    ]
+   }
+  },
+  {
+   "note": "Element 1 ki count badhakar 1 kar di.",
+   "arr": [
+    "4",
+    "2",
+    "4",
+    "1",
+    "2",
+    "4"
+   ],
+   "hl": [
+    3
+   ],
+   "ptr": {
+    "i": 3
+   },
+   "vars": {
+    "val": "1",
+    "freq": "1"
+   },
+   "aux": {
+    "name": "map",
+    "items": [
+     "4:2",
+     "2:1",
+     "1:1"
+    ]
+   }
+  },
+  {
+   "note": "Element 2 ki count badhakar 2 kar di.",
+   "arr": [
+    "4",
+    "2",
+    "4",
+    "1",
+    "2",
+    "4"
+   ],
+   "hl": [
+    4
+   ],
+   "ptr": {
+    "i": 4
+   },
+   "vars": {
+    "val": "2",
+    "freq": "2"
+   },
+   "aux": {
+    "name": "map",
+    "items": [
+     "4:2",
+     "2:2",
+     "1:1"
+    ]
+   }
+  },
+  {
+   "note": "Element 4 ki count badhakar 3 kar di.",
+   "arr": [
+    "4",
+    "2",
+    "4",
+    "1",
+    "2",
+    "4"
+   ],
+   "hl": [
+    5
+   ],
+   "ptr": {
+    "i": 5
+   },
+   "vars": {
+    "val": "4",
+    "freq": "3"
+   },
+   "aux": {
+    "name": "map",
+    "items": [
+     "4:3",
+     "2:2",
+     "1:1"
+    ]
+   }
+  },
+  {
+   "note": "Sabse zyada frequency wala aur tie hone par sabse chota code 4 mila.",
+   "arr": [
+    "4",
+    "2",
+    "4",
+    "1",
+    "2",
+    "4"
+   ],
+   "hl": [],
+   "ptr": {},
+   "vars": {
+    "max_c": "3",
+    "ans": "4"
+   },
+   "aux": {
+    "name": "map",
+    "items": [
+     "4:3",
+     "2:2",
+     "1:1"
+    ]
+   }
+  }
+ ],
+ "level": "E",
+ "pattern": "Frequency count (HashMap)",
+ "idea": "find the item that appears most times in a list; ties go to the smaller value"
+}
