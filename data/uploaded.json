@@ -12,7 +12,9 @@
   "java-day004",
   "ai-day005",
   "java-day005",
-  "java-day006"
+  "java-day006",
+  "shortam-day001",
+  "shortpm-day001"
  ],
  "playlists": {
   "AI Engineer Roadmap 2027 (Hindi) | Python, LLM, RAG, Agents | DevDhaaba": "PLeZcoi5RbJf4",
@@ -20,6 +22,8 @@
  },
  "last": {
   "java": "2026-12-31",
-  "ai": "2026-12-30"
+  "ai": "2026-12-30",
+  "shortam": "2026-12-31",
+  "shortpm": "2026-12-31"
  }
 }
