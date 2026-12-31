@@ -10,5 +10,17 @@
   "topic": "Passed Out vs Graduated Mistake",
   "slot": "pm",
   "n": 1
+ },
+ {
+  "cat": "mcq",
+  "topic": "JavaScript Event Loop and Promises",
+  "slot": "am",
+  "n": 2
+ },
+ {
+  "cat": "interview",
+  "topic": "Walk me through your project",
+  "slot": "pm",
+  "n": 2
  }
 ]
