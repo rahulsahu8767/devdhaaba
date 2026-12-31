@@ -1,0 +1,1237 @@
+{
+ "day": {
+  "day": 11,
+  "week": 2,
+  "week_title": "OOP: Objects ki Duniya",
+  "phase": "Java Core",
+  "kind": "lesson",
+  "title": "Polymorphism",
+  "points": [
+   "compile-time (overloading) vs runtime (overriding)",
+   "upcasting/downcasting",
+   "dynamic method dispatch",
+   "instanceof aur pattern matching",
+   "real example: Payment -> Card/UPI/Wallet"
+  ],
+  "practice": "Shape array: area() har shape ka alag",
+  "track": "java",
+  "slot": 4
+ },
+ "sections": [
+  {
+   "point": "compile-time (overloading) vs runtime (overriding)",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Real Problem: Ek Naam, Alag Kaam",
+     "bullets": [
+      "UPI payment ke alag inputs",
+      "Mobile number ya UPI ID",
+      "Different bank transaction algorithms",
+      "Clean aur maintainable backend code"
+     ],
+     "say": [
+      {
+       "hi": "मान लो तुम PhonePe या Google Pay का backend architecture डिजाइन कर रहे हो।",
+       "en": "Maan lo tum PhonePe ya Google Pay ka backend architecture design kar rahe ho."
+      },
+      {
+       "hi": "User कभी दस अंकों के mobile number पर पैसे भेजता है, तो कभी UPI ID पर।",
+       "en": "User kabhi das anko ke mobile number par paise bhejta hai, to kabhi UPI ID par."
+      },
+      {
+       "hi": "अगर तुम payWithNumber और payWithUpiId जैसे अलग methods बनाओगे, तो code गंदा हो जाएगा।",
+       "en": "Agar tum payWithNumber aur payWithUpiId jaise alag methods banaoge, to code ganda ho jayega."
+      },
+      {
+       "hi": "Developer को सिर्फ एक ही method call करना चाहिए, जिसका नाम pay होना चाहिए।",
+       "en": "Developer ko sirf ek hi method call karna chahiye, jiska naam pay hona chahiye."
+      },
+      {
+       "hi": "दूसरी तरफ, HDFC Bank और SBI Bank का payment process करने का तरीका बिल्कुल अलग है।",
+       "en": "Doosri taraf, HDFC Bank aur SBI Bank ka payment process karne ka tareeqa bilkul alag hai."
+      },
+      {
+       "hi": "एक ही action को अलग-अलग रूप में execute करना ही Polymorphism कहलाता है।",
+       "en": "Ek hi action ko alag-alag roop mein execute karna hi Polymorphism kehlata hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "flow",
+     "title": "Polymorphism Ke Do Raste",
+     "steps": [
+      "Polymorphism Concept",
+      "Compile-Time Overloading",
+      "Early Static Binding",
+      "Runtime Overriding",
+      "Late Dynamic Dispatch"
+     ],
+     "say": [
+      {
+       "hi": "Java में Polymorphism का मतलब होता है एक interface या method के अनेक रूप।",
+       "en": "Java mein Polymorphism ka matlab hota hai ek interface ya method ke anek roop."
+      },
+      {
+       "hi": "Polymorphism को दो मुख्य categories में बांटा गया है: compile-time और runtime polymorphism।",
+       "en": "Polymorphism ko do mukhya categories mein baanta gaya hai: compile-time aur runtime polymorphism."
+      },
+      {
+       "hi": "Compile-time polymorphism को हम method overloading कहते हैं, जो static binding पर काम करता है।",
+       "en": "Compile-time polymorphism ko hum method overloading kehte hain, jo static binding par kaam karta hai."
+      },
+      {
+       "hi": "Runtime polymorphism को method overriding कहते हैं, जो dynamic method dispatch पर काम करता है।",
+       "en": "Runtime polymorphism ko method overriding kehte hain, jo dynamic method dispatch par kaam karta hai."
+      },
+      {
+       "hi": "Compile-time पर compiler तय करता है कि कौन सा method execute होगा।",
+       "en": "Compile-time par compiler tay karta hai ki kaun sa method execute hoga."
+      },
+      {
+       "hi": "Runtime पर JVM object के actual type को देखकर method invoke करता है।",
+       "en": "Runtime par JVM object ke actual type ko dekhkar method invoke karta hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Method Overloading: UPI Payment",
+     "lang": "java",
+     "code": "class PaymentService {\n    void pay(long mobile, double amount) {\n        System.out.println(\"Paid to Mobile: \" + amount);\n    }\n    void pay(String upiId, double amount) {\n        System.out.println(\"Paid to UPI ID: \" + amount);\n    }\n    public static void main(String[] args) {\n        PaymentService service = new PaymentService();\n        service.pay(9876543210L, 500.0);\n        service.pay(\"user@okaxis\", 1200.0);\n    }\n}",
+     "output": "Paid to Mobile: 500.0\nPaid to UPI ID: 1200.0",
+     "say": [
+      {
+       "hi": "इस class PaymentService में हमने एक ही नाम के दो methods बनाए हैं।",
+       "en": "Is class PaymentService mein humne ek hi naam ke do methods banaye hain."
+      },
+      {
+       "hi": "पहला pay method parameter में mobile number long type और amount double लेता है।",
+       "en": "Pehla pay method parameter mein mobile number long type aur amount double leta hai."
+      },
+      {
+       "hi": "दूसरा pay method parameter में String upiId और amount double लेता है।",
+       "en": "Doosra pay method parameter mein String upiId aur amount double leta hai."
+      },
+      {
+       "hi": "Method ka नाम बिल्कुल same है, लेकिन parameter list का data type अलग है।",
+       "en": "Method ka naam bilkul same hai, lekin parameter list ka data type alag hai."
+      },
+      {
+       "hi": "Main method में जब service.pay call करते हैं, तो passed argument देखा जाता है।",
+       "en": "Main method mein jab service.pay call karte hain, to passed argument dekha jaata hai."
+      },
+      {
+       "hi": "Compiler arguments देखकर तय कर लेता है कि bytecode में कौन सा method call होगा।",
+       "en": "Compiler arguments dekhkar tay kar leta hai ki bytecode mein kaun sa method call hoga."
+      }
+     ]
+    },
+    {
+     "type": "flow",
+     "title": "Compiler Decision Flow",
+     "steps": [
+      "Read Method Call",
+      "Check Method Name",
+      "Count Arguments",
+      "Match Data Types",
+      "Bind Method Signature"
+     ],
+     "say": [
+      {
+       "hi": "Compiler method overloading को resolve करने के लिए एक strict algorithm follow करता है।",
+       "en": "Compiler method overloading ko resolve karne ke liye ek strict algorithm follow karta hai."
+      },
+      {
+       "hi": "पहले compiler method का नाम और arguments की total संख्या match करता है।",
+       "en": "Pehle compiler method ka naam aur arguments ki total sankhya match karta hai."
+      },
+      {
+       "hi": "इसके बाद passed arguments के types और method parameters के types मिलाए जाते हैं।",
+       "en": "Iske baad passed arguments ke types aur method parameters ke types milaye jaate hain."
+      },
+      {
+       "hi": "अगर exact match मिल जाता है, तो compiler उसी method को bytecode में link करता है।",
+       "en": "Agar exact match mil jaata hai, to compiler usi method ko bytecode mein link karta hai."
+      },
+      {
+       "hi": "इस पूरी प्रक्रिया को early binding या static binding कहा जाता है।",
+       "en": "Is poori prakriya ko early binding ya static binding kaha jaata hai."
+      },
+      {
+       "hi": "Program run होने से पहले ही JVM को पता होता है कि कौन सा method चलेगा।",
+       "en": "Program run hone se pehle hi JVM ko pata hota hai ki kaun sa method chalega."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Method Overriding: Bank Gateway",
+     "lang": "java",
+     "code": "class BankGateway {\n    void process() {\n        System.out.println(\"Base Bank Processing\");\n    }\n}\nclass HdfcGateway extends BankGateway {\n    @Override\n    void process() {\n        System.out.println(\"HDFC Secure Processing\");\n    }\n    public static void main(String[] args) {\n        BankGateway bank = new HdfcGateway();\n        bank.process();\n    }\n}",
+     "output": "HDFC Secure Processing",
+     "say": [
+      {
+       "hi": "अब method overriding को देखो, यहाँ inheritance का होना अनिवार्य होता है।",
+       "en": "Ab method overriding ko dekho, yahan inheritance ka hona anivarya hota hai."
+      },
+      {
+       "hi": "BankGateway parent class है और HdfcGateway उसकी child class है।",
+       "en": "BankGateway parent class hai aur HdfcGateway uski child class hai."
+      },
+      {
+       "hi": "Child class ने parent के process method को दोबारा define किया है।",
+       "en": "Child class ne parent ke process method ko dobara define kiya hai."
+      },
+      {
+       "hi": "@Override annotation compiler को बताता है कि हम method override कर रहे हैं।",
+       "en": "@Override annotation compiler ko batata hai ki hum method override kar rahe hain."
+      },
+      {
+       "hi": "Main method में variable का type BankGateway है, लेकिन actual object HdfcGateway का बना है।",
+       "en": "Main method mein variable ka type BankGateway hai, lekin actual object HdfcGateway ka bana hai."
+      },
+      {
+       "hi": "जब bank.process call होता है, तो JVM runtime पर HDFC वाला method execute करता है।",
+       "en": "Jab bank.process call hota hai, to JVM runtime par HDFC wala method execute karta hai."
+      },
+      {
+       "hi": "इसे dynamic method dispatch कहते हैं, जहाँ runtime object method execution तय करता है।",
+       "en": "Ise dynamic method dispatch kehte hain, jahan runtime object method execution tay karta hai."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Overloading vs Overriding Comparison",
+     "left": {
+      "head": "Method Overloading",
+      "items": [
+       "Same class mein hota hai",
+       "Method signature alag hona chahiye",
+       "Compile-time static binding hoti hai",
+       "Inheritance compulsory nahi hai"
+      ]
+     },
+     "right": {
+      "head": "Method Overriding",
+      "items": [
+       "Parent aur child class mein hota hai",
+       "Method signature bilkul same hota hai",
+       "Runtime dynamic binding hoti hai",
+       "Inheritance 100% compulsory hai"
+      ]
+     },
+     "say": [
+      {
+       "hi": "दोनों का अंतर समझना backend developer के लिए सबसे जरूरी foundation है।",
+       "en": "Dono ka antar samajhna backend developer ke liye sabse zaroori foundation hai."
+      },
+      {
+       "hi": "Overloading एक ही class के अंदर multiple methods बनाने की सुविधा देता है।",
+       "en": "Overloading ek hi class ke andar multiple methods banane ki suvidha deta hai."
+      },
+      {
+       "hi": "Overloading में method का name same होता है, लेकिन parameters हमेशा भिन्न होने चाहिए।",
+       "en": "Overloading mein method ka name same hota hai, lekin parameters hamesha bhinn hone chahiye."
+      },
+      {
+       "hi": "Overriding सिर्फ parent और child class के relationship में ही संभव होती है।",
+       "en": "Overriding sirf parent aur child class ke relationship mein hi sambhav hoti hai."
+      },
+      {
+       "hi": "Overriding में method name, parameter count, और parameter types सब कुछ exact same होना चाहिए।",
+       "en": "Overriding mein method name, parameter count, aur parameter types sab kuch exact same hona chahiye."
+      },
+      {
+       "hi": "Performance के नजरिए से overloading तेज होती है क्योंकि decision compile-time पर ही हो जाता है।",
+       "en": "Performance ke nazariye se overloading tez hoti hai kyonki decision compile-time par hi ho jaata hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Common Galti: Return Type Trap",
+     "lang": "java",
+     "code": "class Calculator {\n    int add(int a, int b) {\n        return a + b;\n    }\n    double add(double a, double b) {\n        return a + b;\n    }\n    public static void main(String[] args) {\n        Calculator c = new Calculator();\n        System.out.println(c.add(10, 20));\n        System.out.println(c.add(10.5, 20.5));\n    }\n}",
+     "output": "30\n31.0",
+     "say": [
+      {
+       "hi": "Freshers overloading में सबसे बड़ी गलती return type को बदलने की करते हैं।",
+       "en": "Freshers overloading mein sabse badi galti return type ko badalne ki karte hain."
+      },
+      {
+       "hi": "इस code में दोनों add methods के parameters identical हैं: int a और int b।",
+       "en": "Is code mein dono add methods ke parameters identical hain: int a aur int b."
+      },
+      {
+       "hi": "पहला method int return कर रहा है और दूसरा method double return कर रहा है।",
+       "en": "Pehla method int return kar raha hai aur doosra method double return kar raha hai."
+      },
+      {
+       "hi": "जब तुम c.add दस और बीस call करोगे, तो compiler कभी return type नहीं देखता।",
+       "en": "Jab tum c.add das aur bees call karoge, to compiler kabhi return type nahi dekhta."
+      },
+      {
+       "hi": "Compiler method signature देखता है, जिसमें method name और parameters आते हैं।",
+       "en": "Compiler method signature dekhta hai, jisme method name aur parameters aate hain."
+      },
+      {
+       "hi": "Return type बदलने से overloading कभी नहीं होती, सीधे compilation error आती है।",
+       "en": "Return type badalne se overloading kabhi nahi hoti, seedhe compilation error aati hai."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Interview Questions & Traps",
+     "bullets": [
+      "Can we override static methods?",
+      "Method hiding vs Method overriding",
+      "Covariant return types in Java",
+      "Can private methods be overridden?"
+     ],
+     "say": [
+      {
+       "hi": "Interview में पहला सवाल आता है: क्या Java में static method को override कर सकते हैं?",
+       "en": "Interview mein pehla sawal aata hai: Kya Java mein static method ko override kar sakte hain?"
+      },
+      {
+       "hi": "जवाब है: नहीं, static methods class level पर bind होते हैं, runtime object पर नहीं।",
+       "en": "Jawaab hai: Nahi, static methods class level par bind hote hain, runtime object par nahi."
+      },
+      {
+       "hi": "अगर parent और child में same static method बनाओगे, तो उसे method hiding कहते हैं।",
+       "en": "Agar parent aur child mein same static method banaoge, to use method hiding kehte hain."
+      },
+      {
+       "hi": "दूसरा सवाल: क्या private methods override हो सकते हैं? जवाब है बिल्कुल नहीं।",
+       "en": "Doosra sawal: Kya private methods override ho sakte hain? Jawaab hai bilkul nahi."
+      },
+      {
+       "hi": "Private methods child class को visible ही नहीं होते, इसलिए override होने का सवाल ही नहीं उठता।",
+       "en": "Private methods child class ko visible hi nahi hote, isliye override hone ka sawal hi nahi uthta."
+      },
+      {
+       "hi": "Always remember, overriding object behavior बदलती है, static class references को नहीं बदलती।",
+       "en": "Always remember, overriding object behavior badalti hai, static class references ko nahi badalti."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### Week 2, Day 11 - Polymorphism (Part 1: Overloading vs Overriding)\n\nPolymorphism Greek words 'poly' (many) aur 'morph' (forms) se bana hai. Object-oriented programming mein iska matlab hai: ek single interface ya action ke multiple underlying implementations hona.\n\n---\n\n### 1. Compile-Time Polymorphism (Method Overloading)\nMethod Overloading tab hota hai jab ek hi class ke andar do ya do se zyada methods ka naam same hota hai, lekin unka parameter signature alag hota hai.\n\n#### Rules for Overloading:\n1. **Method Name:** Exactly same hona chahiye.\n2. **Parameter List:** Different honi chahiye (count, types, ya sequence of types).\n3. **Return Type:** Return type alag hone se overloading NAHI hoti. Sirf return type change karne par compilation error aayega.\n4. **Binding:** Ise *Early Binding* ya *Static Binding* bolte hain kyunki compiler compile-time (`javac`) par hi decide kar leta hai ki kaun sa method call hoga.\n\n```java\nclass PaymentService {\n    // Method 1: Mobile number payment\n    void pay(long mobileNumber, double amount) {\n        System.out.println(\"Paid Rs. \" + amount + \" to Mobile: \" + mobileNumber);\n    }\n\n    // Method 2: UPI ID payment\n    void pay(String upiId, double amount) {\n        System.out.println(\"Paid Rs. \" + amount + \" to UPI ID: \" + upiId);\n    }\n\n    // Method 3: UPI ID + Note payment\n    void pay(String upiId, double amount, String note) {\n        System.out.println(\"Paid Rs. \" + amount + \" to \" + upiId + \" Note: \" + note);\n    }\n}\n```\n\n---\n\n### 2. Runtime Polymorphism (Method Overriding)\nMethod Overriding tab hota hai jab parent class ke method ko child class apni khud ki implementation deti hai. Run-time par method execution object reference ke type par nahi, balki memory mein bane actual object par depend karta hai.\n\n#### Rules for Overriding:\n1. **Inheritance Mandatory:** Child class must extend parent class.\n2. **Method Signature:** Method name aur parameter list bilkul identical honi chahiye.\n3. **Return Type:** Same hona chahiye (ya *Covariant return type*, yaani child class method subtype return kar sakta hai).\n4. **Access Modifier:** Child method ka access level parent method se zyada restrictive nahi ho sakta (e.g., parent agar `protected` hai to child `public` ho sakta hai, par `private` nahi).\n5. **Dynamic Method Dispatch:** JVM runtime par `vtable` (virtual method table) use karke actual object ke method ko execute karti hai.\n\n```java\nclass BankGateway {\n    void processPayment(double amount) {\n        System.out.println(\"Processing base payment of Rs. \" + amount);\n    }\n}\n\nclass HdfcGateway extends BankGateway {\n    @Override\n    void processPayment(double amount) {\n        System.out.println(\"HDFC 2-Factor Auth verification... Rs. \" + amount + \" processed.\");\n    }\n}\n\nclass SbiGateway extends BankGateway {\n    @Override\n    void processPayment(double amount) {\n        System.out.println(\"SBI Core Banking Server connecting... Rs. \" + amount + \" processed.\");\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        // Parent reference pointing to child object\n        BankGateway gateway = new HdfcGateway();\n        gateway.processPayment(5000.0); // Output: HDFC 2-Factor Auth...\n\n        gateway = new SbiGateway();\n        gateway.processPayment(2500.0); // Output: SBI Core Banking Server...\n    }\n}\n```\n\n---\n\n### How to Run and Inspect Bytecode\n```bash\n# Windows / Linux compile command:\njavac PaymentService.java\n\n# Run command:\njava PaymentService\n\n# Bytecode inspection (Check how JVM links method calls):\njavap -c PaymentService\n```\n\nOutput of `javap -c` reveals `invokevirtual` calling specific signatures baked in during compilation for overloading, whereas runtime polymorphism relies on dynamic dispatch resolution.\n\n---\n\n### Quick Comparison\n\n| Feature | Method Overloading | Method Overriding |\n| :--- | :--- | :--- |\n| **Binding** | Compile-Time (Static Binding) | Run-Time (Dynamic Binding) |\n| **Location** | Same class | Between Parent and Child class |\n| **Signature** | Parameters must be different | Parameters must be identical |\n| **Return Type** | Can be anything | Must be same or subtype (covariant) |\n| **Private/Static** | Can overload static/private methods | Cannot override static or private methods |\n\n---\n\n### Common Galti\n* **Return Type Trap:** Sirf return type badal kar do same name aur same parameter wale methods define karna `method already defined` compilation error deta hai. Compiler return type ko method signature ka part nahi maanta.\n* **Static Method Override Trap:** Static methods ko override karne ki koshish karna. Static method parent reference par call hone par parent ka hi method chalta hai, chahe runtime object child ka ho. Ise *Method Hiding* kehte hain, overriding nahi.\n\n### Interview Mein\n* **Q:** *Can we override a `static` method in Java? Why or why not?*\n* **A:** *No. Static methods belong to the class, not the instance. Method overriding is resolved at runtime based on the actual object instance (Dynamic Method Dispatch). If you declare a static method with the same signature in the child class, it results in 'Method Hiding', not overriding.*"
+  },
+  {
+   "point": "upcasting/downcasting",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Upcasting and Downcasting Real Problem",
+     "bullets": [
+      "UPI payment handle karna hai",
+      "Multiple wallet types support chahiye",
+      "Generic reference use karna padta hai",
+      "Specific wallet method call problem"
+     ],
+     "say": [
+      {
+       "hi": "Zomato ya PhonePe mein jab tum UPI payment karte ho, toh code ek generic Payment reference use karta hai।",
+       "en": "Zomato ya PhonePe mein jab tum UPI payment karte ho, toh code ek generic Payment reference use karta hai."
+      },
+      {
+       "hi": "Lekin jab tumhe kisi specific wallet ka khas feature chahiye, tab upcasting aur downcasting ki zarurat padti hai।",
+       "en": "Lekin jab tumhe kisi specific wallet ka khas feature chahiye, tab upcasting aur downcasting ki zarurat padti hai."
+      },
+      {
+       "hi": "Ye Java memory management aur type safety ka ek bahut hi important concept hai jo har backend developer ko aana chahiye।",
+       "en": "Ye Java memory management aur type safety ka ek bahut hi important concept hai jo har backend developer ko aana chahiye."
+      },
+      {
+       "hi": "Chaliye dekhte hain ki ye upcasting aur downcasting असल में memory mein kaise kaam karta hai aur iska syntax kya hai।",
+       "en": "Chaliye dekhte hain ki ye upcasting aur downcasting asal mein memory mein kaise kaam karta hai aur iska syntax kya hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "flow",
+     "title": "Upcasting Process Flow",
+     "steps": [
+      "Create Child Object",
+      "Assign To Parent",
+      "Implicit Casting",
+      "Access Parent Methods"
+     ],
+     "say": [
+      {
+       "hi": "Upcasting ka matlab hai child class object ko parent class reference mein store karna।",
+       "en": "Upcasting ka matlab hai child class object ko parent class reference mein store karna."
+      },
+      {
+       "hi": "Ye casting automatic hoti hai, isliye isko implicit casting bhi bola jata hai compiler dwara।",
+       "en": "Ye casting automatic hoti hai, isliye isko implicit casting bhi bola jata hai compiler dwara."
+      },
+      {
+       "hi": "Jab hum upcasting karte hain, tab hum sirf parent class ke methods ko hi access kar paate hain।",
+       "en": "Jab hum upcasting karte hain, tab hum sirf parent class ke methods ko hi access kar paate hain."
+      },
+      {
+       "hi": "Isko hum Zomato ke payment gateway system ke ek chote se Java example se abhi turant samajhte hain।",
+       "en": "Isko hum Zomato ke payment gateway system ke ek chote se Java example se abhi turant samajhte hain."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Upcasting Example",
+     "lang": "java",
+     "code": "class Payment {\n    void pay() { System.out.println(\"Paying\"); }\n}\nclass UpiPayment extends Payment {\n    void scanQr() { System.out.println(\"Scanning QR\"); }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Payment p = new UpiPayment();\n        p.pay();\n    }\n}",
+     "output": "Paying",
+     "say": [
+      {
+       "hi": "Yahan code mein Payment ek parent class hai aur UpiPayment uska child class hai।",
+       "en": "Yahan code mein Payment ek parent class hai aur UpiPayment uska child class hai."
+      },
+      {
+       "hi": "Line 9 par humne new UpiPayment() banaya aur usko Payment type ke variable p mein assign kiya।",
+       "en": "Line 9 par humne new UpiPayment() banaya aur usko Payment type ke variable p mein assign kiya."
+      },
+      {
+       "hi": "Yahi upcasting hai, jahan child object ko parent reference milta hai bina kisi error ke।",
+       "en": "Yahi upcasting hai, jo child object ko parent reference deta hai bina kisi error ke."
+      },
+      {
+       "hi": "Jab hum p dot pay call karte hain, toh code successfully run hota hai aur output Paying aata hai।",
+       "en": "Jab hum p dot pay call karte hain, toh code successfully run hota hai aur output Paying aata hai."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Upcasting Limitations",
+     "left": {
+      "head": "Allowed",
+      "items": [
+       "Parent methods call",
+       "Overridden methods call",
+       "Automatic casting"
+      ]
+     },
+     "right": {
+      "head": "Not Allowed",
+      "items": [
+       "Child specific methods",
+       "Direct field access",
+       "Without cast access"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Upcasting ke sath ek dikkat ye hai ki hum child class ke apne methods call nahi kar sakte।",
+       "en": "Upcasting ke sath ek dikkat ye hai ki hum child class ke apne methods call nahi kar sakte."
+      },
+      {
+       "hi": "Jaise upar wale code mein agar tum p dot scanQr call karoge, toh compiler turant error dega।",
+       "en": "Jaise upar wale code mein agar tum p dot scanQr call karoge, toh compiler turant error dega."
+      },
+      {
+       "hi": "Kyunki reference variable ka type Payment hai, aur Payment class mein scanQr method exist nahi karta।",
+       "en": "Kyunki reference variable ka type Payment hai, aur Payment class mein scanQr method exist nahi karta."
+      },
+      {
+       "hi": "Isi problem ko solve karne ke liye humein downcasting ki zarurat padti hai jo hum aage dekhenge।",
+       "en": "Isi problem ko solve karne ke liye humein downcasting ki zarurat padti hai jo hum aage dekhenge."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "flow",
+     "title": "Downcasting Process Flow",
+     "steps": [
+      "Take Upcast Ref",
+      "Explicit Cast",
+      "Create Child Ref",
+      "Access All Methods"
+     ],
+     "say": [
+      {
+       "hi": "Downcasting ka matlab hai parent reference ko wapas child reference mein convert karna safely।",
+       "en": "Downcasting ka matlab hai parent reference ko wapas child reference mein convert karna safely."
+      },
+      {
+       "hi": "Ye casting automatic nahi hoti, isliye isko explicit casting bolte hain aur brackets lagane padte hain।",
+       "en": "Ye casting automatic nahi hoti, isliye isko explicit casting bolte hain aur brackets lagane padte hain."
+      },
+      {
+       "hi": "Downcasting tabhi kaam karti hai jab runtime par object asli mein child class ka hi ho।",
+       "en": "Downcasting tabhi kaam karti hai jab runtime par object asli mein child class ka hi ho."
+      },
+      {
+       "hi": "Chaliye iska practical syntax dekhte hain taaki tumhe coding mein koi confusion na rahe।",
+       "en": "Chaliye iska practical syntax dekhte hain taaki tumhe coding mein koi confusion na rahe."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Downcasting Example",
+     "lang": "java",
+     "code": "class Payment {\n    void pay() { System.out.println(\"Paying\"); }\n}\nclass UpiPayment extends Payment {\n    void scanQr() { System.out.println(\"Scanning QR\"); }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Payment p = new UpiPayment();\n        UpiPayment up = (UpiPayment) p;\n        up.scanQr();\n    }\n}",
+     "output": "Scanning QR",
+     "say": [
+      {
+       "hi": "Yahan line 10 par humne Payment reference p ko UpiPayment mein cast kiya bracket use karke।",
+       "en": "Yahan line 10 par humne Payment reference p ko UpiPayment mein cast kiya bracket use karke."
+      },
+      {
+       "hi": "Ab ye naya variable up ban gaya hai jo UpiPayment type ka hai aur sabhi methods access kar sakta hai।",
+       "en": "Ab ye naya variable up ban gaya hai jo UpiPayment type ka hai aur sabhi methods access kar sakta hai."
+      },
+      {
+       "hi": "Line 11 par humne up dot scanQr successfully call kiya aur output Scanning QR mil gaya।",
+       "en": "Line 11 par humne up dot scanQr successfully call kiya aur output Scanning QR mil gaya."
+      },
+      {
+       "hi": "Lekin agar yahan galti ki toh ek bhayanak runtime exception aayegi jiske baare mein aage baat karenge।",
+       "en": "Lekin agar yahan galti ki toh ek bhayanak runtime exception aayegi jiske baare mein aage baat karenge."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "ClassCastException Trap",
+     "lang": "java",
+     "code": "class Payment {\n    void pay() { System.out.println(\"Paying\"); }\n}\nclass UpiPayment extends Payment {\n    void scanQr() { System.out.println(\"Scanning QR\"); }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Payment p = new Payment();\n        UpiPayment up = (UpiPayment) p;\n        up.scanQr();\n    }\n}",
+     "output": "Exception in thread \"main\" java.lang.ClassCastException",
+     "say": [
+      {
+       "hi": "Yahan line 9 par humne sirf Payment object banaya hai, UpiPayment ka object nahi banaya।",
+       "en": "Yahan line 9 par humne sirf Payment object banaya hai, UpiPayment ka object nahi banaya."
+      },
+      {
+       "hi": "Jab hum isko UpiPayment mein downcast karne ki koshish karte hain, toh compiler rok nahi pata।",
+       "en": "Jab hum isko UpiPayment mein downcast karne ki koshish karte hain, toh compiler rok nahi pata."
+      },
+      {
+       "hi": "Lekin jab program run hota hai, JVM ClassCastException fenk kar application crash kar deta hai।",
+       "en": "Lekin jab program run hota hai, JVM ClassCastException fenk kar application crash kar deta hai."
+      },
+      {
+       "hi": "Isse bachne ke liye hamesha instanceof operator ka use karna chahiye cast karne se pehle।",
+       "en": "Isse bachne ke liye hamesha instanceof operator ka use karna chahiye cast karne se pehle."
+      }
+     ]
+    }
+   ],
+   "notes": "### Upcasting and Downcasting in Java\n\nUpcasting and downcasting are type-casting operations performed on reference variables in Java, primarily used in object-oriented programming to handle polymorphism effectively.\n\n### 1. Upcasting\n- **Definition**: Converting a child class reference to a parent class reference.\n- **Nature**: Implicit (done automatically by the Java compiler).\n- **Use Case**: When you want to achieve polymorphic behavior, passing different child objects to a method expecting a parent type.\n\n```java\nPayment p = new UpiPayment(); // Upcasting\np.pay();\n```\n\n### 2. Downcasting\n- **Definition**: Converting a parent class reference back to a child class reference.\n- **Nature**: Explicit (must be done manually using parentheses).\n- **Use Case**: When you have an upcasted reference and want to access specific methods exclusive to the child class.\n\n```java\nPayment p = new UpiPayment(); // Upcasting\nUpiPayment up = (UpiPayment) p; // Downcasting\nup.scanQr();\n```\n\n### Common Galti\nDirectly downcasting a parent object without checking its actual runtime type, which leads to `java.lang.ClassCastException` at runtime. Always use the `instanceof` check before downcasting:\n```java\nif (p instanceof UpiPayment) {\n    UpiPayment up = (UpiPayment) p;\n    up.scanQr();\n}\n```\n\n### Interview Mein Kaise Poocha Jaata Hai\nInterviewers often ask: \"Can we perform downcasting without upcasting first?\" \n**Answer**: No, downcasting is only valid if the reference was originally pointing to an instance of that child class via upcasting. If you create a pure parent object (`new Parent()`) and try to cast it to `Child`, Java throws a `ClassCastException` at runtime."
+  },
+  {
+   "point": "dynamic method dispatch",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Dynamic Method Dispatch Overview",
+     "bullets": [
+      "Resolves overridden methods at runtime.",
+      "Based on object, not reference type.",
+      "Enables true runtime polymorphism in Java.",
+      "Core pillar of flexible architecture."
+     ],
+     "say": [
+      {
+       "hi": "Dynamic Method Dispatch ek aisi mechanism hai jisme JVM runtime par decide karta hai ki kaun sa method chalega.",
+       "en": "Dynamic Method Dispatch ek aisi mechanism hai jisme JVM runtime par decide karta hai ki kaun sa method chalega."
+      },
+      {
+       "hi": "Ye decision reference variable ke type par nahi, balki us actual object par depend karta hai jo heap memory mein banta hai.",
+       "en": "Ye decision reference variable ke type par nahi, balki us actual object par depend karta hai jo heap memory mein banta hai."
+      },
+      {
+       "hi": "Compile time par compiler sirf ye dekhta hai ki reference type ke paas wo method hai ya nahi.",
+       "en": "Compile time par compiler sirf ye dekhta hai ki reference type ke paas wo method hai ya nahi."
+      },
+      {
+       "hi": "Magar actual execution ke waqt, object ki real class ka method hi invoke hota hai.",
+       "en": "Magar actual execution ke waqt, object ki real class ka method hi invoke hota hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "flow",
+     "title": "Runtime Resolution Flow",
+     "steps": [
+      "Parent Reference Created",
+      "Child Object Assigned",
+      "Method Called",
+      "JVM Checks Heap Object",
+      "Child Method Executed"
+     ],
+     "say": [
+      {
+       "hi": "Aao iska execution flow step by step samajhte hain taaki koi confusion na rahe.",
+       "en": "Aao iska execution flow step by step samajhte hain taaki koi confusion na rahe."
+      },
+      {
+       "hi": "Sabse pehle tum parent class ka reference variable banate ho aur usme child class ka object assign karte ho.",
+       "en": "Sabse pehle tum parent class ka reference variable banate ho aur usme child class ka object assign karte ho."
+      },
+      {
+       "hi": "Jab tum overridden method call karte ho, to compile time par koi error nahi aati.",
+       "en": "Jab tum overridden method call karte ho, to compile time par koi error nahi aati."
+      },
+      {
+       "hi": "Lekin jab program run hota hai, to JVM heap memory mein rakhe actual object ko dekhta hai.",
+       "en": "Lekin jab program run hota hai, to JVM heap memory mein rakhe actual object ko dekhta hai."
+      },
+      {
+       "hi": "Aur phir wahi child class ka version execute kar deta hai jise hum Dynamic Dispatch kehte hain.",
+       "en": "Aur phir wahi child class ka version execute kar deta hai jise hum Dynamic Dispatch kehte hain."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "UPI Payment Dispatch Example",
+     "lang": "java",
+     "code": "class PaymentGateway {\n    void processPayment() {\n        System.out.println(\"Generic Payment\");\n    }\n}\nclass UPIPayment extends PaymentGateway {\n    @Override\n    void processPayment() {\n        System.out.println(\"UPI Instant Pay\");\n    }\n}\npublic class Main {\n    public static void main(String[] args) {\n        PaymentGateway pg = new UPIPayment();\n        pg.processPayment();\n    }\n}",
+     "output": "UPI Instant Pay",
+     "say": [
+      {
+       "hi": "Yahan maine ek real-life UPI payment ka chhota sa code banaya hai jo is concept ko bilkul clear kar dega.",
+       "en": "Yahan maine ek real-life UPI payment ka chhota sa code banaya hai jo is concept ko bilkul clear kar dega."
+      },
+      {
+       "hi": "PaymentGateway ek parent class hai jiske paas processPayment method hai.",
+       "en": "PaymentGateway ek parent class hai jiske paas processPayment method hai."
+      },
+      {
+       "hi": "UPIPayment child class ne us method ko override karke apna specific logic likha hai.",
+       "en": "UPIPayment child class ne us method ko override karke apna specific logic likha hai."
+      },
+      {
+       "hi": "Main method mein humne PaymentGateway pg = new UPIPayment() likha hai jo upcasting hai.",
+       "en": "Main method mein humne PaymentGateway pg = new UPIPayment() likha hai jo upcasting hai."
+      },
+      {
+       "hi": "Jab hum pg.processPayment() chalate hain, to output mein UPI Instant Pay print hota hai.",
+       "en": "Jab hum pg.processPayment() chalate hain, to output mein UPI Instant Pay print hota hai."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Compilation vs Execution Phase",
+     "bullets": [
+      "Compile-time: Reference type checked.",
+      "Runtime: Object type checked.",
+      "Virtual method table (vtable) used.",
+      "No overhead in static methods."
+     ],
+     "say": [
+      {
+       "hi": "Bahut se freshers yahi galti karte hain ki wo sochte hain sab kuch compile time par hi fix ho jata hai.",
+       "en": "Bahut se freshers yahi galti karte hain ki wo sochte hain sab kuch compile time par hi fix ho jata hai."
+      },
+      {
+       "hi": "Java mein compilation ke waqt compiler sirf reference variable ka type check karta hai.",
+       "en": "Java mein compilation ke waqt compiler sirf reference variable ka type check karta hai."
+      },
+      {
+       "hi": "Agar reference ke paas wo method nahi hai, to compiler turant error de dega.",
+       "en": "Agar reference ke paas wo method nahi hai, to compiler turant error de dega."
+      },
+      {
+       "hi": "Lekin agar method present hai, to bytecode mein invokevirtual instruction generate hoti hai.",
+       "en": "Lekin agar method present hai, to bytecode mein invokevirtual instruction generate hoti hai."
+      },
+      {
+       "hi": "JVM runtime par vtable yani virtual method table ka use karke sahi method ko dhoondhta hai.",
+       "en": "JVM runtime par vtable yani virtual method table ka use karke sahi method ko dhoondhta hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Compilation and Execution Commands",
+     "lang": "bash",
+     "code": "javac Main.java\njava Main",
+     "output": "UPI Instant Pay",
+     "say": [
+      {
+       "hi": "Aao dekhte hain ki is code ko terminal par kaise compile aur run kiya jata hai.",
+       "en": "Aao dekhte hain ki is code ko terminal par kaise compile aur run kiya jata hai."
+      },
+      {
+       "hi": "Windows Command Prompt ya Linux terminal par pehle javac command chalao file ko compile karne ke liye.",
+       "en": "Windows Command Prompt ya Linux terminal par pehle javac command chalao file ko compile karne ke liye."
+      },
+      {
+       "hi": "Isse Main.class file generate hogi jo bytecode contain karti hai.",
+       "en": "Isse Main.class file generate hogi jo bytecode contain karti hai."
+      },
+      {
+       "hi": "Uske baad java Main command chalao jo JVM ko start karegi.",
+       "en": "Uske baad java Main command chalao jo JVM ko start karegi."
+      },
+      {
+       "hi": "Terminal par exact output UPI Instant Pay dikhega jo dynamic dispatch ki wajah se aaya hai.",
+       "en": "Terminal par exact output UPI Instant Pay dikhega jo dynamic dispatch ki wajah se aaya hai."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Method Overloading vs Dynamic Dispatch",
+     "left": {
+      "head": "Method Overloading",
+      "items": [
+       "Resolved at compile time",
+       "Depends on argument types",
+       "Static polymorphism",
+       "Fast execution"
+      ]
+     },
+     "right": {
+      "head": "Dynamic Dispatch",
+      "items": [
+       "Resolved at runtime",
+       "Depends on actual object",
+       "Dynamic polymorphism",
+       "Slight runtime lookup"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Interview mein aksar overloading aur dynamic dispatch ke beech ka antar pucha jata hai.",
+       "en": "Interview mein aksar overloading aur dynamic dispatch ke beech ka antar pucha jata hai."
+      },
+      {
+       "hi": "Method overloading compile time par resolve hoti hai kyunki compiler arguments dekh kar decide karta hai.",
+       "en": "Method overloading compile time par resolve hoti hai kyunki compiler arguments dekh kar decide karta hai."
+      },
+      {
+       "hi": "Isi wajah se overloading ko static polymorphism bhi kaha jata hai.",
+       "en": "Isi wajah se overloading ko static polymorphism bhi kaha jata hai."
+      },
+      {
+       "hi": "Wahin dusri taraf dynamic dispatch runtime par kaam karta hai kyunki object ki real identity baad mein pata chalti hai.",
+       "en": "Wahin dusri taraf dynamic dispatch runtime par kaam karta hai kyunki object ki real identity baad mein pata chalti hai."
+      },
+      {
+       "hi": "Donon ke use cases alag hain aur dono Java ke OOPs pillars ko strong banate hain.",
+       "en": "Donon ke use cases alag hain aur dono Java ke OOPs pillars ko strong banate hain."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "bullets",
+     "title": "Limitations of Dynamic Dispatch",
+     "bullets": [
+      "Cannot override static methods.",
+      "Instance variables do not dispatch.",
+      "Private methods are hidden.",
+      "Final methods cannot be changed."
+     ],
+     "say": [
+      {
+       "hi": "Har powerful feature ke kuch rules aur limitations hote hain jo tumhe pata hone chahiye.",
+       "en": "Har powerful feature ke kuch rules aur limitations hote hain jo tumhe pata hone chahiye."
+      },
+      {
+       "hi": "Pehli baat, static methods kabhi override nahi hote, wo class level par bind hote hain.",
+       "en": "Pehli baat, static methods kabhi override nahi hote, wo class level par bind hote hain."
+      },
+      {
+       "hi": "Dusri baat, agar tum instance variables (fields) ko access karoge, to dynamic dispatch kaam nahi karega.",
+       "en": "Dusri baat, agar tum instance variables (fields) ko access karoge, to dynamic dispatch kaam nahi karega."
+      },
+      {
+       "hi": "Variables hamesha reference type ke hisab se resolve hote hain, object type ke nahi.",
+       "en": "Variables hamesha reference type ke hisab se resolve hote hain, object type ke nahi."
+      },
+      {
+       "hi": "Private aur final methods par bhi polymorphism apply nahi hota hai.",
+       "en": "Private aur final methods par bhi polymorphism apply nahi hota hai."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### Week 2: OOP - Objects ki Duniya\n### Day 11: Dynamic Method Dispatch (Runtime Polymorphism)\n\n#### Kyun (The Real Problem)\nJab hume ek aasa system banana padta hai jahan payment ke multiple gateways (UPI, Credit Card, Wallet) hon, aur hume common interface ke through methods call karne hon bina ye jaane ki andar kaun sa specific gateway chal raha hai, tab hame Dynamic Method Dispatch ki zaroorat padti hai.\n\n#### Kya (Definition)\nDynamic Method Dispatch ek aisi mechanism hai jisme overridden method ki call ko compile time par nahi balki **runtime** par resolve kiya jata hai, based on the actual object created in heap memory.\n\n```\n[Parent Reference] -> points to -> [Child Object in Heap] ---> calls Child Method\n```\n\n#### Kaise (Code & Commands)\n\n```java\nclass PaymentGateway {\n    void processPayment() {\n        System.out.println(\"Generic Payment\");\n    }\n}\nclass UPIPayment extends PaymentGateway {\n    @Override\n    void processPayment() {\n        System.out.println(\"UPI Instant Pay\");\n    }\n}\npublic class Main {\n    public static void main(String[] args) {\n        PaymentGateway pg = new UPIPayment();\n        pg.processPayment();\n    }\n}\n```\n\n**Setup & Execution Commands (Windows & Linux):**\n```bash\njavac Main.java\njava Main\n```\n\n**Terminal Output:**\n```text\nUPI Instant Pay\n```\n\n#### Common Galti\nFreshers aksar sochte hain ki instance variables (fields) bhi dynamic dispatch follow karte hain. Yaad rakho: **Methods runtime par dispatch hote hain, lekin variables compile-time reference type ke basis par resolve hote hain.**\n\n#### Interview Mein Kaise Poocha Jaata Hai\nQ: \"Explain dynamic method dispatch with an example and state whether it applies to static methods.\" \nAns: Tumhe batana hoga ki ye runtime polymorphism ka base hai jo overridden methods par kaam karta hai, aur static methods par ye apply nahi hota kyunki static methods class-level binding rakhte hain."
+  },
+  {
+   "point": "instanceof aur pattern matching",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Dynamic Dispatch Ke Baad Ki Problem",
+     "bullets": [
+      "Runtime polymorphism method call handle karta hai",
+      "Lekin object ki exact class nahi pata",
+      "Subclass specific method call karna mushkil",
+      "Class casting karni padti hai safety ke liye"
+     ],
+     "say": [
+      {
+       "hi": "Dynamic dispatch ke baad ek nayi problem aati hai jab humko subclass specific method call karna ho.",
+       "en": "Dynamic dispatch ke baad ek nayi problem aati hai jab humko subclass specific method call karna ho."
+      },
+      {
+       "hi": "Parent reference ke andar agar child ka specific method chhupa hai toh usko kaise access karenge?",
+       "en": "Parent reference ke andar agar child ka specific method chhupa hai toh usko kaise access karenge?"
+      },
+      {
+       "hi": "Yahi par instanceof operator aur type casting ka role shuru hota hai.",
+       "en": "Yahi par instanceof operator aur type casting ka role shuru hota hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Traditional Instanceof Cheatsheet",
+     "lang": "java",
+     "code": "class UPIPayment {}\nclass WalletPayment extends UPIPayment {\n    void cashback() {\n        System.out.println(\"Cashback added\");\n    }\n}\npublic class Main {\n    public static void main(String[] args) {\n        UPIPayment p = new WalletPayment();\n        if (p instanceof WalletPayment) {\n            WalletPayment w = (WalletPayment) p;\n            w.cashback();\n        }\n    }\n}",
+     "output": "Cashback added",
+     "say": [
+      {
+       "hi": "Pehle code dekho jismein hum instanceof use karke object ki exact class check kar rahe hain.",
+       "en": "Pehle code dekho jismein hum instanceof use karke object ki exact class check kar rahe hain."
+      },
+      {
+       "hi": "Agar p object WalletPayment ka instance hai, toh hum explicit cast karte hain.",
+       "en": "Agar p object WalletPayment ka instance hai, toh hum explicit cast karte hain."
+      },
+      {
+       "hi": "Fir hum w variable banakar cashback method ko safely call kar paate hain.",
+       "en": "Fir hum w variable banakar cashback method ko safely call kar paate hain."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Old Cast vs Pattern Matching",
+     "left": {
+      "head": "Traditional Cast",
+      "items": [
+       "Double check instance",
+       "Explicit cast syntax",
+       "Verbose boilerplate code",
+       "Prone to ClassCastException"
+      ]
+     },
+     "right": {
+      "head": "Pattern Matching",
+      "items": [
+       "Check and bind combined",
+       "No explicit cast needed",
+       "Clean readable syntax",
+       "Java 16+ feature"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Purane tarike mein code bahut lamba ho jaata tha aur boiler plate badh jaati thi.",
+       "en": "Purane tarike mein code bahut lamba ho jaata tha aur boiler plate badh jaati thi."
+      },
+      {
+       "hi": "Java 16 ke baad hum pattern matching for instanceof use karte hain jo ise simple banata hai.",
+       "en": "Java 16 ke baad hum pattern matching for instanceof use karte hain jo ise simple banata hai."
+      },
+      {
+       "hi": "Ab check aur cast ek hi line mein ho jaata hai bina kisi extra effort ke.",
+       "en": "Ab check aur cast ek hi line mein ho jaata hai bina kisi extra effort ke."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Java 16 Pattern Matching Code",
+     "lang": "java",
+     "code": "class Payment {}\nclass CreditCard extends Payment {\n    void rewardPoints() {\n        System.out.println(\"100 points added\");\n    }\n}\npublic class Test {\n    public static void main(String[] args) {\n        Payment pay = new CreditCard();\n        if (pay instanceof CreditCard cc) {\n            cc.rewardPoints();\n        }\n    }\n}",
+     "output": "100 points added",
+     "say": [
+      {
+       "hi": "Yahan dekho Java 16 ka naya syntax jismein humne CC variable direct likh diya hai.",
+       "en": "Yahan dekho Java 16 ka naya syntax jismein humne CC variable direct likh diya hai."
+      },
+      {
+       "hi": "Agar pay object CreditCard hai, toh JVM automatically cc variable mein cast kar deta hai.",
+       "en": "Agar pay object CreditCard hai, toh JVM automatically cc variable mein cast kar deta hai."
+      },
+      {
+       "hi": "Hamein alag se casting karne ki koi zaroorat nahi padti, code clean ho gaya.",
+       "en": "Hamein alag se casting karne ki koi zaroorat nahi padti, code clean ho gaya."
+      }
+     ]
+    },
+    {
+     "type": "flow",
+     "title": "Pattern Matching Execution Flow",
+     "steps": [
+      "Reference Pass",
+      "Type Check",
+      "Implicit Cast",
+      "Variable Binding"
+     ],
+     "say": [
+      {
+       "hi": "Yeh flow samjho ki JVM kaise kaam karta hai jab pattern matching execute hoti hai.",
+       "en": "Yeh flow samjho ki JVM kaise kaam karta hai jab pattern matching execute hoti hai."
+      },
+      {
+       "hi": "Pehle reference pass hota hai, fir type check hota hai ki object kiska hai.",
+       "en": "Pehle reference pass hota hai, fir type check hota hai ki object kiska hai."
+      },
+      {
+       "hi": "Uske baad implicit cast hokar variable bind ho jaata hai scope ke andar.",
+       "en": "Uske baad implicit cast hokar variable bind ho jaata hai scope ke andar."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Flow Scope And Negative Case",
+     "lang": "java",
+     "code": "public class ScopeTest {\n    public static void process(Object obj) {\n        if (!(obj instanceof String str)) {\n            return;\n        }\n        System.out.println(str.toUpperCase());\n    }\n    public static void main(String[] args) {\n        process(\"zomato order\");\n    }\n}",
+     "output": "ZOMATO ORDER",
+     "say": [
+      {
+       "hi": "Yahan humne negative check lagaya hai ki agar object String nahi hai toh return kar jao.",
+       "en": "Yahan humne negative check lagaya hai ki agar object String nahi hai toh return kar jao."
+      },
+      {
+       "hi": "Kamaal ki baat yeh hai ki str variable negative check ke bahar bhi flow scope mein available rehta hai.",
+       "en": "Kamaal ki baat yeh hai ki str variable negative check ke bahar bhi flow scope mein available rehta hai."
+      },
+      {
+       "hi": "Isi ko Java mein flow scoping kehte hain jo code ko aur secure banati hai.",
+       "en": "Isi ko Java mein flow scoping kehte hain jo code ko aur secure banati hai."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Key Takeaways And Version Info",
+     "bullets": [
+      "Instanceof checks object runtime type",
+      "Pattern matching removes explicit casting",
+      "Java 16+ official standard feature",
+      "Flow scoping handles scope safely"
+     ],
+     "say": [
+      {
+       "hi": "Toh final summary yeh hai ki instanceof aur pattern matching modern Java ka important hissa hain.",
+       "en": "Toh final summary yeh hai ki instanceof aur pattern matching modern Java ka important hissa hain."
+      },
+      {
+       "hi": "Hamesha dhyan rakho ki yeh feature Java 16 aur uske baad ke versions mein hi fully supported hai.",
+       "en": "Hamesha dhyan rakho ki yeh feature Java 16 aur uske baad ke versions mein hi fully supported hai."
+      },
+      {
+       "hi": "Production code likhte waqt casting se bachne ke liye hamesha iska hi use karo.",
+       "en": "Production code likhte waqt casting se bachne ke liye hamesha iska hi use karo."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### Instanceof aur Pattern Matching in Java\n\n### Kyun Zaroori Hai?\nJab hum dynamic dispatch use karte hain, toh parent reference ke through child class ke specific methods ko call karna mushkil ho jaata hai. Purane tareeqe mein pehle `instanceof` check karna padta tha aur phir explicit type casting karni padti thi, jisse code lamba aur error-prone ho jata tha.\n\n### Kya Hai?\nPattern matching for `instanceof` (introduced as standard in Java 16) ek aisi capability hai jo type check aur variable binding ko ek hi expression mein combine kar deti hai.\n\n### Kaise Use Karein (Code Example)\n```java\nclass Payment {}\nclass CreditCard extends Payment {\n    void rewardPoints() {\n        System.out.println(\"100 points added\");\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Payment pay = new CreditCard();\n        \n        // Pattern matching syntax\n        if (pay instanceof CreditCard cc) {\n            cc.rewardPoints();\n        }\n    }\n}\n```\n\n### Common Galti\nPattern variable `cc` ka scope sirf tabhi tak hota hai jab type check true return karta hai. Negative cases mein ya galat scope mein variable access karne par compile-time error aati hai.\n\n### Interview Mein Kaise Poocha Jaata Hai\nInterviewer pooch sakta hai: \"What are the benefits of pattern matching for instanceof over traditional casting?\" Aapko batana hai ki yeh explicit casting ko eliminate karta hai, boilerplate code kam karta hai, aur ClassCastException ke risk ko khatam karta hai."
+  },
+  {
+   "point": "real example: Payment -> Card/UPI/Wallet",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Payment System Problem",
+     "bullets": [
+      "Multiple payment methods needed",
+      "UPI, Card, Wallet integration",
+      "If-else ladder gets messy",
+      "Polymorphism solves this cleanly"
+     ],
+     "say": [
+      {
+       "hi": "Real-life mein jab tum UPI, Card, ya Wallet se payment karte ho, toh system ko alag-alag logic chalana padta hai.",
+       "en": "Real-life mein jab tum UPI, Card, ya Wallet se payment karte ho, toh system ko alag-alag logic chalana padta hai."
+      },
+      {
+       "hi": "Agar hum if-else likhenge, toh code bohot ganda ho jayega aur scale nahi karega.",
+       "en": "Agar hum if-else likhenge, toh code bohot ganda ho jayega aur scale nahi karega."
+      },
+      {
+       "hi": "Yahi par polymorphism kaam aata hai, jisse hum ek hi method se sabhi payment types ko handle kar sakte hain.",
+       "en": "Yahi par polymorphism kaam aata hai, jisse hum ek hi method se sabhi payment types ko handle kar sakte hain."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Payment Interface And UPI Class",
+     "lang": "java",
+     "code": "interface Payment {\n    void pay(double amount);\n}\nclass UPIPayment implements Payment {\n    public void pay(double amount) {\n        System.out.println(\"Paid via UPI: \" + amount);\n    }\n}",
+     "output": "",
+     "say": [
+      {
+       "hi": "Pehle hum ek Payment interface banate hain jisme pay method hoga.",
+       "en": "Pehle hum ek Payment interface banate hain jisme pay method hoga."
+      },
+      {
+       "hi": "Fir UPIPayment class us interface ko implement karti hai aur apna pay logic likhti hai.",
+       "en": "Fir UPIPayment class us interface ko implement karti hai aur apna pay logic likhti hai."
+      },
+      {
+       "hi": "Yahan override keyword implicit hota hai jab hum interface method ko define karte hain.",
+       "en": "Yahan override keyword implicit hota hai jab hum interface method ko define karte hain."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Card And Wallet Classes",
+     "lang": "java",
+     "code": "interface Payment {\n    void pay(double amount);\n}\nclass CardPayment implements Payment {\n    public void pay(double amount) {\n        System.out.println(\"Card: \" + amount);\n    }\n}\nclass WalletPayment implements Payment {\n    public void pay(double amount) {\n        System.out.println(\"Wallet: \" + amount);\n    }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Payment p = new CardPayment();\n        p.pay(100.0);\n    }\n}",
+     "output": "Card: 100.0",
+     "say": [
+      {
+       "hi": "Same tarike se CardPayment aur WalletPayment classes bhi Payment interface ko implement karti hain.",
+       "en": "Same tarike se CardPayment aur WalletPayment classes bhi Payment interface ko implement karti hain."
+      },
+      {
+       "hi": "Har class ke andar pay method ka apna specific implementation hota hai.",
+       "en": "Har class ke andar pay method ka apna specific implementation hota hai."
+      },
+      {
+       "hi": "Yehi run-time polymorphism ka core concept hai jise hum achieve kar rahe hain.",
+       "en": "Yehi run-time polymorphism ka core concept hai jise hum achieve kar rahe hain."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Checkout Service Implementation",
+     "lang": "java",
+     "code": "interface Payment { void pay(double amt); }\nclass UPIPayment implements Payment {\n    public void pay(double amt) { System.out.println(\"Paid \" + amt + \"\n}\nclass CheckoutService {\n    public void processPayment(Payment paymentMethod, double amt) {\n        paymentMethod.pay(amt);\n    }\n}\npublic class Main {\n    public static void main(String[] args) {\n        CheckoutService s = new CheckoutService();\n        s.processPayment(new UPIPayment(), 500.0);\n    }\n}",
+     "output": "Paid 500.0 via UPI",
+     "say": [
+      {
+       "hi": "Ab CheckoutService class ke andar processPayment method hai jo Payment type leta hai.",
+       "en": "Ab CheckoutService class ke andar processPayment method hai jo Payment type leta hai."
+      },
+      {
+       "hi": "Hum runtime par koi bhi object bhej sakte hain jaise UPIPayment ya CardPayment.",
+       "en": "Hum runtime par koi bhi object bhej sakte hain jaise UPIPayment ya CardPayment."
+      },
+      {
+       "hi": "Main method mein jab hum UPI object pass karte hain, toh UPIPayment wala pay method chalta hai.",
+       "en": "Main method mein jab hum UPI object pass karte hain, toh UPIPayment wala pay method chalta hai."
+      }
+     ]
+    },
+    {
+     "type": "flow",
+     "title": "Payment Execution Flow",
+     "steps": [
+      "Pass UPI Object",
+      "CheckoutService Receives Payment",
+      "Runtime Resolves Method",
+      "UPI pay() Executes"
+     ],
+     "say": [
+      {
+       "hi": "Is flow diagram ko dekho, jab tum UPI object pass karte ho toh JVM runtime par decide karta hai.",
+       "en": "Is flow diagram ko dekho, jab tum UPI object pass karte ho toh JVM runtime par decide karta hai."
+      },
+      {
+       "hi": "CheckoutService ko nahi pata ki andar kaunsa payment method hai, wo bas pay call karta hai.",
+       "en": "CheckoutService ko nahi pata ki andar kaunsa payment method hai, wo bas pay call karta hai."
+      },
+      {
+       "hi": "Yehi loose coupling aur flexibility real-world applications mein bohot zaroori hoti hai.",
+       "en": "Yehi loose coupling aur flexibility real-world applications mein bohot zaroori hoti hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "compare",
+     "title": "If-Else vs Polymorphism",
+     "left": {
+      "head": "If-Else Approach",
+      "items": [
+       "Hard to maintain",
+       "Violates Open Closed Principle",
+       "Lots of repetitive code"
+      ]
+     },
+     "right": {
+      "head": "Polymorphism Approach",
+      "items": [
+       "Easy to add new types",
+       "Clean and modular code",
+       "Follows SOLID principles"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Agar tum if-else use karoge, toh naya payment method add karne par pura purana code modify karna padega.",
+       "en": "Agar tum if-else use karoge, toh naya payment method add karne par pura purana code modify karna padega."
+      },
+      {
+       "hi": "Lekin polymorphism ke sath naya class banao aur bina purana code tode integrate kar lo.",
+       "en": "Lekin polymorphism ke sath naya class banao aur bina purana code tode integrate kar lo."
+      },
+      {
+       "hi": "Yahi professional Java backend developer ki pehchan hoti hai ki wo clean architecture likhe.",
+       "en": "Yahi professional Java backend developer ki pehchan hoti hai ki wo clean architecture likhe."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "bullets",
+     "title": "Common Galti Aur Interview",
+     "bullets": [
+      "Common Galti: Trying to call child specific methods",
+      "Solution: Cast properly or use interface methods",
+      "Interview: Explain runtime polymorphism with real example",
+      "Key: Mention dynamic method dispatch clearly"
+     ],
+     "say": [
+      {
+       "hi": "Ek common galti ye hoti hai ki developers interface reference se child class ke extra methods call karne ki koshish karte hain.",
+       "en": "Ek common galti ye hoti hai ki developers interface reference se child class ke extra methods call karne ki koshish karte hain."
+      },
+      {
+       "hi": "Interview mein jab ye sawaal aaye toh hamesha UPI ya Payment gateway ka real-world example dena.",
+       "en": "Interview mein jab ye sawaal aaye toh hamesha UPI ya Payment gateway ka real-world example dena."
+      },
+      {
+       "hi": "Dynamic method dispatch aur virtual methods ke baare mein zaroor batana interviewer ko impress karne ke liye.",
+       "en": "Dynamic method dispatch aur virtual methods ke baare mein zaroor batana interviewer ko impress karne ke liye."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### Week 2: OOP - Objects ki Duniya\n### Day 11: Polymorphism (Real Example: Payment Gateway)\n\nIs lesson mein humne dekha ki kaise real-world systems jaise payment gateways mein polymorphism use hota hai. If-else statements ki jagah hum interfaces aur method overriding ka use karke apne code ko extensible banate hain.\n\n### Code Example\n```java\ninterface Payment {\n    void pay(double amount);\n}\n\nclass UPIPayment implements Payment {\n    public void pay(double amount) {\n        System.out.println(\"Paid via UPI: \" + amount);\n    }\n}\n\nclass CardPayment implements Payment {\n    public void pay(double amount) {\n        System.out.println(\"Paid via Card: \" + amount);\n    }\n}\n\nclass CheckoutService {\n    public void processPayment(Payment paymentMethod, double amt) {\n        paymentMethod.pay(amt);\n    }\n}\n```\n\n### Setup Commands (Windows / Linux)\n```bash\njavac Main.java\njava Main\n```\n\n### Common Galti\nInterface reference variable se sirf wahi methods call ho sakte hain jo interface mein declared hain. Agar child class ka apna koi naya method hai, toh usko call karne ke liye casting karni padegi ya interface mein add karna hoga.\n\n### Interview Mein Kaise Poocha Jaata Hai\nInterviewer poochega: \"Real-world example do jahan runtime polymorphism use hota hai.\" Tumhe Payment gateway ya Notification service ka example dena hai aur batana hai ki kaise naye payment methods bina purana code tode add kiye ja sakte hain."
+  }
+ ],
+ "recap": [],
+ "quiz": [
+  {
+   "q": "Java mein method overloading kis type ki polymorphism ka example hai?",
+   "options": [
+    "Runtime polymorphism",
+    "Compile-time polymorphism",
+    "Dynamic polymorphism",
+    "Subtype polymorphism"
+   ],
+   "answer": 1,
+   "why": "Method overloading compile time par resolve hoti hai kyunki parameters match karke compiler method signature tay karta hai."
+  },
+  {
+   "q": "Runtime polymorphism achieve karne ke liye kya zarouri hai?",
+   "options": [
+    "Method Overloading",
+    "Method Hiding",
+    "Method Overriding",
+    "Static Methods"
+   ],
+   "answer": 2,
+   "why": "Runtime polymorphism ke liye inheritance aur method overriding dono ka hona anivarya hai."
+  },
+  {
+   "q": "Upcasting ka kya matlab hota hai?",
+   "options": [
+    "Child class reference ko Parent class object mein cast karna",
+    "Parent class reference ko Child class object par point karwana",
+    "Primitive int ko double mein convert karna",
+    "Interface ko instantiate karna"
+   ],
+   "answer": 1,
+   "why": "Upcasting mein child object ka reference parent type ke variable ko assign kiya jata hai jo implicitly hota hai."
+  },
+  {
+   "q": "Agar hume parent reference se child-specific method call karna hai, toh kya use karenge?",
+   "options": [
+    "Upcasting",
+    "Downcasting",
+    "Method Overloading",
+    "Package Import"
+   ],
+   "answer": 1,
+   "why": "Parent reference ko explicitly child type mein convert karne ke liye downcasting ki zaroori padti hai."
+  },
+  {
+   "q": "Java 16 ke baad 'instanceof' operator ke sath kya naya feature aaya hai?",
+   "options": [
+    "Pattern Matching",
+    "Lambda Expressions",
+    "Method References",
+    "Optional Class"
+   ],
+   "answer": 0,
+   "why": "Java 16 mein pattern matching for instanceof introduce hua tha jo type check aur casting ko ek sath simplify karta hai."
+  }
+ ],
+ "interview": [
+  {
+   "q": "Compile-time aur Runtime polymorphism mein kya antar hai?",
+   "a": "Compile-time polymorphism (Overloading) mein method call ka faisla compiler compile time par karta hai. Runtime polymorphism (Overriding) mein ye faisla JVM runtime par object ke type ke adhar par karta hai."
+  },
+  {
+   "q": "Kya hum static methods ko override kar sakte hain Java mein?",
+   "a": "Nahi, static methods ko override nahi kiya ja sakta kyunki static methods class-level par bind hote hain object-level par nahi. Agar aap child class mein same static method likhte hain toh use method hiding kehte hain."
+  },
+  {
+   "q": "ClassCastException kab aati hai aur isse kaise bachein?",
+   "a": "ClassCastException tab aati hai jab aap galat downcasting karte hain, jaise parent object ko child type mein cast karna. Isse bachne ke liye hamesha 'instanceof' check ya Java 16+ pattern matching ka use karein."
+  }
+ ],
+ "practice": "1. Ek `Shape` naam ki abstract class ya class banao jisme `double area()` method ho.\n2. `Circle`, `Rectangle`, aur `Triangle` classes banao jo `Shape` ko extend karein aur `area()` method ko override karein.\n3. Main method mein `Shape[] shapes = new Shape[3];` array declare karo.\n4. Array mein teeno shapes ke objects dalo (upcasting).\n5. Loop chala kar sabhi ka `area()` method call karo aur dynamic dispatch ka output dekho.",
+ "summary": "Polymorphism Java mein ek hi interface se alag-alag forms ko handle karne ki shakti deta hai. Isse code flexible aur scalable banta hai.",
+ "yt_title": "Polymorphism in Java: Compile-time vs Runtime (Hindi)",
+ "yt_hook": "Java mein Polymorphism kya hota hai? Seekhein Compile-time Overloading aur Runtime Overriding with Upcasting, Downcasting, aur real examples!",
+ "yt_learn": [
+  "Polymorphism ki real-world zaroorat",
+  "Compile-time polymorphism (Overloading)",
+  "Runtime polymorphism (Overriding)",
+  "Dynamic Method Dispatch ka concept",
+  "Upcasting aur Downcasting in Java",
+  "Instanceof aur Pattern Matching",
+  "Payment Gateway ka practical example"
+ ],
+ "yt_tags": [
+  "polymorphism in java",
+  "java polymorphism in hindi",
+  "method overloading vs overriding",
+  "upcasting and downcasting java",
+  "dynamic method dispatch java",
+  "java interview questions polymorphism",
+  "runtime polymorphism in java",
+  "compile time polymorphism in java",
+  "devdhaaba java",
+  "java for beginners",
+  "java backend tutorial",
+  "oop concepts in java",
+  "instanceof pattern matching java",
+  "java polymorphism example",
+  "object oriented programming hindi"
+ ]
+}
