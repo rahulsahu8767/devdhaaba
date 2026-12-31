@@ -3,11 +3,7 @@ name: youtube-upload
 # Three runs before evening; a run with nothing to do ends in ~20 s. Public repo = free minutes.
 on:
   schedule:
-    - cron: "45 0 * * *"   # 06:15 IST
-    - cron: "45 4 * * *"   # 10:15 IST retry
-    - cron: "45 8 * * *"   # 14:15 IST retry
-    - cron: "45 11 * * *"  # 17:15 IST retry
-    - cron: "45 13 * * *"  # 19:15 IST last retry (Story Coding builds after 13:45 IST)
+    - cron: "45 */2 * * *"   # every 2 hours (GitHub often delays or skips scheduled runs); an idle run ends in ~20 s
   workflow_dispatch:
 permissions:
   contents: write
