@@ -1,0 +1,1158 @@
+{
+ "day": {
+  "day": 9,
+  "week": 2,
+  "week_title": "OOP: Objects ki Duniya",
+  "phase": "Java Core",
+  "kind": "lesson",
+  "title": "Encapsulation aur access modifiers",
+  "points": [
+   "private/default/protected/public table",
+   "getters/setters ka sahi use",
+   "immutable class kaise banaye (final fields)",
+   "packages aur imports",
+   "data hiding ka real-world faayda"
+  ],
+  "practice": "BankAccount ko encapsulate karo, balance negative na ho",
+  "track": "java",
+  "slot": 2
+ },
+ "sections": [
+  {
+   "point": "private/default/protected/public table",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Access Modifiers Matrix",
+     "bullets": [
+      "Four modifiers control data visibility",
+      "private restricts to same class",
+      "default works inside same package",
+      "protected allows subclass inheritance"
+     ],
+     "say": [
+      {
+       "hi": "Java mein access modifiers decide karte hain ki kaunsa variable kahan access hoga.",
+       "en": "Java mein access modifiers decide karte hain ki kaunsa variable kahan access hoga."
+      },
+      {
+       "hi": "Humare paas char access modifiers hain: private, default, protected aur public.",
+       "en": "Humare paas char access modifiers hain: private, default, protected aur public."
+      },
+      {
+       "hi": "Ye matrix security aur encapsulation maintain karne ke liye sabse important hai.",
+       "en": "Ye matrix security aur encapsulation maintain karne ke liye sabse important hai."
+      },
+      {
+       "hi": "Har modifier ka scope alag hota hai, jise humein dhyan se samajhna hoga.",
+       "en": "Har modifier ka scope alag hota hai, jise humein dhyan se samajhna hoga."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "compare",
+     "title": "Private vs Default",
+     "left": {
+      "head": "private modifier",
+      "items": [
+       "Accessible only inside same class",
+       "Invisible outside class body",
+       "Best for sensitive fields"
+      ]
+     },
+     "right": {
+      "head": "default modifier",
+      "items": [
+       "No keyword required",
+       "Accessible within same package",
+       "Invisible outside package"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Pehla modifier hai private, jo sirf apni hi class ke andar visible hota hai.",
+       "en": "Pehla modifier hai private, jo sirf apni hi class ke andar visible hota hai."
+      },
+      {
+       "hi": "Agar tumne koi variable private banaya, to doosri class use access nahi kar sakti.",
+       "en": "Agar tumne koi variable private banaya, to doosri class use access nahi kar sakti."
+      },
+      {
+       "hi": "Doosra hai default modifier, jisme koi keyword nahi likhte.",
+       "en": "Doosra hai default modifier, jisme koi keyword nahi likhte."
+      },
+      {
+       "hi": "Default modifier sirf usi package ke andar accessible hota hai, bahar nahi.",
+       "en": "Default modifier sirf usi package ke andar accessible hota hai, bahar nahi."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "AccessDemo.java",
+     "lang": "java",
+     "code": "public class AccessDemo {\n    private int upiPin = 1234;\n    int balance = 50000;\n    \n    public void show() {\n        System.out.println(upiPin);\n    }\n}",
+     "output": "1234",
+     "say": [
+      {
+       "hi": "Is code mein maine ek class banayi hai jisme upiPin private hai.",
+       "en": "Is code mein maine ek class banayi hai jisme upiPin private hai."
+      },
+      {
+       "hi": "Balance variable default hai kyunki maine koi modifier nahi likha.",
+       "en": "Balance variable default hai kyunki maine koi modifier nahi likha."
+      },
+      {
+       "hi": "Show method public hai aur woh andar private upiPin ko print kar raha hai.",
+       "en": "Show method public hai aur woh andar private upiPin ko print kar raha hai."
+      },
+      {
+       "hi": "Kyunki show method class ke andar hai, isliye private variable access ho gaya.",
+       "en": "Kyunki show method class ke andar hai, isliye private variable access ho gaya."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Protected vs Public",
+     "left": {
+      "head": "protected modifier",
+      "items": [
+       "Same package access",
+       "Subclasses in other packages",
+       "Good for inheritance"
+      ]
+     },
+     "right": {
+      "head": "public modifier",
+      "items": [
+       "Accessible everywhere",
+       "No restriction across packages",
+       "Used for main APIs"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Ab baat karte hain protected modifier ki jo inheritance mein kaam aata hai.",
+       "en": "Ab baat karte hain protected modifier ki jo inheritance mein kaam aata hai."
+      },
+      {
+       "hi": "Protected variables same package ke alawa doosre package ki subclass mein bhi milte hain.",
+       "en": "Protected variables same package ke alawa doosre package ki subclass mein bhi milte hain."
+      },
+      {
+       "hi": "Aur aakhri hai public modifier jo duniya ke kisi bhi kone se accessible hai.",
+       "en": "Aur aakhri hai public modifier jo duniya ke kisi bhi kone se accessible hai."
+      },
+      {
+       "hi": "Public methods ya classes ko koi bhi package ya class use kar sakti hai.",
+       "en": "Public methods ya classes ko koi bhi package ya class use kar sakti hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "flow",
+     "title": "Access Scope Hierarchy",
+     "steps": [
+      "private class only",
+      "default package level",
+      "protected package + child",
+      "public everywhere"
+     ],
+     "say": [
+      {
+       "hi": "Is flow diagram mein tum scope ki hierarchy dekh sakte ho.",
+       "en": "Is flow diagram mein tum scope ki hierarchy dekh sakte ho."
+      },
+      {
+       "hi": "Private sabse restrictive hai, sirf ek class ke andar.",
+       "en": "Private sabse restrictive hai, sirf ek class ke andar."
+      },
+      {
+       "hi": "Default package tak jata hai, protected mein inheritance bhi jud jati hai.",
+       "en": "Default package tak jata hai, protected mein inheritance bhi jud jati hai."
+      },
+      {
+       "hi": "Aur public sabse open hai, jiska access global hota hai.",
+       "en": "Aur public sabse open hai, jiska access global hota hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "TablePrinter.java",
+     "lang": "java",
+     "code": "public class TablePrinter {\n    public static void main(String[] args) {\n        System.out.println(\"Private: Class Only\");\n        System.out.println(\"Default: Package Only\");\n        System.out.println(\"Protected: Pkg + Subclass\");\n        System.out.println(\"Public: Worldwide\");\n    }\n}",
+     "output": "Private: Class Only\nDefault: Package Only\nProtected: Pkg + Subclass\nPublic: Worldwide",
+     "say": [
+      {
+       "hi": "Chalo ek chhota sa program dekhte hain jo saare access levels print karta hai.",
+       "en": "Chalo ek chhota sa program dekhte hain jo saare access levels print karta hai."
+      },
+      {
+       "hi": "Main method ke andar maine print statements likhi hain.",
+       "en": "Main method ke andar maine print statements likhi hain."
+      },
+      {
+       "hi": "Jab hum ise run karenge to exact access scope screen par dikhega.",
+       "en": "Jab hum ise run karenge to exact access scope screen par dikhega."
+      },
+      {
+       "hi": "Ye output tumhe interview me yaad rakhne mein madad karega.",
+       "en": "Ye output tumhe interview me yaad rakhne mein madad karega."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Summary of Modifiers",
+     "bullets": [
+      "Use private for complete encapsulation",
+      "Use default for package helpers",
+      "Use protected for base classes",
+      "Use public for service APIs"
+     ],
+     "say": [
+      {
+       "hi": "Aakhir mein yaad rakho ki kaun sa modifier kab use karna chahiye.",
+       "en": "Aakhir mein yaad rakho ki kaun sa modifier kab use karna chahiye."
+      },
+      {
+       "hi": "Sensitive data hamesha private rakho taaki direct leak na ho.",
+       "en": "Sensitive data hamesha private rakho taaki direct leak na ho."
+      },
+      {
+       "hi": "Package level utility ke liye default modifier ka use karo.",
+       "en": "Package level utility ke liye default modifier ka use karo."
+      },
+      {
+       "hi": "Aur public methods ko apni application ka entry point banao.",
+       "en": "Aur public methods ko apni application ka entry point banao."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### Week 2: Day 9 - Encapsulation aur Access Modifiers (Table)\n\nAccess modifiers Java mein data security aur visibility control karne ka sabse main tool hain. Inhe samajhe bina hum secure backend APIs nahi bana sakte.\n\n### Access Modifiers Table Overview\n\n| Modifier | Class | Package | Subclass (Other Pkg) | Worldwide |\n| --- | --- | --- | --- | --- |\n| `private` | Yes | No | No | No |\n| `default` | Yes | Yes | No | No |\n| `protected` | Yes | Yes | Yes | No |\n| `public` | Yes | Yes | Yes | Yes |\n\n### Code Example\n\n```java\npublic class BankAccount {\n    private double balance = 10000.0;\n    \n    public double getBalance() {\n        return balance;\n    }\n}\n```\n\n### Common Galti\n\nBina soche saare variables ko `public` bana dena, jisse encapsulation toot jati hai aur koi bhi class data ko modify kar sakti hai.\n\n### Interview Mein Kaise Poocha Jaata Hai\n\n\"What is the difference between default and protected access modifiers? Explain with respect to package boundaries and inheritance.\""
+  },
+  {
+   "point": "getters/setters ka sahi use",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Kyun: Direct Access Khatarnak Kyun Hai?",
+     "bullets": [
+      "Variables ko public rakhna safety risk hai",
+      "Koi bhi invalid balance set kar sakta hai",
+      "Zomato wallet mein negative value aayegi",
+      "Data integrity maintain karne ki zarurat hai"
+     ],
+     "say": [
+      {
+       "hi": "pichle hisse mein humne modifiers dekh liye, ab socho agar data public ho to kya hoga?",
+       "en": "Pichle hisse mein humne modifiers dekh liye, ab socho agar data public ho to kya hoga?"
+      },
+      {
+       "hi": "zomato wallet mein koi negative balance dal dega, to company ka nuksaan ho jayega.",
+       "en": "Zomato wallet mein koi negative balance dal dega, to company ka nuksaan ho jayega."
+      },
+      {
+       "hi": "is real problem ko solve karne ke liye getters aur setters banaye gaye hain.",
+       "en": "Is real problem ko solve karne ke liye getters aur setters banaye gaye hain."
+      },
+      {
+       "hi": "private data ko safely read aur write karne ka yehi standard tareeka hai.",
+       "en": "Private data ko safely read aur write karne ka yehi standard tareeka hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Kya: Getter Setter Implementation",
+     "lang": "java",
+     "code": "public class Wallet {\n    private double balance;\n    public void setBalance(double b) {\n        if(b >= 0) {\n            balance = b;\n        }\n    }\n    public double getBalance() {\n        return balance;\n    }\n}",
+     "output": "Compilation Success",
+     "say": [
+      {
+       "hi": "yahan dekho, balance variable ko private kar diya gaya hai taki direct access na ho.",
+       "en": "Yahan dekho, balance variable ko private kar diya gaya hai taki direct access na ho."
+      },
+      {
+       "hi": "setBalance method ke andar humne validation lagayi hai ki value zero se kam na ho.",
+       "en": "SetBalance method ke andar humne validation lagayi hai ki value zero se kam na ho."
+      },
+      {
+       "hi": "getBalance method sirf read karne ki permission deta hai bina variable badle.",
+       "en": "GetBalance method sirf read karne ki permission deta hai bina variable badle."
+      },
+      {
+       "hi": "yehi encapsulation ka core rule hai jo enterprise projects mein follow hota hai.",
+       "en": "Yehi encapsulation ka core rule hai jo enterprise projects mein follow hota hai."
+      }
+     ]
+    },
+    {
+     "type": "flow",
+     "title": "Kaise: Setter Validation Flow",
+     "steps": [
+      "Call setBalance",
+      "Check condition",
+      "If valid",
+      "Update balance",
+      "Else ignore"
+     ],
+     "say": [
+      {
+       "hi": "ab dekho ye flow kaise kaam karta hai jab client setter method ko call karta hai.",
+       "en": "Ab dekho ye flow kaise kaam karta hai jab client setter method ko call karta hai."
+      },
+      {
+       "hi": "sabse pehle value method ke andar aati hai aur condition check hoti hai.",
+       "en": "Sabse pehle value method ke andar aati hai aur condition check hoti hai."
+      },
+      {
+       "hi": "agar condition true hoti hai tabhi private variable update kiya jata hai.",
+       "en": "Agar condition true hoti hai tabhi private variable update kiya jata hai."
+      },
+      {
+       "hi": "warna invalid input ko silently reject kar diya jata hai bina error ke.",
+       "en": "Warna invalid input ko silently reject kar diya jata hai bina error ke."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Kaise: Using Wallet in Main",
+     "lang": "java",
+     "code": "class Wallet {\n    private double balance;\n    public void setBalance(double b) {\n        if (b >= 0) balance = b;\n    }\n    public double getBalance() { return balance; }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Wallet w = new Wallet();\n        w.setBalance(500.0);\n        System.out.println(w.getBalance());\n        w.setBalance(-100.0);\n        System.out.println(w.getBalance());\n    }\n}",
+     "output": "500.0\n500.0",
+     "say": [
+      {
+       "hi": "is main class mein humne wallet object banakar setter aur getter test kiye hain.",
+       "en": "Is main class mein humne wallet object banakar setter aur getter test kiye hain."
+      },
+      {
+       "hi": "jab 500 pass kiya to balance set ho gaya aur output 500 aaya.",
+       "en": "Jab 500 pass kiya to balance set ho gaya aur output 500 aaya."
+      },
+      {
+       "hi": "phir jab minus 100 pass kiya to validation fail ho gayi aur value change nahi hui.",
+       "en": "Phir jab minus 100 pass kiya to validation fail ho gayi aur value change nahi hui."
+      },
+      {
+       "hi": "output dobara 500 hi raha, iska matlab hamari security logic bilkul sahi kaam kar rahi hai.",
+       "en": "Output dobara 500 hi raha, iska matlab hamari security logic bilkul sahi kaam kar rahi hai."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Compare: Direct Access vs Getters-Setters",
+     "left": {
+      "head": "Direct Access",
+      "items": [
+       "No validation check",
+       "Data corruption risk",
+       "Tight coupling issue"
+      ]
+     },
+     "right": {
+      "head": "Getters Setters",
+      "items": [
+       "Secure validation",
+       "Controlled modification",
+       "Flexible maintenance"
+      ]
+     },
+     "say": [
+      {
+       "hi": "dono approaches ko aapas mein compare karke samajhte hain ki kya behtar hai.",
+       "en": "Dono approaches ko aapas mein compare karke samajhte hain ki kya behtar hai."
+      },
+      {
+       "hi": "direct access mein koi safety nahi hoti aur koi bhi galat data dal sakta hai.",
+       "en": "Direct access mein koi safety nahi hoti aur koi bhi galat data dal sakta hai."
+      },
+      {
+       "hi": "jabki getters aur setters ke sath har ek modification pehle validate hoti hai.",
+       "en": "Jabki getters aur setters ke sath har ek modification pehle validate hoti hai."
+      },
+      {
+       "hi": "isliye enterprise level par hamesha encapsulated properties hi use ki jati hain.",
+       "en": "Isliye enterprise level par hamesha encapsulated properties hi use ki jati hain."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "bullets",
+     "title": "Common Galti: Boilerplate aur Missing Validation",
+     "bullets": [
+      "Sare variables ke bina soche setters banana",
+      "Setters mein bina validation ke direct assignment",
+      "Mutable objects ko getter se direct return karna",
+      "Naming convention get ya set miss karna"
+     ],
+     "say": [
+      {
+       "hi": "freshers aksar ek badi galti karte hain ki har private variable ke liye setter bana dete hain.",
+       "en": "Freshers aksar ek badi galti karte hain ki har private variable ke liye setter bana dete hain."
+      },
+      {
+       "hi": "agar variable read-only hai to uska setter kabhi mat banao jaise ki id ya createdAt.",
+       "en": "Agar variable read-only hai to uska setter kabhi mat banao jaise ki id ya createdAt."
+      },
+      {
+       "hi": "aur setter ke andar validation likhna mat bhoolo, warna fayda kya hua encapsulation ka.",
+       "en": "Aur setter ke andar validation likhna mat bhoolo, warna fayda kya hua encapsulation ka."
+      },
+      {
+       "hi": "yehi choti galtiyan interview mein tumhara selection rokti hain.",
+       "en": "Yehi choti galtiyan interview mein tumhara selection rokti hain."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "bullets",
+     "title": "Interview Mein Kaise Poocha Jaata Hai",
+     "bullets": [
+      "What is the purpose of getters/setters?",
+      "Can we have a class without setters?",
+      "Why make fields private if we provide getters?",
+      "How do setters help in data validation?"
+     ],
+     "say": [
+      {
+       "hi": "interview mein aksar pucha jata hai ki jab getters se data mil hi raha hai to private kyun kiya.",
+       "en": "Interview mein aksar pucha jata hai ki jab getters se data mil hi raha hai to private kyun kiya."
+      },
+      {
+       "hi": "tumhe batana hoga ki private karne se hum access control aur read write permissions manage karte hain.",
+       "en": "Tumhe batana hoga ki private karne se hum access control aur read write permissions manage karte hain."
+      },
+      {
+       "hi": "immutable classes ke bare mein bhi pucha ja sakta hai jisme setters nahi hote.",
+       "en": "Immutable classes ke bare mein bhi pucha ja sakta hai jisme setters nahi hote."
+      },
+      {
+       "hi": "in sabhi sawalon ka jawab dene ke liye ye concepts crystal clear hone chahiye.",
+       "en": "In sabhi sawalon ka jawab dene ke liye ye concepts crystal clear hone chahiye."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### Week 2: OOP - Objects ki Duniya\n### Day 9: Getters aur Setters ka Sahi Use\n\nEncapsulation ko implement karne ka sabse main tareeka hai private variables ke sath getters aur setters ka use karna. Direct field access se data ki safety khatam ho jati hai.\n\n### Kyun Zaroori Hain Getters/Setters?\n- **Validation:** Setter method ke andar hum logic laga sakte hain ki data valid hai ya nahi.\n- **Control:** Hum decide kar sakte hain ki variable read-only hoga ya read-write.\n- **Security:** Internal implementation ko chupane ke liye ye best practice hai.\n\n### Code Example\n```java\npublic class Wallet {\n    private double balance;\n    \n    public void setBalance(double b) {\n        if(b >= 0) {\n            balance = b;\n        }\n    }\n    \n    public double getBalance() {\n        return balance;\n    }\n}\n```\n\n### Setup Commands (Windows / Linux)\nJava code compile aur run karne ke liye:\n```bash\njavac Wallet.java Main.java\njava Main\n```\n\n### Common Galti\n- Har variable ke liye blindfolded setters bana dena. Jo fields change nahi honi chahiye (jaise `userId`), unke liye setter nahi likhna chahiye.\n- Setters ke andar validation check na lagana, jisse direct access aur setter mein koi fark hi nahi rehta.\n\n### Interview Mein Kaise Poocha Jaata Hai\n**Q:** If we are providing getters and setters to access private fields, what is the actual security benefit?\n**Ans:** Getters and setters provide controlled access. We can add validation logic inside setters to reject bad data, and we can omit setters entirely to make fields read-only."
+  },
+  {
+   "point": "immutable class kaise banaye (final fields)",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Immutable Class Kya Hai",
+     "bullets": [
+      "State can never change after creation",
+      "All fields must be private and final",
+      "No setter methods allowed in class",
+      "Thread-safe by design in multithreading"
+     ],
+     "say": [
+      {
+       "hi": "Immutable class woh hoti hai jiska state object banne ke baad kabhi change nahi ho sakta。",
+       "en": "Immutable class woh hoti hai jiska state object banne ke baad kabhi change nahi ho sakta."
+      },
+      {
+       "hi": "Real life mein jaise UPI transaction id ya birth date ek baar fix hone ke baad badal nahi sakti。",
+       "en": "Real life mein jaise UPI transaction id ya birth date ek baar fix hone ke baad badal nahi sakti."
+      },
+      {
+       "hi": "Agar hume banking system mein account balance ya transaction details secure rakhni hain toh hume immutable classes banani padti hain。",
+       "en": "Agar hume banking system mein account balance ya transaction details secure rakhni hain toh hume immutable classes banani padti hain."
+      },
+      {
+       "hi": "Isse multithreading environment mein data corruption ka risk bilkul khatam ho jata hai。",
+       "en": "Isse multithreading environment mein data corruption ka risk bilkul khatam ho jata hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "flow",
+     "title": "Immutable Creation Steps",
+     "steps": [
+      "Make class final",
+      "Private final fields",
+      "Initialize via constructor",
+      "Only getter methods"
+     ],
+     "say": [
+      {
+       "hi": "Immutable class banane ke liye humein chaar basic rules follow karne padte hain jo abhi screen par hain。",
+       "en": "Immutable class banane ke liye humein chaar basic rules follow karne padte hain jo abhi screen par hain."
+      },
+      {
+       "hi": "Sabse pehle class ko final declare karo taaki koi usko extend karke subclass na bana sake。",
+       "en": "Sabse pehle class ko final declare karo taaki koi usko extend karke subclass na bana sake."
+      },
+      {
+       "hi": "Dusra step hai ki saare fields ko private aur final rakho taaki value ek hi baar assign ho。",
+       "en": "Dusra step hai ki saare fields ko private aur final rakho taaki value ek hi baar assign ho."
+      },
+      {
+       "hi": "Teesra rule hai ki koi bhi setter method mat banao, sirf constructor se values do。",
+       "en": "Teesra rule hai ki koi bhi setter method mat banao, sirf constructor se values do."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Immutable UpiTransaction Class",
+     "lang": "java",
+     "code": "public final class UpiTransaction {\n    private final String txnId;\n    private final double amount;\n    public UpiTransaction(String t, double a) {\n        this.txnId = t;\n        this.amount = a;\n    }\n    public String getTxnId() {\n        return txnId;\n    }\n    public double getAmount() {\n        return amount;\n    }\n}",
+     "output": "",
+     "say": [
+      {
+       "hi": "Yahan screen par ek real UpiTransaction class ka code hai jo puri tarah immutable hai。",
+       "en": "Yahan screen par ek real UpiTransaction class ka code hai jo puri tarah immutable hai."
+      },
+      {
+       "hi": "Class declaration mein final keyword use kiya gaya hai jo inheritance ko block karta hai。",
+       "en": "Class declaration mein final keyword use kiya gaya hai jo inheritance ko block karta hai."
+      },
+      {
+       "hi": "TxnId aur amount dono private aur final hain, matlab inko dobara assign nahi kiya ja sakta。",
+       "en": "TxnId aur amount dono private aur final hain, matlab inko dobara assign nahi kiya ja sakta."
+      },
+      {
+       "hi": "Sirf getter methods provide kiye gaye hain taaki data read kiya ja sake, modify nahi。",
+       "en": "Sirf getter methods provide kiye gaye hain taaki data read kiya ja sake, modify nahi."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Compiling and Testing Immutable Class",
+     "lang": "bash",
+     "code": "javac UpiTransaction.java\njava UpiTransaction",
+     "output": "Error: Main method not found in class UpiTransaction",
+     "say": [
+      {
+       "hi": "Chaliye ab is code ko compile karke dekhte hain ki java compiler kya response deta hai。",
+       "en": "Chaliye ab is code ko compile karke dekhte hain ki java compiler kya response deta hai."
+      },
+      {
+       "hi": "Jabh hum javac UpiTransaction.java chalate hain toh bytecode file successfully generate ho jati hai。",
+       "en": "Jabh hum javac UpiTransaction.java chalate hain toh bytecode file successfully generate ho jati hai."
+      },
+      {
+       "hi": "Lekin agar hum java command se run karenge toh main method na hone ki wajah se error aayega。",
+       "en": "Lekin agar hum java command se run karenge toh main method na hone ki wajah se error aayega."
+      },
+      {
+       "hi": "Yeh ek domain model class hai jise hum dusri class ke andar object bana kar use karte hain。",
+       "en": "Yeh ek domain model class hai jise hum dusri class ke andar object bana kar use karte hain."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Mutable vs Immutable",
+     "left": {
+      "head": "Mutable Class",
+      "items": [
+       "Fields are not final",
+       "Setters are present",
+       "State changes anytime",
+       "Not thread safe"
+      ]
+     },
+     "right": {
+      "head": "Immutable Class",
+      "items": [
+       "Fields are final",
+       "No setters allowed",
+       "State never changes",
+       "Thread safe naturally"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Ab comparison screen par dekho ki mutable aur immutable class mein kya basic fark hota hai。",
+       "en": "Ab comparison screen par dekho ki mutable aur immutable class mein kya basic fark hota hai."
+      },
+      {
+       "hi": "Mutable class ke andar fields change kiye ja sakte hain kyunki wahan final keyword nahi hota。",
+       "en": "Mutable class ke andar fields change kiye ja sakte hain kyunki wahan final keyword nahi hota."
+      },
+      {
+       "hi": "Wahi immutable class mein ek baar data set ho gaya toh poori lifecycle wahi rehta hai。",
+       "en": "Wahi immutable class mein ek baar data set ho gaya toh poori lifecycle wahi rehta hai."
+      },
+      {
+       "hi": "Production applications mein sensitive data ke liye hamesha immutable approach hi recommend ki jati hai。",
+       "en": "Production applications mein sensitive data ke liye hamesha immutable approach hi recommend ki jati hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "bullets",
+     "title": "Common Galti in Immutability",
+     "bullets": [
+      "Forgetting final keyword on class level",
+      "Providing setter methods by mistake",
+      "Exposing mutable objects inside getters",
+      "Not making reference fields deep copied"
+     ],
+     "say": [
+      {
+       "hi": "Developers immutable class banate waqt aksar kuch badi galtiyan kar dete hain jinka dhyan rakhna zaroori hai。",
+       "en": "Developers immutable class banate waqt aksar kuch badi galtiyan kar dete hain jinka dhyan rakhna zaroori hai."
+      },
+      {
+       "hi": "Pehli galti yeh hoti hai ki class ko final nahi banate jisse koi subclass override kar leti hai。",
+       "en": "Pehli galti yeh hoti hai ki class ko final nahi banate jisse koi subclass override kar leti hai."
+      },
+      {
+       "hi": "Dusri galti yeh hai ki agar andar koi List ya Date object hai toh usko shallow copy return kar dete hain。",
+       "en": "Dusri galti yeh hai ki agar andar koi List ya Date object hai toh usko shallow copy return kar dete hain."
+      },
+      {
+       "hi": "Hamesha mutable reference fields ka deep copy ya defensive copy return karna chahiye getter mein。",
+       "en": "Hamesha mutable reference fields ka deep copy ya defensive copy return karana chahiye getter mein."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "bullets",
+     "title": "Interview Mein Kaise Poocha Jaata Hai",
+     "bullets": [
+      "How to create custom immutable class in Java?",
+      "Why String class is immutable in Java?",
+      "What is the role of final keyword?",
+      "Explain defensive copying for mutable fields"
+     ],
+     "say": [
+      {
+       "hi": "Interview mein yeh sawal bahut common hai ki apni khud ki custom immutable class kaise banayi jaye。",
+       "en": "Interview mein yeh sawal bahut common hai ki apni khud ki custom immutable class kaise banayi jaye."
+      },
+      {
+       "hi": "Interviewer yeh bhi poochta hai ki agar class ke andar Date object ho toh usko immutable kaise rakhoge。",
+       "en": "Interviewer yeh bhi poochta hai ki agar class ke andar Date object ho toh usko immutable kaise rakhoge."
+      },
+      {
+       "hi": "Wahan aapko defensive copying ka concept samjhana hoga jismein naya object return karna padta hai。",
+       "en": "Wahan aapko defensive copying ka concept samjhana hoga jismein naya object return karna padta hai."
+      },
+      {
+       "hi": "Java mein String class khud immutable hai jiska reason security aur caching performance optimization hai。",
+       "en": "Java mein String class khud immutable hai jiska reason security aur caching performance optimization hai."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### Immutable Class Kaise Banaye (Final Fields)\n\nEk immutable class woh hoti hai jiska state object creation ke baad kabhi bhi modify nahi kiya ja sakta. Java mein String aur wrapper classes (Integer, Double) iske best examples hain.\n\n### 4 Rules to Create Immutable Class:\n1. Class ko `final` declare karein taaki koi subclass na ban sake.\n2. Sabhi fields ko `private` aur `final` banayein.\n3. Koi bhi `setter` methods provide na karein.\n4. Agar koi mutable object (jaise Date ya List) field mein ho, toh constructor aur getter mein defensive/deep copy use karein.\n\n### Code Example:\n```java\npublic final class UpiTransaction {\n    private final String txnId;\n    private final double amount;\n    \n    public UpiTransaction(String txnId, double amount) {\n        this.txnId = txnId;\n        this.amount = amount;\n    }\n    \n    public String getTxnId() {\n        return txnId;\n    }\n    \n    public double getAmount() {\n        return amount;\n    }\n}\n```\n\n### Setup Commands (Windows/Linux):\n```bash\njavac UpiTransaction.java\n```\n\n### Common Galti:\nFields ko `final` toh bana diya lekin getter method mein koi mutable object (jaise `Date`) ka direct reference return kar diya. Isse bahar wala code original data modify kar sakta hai.\n\n### Interview Mein Kaise Poocha Jaata Hai:\nInterviewer aksar poochta hai: \"Can you write a custom immutable class in Java?\" Aapko `final` class, `private final` fields, constructor initialization aur absence of setters ke baare mein batana hoga."
+  },
+  {
+   "point": "packages aur imports",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Packages aur Imports - Kyun?",
+     "bullets": [
+      "Bade projects mein hazaron classes hoti hain",
+      "Ek hi naam ki classes clash karti hain",
+      "Code ko logically organize karna padta hai",
+      "Security aur access control maintain hota hai"
+     ],
+     "say": [
+      {
+       "hi": "Jab hamara backend project bada ho jata hai, tab hazaron classes ban jaati hain.",
+       "en": "Jab hamara backend project bada ho jata hai, tab hazaron classes ban jaati hain."
+      },
+      {
+       "hi": "Agar sabhi classes ek hi folder mein rakhenge, to naam ka clash ho jayega.",
+       "en": "Agar sabhi classes ek hi folder mein rakhenge, to naam ka clash ho jayega."
+      },
+      {
+       "hi": "Jaise Payment class Zomato mein bhi ho sakti hai aur UPI mein bhi.",
+       "en": "Jaise Payment class Zomato mein bhi ho sakti hai aur UPI mein bhi."
+      },
+      {
+       "hi": "Isi problem ko solve karne ke liye Java mein packages ka use hota hai.",
+       "en": "Isi problem ko solve karne ke liye Java mein packages ka use hota hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "flow",
+     "title": "Package Hierarchy Diagram",
+     "steps": [
+      "Root Project Folder",
+      "com.devdhaaba package",
+      "upi sub-package",
+      "Payment class file"
+     ],
+     "say": [
+      {
+       "hi": "Java mein packages ek hierarchical folder structure ki tarah kaam karte hain.",
+       "en": "Java mein packages ek hierarchical folder structure ki tarah kaam karte hain."
+      },
+      {
+       "hi": "Har package dot notation se separate hota hai, jaise com dot devdhaaba dot upi.",
+       "en": "Har package dot notation se separate hota hai, jaise com dot devdhaaba dot upi."
+      },
+      {
+       "hi": "Is structure se compiler aur JVM ko class dhundne mein aasani hoti hai.",
+       "en": "Is structure se compiler aur JVM ko class dhundne mein aasani hoti hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Package Declaration Example",
+     "lang": "java",
+     "code": "package com.devdhaaba.upi;\n\npublic class UpiPayment {\n    private double amount;\n    public UpiPayment(double amount) {\n        this.amount = amount;\n    }\n    public void processPayment() {\n        System.out.println(\"UPI Paid: \" + amount);\n    }\n}",
+     "say": [
+      {
+       "hi": "Kisi bhi Java file mein sabse pehle package keyword likha jata hai.",
+       "en": "Kisi bhi Java file mein sabse pehle package keyword likha jata hai."
+      },
+      {
+       "hi": "Yeh line batati hai ki yeh class kis specific folder ke andar hai.",
+       "en": "Yeh line batati hai ki yeh class kis specific folder ke andar hai."
+      },
+      {
+       "hi": "Package name hamesha lowercase mein aur reverse domain name se start hota hai.",
+       "en": "Package name hamesha lowercase mein aur reverse domain name se start hota hai."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Directory Structure aur Compilation",
+     "lang": "bash",
+     "code": "mkdir -p com/devdhaaba/upi\njavac com/devdhaaba/upi/UpiPayment.java\njava com.devdhaaba.upi.UpiPayment",
+     "output": "Directory created\nCompiled successfully\nUPI Paid: 500.0",
+     "say": [
+      {
+       "hi": "Windows ya Linux par package use karte waqt folder structure banana padta hai.",
+       "en": "Windows ya Linux par package use karte waqt folder structure banana padta hai."
+      },
+      {
+       "hi": "Terminal mein mkdir command se com slash devdhaaba slash upi folder banate hain.",
+       "en": "Terminal mein mkdir command se com slash devdhaaba slash upi folder banate hain."
+      },
+      {
+       "hi": "Jab aap compile karte hain, to fully qualified class name ka use hota hai.",
+       "en": "Jab aap compile karte hain, to fully qualified class name ka use hota hai."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Using Import Statement",
+     "lang": "java",
+     "code": "package com.devdhaaba.zomato;\n\nclass UpiPayment {\n    double amount;\n    public UpiPayment(double amount) {\n        this.amount = amount;\n    }\n    public void processPayment() {\n        System.out.println(\"Paid: \" + amount);\n    }\n}\n\npublic class Order {\n    public static void main(String[] args) {\n        UpiPayment payment = new UpiPayment(250.0);\n        payment.processPayment();\n    }\n}",
+     "output": "Paid: 250.0",
+     "say": [
+      {
+       "hi": "Agar humein ek package se doosre package ki class use karni hai.",
+       "en": "Agar humein ek package se doosre package ki class use karni hai."
+      },
+      {
+       "hi": "Tab hum import statement ka use karte hain code ke upar.",
+       "en": "Tab hum import statement ka use karte hain code ke upar."
+      },
+      {
+       "hi": "Yahan humne com dot devdhaaba dot upi dot UpiPayment ko import kiya hai.",
+       "en": "Yahan humne com dot devdhaaba dot upi dot UpiPayment ko import kiya hai."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Import vs Fully Qualified Name",
+     "left": {
+      "head": "Import Statement",
+      "items": [
+       "Code clean rehta hai",
+       "Baar-baar package nahi likhna padta",
+       "Standard approach hai"
+      ]
+     },
+     "right": {
+      "head": "Fully Qualified Name",
+      "items": [
+       "Name conflict hone par best hai",
+       "Lamba code ho jata hai",
+       "Bina import ke kaam chal jata hai"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Kabhi kabhi do alag packages mein same naam ki class hoti hai.",
+       "en": "Kabhi kabhi do alag packages mein same naam ki class hoti hai."
+      },
+      {
+       "hi": "Jaise java dot util dot Date aur java dot sql dot Date.",
+       "en": "Jaise java dot util dot Date aur java dot sql dot Date."
+      },
+      {
+       "hi": "Aise case mein import fail ho jata hai aur fully qualified name dena padta hai.",
+       "en": "Aise case mein import fail ho jata hai aur fully qualified name dena padta hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "bullets",
+     "title": "Common Galti aur Interview",
+     "bullets": [
+      "Package declaration sabse upar honi chahiye",
+      "Folder structure package name se match kare",
+      "Default package production mein avoid karein",
+      "Interview mein classpath ka sawal puchte hain"
+     ],
+     "say": [
+      {
+       "hi": "Sabse badi galti yeh hoti hai ki package statement comments ke upar likh dete hain.",
+       "en": "Sabse badi galti yeh hoti hai ki package statement comments ke upar likh dete hain."
+      },
+      {
+       "hi": "Java mein package declaration file ki sabse pehli non-comment line honi chahiye.",
+       "en": "Java mein package declaration file ki sabse pehli non-comment line honi chahiye."
+      },
+      {
+       "hi": "Interview mein aksar pucha jata hai ki agar import na karein toh kya hoga.",
+       "en": "Interview mein aksar pucha jata hai ki agar import na karein toh kya hoga."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### Packages aur Imports in Java\n\nPackages are used to group related classes, interfaces, and sub-packages together. They help in avoiding name collisions and provide access protection.\n\n### Why Packages?\n- **Namespace Management:** Prevents naming conflicts between different developers or libraries.\n- **Access Protection:** Package-private access modifier restricts visibility to the same package.\n- **Maintainability:** Logical grouping makes large backend codebases easy to navigate.\n\n### Directory Structure Setup\nOn Windows (CMD / PowerShell):\n```bash\nmkdir com\\devdhaaba\\upi\n```\nOn Linux / macOS:\n```bash\nmkdir -p com/devdhaaba/upi\n```\n\n### Code Example: Package Declaration\n```java\npackage com.devdhaaba.upi;\n\npublic class UpiPayment {\n    private double amount;\n    public UpiPayment(double amount) {\n        this.amount = amount;\n    }\n    public void processPayment() {\n        System.out.println(\"UPI Paid: \" + amount);\n    }\n}\n```\n\n### Code Example: Using Import\n```java\npackage com.devdhaaba.zomato;\nimport com.devdhaaba.upi.UpiPayment;\n\npublic class Order {\n    public static void main(String[] args) {\n        UpiPayment payment = new UpiPayment(250.0);\n        payment.processPayment();\n    }\n}\n```\n\n### Common Galti\nPutting comments or extra text before the `package` declaration statement in a Java file. The `package` statement must always be the very first line of code in the file (excluding comments).\n\n### Interview Mein Kaise Poocha Jaata Hai\n**Q:** What happens if two classes with the same name from different packages are imported in a single class?\n**A:** The compiler will throw a compilation error due to ambiguity. To resolve this, you must avoid using the wildcard `*` import and instead use the fully qualified class name for at least one of them when instantiating."
+  },
+  {
+   "point": "data hiding ka real-world faayda",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Data Hiding ka Asli Faayda",
+     "bullets": [
+      "Direct data modification band",
+      "Validation logic safe rehta hai",
+      "Internal representation change karna easy",
+      "Security badh jaati hai"
+     ],
+     "say": [
+      {
+       "hi": "Encapsulation aur data hiding sirf kitabein baatein nahi hain, inka real world mein bahut bada faayda hai.",
+       "en": "Encapsulation aur data hiding sirf kitabein baatein nahi hain, inka real world mein bahut bada faayda hai."
+      },
+      {
+       "hi": "Jab tum critical data ko private bana dete ho, toh koi bhi bahar se usko seedha change nahi kar sakta.",
+       "en": "Jab tum critical data ko private bana dete ho, toh koi bhi bahar se usko seedha change nahi kar sakta."
+      },
+      {
+       "hi": "Isse validation logic bypass nahi hota, aur system hamesha ek consistent state mein rehta hai.",
+       "en": "Isse validation logic bypass nahi hota, aur system hamesha ek consistent state mein rehta hai."
+      },
+      {
+       "hi": "Aao dekhte hain ki UPI payment system mein ye data hiding kaise humein bade nuksan se bachati hai.",
+       "en": "Aao dekhte hain ki UPI payment system mein ye data hiding kaise humein bade nuksan se bachati hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "UPI Balance Security Example",
+     "lang": "java",
+     "code": "public class UpiAccount {\n    private double balance;\n    public void setBalance(double b) {\n        if(b >= 0) {\n            balance = b;\n        }\n    }\n    public double getBalance() {\n        return balance;\n    }\n}",
+     "output": "Compilation Successful",
+     "say": [
+      {
+       "hi": "Yahan code mein UpiAccount class ke andar balance ko private declare kiya gaya hai.",
+       "en": "Yahan code mein UpiAccount class ke andar balance ko private declare kiya gaya hai."
+      },
+      {
+       "hi": "Agar balance public hota, toh koi bhi bahar se negative amount set kar deta.",
+       "en": "Agar balance public hota, toh koi bhi bahar se negative amount set kar deta."
+      },
+      {
+       "hi": "Lekin setBalance method ke andar humne check laga diya hai ki b greater than zero hona chahiye.",
+       "en": "Lekin setBalance method ke andar humne check laga diya hai ki b greater than zero hona chahiye."
+      },
+      {
+       "hi": "Yehi encapsulation ka asli faayda hai, jo hamare data ko galat values se protect karta hai.",
+       "en": "Yehi encapsulation ka asli faayda hai, jo hamare data ko galat values se protect karta hai."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Direct Access vs Encapsulated Access",
+     "left": {
+      "head": "Direct Access (Public)",
+      "items": [
+       "Koi validation nahi",
+       "Balance negative ho sakta hai",
+       "Bug pakadna mushkil hota hai"
+      ]
+     },
+     "right": {
+      "head": "Encapsulated Access",
+      "items": [
+       "Validation check mandatory",
+       "Balance hamesha valid rahega",
+       "Bugs easily trace hote hain"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Ab comparison dekho ki public data aur private data mein kya zameen aasmaan ka farq hota hai.",
+       "en": "Ab comparison dekho ki public data aur private data mein kya zameen aasmaan ka farq hota hai."
+      },
+      {
+       "hi": "Direct access mein koi bhi rule follow nahi hota, aur koi bhi variable ko kuch bhi assign kar deta hai.",
+       "en": "Direct access mein koi bhi rule follow nahi hota, aur koi bhi variable ko kuch bhi assign kar deta hai."
+      },
+      {
+       "hi": "Wahi encapsulated access mein har modification ek control method ke through hi hoti hai.",
+       "en": "Wahi encapsulated access mein har modification ek control method ke through hi hoti hai."
+      },
+      {
+       "hi": "Isse tumhara backend application production mein crash hone se bach jata hai.",
+       "en": "Isse tumhara backend application production mein crash hone se bach jata hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "flow",
+     "title": "Secure UPI Transaction Flow",
+     "steps": [
+      "User sends amount",
+      "Method validates input",
+      "Balance updates safely",
+      "Transaction completes"
+     ],
+     "say": [
+      {
+       "hi": "Ek secure UPI transaction ka flow dekho kaise step by step execute hota hai.",
+       "en": "Ek secure UPI transaction ka flow dekho kaise step by step execute hota hai."
+      },
+      {
+       "hi": "Sabse pehle user amount bhejta hai, aur request setBalance method ke paas aati hai.",
+       "en": "Sabse pehle user amount bhejta hai, aur request setBalance method ke paas aati hai."
+      },
+      {
+       "hi": "Method us input ko validate karta hai, dekhta hai ki account mein sufficient funds hain ya nahi.",
+       "en": "Method us input ko validate karta hai, dekhta hai ki account mein sufficient funds hain ya nahi."
+      },
+      {
+       "hi": "Sab kuch theek hone par hi balance update hota hai aur transaction successfully complete hoti hai.",
+       "en": "Sab kuch theek hone par hi balance update hota hai aur transaction successfully complete hoti hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Main Class Execution",
+     "lang": "java",
+     "code": "class UpiAccount {\n    private double balance;\n    public void setBalance(double b) {\n        balance = b;\n    }\n    public double getBalance() {\n        return balance;\n    }\n}\npublic class Main {\n    public static void main(String[] args) {\n        UpiAccount acc = new UpiAccount();\n        acc.setBalance(5000.0);\n        System.out.println(acc.getBalance());\n    }\n}",
+     "output": "5000.0",
+     "say": [
+      {
+       "hi": "Ab is Main class ko dekho jahan humne UpiAccount ka object banakar values pass ki hain.",
+       "en": "Ab is Main class ko dekho jahan humne UpiAccount ka object banakar values pass ki hain."
+      },
+      {
+       "hi": "Humne setBalance method ko call karke paanch hazaar rupaye set kiye hain.",
+       "en": "Humne setBalance method ko call karke paanch hazaar rupaye set kiye hain."
+      },
+      {
+       "hi": "Jab hum getBalance call karte hain, toh terminal par output 5000.0 print ho jata hai.",
+       "en": "Jab hum getBalance call karte hain, toh terminal par output 5000.0 print ho jata hai."
+      },
+      {
+       "hi": "Yehi clean aur standard tarika hai Java backend development mein data handle karne ka.",
+       "en": "Yehi clean aur standard tarika hai Java backend development mein data handle karne ka."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Maintenance aur Flexibility",
+     "bullets": [
+      "Internal storage change karna easy",
+      "Database mapping seamless hoti hai",
+      "API response format stable rehta hai",
+      "Refactoring code safe ho jata hai"
+     ],
+     "say": [
+      {
+       "hi": "Ek aur bada faayda encapsulation ka yeh hai ki tumhara code future proof ban jata hai.",
+       "en": "Ek aur bada faayda encapsulation ka yeh hai ki tumhara code future proof ban jata hai."
+      },
+      {
+       "hi": "Agar kal ko tumhe internal logic ya database column ka naam badalna pade, toh bhi koi problem nahi hogi.",
+       "en": "Agar kal ko tumhe internal logic ya database column ka naam badalna pade, toh bhi koi problem nahi hogi."
+      },
+      {
+       "hi": "Kyunki getters aur setters wahi rahenge, toh baaki ki poori application ko update nahi karna padega.",
+       "en": "Kyunki getters aur setters wahi rahenge, toh baaki ki poori application ko update nahi karna padega."
+      },
+      {
+       "hi": "Enterprise level projects mein yehi architecture maintenance cost ko bahut kam kar deta hai.",
+       "en": "Enterprise level projects mein yehi architecture maintenance cost ko bahut kam kar deta hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Bash Compilation Commands",
+     "lang": "bash",
+     "code": "javac UpiAccount.java Main.java\njava Main",
+     "output": "5000.0",
+     "say": [
+      {
+       "hi": "Ab in saari files ko apne Windows ya Linux terminal par compile aur run karne ki command dekho.",
+       "en": "Ab in saari files ko apne Windows ya Linux terminal par compile aur run karne ki command dekho."
+      },
+      {
+       "hi": "Pehle javac command se dono classes ko ek saath compile karo taaki bytecode generate ho jaye.",
+       "en": "Pehle javac command se dono classes ko ek saath compile karo taaki bytecode generate ho jaye."
+      },
+      {
+       "hi": "Uske baad java Main command chalao jo terminal par seedha 5000.0 output print karegi.",
+       "en": "Uske baad java Main command chalao jo terminal par seedha 5000.0 output print karegi."
+      },
+      {
+       "hi": "Apne local machine par isko practice zaroor karo taaki syntax bilkul clear ho jaye.",
+       "en": "Apne local machine par isko practice zaroor karo taaki syntax bilkul clear ho jaye."
+      }
+     ]
+    }
+   ],
+   "notes": "### DevDhaaba Java Backend Roadmap - Week 2, Day 9\n\n### Topic: Data Hiding ka Real-World Faayda (Encapsulation)\n\n### Kyun Zaroori Hai?\nReal-world applications jaise UPI, banking, aur e-commerce mein agar data public rakha jaye, toh koi bhi unauthorised user sensitive data jaise balance ya password ko modify kar sakta hai. Encapsulation ensure karta hai ki data sirf controlled methods (getters/setters) ke through hi access ho.\n\n### Kya Hai?\nData hiding ka matlab hai object ke internal state ko chupana aur usko bahar ki duniya se protect karna. Isse hum validation rules laga sakte hain.\n\n### Kaise Karein (Code Example):\n```java\npublic class UpiAccount {\n    private double balance;\n    public void setBalance(double b) {\n        if(b >= 0) {\n            balance = b;\n        }\n    }\n    public double getBalance() {\n        return balance;\n    }\n}\n```\n\n### Setup Commands (Windows/Linux):\n```bash\njavac UpiAccount.java Main.java\njava Main\n```\n\n### Common Galti:\nSabhi variables ko bina soche samjhe public bana dena ya phir getters/setters ke andar bina validation ke direct assignment likh dena.\n\n### Interview Mein Kaise Poocha Jaata Hai:\nInterviewer aksar poochta hai: \"Why should we use private variables and public getters/setters instead of making everything public?\" Iska jawab dena hai ki data security, validation control, aur maintainability ke liye encapsulation zaroori hai."
+  }
+ ],
+ "recap": [],
+ "quiz": [
+  {
+   "q": "Java mein data hiding achieve karne ke liye kaunsa access modifier use hota hai?",
+   "options": [
+    "public",
+    "private",
+    "protected",
+    "default"
+   ],
+   "answer": 1,
+   "why": "Private access modifier fields ko class ke andar hi restrict karta hai, jo data hiding ka base hai."
+  },
+  {
+   "q": "Immutable class banane ke liye class aur fields par kya lagana padta hai?",
+   "options": [
+    "static",
+    "final",
+    "abstract",
+    "synchronized"
+   ],
+   "answer": 1,
+   "why": "Final fields ki value ek baar assign hone ke baad change nahi ho sakti, jo immutability ensure karta hai."
+  },
+  {
+   "q": "Getters aur setters ka main use kya hai?",
+   "options": [
+    "Performance badhana",
+    "Controlled access aur validation provide karna",
+    "Memory leak rokna",
+    "Object ko serialize karna"
+   ],
+   "answer": 1,
+   "why": "Getters aur setters se hum private fields ko safely read aur write kar sakte hain validation ke sath."
+  },
+  {
+   "q": "Agar kisi variable ke aage koi access modifier nahi likha, toh use kya kehte hain?",
+   "options": [
+    "Private",
+    "Protected",
+    "Default",
+    "Global"
+   ],
+   "answer": 2,
+   "why": "Bina modifier ke wo default (package-private) ho jata hai."
+  },
+  {
+   "q": "Protected modifier ka scope kahan tak hota hai?",
+   "options": [
+    "Sirf usi class mein",
+    "Pure project mein",
+    "Same package aur subclasses mein",
+    "Sirf outside package mein"
+   ],
+   "answer": 2,
+   "why": "Protected members same package ke andar aur doosre package ki child classes (subclasses) mein access ho sakte hain."
+  }
+ ],
+ "interview": [
+  {
+   "q": "Encapsulation kya hai aur iska real-world faayda kya hai?",
+   "a": "Encapsulation data (fields) aur methods ko ek single unit (class) mein bind karne ka mechanism hai. Iska faayda ye hai ki hum direct access block karke validation laga sakte hain, jisse data safe rehta hai."
+  },
+  {
+   "q": "Immutable class kaise banate hain Java mein?",
+   "a": "Class ko final banate hain, saare fields ko private aur final declare karte hain, sirf getters dete hain (setters nahi), aur constructor ke through values initialize karte hain."
+  },
+  {
+   "q": "Private aur Protected access modifier mein kya antar hai?",
+   "a": "Private members sirf usi class ke andar accessible hote hain. Protected members same package ke sath-sath doosre package ki subclass mein bhi accessible hote hain."
+  }
+ ],
+ "practice": "1. Ek BankAccount class banao jisme accountNumber aur balance private fields hon.\n2. Ek parameterized constructor banao jisse account create karte waqt initial balance set ho sake.\n3. Deposit aur withdraw ke liye methods likho jisme check ho ki negative amount deposit ya withdraw na ho sake.\n4. Ek getter method banao jo current balance return kare (balance direct modify na ho sake).\n5. Main method mein is class ka object bana kar negative balance daal kar test karo.",
+ "summary": "Encapsulation se data secure hota hai aur getters/setters ke through valid updates ensure kiye jaate hain.",
+ "yt_title": "Encapsulation in Java: Data Hiding aur Getters/Setters Sikho (Hindi)",
+ "yt_hook": "Java mein encapsulation kya hota hai? Private fields, getters, setters, aur immutable class banane ka sahi tarika step-by-step seekhein is video mein.",
+ "yt_learn": [
+  "Encapsulation aur data hiding ka real-world concept",
+  "Private, default, protected, aur public access modifiers",
+  "Getters aur setters ka sahi use",
+  "Immutable class kaise banayein final fields ke sath",
+  "Packages aur imports ka complete flow",
+  "BankAccount practice task live coding"
+ ],
+ "yt_tags": [
+  "encapsulation in java",
+  "access modifiers in java",
+  "private vs public vs protected java",
+  "getters and setters in java",
+  "immutable class in java",
+  "data hiding java",
+  "java encapsulation tutorial",
+  "java for beginners",
+  "backend development java",
+  "java oops concepts",
+  "java packages and imports",
+  "devdhaaba java course",
+  "java interview questions encapsulation",
+  "java bank account example",
+  "encapsulation in hindi"
+ ]
+}
