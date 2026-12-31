@@ -1,0 +1,69 @@
+{
+ "segments": [
+  {
+   "lines": [
+    1,
+    3
+   ],
+   "say": [
+    {
+     "hi": "`import sys` से fast I/O tools मिलते हैं, और `collections` से `Counter` frequency count करने के लिए import किया है।",
+     "en": "`import sys` se fast I/O tools milte hain, aur `collections` se `Counter` frequency count karne ke liye import kiya hai."
+    }
+   ]
+  },
+  {
+   "lines": [
+    4,
+    4
+   ],
+   "say": [
+    {
+     "hi": "`def solve():` लिखकर हम एक function बना रहे हैं, ताकि logic structured रहे और easily execute हो सके।",
+     "en": "`def solve():` likhkar hum ek function bana rahe hain, taaki logic structured rahe aur easily execute ho sake."
+    }
+   ]
+  },
+  {
+   "lines": [
+    5,
+    7
+   ],
+   "say": [
+    {
+     "hi": "`sys.stdin.read().split()` पूरा input एक साथ पढ़ता है और whitespace पर तोड़कर tokens की list बनाता है।",
+     "en": "`sys.stdin.read().split()` poora input ek saath padhta hai aur whitespace par todkar tokens ki list banata hai."
+    },
+    {
+     "hi": "अगर input completely empty हुआ, तो `if not data:` condition true होगी और function वहीं से `return` कर जाएगा।",
+     "en": "Agar input completely empty hua, toh `if not data:` condition true hogi aur function wahin se `return` kar jaayega."
+    }
+   ]
+  },
+  {
+   "lines": [
+    8,
+    9
+   ],
+   "say": [
+    {
+     "hi": "`data[0]` और `data[1]` string format में हैं, इसलिए `int()` लगाकर array size `n` और target `t` निकाला है।",
+     "en": "`data[0]` aur `data[1]` string format mein hain, isliye `int()` lagakar array size `n` aur target `t` nikala hai."
+    }
+   ]
+  },
+  {
+   "lines": [
+    10,
+    10
+   ],
+   "say": [
+    {
+     "hi": "list comprehension से index `2` से अंत तक के सभी tokens को integer में बदल कर `arr` बनाया गया है।",
+     "en": "list comprehension se index `2` se ant tak ke sabhi tokens ko integer mein badal kar `arr` banaya gaya hai."
+    }
+   ]
+  }
+ ],
+ "internals": {}
+}

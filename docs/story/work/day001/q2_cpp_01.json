@@ -1,0 +1,65 @@
+{
+ "segments": [
+  {
+   "lines": [
+    1,
+    2
+   ],
+   "say": [
+    {
+     "hi": "शुरुआत में #include <bits/stdc++.h> se hum C++ ki saari standard libraries ko include kar rahe hain.",
+     "en": "Shuruat mein include bits/stdc++ dot h se hum C++ ki saari standard libraries ko include kar rahe hain."
+    },
+    {
+     "hi": "Aur using namespace std likhne se humein baar-baar std:: likhne ki zaroorat nahi padti.",
+     "en": "Aur using namespace std likhne se humein baar-baar std colon colon likhne ki zaroorat nahi padti."
+    }
+   ]
+  },
+  {
+   "lines": [
+    4,
+    6
+   ],
+   "say": [
+    {
+     "hi": "Ye main function hai jahan se hamara program execution start hota hai.",
+     "en": "Ye main function hai jahan se hamara program execution start hota hai."
+    },
+    {
+     "hi": "Andar wali do lines input aur output operations ko fast kar deti hain.",
+     "en": "Andar wali do lines input aur output operations ko fast kar deti hain."
+    }
+   ]
+  },
+  {
+   "lines": [
+    7,
+    9
+   ],
+   "say": [
+    {
+     "hi": "Line 7 aur 8 mein hum n aur target t variables declare karte hain.",
+     "en": "Line 7 aur 8 mein hum n aur target t variables declare karte hain."
+    },
+    {
+     "hi": "Fir cin se values read karte hain aur agar input na ho toh program terminate ho jata hai.",
+     "en": "Fir cin se values read karte hain aur agar input na ho toh program terminate ho jata hai."
+    }
+   ]
+  },
+  {
+   "lines": [
+    10,
+    10
+   ],
+   "say": [
+    {
+     "hi": "Line 10 mein vector<long long> arr(n) ek dynamic array banata hai n size ka.",
+     "en": "Line 10 mein vector long long arr of n ek dynamic array banata hai n size ka."
+    }
+   ]
+  }
+ ],
+ "internals": {}
+}

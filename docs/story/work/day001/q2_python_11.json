@@ -1,0 +1,113 @@
+{
+ "segments": [
+  {
+   "lines": [
+    11,
+    11
+   ],
+   "say": [
+    {
+     "hi": "Line 11 में Counter method array के हर number की frequency count करके counts dictionary बनाता है।",
+     "en": "Line 11 mein Counter method array ke har number ki frequency count karke counts dictionary banata hai."
+    }
+   ]
+  },
+  {
+   "lines": [
+    12,
+    12
+   ],
+   "say": [
+    {
+     "hi": "Line 12 में ans variable को zero से initialize करते हैं, जहाँ total pairs count होंगे।",
+     "en": "Line 12 mein ans variable ko zero se initialize karte hain, jahan total pairs count honge."
+    }
+   ]
+  },
+  {
+   "lines": [
+    13,
+    13
+   ],
+   "say": [
+    {
+     "hi": "Line 13 में seen नाम का empty set बनाते हैं, ताकि duplicate elements को दोबारा process न करें।",
+     "en": "Line 13 mein seen naam ka empty set banate hain, taaki duplicate elements ko dobara process na karein."
+    }
+   ]
+  },
+  {
+   "lines": [
+    14,
+    14
+   ],
+   "say": [
+    {
+     "hi": "Line 14 में for loop शुरू होता है, जो array के हर element x पर बारी-बारी जाएगा।",
+     "en": "Line 14 mein for loop shuru hota hai, jo array ke har element x par baari-baari jaayega."
+    }
+   ]
+  },
+  {
+   "lines": [
+    15,
+    16
+   ],
+   "say": [
+    {
+     "hi": "Lines 15 और 16 में check करते हैं कि अगर x पहले process हो चुका है, तो continue करें।",
+     "en": "Lines 15 aur 16 mein check karte hain ki agar x pehle process ho chuka hai, toh continue karein."
+    }
+   ]
+  },
+  {
+   "lines": [
+    17,
+    17
+   ],
+   "say": [
+    {
+     "hi": "Line 17 में current element x को seen set में add करते हैं ताकि आगे duplicate detect हो सके।",
+     "en": "Line 17 mein current element x ko seen set mein add karte hain taaki aage duplicate detect ho sake."
+    }
+   ]
+  },
+  {
+   "lines": [
+    18,
+    18
+   ],
+   "say": [
+    {
+     "hi": "Line 18 में target t में से x घटाकर required partner value y calculate करते हैं।",
+     "en": "Line 18 mein target t mein se x ghatakar required partner value y calculate karte hain."
+    }
+   ]
+  },
+  {
+   "lines": [
+    19,
+    19
+   ],
+   "say": [
+    {
+     "hi": "Line 19 में check करते हैं कि क्या required value y हमारी counts dictionary में मौजूद है।",
+     "en": "Line 19 mein check karte hain ki kya required value y humari counts dictionary mein maujood hai."
+    }
+   ]
+  },
+  {
+   "lines": [
+    20,
+    20
+   ],
+   "say": [
+    {
+     "hi": "Line 20 में check करते हैं कि क्या pair बनाने वाले दोनों numbers x और y identical हैं।",
+     "en": "Line 20 mein check karte hain ki kya pair banane wale dono numbers x aur y identical hain."
+    }
+   ]
+  }
+ ],
+ "internals": {}
+}

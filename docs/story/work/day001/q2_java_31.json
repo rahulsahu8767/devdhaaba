@@ -1,0 +1,59 @@
+{
+ "segments": [
+  {
+   "lines": [
+    31,
+    32
+   ],
+   "say": [
+    {
+     "hi": "Line 31 par yeh closing curly brace main method ke execution block ko officially khatam karta hai.",
+     "en": "Line 31 par yeh closing curly brace main method ke execution block ko officially khatam karta hai."
+    },
+    {
+     "hi": "Line 32 ka aakhiri brace poori Main class ko close karta hai aur yahan program complete hota hai.",
+     "en": "Line 32 ka aakhiri brace poori Main class ko close karta hai aur yahan program complete hota hai."
+    }
+   ]
+  }
+ ],
+ "internals": {
+  "title": "Java mein HashMap andar se",
+  "bullets": [
+   "Internal bucket array aur Node linked list ka structure",
+   "hashCode() se bucket index calculate hota hai",
+   "Collision hone par linked list ya Red-Black Tree banta hai",
+   "Average O(1) time complexity search aur insert ke liye"
+  ],
+  "say": [
+   {
+    "hi": "HashMap background mein ek array of buckets maintain karta hai jismein key-value pairs store hote hain.",
+    "en": "HashMap background mein ek array of buckets maintain karta hai jismein key-value pairs store hote hain."
+   },
+   {
+    "hi": "Jab hum koi key pass karte hain, toh Java pehle uska hashCode function run karta hai.",
+    "en": "Jab hum koi key pass karte hain, toh Java pehle uska hashCode function run karta hai."
+   },
+   {
+    "hi": "Us hash value par modulo operation lagakar bucket array ka exact index calculate kiya jata hai.",
+    "en": "Us hash value par modulo operation lagakar bucket array ka exact index calculate kiya jata hai."
+   },
+   {
+    "hi": "Agar do different keys ka index same nikal aaye, toh Java wahan par collision handle karta hai.",
+    "en": "Agar do different keys ka index same nikal aaye, toh Java wahan par collision handle karta hai."
+   },
+   {
+    "hi": "Collision ke case mein pehle linked list banti hai, aur items zyada hone par Red-Black Tree ban jata hai.",
+    "en": "Collision ke case mein pehle linked list banti hai, aur items zyada hone par Red-Black Tree ban jata hai."
+   },
+   {
+    "hi": "Is internal mechanism ki wajah se HashMap average case mein O(1) time mein fast search provide karta hai.",
+    "en": "Is internal mechanism ki wajah se HashMap average case mein O(1) time mein fast search provide karta hai."
+   },
+   {
+    "hi": "Frequency check karne ke liye HashMap sabse efficient choice hai kyunki linear search se time bachata hai.",
+    "en": "Frequency check karne ke liye HashMap sabse efficient choice hai kyunki linear search se time bachata hai."
+   }
+  ]
+ }
+}

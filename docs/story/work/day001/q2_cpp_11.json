@@ -1,0 +1,81 @@
+{
+ "segments": [
+  {
+   "lines": [
+    11,
+    11
+   ],
+   "say": [
+    {
+     "hi": "लाइन ग्यारह पर हम एक map बनाते हैं counts नाम का जो हर element की frequency store करता है।",
+     "en": "Line 11 par hum ek map banate hain counts naam ka jo har element ki frequency store karta hai."
+    },
+    {
+     "hi": "frequency store karne se hume pata chalta hai ki ek number array mein kitni baar aaya hai।",
+     "en": "Frequency store karne se hume pata chalta hai ki ek number array mein kitni baar aaya hai."
+    }
+   ]
+  },
+  {
+   "lines": [
+    12,
+    15
+   ],
+   "say": [
+    {
+     "hi": "लाइन बारह से पंद्रह तक hum for loop chalate hain jo array ke saare elements ko input leta hai।",
+     "en": "Line 12 se 15 tak hum for loop chalate hain jo array ke saare elements ko input leta hai."
+    },
+    {
+     "hi": "har element ko read karke hum counts[arr[i]] ko plus plus kar dete hain taaki frequency update ho jaaye।",
+     "en": "Har element ko read karke hum counts[arr[i]] ko plus plus kar dete hain taaki frequency update ho jaaye."
+    }
+   ]
+  },
+  {
+   "lines": [
+    16,
+    16
+   ],
+   "say": [
+    {
+     "hi": "लाइन सोलह पर हम ans variable banate hain jo total valid pairs count karega, aur ise zero se initialize karte hain।",
+     "en": "Line 16 par hum ans variable banate hain jo total valid pairs count karega, aur ise zero se initialize karte hain."
+    }
+   ]
+  },
+  {
+   "lines": [
+    17,
+    17
+   ],
+   "say": [
+    {
+     "hi": "लाइन सत्रह पर hum ek set banate hain seen naam ka jo track rakhta hai ki kaun se elements hum pehle process kar chuke hain।",
+     "en": "Line 17 par hum ek set banate hain seen naam ka jo track rakhta hai ki kaun se elements hum pehle process kar chuke hain."
+    },
+    {
+     "hi": "set use karne se hum duplicate pairs ko count karne se bach jaate hain।",
+     "en": "Set use karne se hum duplicate pairs ko count karne se bach jaate hain."
+    }
+   ]
+  },
+  {
+   "lines": [
+    18,
+    20
+   ],
+   "say": [
+    {
+     "hi": "लाइन अट्ठारह से बीस तक hum array ke har element x ke liye check karte hain kya wo pehle seen set mein hai ya nahi।",
+     "en": "Line 18 se 20 tak hum array ke har element x ke liye check karte hain kya wo pehle seen set mein hai ya nahi."
+    },
+    {
+     "hi": "agar x pehle se seen mein hai toh continue karke skip kar dete hain, nahi toh seen mein insert kar dete hain।",
+     "en": "Agar x pehle se seen mein hai toh continue karke skip kar dete hain, nahi toh seen mein insert kar dete hain."
+    }
+   ]
+  }
+ ],
+ "internals": {}
+}

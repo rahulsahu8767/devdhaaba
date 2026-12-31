@@ -1,0 +1,95 @@
+{
+ "segments": [
+  {
+   "lines": [
+    21,
+    21
+   ],
+   "say": [
+    {
+     "hi": "जब दोनों elements बराबर हों, तो n में से दो चुनने का formula n into n minus one divided by two लगता है।",
+     "en": "Jab dono elements barabar hon, toh n mein se do chunne ka formula n into n minus one divided by two lagta hai."
+    },
+    {
+     "hi": "यहाँ double slash integer division करता है, ताकि result float न बनकर exact integer pairs दे।",
+     "en": "Yahan double slash integer division karta hai, taaki result float na bankar exact integer pairs de."
+    }
+   ]
+  },
+  {
+   "lines": [
+    22,
+    23
+   ],
+   "say": [
+    {
+     "hi": "elif x less than y check करता है कि distinct pairs sirf ek baar hi count हों, double counting न हो।",
+     "en": "elif x less than y check karta hai ki distinct pairs sirf ek baar hi count hon, double counting na ho."
+    },
+    {
+     "hi": "फिर counts of x और counts of y को multiply करके ans में जोड़ देते हैं।",
+     "en": "Phir counts of x aur counts of y ko multiply karke ans mein jod dete hain."
+    }
+   ]
+  },
+  {
+   "lines": [
+    24,
+    24
+   ],
+   "say": [
+    {
+     "hi": "print function standard output par humara calculated final ans display kar deta hai।",
+     "en": "print function standard output par humara calculated final ans display kar deta hai."
+    }
+   ]
+  },
+  {
+   "lines": [
+    25,
+    26
+   ],
+   "say": [
+    {
+     "hi": "Aakhri line mein solve function ko call karke poore program ka execution start karte hain।",
+     "en": "Aakhri line mein solve function ko call karke poore program ka execution start karte hain."
+    }
+   ]
+  }
+ ],
+ "internals": {
+  "title": "Python mein Counter aur Dictionary andar se",
+  "bullets": [
+   "Counter Python ke dict par based ek specialized hash map implementation hai",
+   "Har key ko hash function se internal table ke index par map kiya jaata hai",
+   "Average time complexity lookup aur insertion ke liye O(1) hoti hai",
+   "Hash collision ko handle karne ke liye open addressing technique use hoti hai"
+  ],
+  "say": [
+   {
+    "hi": "Python ka Counter internally standard dictionary par build kiya gaya ek hash table hai।",
+    "en": "Python ka Counter internally standard dictionary par build kiya gaya ek hash table hai."
+   },
+   {
+    "hi": "Jab hum array ka koi element pass karte hain, Python uski unique hash value calculate karta hai।",
+    "en": "Jab hum array ka koi element pass karte hain, Python uski unique hash value calculate karta hai."
+   },
+   {
+    "hi": "Is hash value ke through element ko internal array ke specific slot par direct map kiya jaata hai।",
+    "en": "Is hash value ke through element ko internal array ke specific slot par direct map kiya jaata hai."
+   },
+   {
+    "hi": "Direct indexing ki wajah se key ka lookup aur frequency update average case mein O(1) time leta hai।",
+    "en": "Direct indexing ki wajah se key ka lookup aur frequency update average case mein O(1) time leta hai."
+   },
+   {
+    "hi": "Agar do alag numbers same bucket par map hote hain, toh Python open addressing se agla slot dhoondhta hai।",
+    "en": "Agar do alag numbers same bucket par map hote hain, toh Python open addressing se agla slot dhoondhta hai."
+   },
+   {
+    "hi": "Humne ise isliye chuna kyunki hume har element ki frequency instant O(1) time mein chahiye thi।",
+    "en": "Humne ise isliye chuna kyunki hume har element ki frequency instant O(1) time mein chahiye thi."
+   }
+  ]
+ }
+}
