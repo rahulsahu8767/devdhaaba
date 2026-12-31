@@ -121,12 +121,15 @@ Sawaal: "{name}" ({task}). Pattern: {pattern}.
 Ye {lang} code hai (line numbers ke saath):
 {numbered}
 
-Is code ko LINE BY LINE samjhao, jaise fresher ko jo syntax bhi bhool gaya ho: har line kya karti hai, har keyword/method kyun
-(jaise import kya laata hai, Scanner/cin kya karta hai, loop kaise chalta hai, data structure kyun chuna). Koi line skip nahi.
+Is call mein SIRF lines {a}-{b} ko LINE BY LINE samjhao (baaki code sirf context ke liye hai), jaise fresher ko jo syntax bhi
+bhool gaya ho: har line kya karti hai, har keyword/method kyun (jaise import kya laata hai, Scanner/cin kya karta hai, loop kaise
+chalta hai, data structure kyun chuna). Lines {a}-{b} mein koi line skip nahi. Khaali lines aur akele brackets ko saath wali line ke saath jodo.
 Reply with ONLY JSON:
-{{"segments": [{{"lines": [start, end], "say": [1-4 lines]}}, ...]  (1-3 lines per segment, in order, ALL lines 1-{n} covered),
- "internals": {{"title": "{lang} mein <data structure> andar se", "bullets": ["3-5 short bullets"],
-   "say": [5-8 lines: is code mein jo main data structure / library use hua woh backend mein kaise kaam karta hai (jaise HashMap: hashing, bucket, O(1) average) aur yahi kyun chuna]}}}}"""
+{{"segments": [{{"lines": [start, end], "say": [1-3 lines]}}, ...]  (1-3 lines per segment, in order, lines {a}-{b} covered),
+ "internals": {internals}}}"""
+
+INTERNALS = """{{"title": "{lang} mein <data structure> andar se", "bullets": ["3-5 short bullets"],
+   "say": [5-8 lines: is code mein jo main data structure / library use hua woh backend mein kaise kaam karta hai (jaise HashMap: hashing, bucket, O(1) average) aur yahi kyun chuna]}}"""
 
 HOOK = """{rules}
 
@@ -330,6 +333,25 @@ def segments(raw: list, code: str) -> list[dict]:
     return segs
 
 
+def explain(p: dict, qi: int, lang: str, label: str, code: str) -> dict:
+    """Line-by-line narration, asked 10 lines at a time: one big answer for a 30-line program
+    overflows the free model's output (cut-off JSON)."""
+    old = WORK["dir"] / f"q{qi}_{lang}.json" if WORK["dir"] else None
+    if old and old.exists():
+        return json.loads(old.read_text(encoding="utf-8"))
+    n = len(code.rstrip().splitlines())
+    segs, inside = [], {}
+    for a in range(1, n + 1, 10):
+        b = min(n, a + 9)
+        last = b == n
+        part = cached(f"q{qi}_{lang}_{a:02d}", lambda a=a, b=b, last=last: ask(CODE.format(
+            rules=VOICE_RULES, name=p["name"], task=p["task"], pattern=p["pattern"], lang=label, numbered=numbered(code),
+            a=a, b=b, internals=INTERNALS.format(lang=label) if last else "{}"), 6000))
+        segs += [sg for sg in part.get("segments") or [] if isinstance(sg, dict)]
+        inside = part.get("internals") or inside
+    return {"segments": segs, "internals": inside}
+
+
 def teach(p: dict, qi: int) -> tuple[list[dict], list[tuple[int, str]]]:
     ex = p["examples"][0]
     steps = "\n".join(f"{k + 1}. {json.dumps(s, ensure_ascii=False)}" for k, s in enumerate(p["trace"]))
@@ -365,8 +387,7 @@ def teach(p: dict, qi: int) -> tuple[list[dict], list[tuple[int, str]]]:
     sc.append({"type": "code", "title": "Pseudocode", "lang": "text", "code": str(t["pseudo"].get("code") or p["task"]), "say": say(t["pseudo"].get("say"))})
     for lang, label in LANGS:
         code = p["py"] if lang == "python" else p[lang]
-        c = cached(f"q{qi}_{lang}", lambda: ask(CODE.format(rules=VOICE_RULES, name=p["name"], task=p["task"], pattern=p["pattern"],
-                                                            lang=label, numbered=numbered(code), n=len(code.rstrip().splitlines())), 9000))
+        c = explain(p, qi, lang, label, code)
         ch.append((len(sc), f"Q{qi}: {label} code"))
         for sg in segments(c.get("segments"), code):
             sc.append({"type": "explain", "title": f"{label} code, line by line", "lang": lang, "code": code,

@@ -52,6 +52,8 @@ def background() -> Image.Image:
 
 
 def wrap(d: ImageDraw.ImageDraw, text: str, f: ImageFont.FreeTypeFont, width: int) -> list[str]:
+    if not isinstance(text, str):  # the AI sometimes gives {"en": ...} or a number instead of plain text
+        text = (text.get("en") or text.get("text") or text.get("hi") or " ".join(map(str, text.values()))) if isinstance(text, dict) else str(text)
     words, lines, cur = text.split(), [], ""
     for w in words:
         trial = (cur + " " + w).strip()
