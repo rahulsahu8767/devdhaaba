@@ -1,0 +1,1388 @@
+{
+ "day": {
+  "day": 12,
+  "week": 2,
+  "week_title": "OOP: Objects ki Duniya",
+  "phase": "Java Core",
+  "kind": "lesson",
+  "title": "Abstraction: abstract class vs interface",
+  "points": [
+   "abstract methods",
+   "interface, default aur static methods",
+   "multiple inheritance interface se",
+   "kab abstract class, kab interface",
+   "static aur final keyword",
+   "equals() aur hashCode() contract"
+  ],
+  "practice": "Notification interface: Email/SMS/Push implementations",
+  "track": "java",
+  "slot": 5
+ },
+ "sections": [
+  {
+   "point": "abstract methods",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Real Problem: UPI Gateway Integration",
+     "bullets": [
+      "Multiple banks with different connection logic",
+      "Client code becomes tightly coupled",
+      "Changing one bank breaks entire system",
+      "Need a common contract for all banks"
+     ],
+     "say": [
+      {
+       "hi": "Zomato ya PhonePe mein jab tum UPI payment karte ho, to background mein alag-alag banks ke APIs call hote hain.",
+       "en": "Zomato ya PhonePe mein jab tum UPI payment karte ho, to background mein alag-alag banks ke APIs call hote hain."
+      },
+      {
+       "hi": "HDFC, ICICI aur SBI ke payment process karne ke tareeqe alag hain, lekin client application sabke liye ek hi method call karna chahta hai.",
+       "en": "HDFC, ICICI aur SBI ke payment process karne ke tareeqe alag hain, lekin client application sabke liye ek hi method call karna chahta hai."
+      },
+      {
+       "hi": "Agar tum har bank ke liye alag code likhoge, to code complex ho jayega aur maintenance mushkil ho jayegi.",
+       "en": "Agar tum har bank ke liye alag code likhoge, to code complex ho jayega aur maintenance mushkil ho jayegi."
+      },
+      {
+       "hi": "Yahin par humein ek aise concept ki zaroorat padti hai jo sirf rule define kare, implementation child classes par chhod de.",
+       "en": "Yahin par humein ek aise concept ki zaroorat padti hai jo sirf rule define kare, implementation child classes par chhod de."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "flow",
+     "title": "Abstract Method Execution Flow",
+     "steps": [
+      "Define Abstract Class",
+      "Declare Abstract Method",
+      "Extend in Child Class",
+      "Override Method Body"
+     ],
+     "say": [
+      {
+       "hi": "Abstract method ka flow samajhna bahut zaroori hai taaki architecture clear ho.",
+       "en": "Abstract method ka flow samajhna bahut zaroori hai taaki architecture clear ho."
+      },
+      {
+       "hi": "Sabse pehle hum ek abstract class banate hain jisme abstract keyword use hota hai.",
+       "en": "Sabse pehle hum ek abstract class banate hain jisme abstract keyword use hota hai."
+      },
+      {
+       "hi": "Iske andar hum method ki sirf declaration likhte hain, body nahi hoti.",
+       "en": "Iske andar hum method ki sirf declaration likhte hain, body nahi hoti."
+      },
+      {
+       "hi": "Jab koi child class is abstract class ko extend karti hai, tab use us method ko override karna hi padta hai.",
+       "en": "Jab koi child class is abstract class ko extend karti hai, tab use us method ko override karna hi padta hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "UPI Payment Abstract Class Example",
+     "lang": "java",
+     "code": "abstract class UPIProcessor {\n    abstract void processPayment(double amount);\n    \n    public void showLog() {\n        System.out.println(\"Logging transaction...\");\n    }\n}\n\nclass HDFCPayment extends UPIProcessor {\n    @Override\n    void processPayment(double amount) {\n        System.out.println(\"HDFC processing: \" + amount);\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        UPIProcessor upi = new HDFCPayment();\n        upi.processPayment(500.0);\n    }\n}",
+     "output": "Logging transaction...\nHDFC processing: 500.0",
+     "say": [
+      {
+       "hi": "Yahan code mein dekho, UPIProcessor ek abstract class hai jiske paas processPayment naam ka abstract method hai.",
+       "en": "Yahan code mein dekho, UPIProcessor ek abstract class hai jiske paas processPayment naam ka abstract method hai."
+      },
+      {
+       "hi": "Iske paas ek normal method bhi hai showLog, jo ki optional implementation provide karta hai.",
+       "en": "Iske paas ek normal method bhi hai showLog, jo ki optional implementation provide karta hai."
+      },
+      {
+       "hi": "HDFCPayment class ne UPIProcessor ko extend kiya hai aur processPayment method ko override kiya hai.",
+       "en": "HDFCPayment class ne UPIProcessor ko extend kiya hai aur processPayment method ko override kiya hai."
+      },
+      {
+       "hi": "Main method mein humne polymorphic reference banaya hai aur code execute kiya hai.",
+       "en": "Main method mein humne polymorphic reference banaya hai aur code execute kiya hai."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Abstract Method Rules in Java",
+     "bullets": [
+      "Must use abstract keyword in signature",
+      "No method body allowed in abstract method",
+      "Containing class must be abstract",
+      "Child class must implement all abstract methods"
+     ],
+     "say": [
+      {
+       "hi": "Abstract methods use karte waqt kuch strict rules hain jinhe Java compiler check karta hai.",
+       "en": "Abstract methods use karte waqt kuch strict rules hain jinhe Java compiler check karta hai."
+      },
+      {
+       "hi": "Phla rule ye hai ki method ki signature mein abstract keyword hona zaroori hai.",
+       "en": "Phla rule ye hai ki method ki signature mein abstract keyword hona zaroori hai."
+      },
+      {
+       "hi": "Doosra rule ye hai ki iski koi curly braces yani body nahi ho sakti, semicolon se end hota hai.",
+       "en": "Doosra rule ye hai ki iski koi curly braces yani body nahi ho sakti, semicolon se end hota hai."
+      },
+      {
+       "hi": "Teesra rule ye hai ki agar ek bhi method abstract hai, to class ko bhi abstract declare karna padega.",
+       "en": "Teesra rule ye hai ki agar ek bhi method abstract hai, to class ko bhi abstract declare karna padega."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Compilation & Execution Commands",
+     "lang": "bash",
+     "code": "javac Main.java\njava Main",
+     "output": "Logging transaction...\nHDFC processing: 500.0",
+     "say": [
+      {
+       "hi": "Ab terminal ya command prompt par is code ko compile aur run karke dekhte hain.",
+       "en": "Ab terminal ya command prompt par is code ko compile aur run karke dekhte hain."
+      },
+      {
+       "hi": "Windows ho ya Linux, javac command use karke Main.java ko compile kiya jata hai.",
+       "en": "Windows ho ya Linux, javac command use karke Main.java ko compile kiya jata hai."
+      },
+      {
+       "hi": "Compiler check karega ki saare abstract methods implement hue hain ya nahi.",
+       "en": "Compiler check karega ki saare abstract methods implement hue hain ya nahi."
+      },
+      {
+       "hi": "Fir java Main command se bytecode run hota hai aur exact output screen par dikhta hai.",
+       "en": "Fir java Main command se bytecode run hota hai aur exact output screen par dikhta hai."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Abstract Method vs Concrete Method",
+     "left": {
+      "head": "Abstract Method",
+      "items": [
+       "No body or implementation",
+       "Must be overridden in subclass",
+       "Defined with abstract keyword"
+      ]
+     },
+     "right": {
+      "head": "Concrete Method",
+      "items": [
+       "Has complete method body",
+       "Optional to override in subclass",
+       "Normal method declaration"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Chaliye ab abstract method aur concrete method ke beech ka exact difference samajhte hain.",
+       "en": "Chaliye ab abstract method aur concrete method ke beech ka exact difference samajhte hain."
+      },
+      {
+       "hi": "Abstract method ke paas koi body nahi hoti, jabki concrete method ke paas complete code hota hai.",
+       "en": "Abstract method ke paas koi body nahi hoti, jabki concrete method ke paas complete code hota hai."
+      },
+      {
+       "hi": "Abstract method ko child class mein override karna mandatory hai, par concrete method ke liye ye zaroori nahi hai.",
+       "en": "Abstract method ko child class mein override karna mandatory hai, par concrete method ke liye ye zaroori nahi hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "bullets",
+     "title": "Common Mistakes to Avoid",
+     "bullets": [
+      "Adding body to abstract method",
+      "Forgetting abstract keyword in class",
+      "Trying to instantiate abstract class directly",
+      "Not overriding all abstract methods"
+     ],
+     "say": [
+      {
+       "hi": "Fresher developers aksar kuch common galtiyan karte hain jinhe humein avoid karna chahiye.",
+       "en": "Fresher developers aksar kuch common galtiyan karte hain jinhe humein avoid karna chahiye."
+      },
+      {
+       "hi": "Phli galti ye hoti hai ki developers abstract method ke aage curly braces laga dete hain.",
+       "en": "Phli galti ye hoti hai ki developers abstract method ke aage curly braces laga dete hain."
+      },
+      {
+       "hi": "Doosri galti ye hoti hai ki abstract class ka object new keyword use karke directly banane ki koshish karte hain.",
+       "en": "Doosri galti ye hoti hai ki abstract class ka object new keyword use karke directly banane ki koshish karte hain."
+      },
+      {
+       "hi": "Yeh dono hi cases mein Java compiler error throw karega aur code compile nahi hoga.",
+       "en": "Yeh dono hi cases mein Java compiler error throw karega aur code compile nahi hoga."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### Abstract Methods in Java (Week 2, Day 12)\n\n#### 1. Kyun Zaroori Hai? (Real Problem)\nJab aap ek enterprise application jaise UPI gateway ya Zomato payment system banate hain, toh multiple vendors (HDFC, SBI, ICICI) ko integrate karna padta hai. Client code ko ek standard contract chahiye hota hai bina implementation details jaane.\n\n#### 2. Kya Hai? (Definition & Rules)\nAn **abstract method** is a method that is declared without an implementation (without braces, followed by a semicolon).\n- Must use the `abstract` keyword.\n- The containing class must also be declared `abstract`.\n- Subclasses **must** override all abstract methods unless the subclass itself is abstract.\n\n#### 3. Kaise Likhein? (Code Example)\n```java\nabstract class UPIProcessor {\n    abstract void processPayment(double amount);\n    \n    public void showLog() {\n        System.out.println(\"Logging transaction...\");\n    }\n}\n\nclass HDFCPayment extends UPIProcessor {\n    @Override\n    void processPayment(double amount) {\n        System.out.println(\"HDFC processing: \" + amount);\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        UPIProcessor upi = new HDFCPayment();\n        upi.processPayment(500.0);\n    }\n}\n```\n\n#### Setup & Execution Commands (Windows & Linux)\n```bash\njavac Main.java\njava Main\n```\n\n#### Output\n```text\nLogging transaction...\nHDFC processing: 500.0\n```\n\n#### Common Galti\n- **Galti:** Adding curly braces `{}` to an abstract method.\n- **Sahi Tarika:** Abstract methods must end with a semicolon `;` and have no body.\n\n#### Interview Mein Kaise Poocha Jaata Hai\n- **Question:** Can we have an abstract method inside a concrete (non-abstract) class?\n- **Answer:** No. If a class contains even a single abstract method, the class itself must be declared as `abstract`. Otherwise, the compiler will throw a compilation error."
+  },
+  {
+   "point": "interface, default aur static methods",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Interface Kyun Chahiye",
+     "bullets": [
+      "Multiple inheritance support nahi milti Java mein",
+      "Strict contract define karna hota hai classes ke liye",
+      "Loose coupling maintain karna zaroori hai architecture mein"
+     ],
+     "say": [
+      {
+       "hi": "Java mein multiple inheritance class ke through allow nahi hoti.",
+       "en": "Java mein multiple inheritance class ke through allow nahi hoti."
+      },
+      {
+       "hi": "Is problem ko solve karne ke liye interface ka use hota hai.",
+       "en": "Is problem ko solve karne ke liye interface ka use hota hai."
+      },
+      {
+       "hi": "Interface ek contract hai jo batata hai kya karna hai.",
+       "en": "Interface ek contract hai jo batata hai kya karna hai."
+      },
+      {
+       "hi": "Isse hamari classes mein loose coupling milti hai.",
+       "en": "Isse hamari classes mein loose coupling milti hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "flow",
+     "title": "Interface Flow",
+     "steps": [
+      "Define Interface",
+      "Implement in Class",
+      "Override Methods",
+      "Run Object"
+     ],
+     "say": [
+      {
+       "hi": "Sabse pehle ek interface keyword ke sath banate hain.",
+       "en": "Sabse pehle ek interface keyword ke sath banate hain."
+      },
+      {
+       "hi": "Fir implements keyword use karke class banate hain.",
+       "en": "Fir implements keyword use karke class banate hain."
+      },
+      {
+       "hi": "Class ke andar saare abstract methods ko override karna padta hai.",
+       "en": "Class ke andar saare abstract methods ko override karna padta hai."
+      },
+      {
+       "hi": "Last mein object create karke methods call karte hain.",
+       "en": "Last mein object create karke methods call karte hain."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Interface Basic Code",
+     "lang": "java",
+     "code": "interface PaymentGateway {\n    void processPayment(double amount);\n}\nclass UPIPayment implements PaymentGateway {\n    public void processPayment(double amount) {\n        System.out.println(\"Paid via UPI: \" + amount);\n    }\n}\npublic class Main {\n    public static void main(String[] args) {\n        PaymentGateway pg = new UPIPayment();\n        pg.processPayment(500.0);\n    }\n}",
+     "output": "Paid via UPI: 500.0",
+     "say": [
+      {
+       "hi": "Yahan PaymentGateway ek interface hai jisme processPayment method hai.",
+       "en": "Yahan PaymentGateway ek interface hai jisme processPayment method hai."
+      },
+      {
+       "hi": "UPIPayment class is interface ko implement kar rahi hai.",
+       "en": "UPIPayment class is interface ko implement kar rahi hai."
+      },
+      {
+       "hi": "Maine public keyword use kiya hai kyunki interface methods public hote hain.",
+       "en": "Maine public keyword use kiya hai kyunki interface methods public hote hain."
+      },
+      {
+       "hi": "Main method mein polymorphism ka use karke object banaya hai.",
+       "en": "Main method mein polymorphism ka use karke object banaya hai."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Default Methods Kyun",
+     "bullets": [
+      "Old interfaces mein naye methods add karna",
+      "Existing implementing classes ko break na karna",
+      "Optional behavior provide karna classes ke liye"
+     ],
+     "say": [
+      {
+       "hi": "Agar purane interface mein naya method add karein toh sab classes toot jayengi.",
+       "en": "Agar purane interface mein naya method add karein toh sab classes toot jayengi."
+      },
+      {
+       "hi": "Is problem ko solve karne ke liye Java 8 mein default methods aaye.",
+       "en": "Is problem ko solve karne ke liye Java 8 mein default methods aaye."
+      },
+      {
+       "hi": "Default methods ki body hoti hai interface ke andar hi.",
+       "en": "Default methods ki body hoti hai interface ke andar hi."
+      },
+      {
+       "hi": "Implementing class ke liye yeh optional hote hain override karna.",
+       "en": "Implementing class ke liye yeh optional hote hain override karna."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Default Method Code",
+     "lang": "java",
+     "code": "interface Logger {\n    void log(String msg);\n    default void logError(String err) {\n        System.out.println(\"ERROR: \" + err);\n    }\n}\nclass FileLogger implements Logger {\n    public void log(String msg) {\n        System.out.println(\"File: \" + msg);\n    }\n}\npublic class Test {\n    public static void main(String[] args) {\n        Logger l = new FileLogger();\n        l.logError(\"DB Down\");\n    }\n}",
+     "output": "ERROR: DB Down",
+     "say": [
+      {
+       "hi": "Logger interface mein ek log method hai aur ek logError default method hai.",
+       "en": "Logger interface mein ek log method hai aur ek logError default method hai."
+      },
+      {
+       "hi": "FileLogger class ne sirf log method ko implement kiya hai.",
+       "en": "FileLogger class ne sirf log method ko implement kiya hai."
+      },
+      {
+       "hi": "Maine logError ko implement nahi kiya fir bhi call kar pa rahe hain.",
+       "en": "Maine logError ko implement nahi kiya fir bhi call kar pa rahe hain."
+      },
+      {
+       "hi": "Yahi fayda hai default methods ka Java 8 ke baad.",
+       "en": "Yahi fayda hai default methods ka Java 8 ke baad."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Static Methods in Interface",
+     "bullets": [
+      "Utility methods interface ke andar rakhna",
+      "Object banaye bina direct interface name se call",
+      "Overriding allow nahi hoti static methods mein"
+     ],
+     "say": [
+      {
+       "hi": "Java 8 se hum interfaces mein static methods bhi likh sakte hain.",
+       "en": "Java 8 se hum interfaces mein static methods bhi likh sakte hain."
+      },
+      {
+       "hi": "Inhe call karne ke liye kisi object ki zaroorat nahi padti.",
+       "en": "Inhe call karne ke liye kisi object ki zaroorat nahi padti."
+      },
+      {
+       "hi": "Interface name ke sath dot laga kar seedha call karte hain.",
+       "en": "Interface name ke sath dot laga kar seedha call karte hain."
+      },
+      {
+       "hi": "Yeh helper ya utility functions ke liye best hote hain.",
+       "en": "Yeh helper ya utility functions ke liye best hote hain."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Static Method Code",
+     "lang": "java",
+     "code": "interface Validator {\n    boolean validate(String data);\n    static boolean checkNull(String data) {\n        return data != null;\n    }\n}\nclass UserValidator implements Validator {\n    public boolean validate(String data) {\n        return !data.isEmpty();\n    }\n}\npublic class MainApp {\n    public static void main(String[] args) {\n        boolean res = Validator.checkNull(\"DevDhaaba\");\n        System.out.println(res);\n    }\n}",
+     "output": "true",
+     "say": [
+      {
+       "hi": "Validator interface ke andar checkNull ek static method hai.",
+       "en": "Validator interface ke andar checkNull ek static method hai."
+      },
+      {
+       "hi": "UserValidator class ne validate method ko override kiya hai.",
+       "en": "UserValidator class ne validate method ko override kiya hai."
+      },
+      {
+       "hi": "Main method mein maine Validator.checkNull call kiya hai.",
+       "en": "Main method mein maine Validator.checkNull call kiya hai."
+      },
+      {
+       "hi": "Output true aaya hai kyunki string null nahi hai.",
+       "en": "Output true aaya hai kyunki string null nahi hai."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Default vs Static",
+     "left": {
+      "head": "Default Method",
+      "items": [
+       "Belongs to object instance",
+       "Can be overridden in class",
+       "Called via object reference"
+      ]
+     },
+     "right": {
+      "head": "Static Method",
+      "items": [
+       "Belongs to interface itself",
+       "Cannot be overridden in class",
+       "Called via Interface name"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Default method object ke instance se call hota hai aur override ho sakta hai.",
+       "en": "Default method object ke instance se call hota hai aur override ho sakta hai."
+      },
+      {
+       "hi": "Static method interface name se call hota hai aur override nahi ho sakta.",
+       "en": "Static method interface name se call hota hai aur override nahi ho sakta."
+      },
+      {
+       "hi": "Dono ko Java 8 mein introduce kiya gaya tha backwards compatibility ke liye.",
+       "en": "Dono ko Java 8 mein introduce kiya gaya تھا۔ backwards compatibility ke liye."
+      },
+      {
+       "hi": "Inhe dhyan se use karo apne backend architecture design karte waqt.",
+       "en": "Inhe dhyan se use karo apne backend architecture design karte waqt."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### Day 12: Interface, Default aur Static Methods\n\n### 1. Kyun?\nJab hume multiple inheritance achieve karni ho aur ek strict contract define karna ho classes ke liye, tab interfaces use hote hain. Java 8 se pehle interfaces mein sirf abstract methods hote the, jisse agar naya method add karna pade toh saari implementing classes toot jaati thin. Is problem ko fix karne ke liye Java 8 mein default aur static methods introduce kiye gaye.\n\n### 2. Kya?\n- **Interface**: Ek blueprint hai class ka jo sirf public abstract methods (by default) aur public static final variables rakhta hai.\n- **Default Methods**: Interface ke andar aise methods hote hain jinki body hoti hai aur keyword `default` se start hote hain. Yeh implementing classes ke liye optional hote hain override karna.\n- **Static Methods**: Interface ke andar utility methods hote hain jo `static` keyword se define hote hain aur inhe directly Interface name se call kiya jata hai.\n\n### 3. Kaise? (Code Example)\n```java\ninterface PaymentGateway {\n    void processPayment(double amount);\n    \n    default void printReceipt() {\n        System.out.println(\"Printing generic receipt...\");\n    }\n    \n    static void showGatewayInfo() {\n        System.out.println(\"Secure Payment Gateway v1.0\");\n    }\n}\n\nclass UPIPayment implements PaymentGateway {\n    public void processPayment(double amount) {\n        System.out.println(\"Paid via UPI: \" + amount);\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        PaymentGateway.showGatewayInfo(); // Static method call\n        \n        PaymentGateway pg = new UPIPayment();\n        pg.processPayment(500.0);\n        pg.printReceipt(); // Default method call\n    }\n}\n```\n\n### Setup Commands (Windows / Linux)\n```bash\njavac Main.java\njava Main\n```\n\n### Terminal Output\n```text\nSecure Payment Gateway v1.0\nPaid via UPI: 500.0\nPrinting generic receipt...\n```\n\n### Common Galti\nInterface ke default methods ko override karte waqt `default` keyword use nahi karna hota. Class ke andar sirf method signature likh kar body deni hoti hai.\n\n### Interview Mein\nInterviewer pooch sakta hai: \"Java 8 mein default methods kyun introduce kiye gaye jabki hum abstract class use kar sakte the?\" \nJawab: \"Kyunki Java multiple class inheritance support nahi karta. Agar hume kisi existing interface mein naya method add karna ho bina saari implementing classes ko break kiye, toh default methods ka use hota hai.\""
+  },
+  {
+   "point": "multiple inheritance interface se",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Multiple Inheritance Problem",
+     "bullets": [
+      "Diamond problem in Java",
+      "Two parent classes conflict",
+      "Compiler confusion on method body",
+      "Classes support single inheritance only"
+     ],
+     "say": [
+      {
+       "hi": "Java mein multiple inheritance classes ke sath allow kyun nahi hai?",
+       "en": "Java mein multiple inheritance classes ke sath allow kyun nahi hai?"
+      },
+      {
+       "hi": "Kyunki agar do parent mein same method ho, to JVM confuse ho jata hai.",
+       "en": "Kyunki agar do parent mein same method ho, to JVM confuse ho jata hai."
+      },
+      {
+       "hi": "Isse diamond problem kehte hain jo runtime par ambiguity create karti hai.",
+       "en": "Isse diamond problem kehte hain jo runtime par ambiguity create karti hai."
+      },
+      {
+       "hi": "Isiliye Java ne classes ke liye multiple inheritance ko seedhe block kar diya.",
+       "en": "Isiliye Java ne classes ke liye multiple inheritance ko seedhe block kar diya."
+      },
+      {
+       "hi": "Lekin business logic mein hamein ek se zyada behaviors inherit karne padte hain.",
+       "en": "Lekin business logic mein hamein ek se zyada behaviors inherit karne padte hain."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Interface Multiple Inheritance",
+     "lang": "java",
+     "code": "interface Printable {\n    void print();\n}\ninterface Scannable {\n    void scan();\n}\nclass Machine implements Printable, Scannable {\n    public void print() {\n        System.out.println(\"Printing...\");\n    }\n    public void scan() {\n        System.out.println(\"Scanning...\");\n    }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Machine m = new Machine();\n        m.print();\n        m.scan();\n    }\n}",
+     "output": "Printing...\nScanning...",
+     "say": [
+      {
+       "hi": "Yahan humne do alag interfaces banaye hain, Printable aur Scannable.",
+       "en": "Yahan humne do alag interfaces banaye hain, Printable aur Scannable."
+      },
+      {
+       "hi": "Machine class in dono interfaces ko implements keyword se inherit karti hai.",
+       "en": "Machine class in dono interfaces ko implements keyword se inherit karti hai."
+      },
+      {
+       "hi": "Kyunki interfaces mein method bodies nahi hoti, koi ambiguity nahi bachti.",
+       "en": "Kyunki interfaces mein method bodies nahi hoti, koi ambiguity nahi bachti."
+      },
+      {
+       "hi": "Machine ko dono methods print aur scan ka apna implementation dena padta hai.",
+       "en": "Machine ko dono methods print aur scan ka apna implementation dena padta hai."
+      },
+      {
+       "hi": "Jab hum Main class chalate hain, to output mein dono methods run hote hain.",
+       "en": "Jab hum Main class chalate hain, to output mein dono methods run hote hain."
+      }
+     ]
+    },
+    {
+     "type": "flow",
+     "title": "Interface Resolution Flow",
+     "steps": [
+      "Multiple Interfaces",
+      "Implements Keyword",
+      "Mandatory Override",
+      "Safe Execution"
+     ],
+     "say": [
+      {
+       "hi": "Yeh flow dekho ki kaise Java multiple inheritance ko safely handle karta hai.",
+       "en": "Yeh flow dekho ki kaise Java multiple inheritance ko safely handle karta hai."
+      },
+      {
+       "hi": "Pehle tum kitne bhi interfaces comma laga kar implement kar sakte ho.",
+       "en": "Pehle tum kitne bhi interfaces comma laga kar implement kar sakte ho."
+      },
+      {
+       "hi": "Fir compiler check karta hai ki saare abstract methods override hue hain ya nahi.",
+       "en": "Fir compiler check karta hai ki saare abstract methods override hue hain ya nahi."
+      },
+      {
+       "hi": "Agar sabhi methods defined hain, tab code successfully compile aur run hota hai.",
+       "en": "Agar sabhi methods defined hain, tab code successfully compile aur run hota hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "compare",
+     "title": "Class vs Interface Inheritance",
+     "left": {
+      "head": "Class Inheritance",
+      "items": [
+       "Extends keyword used",
+       "Single parent only",
+       "State and behavior both",
+       "Diamond problem exists"
+      ]
+     },
+     "right": {
+      "head": "Interface Inheritance",
+      "items": [
+       "Implements keyword used",
+       "Multiple parents allowed",
+       "Only behavior contract",
+       "No diamond ambiguity"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Ab comparison dekho class inheritance aur interface inheritance ke beech mein.",
+       "en": "Ab comparison dekho class inheritance aur interface inheritance ke beech mein."
+      },
+      {
+       "hi": "Class ke sath extends use hota hai aur sirf ek hi parent allowed hai.",
+       "en": "Class ke sath extends use hota hai aur sirf ek hi parent allowed hai."
+      },
+      {
+       "hi": "Wahi interface ke sath implements use hota hai aur multiple parents allowed hain.",
+       "en": "Wahi interface ke sath implements use hota hai aur multiple parents allowed hain."
+      },
+      {
+       "hi": "Isse hum Java mein multiple inheritance ki limitation ko overcome kar paate hain.",
+       "en": "Isse hum Java mein multiple inheritance ki limitation ko overcome kar paate hain."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Default Method Conflict",
+     "lang": "java",
+     "code": "interface A {\n    default void show() {\n        System.out.println(\"A\");\n    }\n}\ninterface B {\n    default void show() {\n        System.out.println(\"B\");\n    }\n}\nclass Test implements A, B {\n    public void show() {\n        A.super.show();\n    }\n}\npublic class Main {\n    public static void main(String[] args) {\n        new Test().show();\n    }\n}",
+     "output": "A",
+     "say": [
+      {
+       "hi": "Agar do interfaces mein same default method ho toh kya hoga?",
+       "en": "Agar do interfaces mein same default method ho toh kya hoga?"
+      },
+      {
+       "hi": "Java compiler yahan error dega jab tak tum khud decide na karo.",
+       "en": "Java compiler yahan error dega jab tak tum khud decide na karo."
+      },
+      {
+       "hi": "Test class mein humein show method ko explicitly override karna padta hai.",
+       "en": "Test class mein humein show method ko explicitly override karna padta hai."
+      },
+      {
+       "hi": "A.super.show() likh kar hum batate hain ki kis interface ka method chalana hai.",
+       "en": "A.super.show() likh kar hum batate hain ki kis interface ka method chalana hai."
+      },
+      {
+       "hi": "Is tarah hum default method conflicts ko aasani se resolve kar sakte hain.",
+       "en": "Is tarah hum default method conflicts ko aasani se resolve kar sakte hain."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Real World UPI Example",
+     "bullets": [
+      "Payment interface contract",
+      "Notification interface contract",
+      "UpiApp implements both interfaces",
+      "Zero ambiguity in execution"
+     ],
+     "say": [
+      {
+       "hi": "Real world mein UPI app ka example lo jo payment aur alert dono bhejta hai.",
+       "en": "Real world mein UPI app ka example lo jo payment aur alert dono bhejta hai."
+      },
+      {
+       "hi": "UpiApp class Payable aur Notifiable dono interfaces ko implement karti hai.",
+       "en": "UpiApp class Payable aur Notifiable dono interfaces ko implement karti hai."
+      },
+      {
+       "hi": "Dono interfaces ke methods ko class apne andar define karti hai.",
+       "en": "Dono interfaces ke methods ko class apne andar define karti hai."
+      },
+      {
+       "hi": "Yahi tarika enterprise applications mein multiple behaviors ko jodne ke liye use hota hai.",
+       "en": "Yahi tarika enterprise applications mein multiple behaviors ko jodne ke liye use hota hai."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### Multiple Inheritance via Interfaces in Java\n\n#### Kyun (Real Problem)\nJava does not support multiple class inheritance to avoid the Diamond Problem (ambiguity when two parent classes have the same method). However, enterprise apps often require objects to exhibit multiple distinct behaviors (e.g., an object that is both `Serializable` and `Cloneable`).\n\n#### Kya (Definition)\nAn interface allows Java to achieve multiple inheritance safely. Since interfaces only contain method signatures (or default methods with strict resolution rules), there is no ambiguity about state or conflicting method execution logic.\n\n#### Kaise (Code Implementation)\n```java\ninterface Printable {\n    void print();\n}\n\ninterface Scannable {\n    void scan();\n}\n\nclass Machine implements Printable, Scannable {\n    public void print() {\n        System.out.println(\"Printing document...\");\n    }\n    \n    public void scan() {\n        System.out.println(\"Scanning document...\");\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Machine m = new Machine();\n        m.print();\n        m.scan();\n    }\n}\n```\n\n#### Setup & Execution Commands (Windows / Linux)\n```bash\njavac Main.java\njava Main\n```\n\n#### Common Galti\nBhool jana ki agar do interfaces mein same default method hai, toh implementing class ko use override karna hi padega, warna compile-time error aayegi (`class inherits unrelated defaults`).\n\n#### Interview Mein Kaise Poocha Jaata Hai\nQ: \"Jab Java multiple class inheritance allow nahi karta, toh multiple behaviors kaise achieve karte hain?\"\nAnswer: \"Interfaces ke zariye. Ek class multiple interfaces ko implement kar sakti hai bina kisi diamond problem ke, kyunki interfaces state (instance variables) nahi rakhte aur Java 8 ke baad default method conflicts ko explicitly resolve karne ka rule deta hai.\""
+  },
+  {
+   "point": "kab abstract class, kab interface",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Decision Matrix for Abstraction",
+     "bullets": [
+      "Choose abstract class for IS-A relation",
+      "Choose interface for behavior contracts",
+      "Abstract class shares common code state",
+      "Interface defines behavior across hierarchies"
+     ],
+     "say": [
+      {
+       "hi": "UPI payment system mein, jab hume common code share karna hota hai, tab hum abstract class use karte hain.",
+       "en": "UPI payment system mein, jab hume common code share karna hota hai, tab hum abstract class use karte hain."
+      },
+      {
+       "hi": "Lekin jab alag alag classes ko ek jaisa behavior dena ho, toh hum interface use karte hain.",
+       "en": "Lekin jab alag alag classes ko ek jaisa behavior dena ho, toh hum interface use karte hain."
+      },
+      {
+       "hi": "Yahi sabse bada decision point hai ek Senior Java Backend Developer ke liye.",
+       "en": "Yahi sabse bada decision point hai ek Senior Java Backend Developer ke liye."
+      },
+      {
+       "hi": "Chalo ek table se samajhte hain ki kab kisko chunna chahiye production code mein.",
+       "en": "Chalo ek table se samajhte hain ki kab kisko chunna chahiye production code mein."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "compare",
+     "title": "Abstract Class vs Interface Selection",
+     "left": {
+      "head": "Abstract Class",
+      "items": [
+       "Share code implementation",
+       "Have instance variables",
+       "IS-A relationship",
+       "Single inheritance only"
+      ]
+     },
+     "right": {
+      "head": "Interface",
+      "items": [
+       "Define strict behavior contracts",
+       "Only public static final fields",
+       "CAN-DO relationship",
+       "Multiple inheritance supported"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Left side mein abstract class hai, jahan state aur shared code hota hai.",
+       "en": "Left side mein abstract class hai, jahan state aur shared code hota hai."
+      },
+      {
+       "hi": "Jaise UPI transaction ki common id aur logging mechanism, jo sabhi payments mein chalegi.",
+       "en": "Jaise UPI transaction ki common id aur logging mechanism, jo sabhi payments mein chalegi."
+      },
+      {
+       "hi": "Right side mein interface hai, jo sirf contract deta hai jaise NotificationService.",
+       "en": "Right side mein interface hai, jo sirf contract deta hai jaise NotificationService."
+      },
+      {
+       "hi": "Isse hum multiple behaviors ek hi class mein implement kar sakte hain bina kisi dikkat ke.",
+       "en": "Isse hum multiple behaviors ek hi class mein implement kar sakte hain bina kisi dikkat ke."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "flow",
+     "title": "UPI Design Decision Flow",
+     "steps": [
+      "Identify Common State",
+      "Check Code Sharing",
+      "Need Multiple Inheritance",
+      "Finalize Architecture"
+     ],
+     "say": [
+      {
+       "hi": "System design karte waqt is flow ko follow karna hota hai har baar.",
+       "en": "System design karte waqt is flow ko follow karna hota hai har baar."
+      },
+      {
+       "hi": "Pehle dekho ki kya classes mein koi common state ya variables share karne hain.",
+       "en": "Pehle dekho ki kya classes mein koi common state ya variables share karne hain."
+      },
+      {
+       "hi": "Agar haan, toh abstract class banao. Agar nahi aur sirf behavior chahiye, toh interface lo.",
+       "en": "Agar haan, toh abstract class banao. Agar nahi aur sirf behavior chahiye, toh interface lo."
+      },
+      {
+       "hi": "Aur agar future mein multiple inheritance ki zaroorat pade, tab interface hi bachata hai.",
+       "en": "Aur agar future mein multiple inheritance ki zaroorat pade, tab interface hi bachata hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "UpiProcessor.java",
+     "lang": "java",
+     "code": "abstract class UpiProcessor {\n    protected String transactionId;\n    public UpiProcessor(String id) {\n        this.transactionId = id;\n    }\n    public abstract void executePayment();\n    public void logTransaction() {\n        System.out.println(\"Log ID: \" + transactionId);\n    }\n}\npublic class Main extends UpiProcessor {\n    public Main(String id) { super(id); }\n    public void executePayment() { System.out.println(\"Paid\"); }\n    public static void main(String[] args) {\n        Main m = new Main(\"UPI123\");\n        m.logTransaction();\n        m.executePayment();\n    }\n}",
+     "output": "Log ID: UPI123\nPaid",
+     "say": [
+      {
+       "hi": "Yeh dekho ek real UPI abstract class code Java mein jo compile hota hai.",
+       "en": "Yeh dekho ek real UPI abstract class code Java mein jo compile hota hai."
+      },
+      {
+       "hi": "Yahan transactionId field aur constructor hai jo subclasses use karti hain.",
+       "en": "Yahan transactionId field aur constructor hai jo subclasses use karti hain."
+      },
+      {
+       "hi": "logTransaction method ka concrete code hai, jo sabhi ke liye common hai.",
+       "en": "logTransaction method ka concrete code hai, jo sabhi ke liye common hai."
+      },
+      {
+       "hi": "Lekin executePayment abstract hai, jise child class ko apne hisaab se likhna hoga.",
+       "en": "Lekin executePayment abstract hai, jise child class ko apne hisaab se likhna hoga."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "NotificationService.java",
+     "lang": "java",
+     "code": "public interface NotificationService {\n    void sendAlert(String message);\n    default void logAudit() {\n        System.out.println(\"Audit logged\");\n    }\n}",
+     "output": "Interface ready",
+     "say": [
+      {
+       "hi": "Ab dekho ek interface jo sirf behavior ka contract define karta hai.",
+       "en": "Ab dekho ek interface jo sirf behavior ka contract define karta hai."
+      },
+      {
+       "hi": "Yahan sendAlert ek abstract method hai jiska koi body nahi hai.",
+       "en": "Yahan sendAlert ek abstract method hai jiska koi body nahi hai."
+      },
+      {
+       "hi": "Aur logAudit ek default method hai jo Java 8 ke baad allowed hai.",
+       "en": "Aur logAudit ek default method hai jo Java 8 ke baad allowed hai."
+      },
+      {
+       "hi": "Isse bina existing code tode hum naye features add kar sakte hain production mein.",
+       "en": "Isse bina existing code tode hum naye features add kar sakte hain production mein."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "CompileAndRunTest.sh",
+     "lang": "bash",
+     "code": "javac UpiProcessor.java NotificationService.java\njava UpiProcessor",
+     "output": "Error: UpiProcessor is abstract; cannot be instantiated",
+     "say": [
+      {
+       "hi": "Terminal par jab hum javac chalate hain, toh Java compiler code check karta hai.",
+       "en": "Terminal par jab hum javac chalate hain, toh Java compiler code check karta hai."
+      },
+      {
+       "hi": "Agar hum abstract class ka direct object banane ki koshish karenge, toh error aayega.",
+       "en": "Agar hum abstract class ka direct object banane ki koshish karenge, toh error aayega."
+      },
+      {
+       "hi": "Output mein साफ dikh raha hai ki abstract class ko instantiate nahi kiya ja sakta.",
+       "en": "Output mein saaf dikh raha hai ki abstract class ko instantiate nahi kiya ja sakta."
+      },
+      {
+       "hi": "Isliye hume hamesha child class ka sahara lena padta hai execution ke liye.",
+       "en": "Isliye hume hamesha child class ka sahara lena padta hai execution for."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Common Mistake & Interview Tip",
+     "bullets": [
+      "Mistake: Using interface when state needed",
+      "Mistake: Overusing default methods everywhere",
+      "Interview: Abstract class vs Interface in Java 8+",
+      "Interview: When to use abstract class over interface"
+     ],
+     "say": [
+      {
+       "hi": "Developer ki sabse badi galti yeh hoti hai ki wo interface mein state rakhne ki koshish karte hain.",
+       "en": "Developer ki sabse badi galti yeh hoti hai ki wo interface mein state rakhne ki koshish karte hain."
+      },
+      {
+       "hi": " Yaad rakho interface ke variables by default public static final hote hain.",
+       "en": "Yaad rakho interface ke variables by default public static final hote hain."
+      },
+      {
+       "hi": "Interview mein yeh sawal zaroor aata hai ki Java 8 ke baad interface aur abstract class mein kya farq hai.",
+       "en": "Interview mein yeh sawal zaroor aata hai ki Java 8 ke baad interface aur abstract class mein kya farq hai."
+      },
+      {
+       "hi": "Toh jawab dena ki state aur constructors ke liye abstract class, aur behavior contracts ke liye interface.",
+       "en": "Toh jawab dena ki state aur constructors ke liye abstract class, aur behavior contracts ke liye interface."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### Day 12: Abstraction - Kab Abstract Class, Kab Interface\n\nIs lesson mein humne seekha ki production-level Java backend systems mein abstract class aur interface ko kaise choose kiya jata hai.\n\n### Decision Rules for Architecture\n- **Abstract Class:** Use when you have related classes sharing common code state (instance variables) and constructors. (IS-A relationship).\n- **Interface:** Use when unrelated classes need to implement common behavior contracts, or when multiple inheritance of type is required. (CAN-DO relationship).\n\n### Code Example: Abstract Class\n```java\npublic abstract class UpiProcessor {\n    protected String transactionId;\n    public UpiProcessor(String id) {\n        this.transactionId = id;\n    }\n    public abstract void executePayment();\n    public void logTransaction() {\n        System.out.println(\"Log ID: \" + transactionId);\n    }\n}\n```\n\n### Code Example: Interface\n```java\npublic interface NotificationService {\n    void sendAlert(String message);\n    default void logAudit() {\n        System.out.println(\"Audit logged\");\n    }\n}\n```\n\n### Setup Commands\n```bash\n# Compile Java files\njavac UpiProcessor.java NotificationService.java\n\n# Run class\njava UpiProcessor\n```\n\n### Common Galti\nDevelopers aksar interface ke andar instance variables define karne ki koshish karte hain. Yaad rakhein, interface variables hamesha `public static final` hote hain aur unhe modify nahi kiya ja sakta. Agar state maintain karni hai, toh abstract class ka use karein.\n\n### Interview Mein Kaise Poocha Jaata Hai\n**Q:** Java 8 mein default methods aane ke baad interface aur abstract class mein kya antar reh gaya hai?\n**Ans:** Abstract class abhi bhi state (instance variables) aur constructors rakh sakti hai, jabki interface nahi rakh sakta. Interface multiple inheritance allow karta hai, jabki abstract class sirf single inheritance support karti hai."
+  },
+  {
+   "point": "static aur final keyword",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Static Keyword Ki Zaroorat",
+     "bullets": [
+      "Har object ke liye alag memory nahi",
+      "Common data ke liye memory bachao",
+      "Class level variables banao",
+      "Bina object banaye access karo"
+     ],
+     "say": [
+      {
+       "hi": "Aao samjhte hain ki static keyword ki real life mein kya zaroorat padti hai.",
+       "en": "Aao samajhte hain ki static keyword ki real life mein kya zaroorat padti hai."
+      },
+      {
+       "hi": "Agar tum Zomato backend mein UPI transaction handle kar rahe ho.",
+       "en": "Agar tum Zomato backend mein UPI transaction handle kar rahe ho."
+      },
+      {
+       "hi": "Har payment ke liye ek hi payment gateway URL hona chahiye.",
+       "en": "Har payment ke liye ek hi payment gateway URL hona chahiye."
+      },
+      {
+       "hi": "Agar har object mein URL copy hoga, toh memory waste hogi.",
+       "en": "Agar har object mein URL copy hoga, toh memory waste hogi."
+      },
+      {
+       "hi": "Static keyword variables aur methods ko class level par rakh deta hai.",
+       "en": "Static keyword variables aur methods ko class level par rakh deta hai."
+      },
+      {
+       "hi": "Isse poore program mein sirf ek hi copy banti hai.",
+       "en": "Isse poore program mein sirf ek hi copy banti hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Static Variable aur Method Example",
+     "lang": "java",
+     "code": "class UPIPayment {\n    static String gateway = \"NPCI_SERVER\";\n    String transactionId;\n    \n    UPIPayment(String id) {\n        this.transactionId = id;\n    }\n    \n    static void updateGateway(String newGw) {\n        gateway = newGw;\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        System.out.println(UPIPayment.gateway);\n        UPIPayment.updateGateway(\n            \"SECURE_NPCI\"\n        );\n        System.out.println(UPIPayment.gateway);\n    }\n}",
+     "output": "NPCI_SERVER\nSECURE_NPCI",
+     "say": [
+      {
+       "hi": "Yahan code mein gateway variable ke aage static likha hai.",
+       "en": "Yahan code mein gateway variable ke aage static likha hai."
+      },
+      {
+       "hi": "Ye kisi specific object ka nahi, balki UPIPayment class ka hai.",
+       "en": "Ye kisi specific object ka nahi, balki UPIPayment class ka hai."
+      },
+      {
+       "hi": "Main method mein dekho, humne bina object banaye UPIPayment.gateway likha hai.",
+       "en": "Main method mein dekho, humne bina object banaye UPIPayment.gateway likha hai."
+      },
+      {
+       "hi": "updateGateway ek static method hai jo gateway ki value ko badal deta hai.",
+       "en": "updateGateway ek static method hai jo gateway ki value ko badal deta hai."
+      },
+      {
+       "hi": "Terminal par output dekho, pehle NPCI_SERVER aaya phir SECURE_NPCI print hua.",
+       "en": "Terminal par output dekho, pehle NPCI_SERVER aaya phir SECURE_NPCI print hua."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Final Keyword Ki Zaroorat",
+     "bullets": [
+      "Data ko immutable banana zaroori",
+      "Constants values ko protect karna",
+      "Method overriding ko rokna",
+      "Class inheritance ko block karna"
+     ],
+     "say": [
+      {
+       "hi": "Ab baat karte hain final keyword ki, jo Java mein security aur safety deta hai.",
+       "en": "Ab baat karte hain final keyword ki, jo Java mein security aur safety deta hai."
+      },
+      {
+       "hi": "Socho IRCTC app mein train ki maximum seat limit fix honi chahiye.",
+       "en": "Socho IRCTC app mein train ki maximum seat limit fix honi chahiye."
+      },
+      {
+       "hi": "Koi bhi developer galti se bhi us limit ko change na kar sake.",
+       "en": "Koi bhi developer galti se bhi us limit ko change na kar sake."
+      },
+      {
+       "hi": "Final variable ki value ek baar assign hone ke baad badal nahi sakti.",
+       "en": "Final variable ki value ek baar assign hone ke baad badal nahi sakti."
+      },
+      {
+       "hi": "Agar koi override karne ki koshish karega toh compiler error dega.",
+       "en": "Agar koi override karne ki koshish karega toh compiler error dega."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Final Variable aur Method Example",
+     "lang": "java",
+     "code": "class TrainBooking {\n    final int MAX_SEATS = 72;\n    \n    final void calculateFare() {\n        System.out.println(\"Base fare\");\n    }\n}\n\nclass TatkalBooking extends TrainBooking {\n    void bookTicket() {\n        System.out.println(\"Booking\");\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        TrainBooking t = new TrainBooking();\n        System.out.println(t.MAX_SEATS);\n    }\n}",
+     "output": "72",
+     "say": [
+      {
+       "hi": "Is code mein MAX_SEATS variable ko final banaya gaya hai.",
+       "en": "Is code mein MAX_SEATS variable ko final banaya gaya hai."
+      },
+      {
+       "hi": "Iska matlab hai ki ab MAX_SEATS ki value kabhi change nahi ho sakti.",
+       "en": "Iska matlab hai ki ab MAX_SEATS ki value kabhi change nahi ho sakti."
+      },
+      {
+       "hi": "calculateFare method ke aage final likha hai taaki sub class ise override na kare.",
+       "en": "calculateFare method ke aage final likha hai taaki sub class ise override na kare."
+      },
+      {
+       "hi": "Agar TatkalBooking class is method ko override karegi toh error aayega.",
+       "en": "Agar TatkalBooking class is method ko override karegi toh error aayega."
+      },
+      {
+       "hi": "Terminal mein program successfully run hokar 72 print kar raha hai.",
+       "en": "Terminal mein program successfully run hokar 72 print kar raha hai."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Static vs Final Comparison",
+     "left": {
+      "head": "Static Keyword",
+      "items": [
+       "Class level memory allocation",
+       "Shared across all objects",
+       "Can be modified anytime",
+       "Accessed using class name"
+      ]
+     },
+     "right": {
+      "head": "Final Keyword",
+      "items": [
+       "Constant value assignment",
+       "Cannot be changed once set",
+       "Prevents method overriding",
+       "Prevents class inheritance"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Chaliye ab static aur final keyword ka seedha comparison samajhte hain.",
+       "en": "Chaliye ab static aur final keyword ka seedha comparison samajhte hain."
+      },
+      {
+       "hi": "Static ka matlab hai shared memory jo sabhi objects ke liye ek jaisi ho.",
+       "en": "Static ka matlab hai shared memory jo sabhi objects ke liye ek jaisi ho."
+      },
+      {
+       "hi": "Final ka matlab hai constant jo ek baar ban gaya toh badal nahi sakta.",
+       "en": "Final ka matlab hai constant jo ek baar ban gaya toh badal nahi sakta."
+      },
+      {
+       "hi": "Dono ko mila kar static final constants bhi banaye jaate hain Java mein.",
+       "en": "Dono ko mila kar static final constants bhi banaye jaate hain Java mein."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "bullets",
+     "title": "Common Galti Aur Interview Tip",
+     "bullets": [
+      "Static method se non-static variable access mat karo",
+      "Final reference ka internal data badal sakta hai",
+      "Interview mein memory allocation zaroor samjhayein",
+      "Static polimorphism nahi support karta yaad rakhein"
+     ],
+     "say": [
+      {
+       "hi": "Ab dekhte hain ki developers kya common galtiyan karte hain.",
+       "en": "Ab dekhte hain ki developers kya common galtiyan karte hain."
+      },
+      {
+       "hi": "Pehli galti: static method ke andar non-static variable ko access karne ki koshish karna.",
+       "en": "Pehli galti: static method ke andar non-static variable ko access karne ki koshish karna."
+      },
+      {
+       "hi": "Kyunki static ko object ki zaroorat nahi hoti, par non-static ko hoti hai.",
+       "en": "Kyunki static ko object ki zaroorat nahi hoti, par non-static ko hoti hai."
+      },
+      {
+       "hi": "Interview mein aksar pucha jata hai ki kya final object ko modify kar sakte hain.",
+       "en": "Interview mein aksar pucha jata hai ki kya final object ko modify kar sakte hain."
+      },
+      {
+       "hi": "Jawab hai: reference variable change nahi hoga, par object ke andar ka data badal sakta hai.",
+       "en": "Jawab hai: reference variable change nahi hoga, par object ke andar ka data badal sakta hai."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### Static aur Final Keyword Notes\n\n#### 1. Kyun Zaroori Hai?\n- **Static:** Memory optimization ke liye. Jab ek hi data saare objects ke liye common ho (jaise database URL, config settings), toh har object ke liye alag memory allocate karne ka koi fayda nahi.\n- **Final:** Data security aur immutability ke liye. Jab kisi variable ki value poore program mein fix rakhni ho (jaise tax percentage, max retry count), tab final use hota hai.\n\n#### 2. Kya Hai?\n- **Static:** Class-level keyword jo variables aur methods ko bind karta hai.\n- **Final:** Restriction keyword jo variables ko constant, methods ko non-overridable, aur classes ko non-inheritable banata hai.\n\n#### 3. Kaise Use Karein (Code Example)\n```java\nclass DatabaseConfig {\n    static String url = \"jdbc:mysql://localhost:3306/zomato\";\n    final int TIMEOUT = 5000;\n    \n    static void printUrl() {\n        System.out.println(url);\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        DatabaseConfig.printUrl();\n        DatabaseConfig.url = \"jdbc:mysql://localhost:3306/swiggy\";\n        DatabaseConfig.printUrl();\n    }\n}\n```\n\n#### 4. Setup Commands\n```bash\njavac Main.java\njava Main\n```\n\n#### 5. Common Galti\n- Static method ke andar `this` ya `super` keyword use nahi kiya ja sakta kyunki `this` current object ko point karta hai aur static ka object se koi lena-dena nahi hota.\n\n#### 6. Interview Mein Kaise Poocha Jaata Hai\n- **Q:** Kya hum static method ko override kar sakte hain?\n- **A:** Nahi, static methods compile-time polymorphism (method hiding) follow karte hain, runtime polymorphism (overriding) nahi."
+  },
+  {
+   "point": "equals() aur hashCode() contract",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "equals() aur hashCode() Contract",
+     "bullets": [
+      "Objects equality rule",
+      "Contract definition",
+      "HashMap performance",
+      "Java rules"
+     ],
+     "say": [
+      {
+       "hi": "equals() aur hashCode() ka contract Java backend development mein bahut bada topic hai.",
+       "en": "Equals and hashCode contract is a very big topic in Java backend development."
+      },
+      {
+       "hi": "Jab tum UPI transactions ya Zomato orders ko HashMap mein store karte ho, ye contract kaam aata hai.",
+       "en": "When you store UPI transactions or Zomato orders in a HashMap, this contract is used."
+      },
+      {
+       "hi": "Agar tumne ye contract tod diya, toh database queries aur caching me bugs aayenge.",
+       "en": "If you break this contract, bugs will come in database queries and caching."
+      },
+      {
+       "hi": "Aaj hum samjhenge ki ye dono methods aapas mein kaise jude hue hain.",
+       "en": "Today we will understand how these two methods are connected to each other."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "compare",
+     "title": "equals() vs hashCode()",
+     "left": {
+      "head": "equals()",
+      "items": [
+       "Compares object state",
+       "Returns boolean",
+       "Logical equality check"
+      ]
+     },
+     "right": {
+      "head": "hashCode()",
+      "items": [
+       "Returns integer value",
+       "Bucket location helper",
+       "Memory address based"
+      ]
+     },
+     "say": [
+      {
+       "hi": "equals() method ye check karta hai ki do objects ka data same hai ya nahi.",
+       "en": "The equals method checks whether the data of two objects is same or not."
+      },
+      {
+       "hi": "Wahin hashCode() ek integer value deta hai jo HashMap ke andar bucket location batata hai.",
+       "en": "On the other hand, hashCode returns an integer value that tells bucket location inside HashMap."
+      },
+      {
+       "hi": "In dono ke beech ek pakka rule hai jo har Java developer ko follow karna padta hai.",
+       "en": "There is a strict rule between these two that every Java developer must follow."
+      },
+      {
+       "hi": "Agar tum equals override karte ho, toh hashCode override karna compulsorily zaroori hai.",
+       "en": "If you override equals, then overriding hashCode is compulsorily required."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "flow",
+     "title": "HashMap Lookup Process",
+     "steps": [
+      "Calculate HashCode",
+      "Find Bucket",
+      "Check equals()",
+      "Return Value"
+     ],
+     "say": [
+      {
+       "hi": "Dekho ki HashMap ke andar jab tum koi key dhoondhte ho, toh kya process chalta hai.",
+       "en": "Look at what process runs when you search for a key inside a HashMap."
+      },
+      {
+       "hi": "Pehle JVM hashCode() call karke specific bucket tak pahunchta hai.",
+       "en": "First JVM calls hashCode and reaches the specific bucket."
+      },
+      {
+       "hi": "Uske baad wahan rakhe objects ke saath equals() method chalaya jaata hai.",
+       "en": "After that, the equals method is run with the objects kept there."
+      },
+      {
+       "hi": "Agar hashCode alag hoga, toh equals check hi nahi hoga aur data miss ho jayega.",
+       "en": "If hashCode is different, equals will not be checked and data will be missed."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Payment Contract Example",
+     "lang": "java",
+     "code": "import java.util.Objects;\npublic class Payment {\n    String txnId;\n    double amount;\n    public Payment(String id, double amt) {\n        this.txnId = id;\n        this.amount = amt;\n    }\n    @Override\n    public boolean equals(Object o) {\n        if (this == o) return true;\n        if (!(o instanceof Payment)) return false;\n        Payment p = (Payment) o;\n        return Objects.equals(txnId, p.txnId);\n    }\n    @Override\n    public int hashCode() {\n        return Objects.hash(txnId);\n    }\n}",
+     "output": "Compiled successfully",
+     "say": [
+      {
+       "hi": "Yahan maine ek Payment class banayi hai jisme txnId aur amount fields hain.",
+       "en": "Here I have created a Payment class which has txnId and amount fields."
+      },
+      {
+       "hi": "equals() method check karta hai ki kya do payments ka txnId same hai.",
+       "en": "The equals method checks if the txnId of two payments is the same."
+      },
+      {
+       "hi": "Maine Objects.hash() use kiya hai jo hashCode generate karne ka standard tareeqa hai.",
+       "en": "I have used Objects.hash which is the standard way to generate hashCode."
+      },
+      {
+       "hi": "Agar hum ye dono override nahi karenge, toh duplicate UPI transactions map me chale jayenge.",
+       "en": "If we do not override both, duplicate UPI transactions will go into the map."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "The Golden Rules of Contract",
+     "bullets": [
+      "Equal objects must same hash",
+      "Same hash no need equal",
+      "Consistent return values",
+      "Null safety check"
+     ],
+     "say": [
+      {
+       "hi": "Contract ke teen mukhya rules hain jo tumhe hamesha yaad rakhne hain.",
+       "en": "There are three main rules of the contract that you must always remember."
+      },
+      {
+       "hi": "Rule pehla: Agar do objects equals() ke hisaab se barabar hain, toh unka hashCode() bhi same hona chahiye.",
+       "en": "Rule first: If two objects are equal according to equals, their hashCode must also be the same."
+      },
+      {
+       "hi": "Rule doosra: Agar hashCode() same hai, toh zaroori nahi ki objects equals() ho.",
+       "en": "Rule second: If hashCode is the same, it is not necessary that objects are equal."
+      },
+      {
+       "hi": "In rules ko todne se HashMap aur HashSet mein data corrupt ho jata hai.",
+       "en": "Breaking these rules corrupts data in HashMap and HashSet."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Running Contract Test",
+     "lang": "bash",
+     "code": "javac Payment.java\njava PaymentTest\n# Output:\nMap size: 1\nContains Key: true",
+     "output": "Map size: 1\nContains Key: true",
+     "say": [
+      {
+       "hi": "Chalo ab compile karke dekhte hain ki humara HashMap sahi se kaam kar raha hai ya nahi.",
+       "en": "Let us now compile and see if our HashMap is working properly or not."
+      },
+      {
+       "hi": "Pehle humne javac se Payment class ko compile kiya.",
+       "en": "First we compiled the Payment class using javac."
+      },
+      {
+       "hi": "Phir Test file run karne par HashMap ka size 1 aaya kyunki duplicate key reject ho gayi.",
+       "en": "Then running the Test file gave HashMap size as 1 because duplicate key was rejected."
+      },
+      {
+       "hi": "Yehi contract ka asli fayda hai backend system mein.",
+       "en": "This is the real benefit of the contract in a backend system."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Common Galti Aur Interview",
+     "bullets": [
+      "Only overriding equals method",
+      "Using mutable fields in hash",
+      "Interview: Explain contract failure",
+      "Lombok @Data usage"
+     ],
+     "say": [
+      {
+       "hi": "Sabse badi common galti ye hoti hai ki log sirf equals() override karte hain aur hashCode() chhod dete hain.",
+       "en": "The biggest common mistake is that people only override equals and leave hashCode."
+      },
+      {
+       "hi": "Interview mein interviewer poochhta hai: agar tum hashCode override nahi karoge toh kya hoga?",
+       "en": "In interview, the interviewer asks: what will happen if you do not override hashCode?"
+      },
+      {
+       "hi": "Toh tumhara jawab hona chahiye ki HashMap objects ko dhoondh nahi payega.",
+       "en": "Then your answer should be that HashMap will not be able to find the objects."
+      },
+      {
+       "hi": "Production code mein hum Lombok library ka @EqualsAndHashCode annotation use karte hain.",
+       "en": "In production code we use the @EqualsAndHashCode annotation of Lombok library."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### equals() aur hashCode() Contract\n\nJava mein equals() aur hashCode() ka ek strict contract hota hai jo HashMap, HashSet, aur Hashtable jaise hash-based data structures ke liye zaroori hai.\n\n### Rules of Contract\n1. Agar do objects equals() method ke mutabiq barabar hain (`a.equals(b) == true`), toh unka hashCode() bhi 100% same hona chahiye.\n2. Agar do objects ka hashCode() same hai (`a.hashCode() == b.hashCode()`), toh ye zaroori nahi ki woh equals() ho (Collision).\n3. Jab tak object ki state change nahi hoti, hashCode() ko baar-baar call karne par same integer return karna chahiye.\n\n### Code Example\n```java\nimport java.util.Objects;\n\npublic class Payment {\n    String txnId;\n    double amount;\n\n    public Payment(String id, double amt) {\n        this.txnId = id;\n        this.amount = amt;\n    }\n\n    @Override\n    public boolean equals(Object o) {\n        if (this == o) return true;\n        if (!(o instanceof Payment)) return false;\n        Payment payment = (Payment) o;\n        return Objects.equals(txnId, payment.txnId);\n    }\n\n    @Override\n    public int hashCode() {\n        return Objects.hash(txnId);\n    }\n}\n```\n\n### Setup Commands\n```bash\n# Compile the java file\njavac Payment.java\n\n# Run the java class\njava Payment\n```\n\n### Common Galti\nSirf `equals()` override karna aur `hashCode()` ko bhool jana. Isse objects HashMap mein key ki tarah use karne par milte nahi hain kyunki unki bucket location alag ho jati hai.\n\n### Interview Mein Kaise Poocha Jaata Hai\nInterviewer poochega: \"What happens if you override equals() but forget to override hashCode() in a HashMap?\" \nAnswer: HashMap relies on hashCode to find the bucket first and then uses equals to find the exact key. If hashCode is not overridden, two logically equal objects will produce different hash values, get placed in different buckets, and HashMap will fail to find the duplicate key."
+  }
+ ],
+ "recap": [],
+ "quiz": [
+  {
+   "q": "Ek abstract class mein kya non-abstract methods ho sakte hain?",
+   "options": [
+    "Haan, ho sakte hain",
+    "Bilkul nahi, saare methods abstract hone chahiye",
+    "Sirf static methods ho sakte hain",
+    "Sirf final methods ho sakte hain"
+   ],
+   "answer": 0,
+   "why": "Abstract class mein abstract aur non-abstract (concrete) dono tarah ke methods ho sakte hain."
+  },
+  {
+   "q": "Java 8 ke baad interfaces mein kis type ke methods allow kiye gaye hain?",
+   "options": [
+    "Private methods",
+    "Default aur static methods",
+    "Abstract aur final methods",
+    "Protected methods"
+   ],
+   "answer": 1,
+   "why": "Java 8 mein default aur static methods introduce kiye gaye the taaki interfaces ko backward compatible banaya ja sake."
+  },
+  {
+   "q": "Agar aap equals() method override karte hain, toh kya override karna zaroori hai?",
+   "options": [
+    "toString()",
+    "hashCode()",
+    "finalize()",
+    "clone()"
+   ],
+   "answer": 1,
+   "why": "Java contract kehta hai ki agar do objects equals() ke mutabik equal hain, toh unka hashCode() bhi same hona chahiye."
+  },
+  {
+   "q": "Interface ke andar variables by default kis modifier ke hote hain?",
+   "options": [
+    "private",
+    "protected",
+    "public static final",
+    "transient"
+   ],
+   "answer": 2,
+   "why": "Interface ke sabhi variables automatically public, static, aur final hote hain."
+  },
+  {
+   "q": "Multiple inheritance class ke sath Java mein kyu support nahi hoti?",
+   "options": [
+    "Memory management issue",
+    "Diamond problem (ambiguity)",
+    "Performance degradation",
+    "Syntax error in compiler"
+   ],
+   "answer": 1,
+   "why": "Diamond problem ki wajah se class-based multiple inheritance Java mein avoid ki gayi hai, jise interfaces se resolve kiya jata hai."
+  }
+ ],
+ "interview": [
+  {
+   "q": "Abstract class aur Interface mein main difference kya hai?",
+   "a": "Abstract class partial implementation (state aur behavior) provide karti hai aur isme instance variables ho sakte hain. Interface 100% abstraction (Java 8 se pehle) aim karta hai, isme sirf constants aur method declarations hote hain, aur yeh multiple inheritance support karta hai."
+  },
+  {
+   "q": "equals() aur hashCode() ka contract kya hai?",
+   "a": "Contract yeh hai ki agar a.equals(b) true return karta hai, toh a.hashCode() aur b.hashCode() ka result bilkul same hona chahiye. Agar yeh match nahi hua toh HashMap, HashSet jaise collections me data inconsistency hogi."
+  },
+  {
+   "q": "Interface mein default methods kyu introduce kiye gaye?",
+   "a": "Default methods ko Java 8 mein isliye laya gaya taaki bina existing implementation classes ko tode hue (without breaking backward compatibility), interface mein naye methods add kiye ja sakein."
+  }
+ ],
+ "practice": "1. Ek `Notification` naam ka interface banao jisme `sendNotification(String message)` method ho.\n2. Is interface ko implement karte hue teen classes banao: `EmailNotification`, `SMSNotification`, aur `PushNotification`.\n3. Har class ke andar `sendNotification` method ko override karke apna specific print statement likho (e.g., 'Sending Email...').\n4. Ek Main class banao jisme polymorphism use karke alag-alag notifications ko trigger karo.",
+ "summary": "Aaj humne Java abstraction, abstract classes, interfaces, aur equals()-hashCode() contract ko deep-dive kiya. Kal hum DSA mein Arrays aur Hashing padhenge.",
+ "yt_title": "Java Abstraction: Abstract Class vs Interface Explained (Hindi)",
+ "yt_hook": "Java mein Abstract Class aur Interface mein kya fark hai? Sikhiye abstraction, multiple inheritance, aur equals-hashCode contract real examples ke sath.",
+ "yt_learn": [
+  "Abstract class aur abstract methods ki working",
+  "Interface, default aur static methods ka use",
+  "Multiple inheritance in Java via interfaces",
+  "Kab abstract class use karein aur kab interface",
+  "Static aur final keyword ka deep dive",
+  "equals() aur hashCode() contract in Java"
+ ],
+ "yt_tags": [
+  "java abstraction",
+  "abstract class vs interface in java",
+  "java interfaces default methods",
+  "equals and hashcode contract java",
+  "java multiple inheritance",
+  "backend development java",
+  "java tutorial for beginners",
+  "java interview questions abstraction",
+  "java 8 features default methods",
+  "static and final keyword java",
+  "devdhaaba java course",
+  "java programming in hindi",
+  "object oriented programming java",
+  "java interview preparation",
+  "java backend roadmap"
+ ]
+}
