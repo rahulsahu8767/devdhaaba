@@ -1,0 +1,1437 @@
+{
+ "day": {
+  "day": 10,
+  "week": 2,
+  "week_title": "OOP: Objects ki Duniya",
+  "phase": "Java Core",
+  "kind": "lesson",
+  "title": "Inheritance aur method overriding",
+  "points": [
+   "extends, super keyword",
+   "method overriding rules",
+   "@Override",
+   "constructor call order",
+   "Object class",
+   "is-a vs has-a (composition)"
+  ],
+  "practice": "Employee -> Manager -> Director hierarchy",
+  "track": "java",
+  "slot": 3
+ },
+ "sections": [
+  {
+   "point": "extends, super keyword",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Real Problem: Duplicate Code",
+     "bullets": [
+      "Multiple classes have same methods",
+      "Code duplication increases maintenance cost",
+      "Fixing bug requires updating multiple places",
+      "Need a way to share common logic"
+     ],
+     "say": [
+      {
+       "hi": "Zomato app mein, Restaurant aur DeliveryBoy dono classes hain.",
+       "en": "Zomato app mein, Restaurant aur DeliveryBoy dono classes hain."
+      },
+      {
+       "hi": "Dono ke paas name, phone aur login method same hai.",
+       "en": "Dono ke paas name, phone aur login method same hai."
+      },
+      {
+       "hi": "Agar tum same code do baar likhoge, to maintenance mushkil ho jayegi.",
+       "en": "Agar tum same code do baar likhoge, to maintenance mushkil ho jayegi."
+      },
+      {
+       "hi": "Isi duplication ko hatane ke liye hum Inheritance use karte hain.",
+       "en": "Isi duplication ko hatane ke liye hum Inheritance use karte hain."
+      },
+      {
+       "hi": "Ek parent class banake common fields waha rakh dete hain.",
+       "en": "Ek parent class banake common fields waha rakh dete hain."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "flow",
+     "title": "Inheritance Flow",
+     "steps": [
+      "Create Base User Class",
+      "Add Common Fields",
+      "Extend Child Class",
+      "Reuse Parent Methods"
+     ],
+     "say": [
+      {
+       "hi": "Inheritance ka matlab hai parent ke features child ko dena.",
+       "en": "Inheritance ka matlab hai parent ke features child ko dena."
+      },
+      {
+       "hi": "Java mein iske liye extends keyword ka use kiya jata hai.",
+       "en": "Java mein iske liye extends keyword ka use kiya jata hai."
+      },
+      {
+       "hi": "Child class apne parent ki saari properties ko access kar sakti hai.",
+       "en": "Child class apne parent ki saari properties ko access kar sakti hai."
+      },
+      {
+       "hi": "Isse hamara code clean aur DRY rehta hai.",
+       "en": "Isse hamara code clean aur DRY rehta hai."
+      },
+      {
+       "hi": "Chalo ek real code example se isko samajhte hain.",
+       "en": "Chalo ek real code example se isko samajhte hain."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Extends Keyword Example",
+     "lang": "java",
+     "code": "class User {\n    String name;\n    void login() {\n        System.out.println(name + \" logged in\");\n    }\n}\nclass DeliveryBoy extends User {\n    int deliveryId;\n    void deliver() {\n        System.out.println(\"Delivering order\");\n    }\n}\npublic class Main {\n    public static void main(String[] args) {\n        DeliveryBoy db = new DeliveryBoy();\n        db.name = \"Ramesh\";\n        db.login();\n        db.deliver();\n    }\n}",
+     "output": "Ramesh logged in\nDelivering order",
+     "say": [
+      {
+       "hi": "Yahan User ek parent class hai jisme name aur login method hai.",
+       "en": "Yahan User ek parent class hai jisme name aur login method hai."
+      },
+      {
+       "hi": "DeliveryBoy class extends User likh kar parent ke sabhi features le rahi hai.",
+       "en": "DeliveryBoy class extends User likh kar parent ke sabhi features le rahi hai."
+      },
+      {
+       "hi": "Main method mein humne DeliveryBoy ka object banaya hai.",
+       "en": "Main method mein humne DeliveryBoy ka object banaya hai."
+      },
+      {
+       "hi": "Object se humne name set kiya aur login method call kiya.",
+       "en": "Object se humne name set kiya aur login method call kiya."
+      },
+      {
+       "hi": "DeliveryBoy bina login method likhe bhi usko use kar pa raha hai.",
+       "en": "DeliveryBoy bina login method likhe bhi usko use kar pa raha hai."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Super Keyword Problem",
+     "bullets": [
+      "Child constructor hides parent fields",
+      "Need to call parent constructor",
+      "Parent variables with same name conflict",
+      "super keyword solves this scope issue"
+     ],
+     "say": [
+      {
+       "hi": "Jab child class ka object banta hai, to parent ka constructor pehle chalta hai.",
+       "en": "Jab child class ka object banta hai, to parent ka constructor pehle chalta hai."
+      },
+      {
+       "hi": "Agar parent constructor mein parameters hain, toh tumhe value pass karni padegi.",
+       "en": "Agar parent constructor mein parameters hain, toh tumhe value pass karni padegi."
+      },
+      {
+       "hi": "Yahan par super keyword kaam aata hai parent ko data bhejne ke liye.",
+       "en": "Yahan par super keyword kaam aata hai parent ko data bhejne ke liye."
+      },
+      {
+       "hi": "Sath hi parent ke overridden methods ko call karne ke liye bhi super use hota hai.",
+       "en": "Sath hi parent ke overridden methods ko call karne ke liye bhi super use hota hai."
+      },
+      {
+       "hi": "Chalo iska practical code dekhte hain.",
+       "en": "Chalo iska practical code dekhte hain."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Super Keyword Code",
+     "lang": "java",
+     "code": "class Person {\n    String name;\n    Person(String name) {\n        this.name = name;\n    }\n}\nclass Partner extends Person {\n    double rating;\n    Partner(String name, double rating) {\n        super(name);\n        this.rating = rating;\n    }\n    void display() {\n        System.out.println(super.name + \" rating: \" + rating);\n    }\n}\npublic class Test {\n    public static void main(String[] args) {\n        Partner p = new Partner(\"Suresh\", 4.8);\n        p.display();\n    }\n}",
+     "output": "Suresh rating: 4.8",
+     "say": [
+      {
+       "hi": "Person class mein constructor hai jo name leta hai.",
+       "en": "Person class mein constructor hai jo name leta hai."
+      },
+      {
+       "hi": "Partner class ne extends karke Person ko inherit kiya hai.",
+       "en": "Partner class ne extends karke Person ko inherit kiya hai."
+      },
+      {
+       "hi": "Partner ke constructor mein super(name) likha hai jo parent constructor ko call karta hai.",
+       "en": "Partner ke constructor mein super(name) likha hai jo parent constructor ko call karta hai."
+      },
+      {
+       "hi": "Display method ke andar super.name likh kar parent variable access kiya hai.",
+       "en": "Display method ke andar super.name likh kar parent variable access kiya hai."
+      },
+      {
+       "hi": "Output mein Suresh aur uski rating print ho kar aa gayi hai.",
+       "en": "Output mein Suresh aur uski rating print ho kar aa gayi hai."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "this vs super",
+     "left": {
+      "head": "this keyword",
+      "items": [
+       "Refers to current class object",
+       "Calls current class constructor",
+       "Accesses current class members"
+      ]
+     },
+     "right": {
+      "head": "super keyword",
+      "items": [
+       "Refers to parent class object",
+       "Calls parent class constructor",
+       "Accesses parent class members"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Bahut se log this aur super mein confuse hote hain.",
+       "en": "Bahut se log this aur super mein confuse hote hain."
+      },
+      {
+       "hi": "this keyword current class ke object ko point karta hai.",
+       "en": "this keyword current class ke object ko point karta hai."
+      },
+      {
+       "hi": "super keyword parent class ke object ya instance ko point karta hai.",
+       "en": "super keyword parent class ke object ya instance ko point karta hai."
+      },
+      {
+       "hi": "Dono constructors ko call karne ke liye bhi use hote hain.",
+       "en": "Dono constructors ko call karne ke liye bhi useْ hote hain."
+      },
+      {
+       "hi": "Dhyan rahe, constructor ke andar super() ya this() hamesha pehli line honi chahiye.",
+       "en": "Dhyan rahe, constructor ke andar super() ya this() hamesha pehli line honi chahiye."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "bullets",
+     "title": "Summary & Rules",
+     "bullets": [
+      "extends keyword inherits parent class",
+      "super() calls parent constructor",
+      "Multiple inheritance not supported in classes",
+      "Object is root of all Java classes"
+     ],
+     "say": [
+      {
+       "hi": "Toh aaj humne sikha ki extends se inheritance kaise banti hai.",
+       "en": "Toh aaj humne sikha ki extends se inheritance kaise banti hai."
+      },
+      {
+       "hi": "aur super keyword ka use constructor aur parent members ke liye hota hai.",
+       "en": "aur super keyword ka use constructor aur parent members ke liye hota hai."
+      },
+      {
+       "hi": "Java mein multiple inheritance classes ke liye supported nahi hai.",
+       "en": "Java mein multiple inheritance classes ke liye supported nahi hai."
+      },
+      {
+       "hi": "Agli class mein hum method overriding detail mein padhenge.",
+       "en": "Agli class mein hum method overriding detail mein padhenge."
+      },
+      {
+       "hi": "Is code ki practice terminal par zaroor karna.",
+       "en": "Is code ki practice terminal par zaroor karna."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### Week 2: OOP - Objects ki Duniya\n### Day 10: Inheritance aur super keyword\n\n### 1. Kyun Zaroori Hai Inheritance?\nJab hum real-world backend applications (jaise Zomato, IRCTC) banate hain, toh bohot saari entities (jaise Restaurant, DeliveryBoy, Customer) mein common fields hote hain jaise name, email, phone number. Agar hum har class mein alag se ye fields likhenge, toh code duplicate ho jayega. Is problem ko DRY (Don't Repeat Yourself) kehte hain.\n\n### 2. Kya Hai Inheritance?\nInheritance ek aisi OOP feature hai jisme ek class (child/subclass) kisi doosri class (parent/superclass) ke fields aur methods ko acquire kar leti hai. Java mein iske liye `extends` keyword use hota hai.\n\n```java\nclass Parent {\n    // common fields and methods\n}\nclass Child extends Parent {\n    // specific fields and methods\n}\n```\n\n### 3. Kaise Use Karein (Hands-on)\nApne Windows ya Linux terminal mein Java environment setup hone ke baad ye commands chalayein:\n\n```bash\njavac Main.java\njava Main\n```\n\n### 4. Super Keyword\n`super` keyword parent class ki properties aur constructors ko refer karne ke liye use hota hai. \n- `super()` parent class ke constructor ko call karta hai.\n- `super.variableName` parent class ke variable ko access karta hai.\n\n### Common Galti\nConstructor ke andar `super()` call hamesha **pehli line** par honi chahiye. Agar pehli line par nahi likhoge, toh compiler error dega.\n\n### Interview Mein Kaise Poocha Jaata Hai\nQ: Can a Java class inherit multiple classes using extends?\nA: No, Java does not support multiple inheritance with classes to avoid the Diamond Problem. However, it can be achieved using Interfaces."
+  },
+  {
+   "point": "method overriding rules",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Method Overriding Rules Overview",
+     "bullets": [
+      "Same method signature needed",
+      "Return type must match or subtype",
+      "Access modifier cannot be more restrictive",
+      "Checked exceptions rules apply"
+     ],
+     "say": [
+      {
+       "hi": "Method overriding karne ke liye kuch strict rules hain jo Java compiler check karta hai।",
+       "en": "Method overriding karne ke liye kuch strict rules hain jo Java compiler check karta hai."
+      },
+      {
+       "hi": "Agar tumne in rules ko follow nahi kiya, toh compilation error aayegi।",
+       "en": "Agar tumne in rules ko follow nahi kiya, toh compilation error aayegi."
+      },
+      {
+       "hi": "Phla rule ye hai ki method ka signature bilkul same hona chahiye base class jaisa।",
+       "en": "Phla rule ye hai ki method ka signature bilkul same hona chahiye base class jaisa."
+      },
+      {
+       "hi": "Signatures ka matlab method name aur parameters exact match hone chahiye.",
+       "en": "Signatures ka matlab method name aur parameters exact match hone chahiye."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "compare",
+     "title": "Return Type Rules",
+     "left": {
+      "head": "Primitive Types",
+      "items": [
+       "Must be exact same",
+       "int to int is valid",
+       "int to long is error"
+      ]
+     },
+     "right": {
+      "head": "Object Types",
+      "items": [
+       "Covariant return type allowed",
+       "Parent to Child class valid",
+       "Different objects give error"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Dusra important rule return type se juda hua hai, jo dhyan se samajhna padega.",
+       "en": "Dusra important rule return type se juda hua hai, jo dhyan se samajhna padega."
+      },
+      {
+       "hi": "Agar primitive type hai jaise int ya double, toh return type bilkul same hona chahiye.",
+       "en": "Agar primitive type hai jaise int ya double, toh return type bilkul same hona chahiye."
+      },
+      {
+       "hi": "Lekin agar object return ho raha hai, toh covariant return type use kar sakte ho.",
+       "en": "Lekin agar object return ho raha hai, toh covariant return type use kar sakte ho."
+      },
+      {
+       "hi": "Matlab subclass ka object return type me de sakte ho parent method ke badle.",
+       "en": "Matlab subclass ka object return type me de sakte ho parent method ke badle."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Covariant Return Type Code",
+     "lang": "java",
+     "code": "class User {}\nclass PremiumUser extends User {}\nclass Bank {\n    User getProfile() {\n        return new User();\n    }\n}\nclass HDFCBank extends Bank {\n    @Override\n    PremiumUser getProfile() {\n        return new PremiumUser();\n    }\n}",
+     "output": "Compilation successful with covariant return type.",
+     "say": [
+      {
+       "hi": "Is code me Bank class ka getProfile method User return karta hai.",
+       "en": "Is code me Bank class ka getProfile method User return karta hai."
+      },
+      {
+       "hi": "HDFCBank ne override kiya aur PremiumUser return kiya jo ki User ka subclass hai.",
+       "en": "HDFCBank ne override kiya aur PremiumUser return kiya jo ki User ka subclass hai."
+      },
+      {
+       "hi": "Java me isko covariant return type kehte hain jo Java 5 ke baad aaya.",
+       "en": "Java me isko covariant return type kehte hain jo Java 5 ke baad aaya."
+      },
+      {
+       "hi": "Ye bilkul valid hai aur error nahi dega compile time par.",
+       "en": "Ye bilkul valid hai aur error nahi dega compile time par."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Access Modifier Visibility Rules",
+     "bullets": [
+      "Cannot reduce accessibility",
+      "Public can remain public",
+      "Protected can become public",
+      "Private cannot be overridden"
+     ],
+     "say": [
+      {
+       "hi": "Teesra rule access modifiers ki visibility ke baare me hai.",
+       "en": "Teesra rule access modifiers ki visibility ke baare me hai."
+      },
+      {
+       "hi": "Overriding method ki visibility parent method se kam nahi honi chahiye.",
+       "en": "Overriding method ki visibility parent method se kam nahi honi chahiye."
+      },
+      {
+       "hi": "Agar parent me public hai, toh child me bhi public hi rakhna hoga.",
+       "en": "Agar parent me public hai, toh child me bhi public hi rakhna hoga."
+      },
+      {
+       "hi": "Agar protected hai, toh public ya protected kar sakte ho par private nahi.",
+       "en": "Agar protected hai, toh public ya protected kar sakte ho par private nahi."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Access Modifier Error Example",
+     "lang": "java",
+     "code": "class PaymentGateway {\n    public void processPayment() {\n        System.out.println(\"Processing\");\n    }\n}\nclass UPIPayment extends PaymentGateway {\n    @Override\n    public void processPayment() {\n        System.out.println(\"UPI Process\");\n    }\n}\npublic class Main {\n    public static void main(String[] args) {\n        PaymentGateway p = new UPIPayment();\n        p.processPayment();\n    }\n}",
+     "output": "UPI Process",
+     "say": [
+      {
+       "hi": "Yaha PaymentGateway me processPayment method public declared hai.",
+       "en": "Yaha PaymentGateway me processPayment method public declared hai."
+      },
+      {
+       "hi": "Lekin UPIPayment class me humne usko protected bana diya hai.",
+       "en": "Lekin UPIPayment class me humne usko protected bana diya hai."
+      },
+      {
+       "hi": "Compiler turant error dega ki visibility weak assign nahi kar sakte.",
+       "en": "Compiler turant error dega ki visibility weak assign nahi kar sakte."
+      },
+      {
+       "hi": "Public method ko sirf public hi override kar sakta hai, ye yaad rakho.",
+       "en": "Public method ko sirf public hi override kar sakta hai, ye yaad rakho."
+      }
+     ]
+    },
+    {
+     "type": "flow",
+     "title": "Exception Handling Rules",
+     "steps": [
+      "Check Parent Exceptions",
+      "Match Same Exception",
+      "Use Subclass Exception",
+      "Avoid Unchecked Exceptions"
+     ],
+     "say": [
+      {
+       "hi": "Choutha rule exception handling se juda hai jab overridden method exceptions throw karta hai.",
+       "en": "Choutha rule exception handling se juda hai jab overridden method exceptions throw karta hai."
+      },
+      {
+       "hi": "Agar parent class method koi checked exception throw nahi karta hai,",
+       "en": "Agar parent class method koi checked exception throw nahi karta hai,"
+      },
+      {
+       "hi": "Toh child class overridden method koi bhi new checked exception throw nahi kar sakta.",
+       "en": "Toh child class overridden method koi bhi new checked exception throw nahi kar sakta."
+      },
+      {
+       "hi": "Wahi unchecked exceptions jaise RuntimeException par ye rule lagu nahi hota.",
+       "en": "Wahi unchecked exceptions jaise RuntimeException par ye rule lagu nahi hota."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "bullets",
+     "title": "Static and Final Methods Rule",
+     "bullets": [
+      "Static methods cannot be overridden",
+      "Method hiding happens instead",
+      "Final methods cannot be overridden",
+      "Compilation error if attempted"
+     ],
+     "say": [
+      {
+       "hi": "Paanchva aur aakhri rule static aur final methods ke baare me hai.",
+       "en": "Paanchva aur aakhri rule static aur final methods ke baare me hai."
+      },
+      {
+       "hi": "Static methods ko tum override nahi kar sakte, waha method hiding hoti hai.",
+       "en": "Static methods ko tum override nahi kar sakte, waha method hiding hoti hai."
+      },
+      {
+       "hi": "Aur agar koi method final declare hai, toh usko toh bilkul touch nahi kar sakte.",
+       "en": "Aur agar koi method final declare hai, toh usko toh bilkul touch nahi kar sakte."
+      },
+      {
+       "hi": "Compiler final method ko override karne par seedha error throw kar dega.",
+       "en": "Compiler final method ko override karne par seedha error throw kar dega."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### Method Overriding Rules in Java\n\nMethod overriding ke liye Java compiler kuch rigorous rules enforce karta hai. In rules ko follow kiye bina code compile nahi hoga.\n\n### Core Rules Breakdown\n1. **Method Signature**: Name aur parameters exact match hone chahiye.\n2. **Return Type**: Primitive types ke liye exact match hona chahiye. Objects ke liye covariant return type (subclass) allowed hai.\n3. **Access Modifiers**: Visibility kam nahi ho sakti. Public method ko private ya protected nahi bana sakte.\n4. **Exceptions**: Parent method agar checked exception throw nahi karta, toh child method bhi nahi kar sakta.\n5. **Static & Final**: Static methods override nahi hote (method hiding hoti hai), aur final methods ko override karna impossible hai.\n\n### Code Example: Covariant Return Type\n```java\nclass User {}\nclass PremiumUser extends User {}\nclass Bank {\n    User getProfile() {\n        return new User();\n    }\n}\nclass HDFCBank extends Bank {\n    @Override\n    PremiumUser getProfile() {\n        return new PremiumUser();\n    }\n}\n```\n\n### Common Galti\nDevelopers aksar sochte hain ki access modifier ko child class me strict (private/protected) karke encapsulation achieve kar sakte hain, lekin ye overriding rules ke khilaaf hai aur compile-time error deta hai.\n\n### Interview Mein\nInterview me aksar pucha jata hai: \"Can we override a static method?\" Sahi jawab hai: \"Nahi, static methods override nahi hote, unhe hide kiya jata hai kyunki ye class level par bind hote hain na ki object level par.\""
+  },
+  {
+   "point": "@Override",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Introduction to @Override Annotation",
+     "bullets": [
+      "Compiler safety check tool",
+      "Prevents silent spelling mistakes",
+      "Enforces proper method overriding",
+      "Improves code readability"
+     ],
+     "say": [
+      {
+       "hi": "Inheritance mein method overriding karte waqt ek badi problem hoti hai ki hum spelling ya parameter galat likh dete hain।",
+       "en": "Inheritance mein method overriding karte waqt ek badi problem hoti hai ki hum spelling ya parameter galat likh dete hain."
+      },
+      {
+       "hi": "Compiler usko nayi method samajh leta hai, override nahi karta aur bug ban jata hai।",
+       "en": "Compiler usko nayi method samajh leta hai, override nahi karta aur bug ban jata hai."
+      },
+      {
+       "hi": "Isi real problem ko solve karne ke liye Java mein '@Override' annotation ka use hota hai।",
+       "en": "Isi real problem ko solve karne ke liye Java mein '@Override' annotation ka use hota hai."
+      },
+      {
+       "hi": "Ye compiler ko batata hai ki tum explicitly parent class ki method ko override kar rahe ho।",
+       "en": "Ye compiler ko batata hai ki tum explicitly parent class ki method ko override kar rahe ho."
+      },
+      {
+       "hi": "Agar parent mein wo method nahi hogi, to compiler turant error de dega aur code compile nahi hoga।",
+       "en": "Agar parent mein wo method nahi hogi, to compiler turant error de dega aur code compile nahi hoga."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "flow",
+     "title": "How @Override Works in Compilation",
+     "steps": [
+      "Write @Override above method",
+      "Compiler checks parent class",
+      "Matches method signature strictly",
+      "Compiles successfully or fails"
+     ],
+     "say": [
+      {
+       "hi": "Ab dekhte hain ki compiler ke andar '@Override' annotation kaise kaam karta hai step by step।",
+       "en": "Ab dekhte hain ki compiler ke andar '@Override' annotation kaise kaam karta hai step by step."
+      },
+      {
+       "hi": "Sabse pehle tum method ke upar '@Override' likhte ho, jise compiler read karta hai।",
+       "en": "Sabse pehle tum method ke upar '@Override' likhte ho, jise compiler read karta hai."
+      },
+      {
+       "hi": "Uske baad compiler check karta hai ki parent class mein waisi method exist karti hai ya nahi।",
+       "en": "Uske baad compiler check karta hai ki parent class mein waisi method exist karti hai ya nahi."
+      },
+      {
+       "hi": "Agar signature match hota hai, to bytecode generate hota hai warna compile-time error aati hai।",
+       "en": "Agar signature match hota hai, to bytecode generate hota hai warna compile-time error aati hai."
+      },
+      {
+       "hi": "Ye process runtime errors ko pehle hi rokh deti hai aur software ko stable banati hai।",
+       "en": "Ye process runtime errors ko pehle hi rokh deti hai aur software ko stable banati hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Using @Override in UPI Payment",
+     "lang": "java",
+     "code": "class PaymentGateway {\n    public void processPayment(double amt) {\n        System.out.println(\"Generic: \" + amt);\n    }\n}\nclass GPay extends PaymentGateway {\n    @Override\n    public void processPayment(double amt) {\n        System.out.println(\"GPay: \" + amt);\n    }\n}\npublic class Main {\n    public static void main(String[] args) {\n        PaymentGateway p = new GPay();\n        p.processPayment(500.0);\n    }\n}",
+     "output": "GPay: 500.0",
+     "say": [
+      {
+       "hi": "Ek real life example lete hain UPI payment gateway ka, jahan GPay apni payment method override karta hai।",
+       "en": "Ek real life example lete hain UPI payment gateway ka, jahan GPay apni payment method override karta hai."
+      },
+      {
+       "hi": "Yahan PaymentGateway class mein 'processPayment' method hai jo amount print karti hai generic tareeqe se।",
+       "en": "Yahan PaymentGateway class mein 'processPayment' method hai jo amount print karti hai generic tareeqe se."
+      },
+      {
+       "hi": "GPay class usko extend karti hai aur '@Override' annotation ke sath method ko redefine karti hai।",
+       "en": "GPay class usko extend karti hai aur '@Override' annotation ke sath method ko redefine karti hai."
+      },
+      {
+       "hi": "Main method mein hum PaymentGateway ka reference banakar GPay ka object assign karte hain polymorphism ke liye।",
+       "en": "Main method mein hum PaymentGateway ka reference banakar GPay ka object assign karte hain polymorphism ke liye."
+      },
+      {
+       "hi": "Jab hum 'processPayment' call karte hain, to GPay ki override ki hui method execute hoti hai output mein।",
+       "en": "Jab hum 'processPayment' call karte hain, to GPay ki override ki hui method execute hoti hai output mein."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Without @Override vs With @Override",
+     "left": {
+      "head": "Without @Override",
+      "items": [
+       "Spelling mistakes go undetected",
+       "Creates accidental overloading",
+       "Bugs found at runtime",
+       "Harder to maintain code"
+      ]
+     },
+     "right": {
+      "head": "With @Override",
+      "items": [
+       "Compiler catches mistakes",
+       "Enforces true overriding",
+       "Bugs found at compile-time",
+       "Self-documenting clean code"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Ab comparison dekho ki '@Override' use karne ya na karne se kya farak padta hai code par।",
+       "en": "Ab comparison dekho ki '@Override' use karne ya na karne se kya farak padta hai code par."
+      },
+      {
+       "hi": "Bina annotation ke agar tumne 'processPay' ki jagah 'procesPay' likh diya, compiler naya method maan lega।",
+       "en": "Bina annotation ke agar tumne 'processPay' ki jagah 'procesPay' likh diya, compiler naya method maan lega."
+      },
+      {
+       "hi": "Lekin '@Override' lagane par compiler turant error fek dega ki aisi koi method parent mein nahi hai।",
+       "en": "Lekin '@Override' lagane par compiler turant error fek dega ki aisi koi method parent mein nahi hai."
+      },
+      {
+       "hi": "Compile-time error hamesha runtime bug se behtar hoti hai kyunki ye production crash rokti hai।",
+       "en": "Compile-time error hamesha runtime bug se behtar hoti hai kyunki ye production crash rokti hai."
+      },
+      {
+       "hi": "Isliye professional backend developer hamesha overriding ke waqt '@Override' annotation zaroor lagate hain।",
+       "en": "Isliye professional backend developer hamesha overriding ke waqt '@Override' annotation zaroor lagate hain."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Common Mistake: Wrong Method Signature",
+     "lang": "java",
+     "code": "class Server {\n    public void connect(int timeout) {\n        System.out.println(timeout);\n    }\n}\nclass SecureServer extends Server {\n    @Override\n    public void connect(int timeout) {\n        System.out.println(timeout);\n    }\n}\npublic class Main {\n    public static void main(String[] args) {\n        new SecureServer().connect(500);\n    }\n}",
+     "output": "500",
+     "say": [
+      {
+       "hi": "Ek common galti dekho jo freshers aksar method overriding ke dauran karte hain signature ke sath।",
+       "en": "Ek common galti dekho jo freshers aksar method overriding ke dauran karte hain signature ke sath."
+      },
+      {
+       "hi": "Parent class 'Server' mein 'connect' method ka parameter 'int timeout' hai।",
+       "en": "Parent class 'Server' mein 'connect' method ka parameter 'int timeout' hai."
+      },
+      {
+       "hi": "Lekin child class 'SecureServer' mein humne galti se parameter 'String timeout' kar diya hai।",
+       "en": "Lekin child class 'SecureServer' mein humne galti se parameter 'String timeout' kar diya hai."
+      },
+      {
+       "hi": "Kyunki humne upar '@Override' annotation lagaya hai, compiler turant error dega override fail hone ki।",
+       "en": "Kyunki humne upar '@Override' annotation lagaya hai, compiler turant error dega override fail hone ki."
+      },
+      {
+       "hi": "Agar ye annotation na hota, to compiler ise overload samajh leta aur bug dhundhna mushkil ho jata।",
+       "en": "Agar ye annotation na hota, to compiler ise overload samajh leta aur bug dhundhna mushkil ho jata."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Interview Perspective on @Override",
+     "bullets": [
+      "Is it mandatory? No, but highly recommended",
+      "What does it do? Compile-time safety check",
+      "Does it affect performance? No, zero runtime overhead",
+      "Works on interface methods too since Java 6"
+     ],
+     "say": [
+      {
+       "hi": "Interview mein aksar interviewer poochte hain ki kya '@Override' annotation lagana zaroori hai Java mein?",
+       "en": "Interview mein aksar interviewer poochte hain ki kya '@Override' annotation lagana zaroori hai Java mein?"
+      },
+      {
+       "hi": "Tumhara jawab hona chahiye ki technical taur par zaroori nahi hai, code bina iske bhi chal jayega।",
+       "en": "Tumhara jawab hona chahiye ki technical taur par zaroori nahi hai, code bina iske bhi chal jayega."
+      },
+      {
+       "hi": "Lekin best practice ke hisaab se ye mandatory mana jata hai taaki human errors ko roka ja sake।",
+       "en": "Lekin best practice ke hisaab se ye mandatory mana jata hai taaki human errors ko roka ja sake."
+      },
+      {
+       "hi": "Ek aur sawal yeh hota hai ki kya isse performance par koi asar padta hai bytecode generation ke baad?",
+       "en": "Ek aur sawal yeh hota hai ki kya isse performance par koi asar padta hai bytecode generation ke baad?"
+      },
+      {
+       "hi": "Nahi, ye sirf compiler ke liye ek metadata check hai aur runtime par iska zero overhead hota hai।",
+       "en": "Nahi, ye sirf compiler ke liye ek metadata check hai aur runtime par iska zero overhead hota hai."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### Week 2: OOP - Objects ki Duniya\n### Day 10: Inheritance aur Method Overriding - @Override Annotation\n\n#### 1. Kyun Zaroori Hai? (The Real Problem)\nJab hum parent class ki method ko child class mein override karte hain, to spelling mistakes ya galat parameter types (jaise `int` ki jagah `long`) dene ka risk rehta hai. Bina kisi warning ke compiler ise ek nayi method maan leta hai (method overloading ho jaati hai), aur hamara runtime behavior galat ho jata hai.\n\n#### 2. Kya Hai @Override? (Definition)\n`@Override` ek built-in Java annotation hai jo compiler ko batati hai ki ye method parent class ki method ko override kar rahi hai. Ye ek compile-time safety check hai.\n\n#### 3. Kaise Kaam Karta Hai? (Code Example)\n```java\nclass PaymentGateway {\n    public void processPayment(double amt) {\n        System.out.println(\"Generic payment: \" + amt);\n    }\n}\n\nclass GPay extends PaymentGateway {\n    @Override\n    public void processPayment(double amt) {\n        System.out.println(\"Processing via GPay: \" + amt);\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        PaymentGateway p = new GPay();\n        p.processPayment(500.0);\n    }\n}\n```\n\n#### Setup & Execution Commands (Windows / Linux)\n```bash\njavac Main.java\njava Main\n```\n\n**Output:**\n```text\nProcessing via GPay: 500.0\n```\n\n#### Common Galti\nMethod signature change karke `@Override` lagana. Jaise parent mein method `void run(int x)` hai aur child mein `@Override void run(double x)` likh diya. Isse compilation error aayegi kyunki signature match nahi ho raha.\n\n#### Interview Mein Kaise Poocha Jaata Hai\n- **Q:** Is `@Override` annotation mandatory in Java?\n- **Ans:** Technically no, code will compile without it if method signatures match. However, it is an industry best practice and considered mandatory for clean code because it prevents accidental method overloading due to typos."
+  },
+  {
+   "point": "constructor call order",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Constructor Chain Problem",
+     "bullets": [
+      {
+       "hi": "Child object banate waqt Parent ka constructor chalta hai",
+       "en": "Child object banate waqt Parent ka constructor chalta hai"
+      },
+      {
+       "hi": "Java mein super() method automatically call hota hai",
+       "en": "Java mein super() method automatically call hota hai"
+      },
+      {
+       "hi": "Execution hamesha root parent se shuru hota hai",
+       "en": "Execution hamesha root parent se shuru hota hai"
+      },
+      {
+       "hi": "Order samajhna debugging ke liye zaroori hai",
+       "en": "Order samajhna debugging ke liye zaroori hai"
+      }
+     ],
+     "say": [
+      {
+       "hi": "Inheritance mein jab tum child class ka object banate ho, to ek badi interesting cheez hoti hai.",
+       "en": "Inheritance mein jab tum child class ka object banate ho, to ek badi interesting cheez hoti hai."
+      },
+      {
+       "hi": "Pehle parent class ka constructor execute hota hai, aur baad mein child class ka.",
+       "en": "Pehle parent class ka constructor execute hota hai, aur baad mein child class ka."
+      },
+      {
+       "hi": "Compiler har child constructor ki pehli line mein super keyword automatically add kar deta hai.",
+       "en": "Compiler har child constructor ki pehli line mein super keyword automatically add kar देता है।"
+      },
+      {
+       "hi": "Isi ko constructor chaining kehte hain, jo memory initialization ke liye zaroori hai.",
+       "en": "Isi ko constructor chaining kehte hain, jo memory initialization ke liye zaroori hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Parent Child Constructor Code",
+     "lang": "java",
+     "code": "class Payment {\n    Payment() {\n        System.out.println(\"1. Payment initialized\");\n    }\n}\nclass UPIPayment extends Payment {\n    UPIPayment() {\n        System.out.println(\"2. UPI setup done\");\n    }\n}\npublic class Main {\n    public static void Main(String[] args) {\n        UPIPayment pay = new UPIPayment();\n    }\n}",
+     "output": "1. Payment initialized\n2. UPI setup done",
+     "say": [
+      {
+       "hi": "Yahan code mein Payment class parent hai aur UPIPayment child class hai.",
+       "en": "Yahan code mein Payment class parent hai aur UPIPayment child class hai."
+      },
+      {
+       "hi": "Jab hum new UPIPayment() likhte hain, to control pehle Payment constructor par jata hai.",
+       "en": "Jab hum new UPIPayment() likhte hain, to control pehle Payment constructor par jata hai."
+      },
+      {
+       "hi": "Pehle screen par Payment initialized print hota hai, fir UPI setup done print hota hai.",
+       "en": "Pehle screen par Payment initialized print hota hai, fir UPI setup done print hota hai."
+      },
+      {
+       "hi": "Yahi sequence har multi-level inheritance mein strictly follow hoti hai.",
+       "en": "Yahi sequence har multi-level inheritance mein strictly follow hoti hai."
+      }
+     ]
+    },
+    {
+     "type": "flow",
+     "title": "Constructor Execution Flow",
+     "steps": [
+      {
+       "hi": "Object Creation Start",
+       "en": "Object Creation Start"
+      },
+      {
+       "hi": "Parent Constructor Call",
+       "en": "Parent Constructor Call"
+      },
+      {
+       "hi": "Parent Body Run",
+       "en": "Parent Body Run"
+      },
+      {
+       "hi": "Child Constructor Body",
+       "en": "Child Constructor Body"
+      }
+     ],
+     "say": [
+      {
+       "hi": "Flow chart ko dekho, ye batata hai ki execution ka rasta kaise chalta hai.",
+       "en": "Flow chart ko dekho, ye batata hai ki execution ka rasta kaise chalta hai."
+      },
+      {
+       "hi": "Jaise hi tum object instantiate karte ho, JVM sabse upar wale parent constructor ko bulata hai.",
+       "en": "Jaise hi tum object instantiate karte ho, JVM sabse upar wale parent constructor ko bulata hai."
+      },
+      {
+       "hi": "Parent ka code run hone ke baad hi child ka constructor apna kaam shuru karta hai.",
+       "en": "Parent ka code run hone ke baad hi child ka constructor apna kaam shuru karta hai."
+      },
+      {
+       "hi": "Iska matlab base state hamesha derived state se pehle banti hai.",
+       "en": "Iska matlab base state hamesha derived state se pehle banti hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Parameterized Super Call",
+     "lang": "java",
+     "code": "class BankTransaction {\n    BankTransaction(String id) {\n        System.out.println(\"Txn: \" + id);\n    }\n}\nclass IMPSPayment extends BankTransaction {\n    IMPSPayment() {\n        super(\"TXN123\");\n        System.out.println(\"IMPS Done\");\n    }\n}\npublic class Main {\n    public static void Main(String[] args) {\n        IMPSPayment p = new IMPSPayment();\n    }\n}",
+     "output": "Txn: TXN123\nIMPS Done",
+     "say": [
+      {
+       "hi": "Agar parent class mein default constructor nahi hai, tab kya karoge?",
+       "en": "Agar parent class mein default constructor nahi hai, tab kya karoge?"
+      },
+      {
+       "hi": "Tumhe explicitly super keyword ke sath parameters pass karne padenge child constructor se.",
+       "en": "Tumhe explicitly super keyword ke sath parameters pass karne padenge child constructor se."
+      },
+      {
+       "hi": "Yahan super ko string pass ki gayi hai jo parent ke constructor ko milti hai.",
+       "en": "Yahan super ko string pass ki gayi hai jo parent ke constructor ko milti hai."
+      },
+      {
+       "hi": "Agar tum ye nahi karoge, to Java compiler seedha compile time error de dega.",
+       "en": "Agar tum ye nahi karoge, to Java compiler seedha compile time error de dega."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "super() vs this()",
+     "left": {
+      "head": "super()",
+      "items": [
+       "Parent constructor call karta hai",
+       "Pehli line me hona chahiye",
+       "Base state set karta hai"
+      ]
+     },
+     "right": {
+      "head": "this()",
+      "items": [
+       "Current class constructor call",
+       "Pehli line me hona chahiye",
+       "Overloaded constructor use karta hai"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Ab ek common confusion ko clear karte hain jo super() aur this() ke beech hoti hai.",
+       "en": "Ab ek common confusion ko clear karte hain jo super() aur this() ke beech hoti hai."
+      },
+      {
+       "hi": "super() parent class ke constructor ko call karta hai, jabki this() same class ke doosre constructor ko.",
+       "en": "super() parent class ke constructor ko call karta hai, jabki this() same class ke doosre constructor ko."
+      },
+      {
+       "hi": "Dono ko hi constructor ki pehli line mein likhna zaroori hota hai.",
+       "en": "Dono ko hi constructor ki pehli line mein likhna zaroori hota hai."
+      },
+      {
+       "hi": "Isliye tum ek hi constructor mein dono ko ek sath nahi likh sakte.",
+       "en": "Isliye tum ek hi constructor mein dono ko ek sath nahi likh sakte."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "bullets",
+     "title": "Common Constructor Mistakes",
+     "bullets": [
+      {
+       "hi": "super() ko pehli line mein na likhna",
+       "en": "super() ko pehli line mein na likhna"
+      },
+      {
+       "hi": "Default parent constructor missing hona",
+       "en": "Default parent constructor missing hona"
+      },
+      {
+       "hi": "ek hi constructor mein super aur this",
+       "en": "ek hi constructor mein super aur this"
+      },
+      {
+       "hi": "Parent initialization ke bina state use karna",
+       "en": "Parent initialization ke bina state use karna"
+      }
+     ],
+     "say": [
+      {
+       "hi": "Developers aksar kuch aisi galtiyan karte hain jo constructor execution ko tod deti hain.",
+       "en": "Developers aksar kuch aisi galtiyan karte hain jo constructor execution ko tod deti hain."
+      },
+      {
+       "hi": "Jaise super() call ko constructor ki pehli line ke bajaye baad mein likhna.",
+       "en": "Jaise super() call ko constructor ki pehli line ke bajaye baad mein likhna."
+      },
+      {
+       "hi": "Java strict rule follow karta hai ki parent pehle banega, isliye super hamesha top par hoga.",
+       "en": "Java strict rule follow karta hai ki parent pehle banega, isliye super hamesha top par hoga."
+      },
+      {
+       "hi": "In rules ko follow karke hi tum ek robust backend application design kar sakte ho.",
+       "en": "In rules ko follow karke hi tum ek robust backend application design kar sakte ho."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "bullets",
+     "title": "Interview Question on Constructor",
+     "bullets": [
+      {
+       "hi": "Q: Kya constructor inherit hote hain?",
+       "en": "Q: Kya constructor inherit hote hain?"
+      },
+      {
+       "hi": "A: Nahi, constructors inherit nahi hote",
+       "en": "A: Nahi, constructors inherit nahi hote"
+      },
+      {
+       "hi": "Par child constructor parent ko call karta hai",
+       "en": "Par child constructor parent ko call karta hai"
+      },
+      {
+       "hi": "Ye question interviews mein aksar pucha jata hai",
+       "en": "Ye question interviews mein aksar pucha jata hai"
+      }
+     ],
+     "say": [
+      {
+       "hi": "Interview mein aksar ye trick question pucha jata hai ki kya constructors inherit hote hain?",
+       "en": "Interview mein aksar ye trick question pucha jata hai ki kya constructors inherit hote hain?"
+      },
+      {
+       "hi": "Sahi jawab hai ki constructors inherit nahi hote hain, wo sirf invoke hote hain.",
+       "en": "Sahi jawab hai ki constructors inherit nahi hote hain, wo sirf invoke hote hain."
+      },
+      {
+       "hi": "Child class kabhi bhi parent ka constructor apne naam se use nahi kar sakti.",
+       "en": "Child class kabhi bhi parent ka constructor apne naam se use nahi kar sakti."
+      },
+      {
+       "hi": "Is concept ko clear rakhna interview clear karne ke liye bahut zaroori hai.",
+       "en": "Is concept ko clear rakhna interview clear karne ke liye bahut zaroori hai."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### Constructor Call Order in Inheritance\n\nJab bhi aap Java mein inheritance use karte hain aur child class ka object banate hain, toh ek specific order mein constructors execute hote hain. Isko constructor chaining kehte hain.\n\n### Key Concepts\n- **Automatic super()**: Java compiler har child class ke constructor ki pehli line mein `super()` silently add kar deta hai agar aapne manually kuch nahi likha.\n- **Execution Direction**: Execution hamesha topmost parent se shuru hota hai aur neeche child class tak aata hai.\n- **Parameterized super**: Agar parent class mein default (no-arg) constructor nahi hai, toh aapko child constructor mein `super(arguments)` explicitly likhna padega.\n\n### Code Example\n```java\nclass Payment {\n    Payment() {\n        System.out.println(\"1. Payment initialized\");\n    }\n}\nclass UPIPayment extends Payment {\n    UPIPayment() {\n        System.out.println(\"2. UPI setup done\");\n    }\n}\npublic class Main {\n    public static void main(String[] args) {\n        UPIPayment pay = new UPIPayment();\n    }\n}\n```\n\n### Common Galti\n- **Galti**: `super()` ko constructor ki pehli line ke alawa kisi aur line mein likhna.\n- **Sahi Tareeqa**: `super()` ya `this()` hamesha constructor ki **pehli line** par hi hona chahiye, warna compiler error dega: `Call to super must be first statement in constructor`.\n\n### Interview Mein Kaise Poocha Jaata Hai\n- **Q**: Kya constructors inherit hote hain?\n- **A**: Nahi, constructors inherit nahi hote hain. Lekin child class ke object banne par parent class ka constructor implicitly ya explicitly call zaroor hota hai."
+  },
+  {
+   "point": "Object class",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Kyun: Root Class Problem",
+     "bullets": [
+      "Har class ko chahiye common methods",
+      "toString aur equals baar baar likhna",
+      "Duplicate code badhata hai maintenance cost",
+      "Java mein root chahiye sabke liye"
+     ],
+     "say": [
+      {
+       "hi": "Java mein har class ek common parent se aani chahiye taaki kuch basic methods sabko mil sakein।",
+       "en": "Java mein har class ek common parent se aani chahiye taaki kuch basic methods sabko mil sakein."
+      },
+      {
+       "hi": "Agar hum UPI transaction ya Zomato order banayein, toh har object ko print karna ya compare karna padta hai।",
+       "en": "Agar hum UPI transaction ya Zomato order banayein, toh har object ko print karna ya compare karna padta hai."
+      },
+      {
+       "hi": "Agar har class mein alag se likhenge, toh code bohot zyada duplicate ho jayega aur messy ban jayega।",
+       "en": "Agar har class mein alag se likhenge, toh code bohot zyada duplicate ho jayega aur messy ban jayega."
+      },
+      {
+       "hi": "Isliye Java mein ek invisible root class hoti hai jiska naam Object class hai jo sabki parent banti hai।",
+       "en": "Isliye Java mein ek invisible root class hoti hai jiska naam Object class hai jo sabki parent banti hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "flow",
+     "title": "Kya: Object Class Hierarchy",
+     "steps": [
+      "java.lang.Object",
+      "ZomatoOrder class",
+      "UPIPayment class",
+      "Inherits toString()"
+     ],
+     "say": [
+      {
+       "hi": "Java mein java.lang.Object class sabhi classes ki ultimate superclass hoti hai bina kisi exception ke।",
+       "en": "Java mein java.lang.Object class sabhi classes ki ultimate superclass hoti hai bina kisi exception ke."
+      },
+      {
+       "hi": "Chahe tum apni khud ki ZomatoOrder class banao ya UPIPayment class, wo sab implicit tarike se Object se extend karti hain।",
+       "en": "Chahe tum apni khud ki ZomatoOrder class banao ya UPIPayment class, wo sab implicit tarike se Object se extend karti hain."
+      },
+      {
+       "hi": "Iska matlab hai ki Object class ke saare public aur protected methods tumhe bina likhe hi mil jaate hain।",
+       "en": "Iska matlab hai ki Object class ke saare public aur protected methods tumhe bina likhe hi mil jaate hain."
+      },
+      {
+       "hi": "Jaise toString(), hashCode(), aur equals() methods har naye object par automatically available hote hain code mein।",
+       "en": "Jaise toString(), hashCode(), aur equals() methods har naye object par automatically available hote hain code mein."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Kaise: Object Methods Override",
+     "lang": "java",
+     "code": "class UPIPayment {\n    String txnId;\n    UPIPayment(String id) { txnId = id; }\n    @Override\n    public String toString() {\n        return \"UPI: \" + txnId;\n    }\n}\npublic class Main {\n    public static void main(String[] args) {\n        UPIPayment p = new UPIPayment(\"9876\");\n        System.out.println(p.toString());\n    }\n}",
+     "output": "UPI: 9876",
+     "say": [
+      {
+       "hi": "Yahan humne UPIPayment class banayi hai jo default mein java.lang.Object class ko extend karti hai।",
+       "en": "Yahan humne UPIPayment class banayi hai jo default mein java.lang.Object class ko extend karti hai."
+      },
+      {
+       "hi": "Humne toString method ko override kiya hai taaki memory address ki jagah transaction id print ho sake।",
+       "en": "Humne toString method ko override kiya hai taaki memory address ki jagah transaction id print ho sake."
+      },
+      {
+       "hi": "Main method ke andar humne ek object banaya aur uske toString method ko call karke output dekha।",
+       "en": "Main method ke andar humne ek object banaya aur uske toString method ko call karke output dekha."
+      },
+      {
+       "hi": "Is tarah se hum Object class ke default behavior ko apne business logic ke hisaab se badalte hain।",
+       "en": "Is tarah se hum Object class ke default behavior ko apne business logic ke hisaab se badalte hain."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Comparison: Default vs Override",
+     "left": {
+      "head": "Default Object toString",
+      "items": [
+       "Prints ClassName@HexCode",
+       "Not readable for users",
+       "Example: UPIPayment@1b6d3586",
+       "Debugging is difficult"
+      ]
+     },
+     "right": {
+      "head": "Overridden toString",
+      "items": [
+       "Prints actual data values",
+       "Highly readable format",
+       "Example: UPI: 9876",
+       "Debugging becomes easy"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Agar hum toString ko override nahi karte, toh Java default implementation use karta hai jo memory hashprint karta hai।",
+       "en": "Agar hum toString ko override nahi karte, toh Java default implementation use karta hai jo memory hashprint karta hai."
+      },
+      {
+       "hi": "Wo output class ka naam aur @ symbol ke sath hexadecimal code deta hai jo kisi kaam ka nahi hota।",
+       "en": "Wo output class ka naam aur @ symbol ke sath hexadecimal code deta hai jo kisi kaam ka nahi hota."
+      },
+      {
+       "hi": "Lekin jab hum override karke apna custom format dete hain, toh logs padhna aur debugging karna bohot asaan ho jata hai।",
+       "en": "Lekin jab hum override karke apna custom format dete hain, toh logs padhna aur debugging karna bohot asaan ho jata hai."
+      },
+      {
+       "hi": "Production environments mein proper toString hona bohot zaroori hai error tracing ke liye।",
+       "en": "Production environments mein proper toString hona bohot zaroori hai error tracing ke liye."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Kaise: Equals Method Setup",
+     "lang": "java",
+     "code": "class ZomatoOrder {\n    int orderId;\n    ZomatoOrder(int id) { orderId = id; }\n    @Override\n    public boolean equals(Object obj) {\n        if (this == obj) return true;\n        if (obj instanceof ZomatoOrder) {\n            return this.orderId == ((ZomatoOrder)obj).orderId;\n        }\n        return false;\n    }\n}",
+     "output": "Comparison logic ready",
+     "say": [
+      {
+       "hi": "Ab hum equals method ko override karna seekhenge ZomatoOrder class ke andar do orders compare karne ke liye।",
+       "en": "Ab hum equals method ko override karna seekhenge ZomatoOrder class ke andar do orders compare karne ke liye."
+      },
+      {
+       "hi": "Sabse pehle hum check karte hain ki kya dono references same memory location ko point kar rahe hain ya nahi।",
+       "en": "Sabse pehle hum check karte hain ki kya dono references same memory location ko point kar rahe hain ya nahi."
+      },
+      {
+       "hi": "Uske baad instanceof operator se ensure karte hain ki object sahi type ka hai ya nahi।",
+       "en": "Uske baad instanceof operator se ensure karte hain ki object sahi type ka hai ya nahi."
+      },
+      {
+       "hi": "Fir type cast karke unki internal ID values ko आपस mein compare karke boolean result return karte hain।",
+       "en": "Fir type cast karke unki internal ID values ko aapas mein compare karke boolean result return karte hain."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Common Galti: Equals Contract",
+     "bullets": [
+      "Equals override karne par hashCode bhi karo",
+      "Object parameter ki jagah child type mat lo",
+      "Null check lagana hamesha bhool jana",
+      "Collections mein searching fail ho sakti hai"
+     ],
+     "say": [
+      {
+       "hi": "Developers ki sabse badi galti yeh hoti hai ki wo equals method override karte hain par hashCode bhool jaate hain।",
+       "en": "Developers ki sabse badi galti yeh hoti hai ki wo equals method override karte hain par hashCode bhool jaate hain."
+      },
+      {
+       "hi": "Java contract kehta hai ki agar do objects equals mein true hain, toh unka hashCode bhi exactly same hona chahiye।",
+       "en": "Java contract kehta hai ki agar do objects equals mein true hain, toh unka hashCode bhi exactly same hona chahiye."
+      },
+      {
+       "hi": "Agar yeh contract toot gaya, toh HashMap aur HashSet jaise collections objects ko dhoondh nahi paayenge production mein।",
+       "en": "Agar yeh contract toot gaya, toh HashMap aur HashSet jaise collections objects ko dhoondh nahi paayenge production mein."
+      },
+      {
+       "hi": "Dusri galti equals ke parameter mein Object ki jagah apni class ka naam dena hai jo overloading ban jaata hai override nahi।",
+       "en": "Dusri galti equals ke parameter mein Object ki jagah apni class ka naam dena hai jo overloading ban jaata hai override nahi."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "bullets",
+     "title": "Interview: Object Class Questions",
+     "bullets": [
+      "Why is Object class root in Java?",
+      "Explain contract between equals and hashCode",
+      "What happens if you print object directly?",
+      "Can we override finalize method safely?"
+     ],
+     "say": [
+      {
+       "hi": "Interview mein aksar pucha jata hai ki Java mein Object class sabki parent kyun banayi gayi hai design ke liye।",
+       "en": "Interview mein aksar pucha jata hai ki Java mein Object class sabki parent kyun banayi gayi hai design ke liye."
+      },
+      {
+       "hi": "Iska jawab yeh hai ki polymorphism achieve karne ke liye aur universal methods sabko provide karne ke liye zaroori hai।",
+       "en": "Iska jawab yeh hai ki polymorphism achieve karne ke liye aur universal methods sabko provide karne ke liye zaroori hai."
+      },
+      {
+       "hi": "Dusra favourite sawal equals aur hashCode ke beech ka contract hota hai jo har senior developer ko pata hona chahiye।",
+       "en": "Dusra favourite sawal equals aur hashCode ke beech ka contract hota hai jo har senior developer ko pata hona chahiye."
+      },
+      {
+       "hi": "Inhe acche se samajh lo kyunki backend coding rounds mein inke bina collections ka code likhna impossible hai।",
+       "en": "Inhe acche se samajh lo kyunki backend coding rounds mein inke bina collections ka code likhna impossible hai."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### Week 2: OOP - Objects ki Duniya\n#### Day 10: Object Class in Java\n\n### Kyun (Real Problem)\nJab hum Java mein backend applications banate hain (jaise Zomato ya UPI systems), toh har object ko print karna, compare karna, aur collections mein store karna padta hai. Agar har class ke liye alag se methods likhne padein, toh code bohot complex ho jayega. Isliye Java mein ek universal root class `java.lang.Object` di gayi hai.\n\n### Kya (Definition & Hierarchy)\n`java.lang.Object` Java ki har class ki ultimate superclass hai. Chahe aap custom class banao ya library class, wo sab implicit tarike se Object class ko extend karti hain. Isse kuch important methods jaise `toString()`, `equals()`, `hashCode()`, aur `clone()` sabhi classes ko bina likhe mil jaate hain.\n\n### Kaise (Code Implementation)\n```java\nclass UPIPayment {\n    String txnId;\n    UPIPayment(String id) { txnId = id; }\n    \n    @Override\n    public String toString() {\n        return \"UPI Transaction ID: \" + txnId;\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        UPIPayment payment = new UPIPayment(\"UPI987654\");\n        System.out.println(payment); // Calls toString() automatically\n    }\n}\n```\n\n### Setup Commands (Windows / Linux)\n```bash\njavac Main.java\njava Main\n```\n\n### Output\n```text\nUPI Transaction ID: UPI987654\n```\n\n### Common Galti\n- **Equals and hashCode Contract:** Equals override karte waqt hashCode override karna bhool jana. Agar `equals()` true return karta hai, toh `hashCode()` bhi same hona chahiye, warna HashMap aur HashSet objects ko properly recognize nahi kar paayenge.\n- **Incorrect Parameter in equals():** `public boolean equals(UPIPayment o)` likhna override nahi balki overloading ban jata hai, kyunki sahi signature `public boolean equals(Object o)` hai.\n\n### Interview Mein Kaise Poocha Jaata Hai\n- *Sawal:* \"What is the relationship between equals() and hashCode()?\" \n- *Jawab:* \"According to Java contract, if two objects are equal according to `equals(Object)` method, then calling `hashCode()` on each of them must produce the same integer result.\""
+  },
+  {
+   "point": "is-a vs has-a (composition)",
+   "scenes": [
+    {
+     "type": "compare",
+     "title": "IS-A vs HAS-A Relationship",
+     "left": {
+      "head": "IS-A (Inheritance)",
+      "items": [
+       "Parent-child connection",
+       "Extends keyword use",
+       "Code reuse purpose",
+       "Tight coupling"
+      ]
+     },
+     "right": {
+      "head": "HAS-A (Composition)",
+      "items": [
+       "Whole-part connection",
+       "Instance variable use",
+       "Delegation purpose",
+       "Loose coupling"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Inheritance aur composition mein fark samajhna backend design ke liye bahut zaroori hai.",
+       "en": "Inheritance aur composition mein fark samajhna backend design ke liye bahut zaroori hai."
+      },
+      {
+       "hi": "Jab ek class doosri class ka type hoti hai, tab IS-A relationship banti hai.",
+       "en": "Jab ek class doosri class ka type hoti hai, tab IS-A relationship banti hai."
+      },
+      {
+       "hi": "Lekin jab ek class ke andar doosri class ka object hota hai, tab HAS-A hoti hai.",
+       "en": "Lekin jab ek class ke andar doosri class ka object hota hai, tab HAS-A hoti hai."
+      },
+      {
+       "hi": "Real world mein UPI payment system banate waqt dono ka alag use hota hai.",
+       "en": "Real world mein UPI payment system banate waqt dono ka alag use hota hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "UPI Payment HAS-A BankAccount",
+     "lang": "java",
+     "code": "class BankAccount {\n    String accountNumber;\n    double balance;\n    BankAccount(String acc, double bal) {\n        accountNumber = acc;\n        balance = bal;\n    }\n}\nclass UPIPayment {\n    BankAccount account;\n    UPIPayment(BankAccount acc) {\n        this.account = acc;\n    }\n    void pay(double amt) {\n        account.balance -= amt;\n    }\n}",
+     "output": "Compilation successful. Object created.",
+     "say": [
+      {
+       "hi": "Yahan UPIPayment class ke paas BankAccount ka instance hai, isko composition bolte hain.",
+       "en": "Yahan UPIPayment class ke paas BankAccount ka instance hai, isko composition bolte hain."
+      },
+      {
+       "hi": "UPIPayment class BankAccount ko extend nahi kar rahi, balki usko apne andar rakh rahi hai.",
+       "en": "UPIPayment class BankAccount ko extend nahi kar rahi, balki usko apne andar rakh rahi hai."
+      },
+      {
+       "hi": "Constructor ke through hum BankAccount object ko UPIPayment mein inject kar rahe hain.",
+       "en": "Constructor ke through hum BankAccount object ko UPIPayment mein inject kar rahe hain."
+      },
+      {
+       "hi": "Ye loose coupling provide karta hai jo enterprise applications ke liye best practice hai.",
+       "en": "Ye loose coupling provide karta hai jo enterprise applications ke liye best practice hai."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Kab Use Karein?",
+     "bullets": [
+      "Use IS-A only for strict hierarchies",
+      "Prefer HAS-A over IS-A mostly",
+      "Composition prevents deep inheritance trees",
+      "Code becomes flexible and maintainable"
+     ],
+     "say": [
+      {
+       "hi": "Interview mein aksar yehi confusion hota hai ki inheritance kahan use karein aur composition kahan.",
+       "en": "Interview mein aksar yehi confusion hota hai ki inheritance kahan use karein aur composition kahan."
+      },
+      {
+       "hi": "Agar Car ek Vehicle hai, toh wahan IS-A use karo kyunki ye logical hierarchy hai.",
+       "en": "Agar Car ek Vehicle hai, toh wahan IS-A use karo kyunki ye logical hierarchy hai."
+      },
+      {
+       "hi": "Lekin agar Car ke paas Engine hai, toh Car inherits Engine nahi balki HAS-A Engine hai.",
+       "en": "Lekin agar Car ke paas Engine hai, toh Car inherits Engine nahi balki HAS-A Engine hai."
+      },
+      {
+       "hi": "Hamesha composition ko priority do jab tak ki polymorphism ki zaroorat na ho.",
+       "en": "Hamesha composition ko priority do jab tak ki polymorphism ki zaroorat na ho."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "flow",
+     "title": "Design Decision Flow",
+     "steps": [
+      "Analyze Entity",
+      "Check Is-A Rule",
+      "If Yes, Extend",
+      "If No, Compose"
+     ],
+     "say": [
+      {
+       "hi": "Naya class design karte waqt is flow ko follow karna bahut zaroori hai.",
+       "en": "Naya class design karte waqt is flow ko follow karna bahut zaroori hai."
+      },
+      {
+       "hi": "Pehle entity ko analyze karo aur socho ki kya ye real mein uska subtype hai.",
+       "en": "Pehle entity ko analyze karo aur socho ki kya ye real mein uska subtype hai."
+      },
+      {
+       "hi": "Agar answer haan hai, tabhi extends keyword ka use karo code reuse ke liye.",
+       "en": "Agar answer haan hai, tabhi extends keyword ka use karo code reuse کے liye."
+      },
+      {
+       "hi": "Agar answer na hai, toh usko as a field class ke andar define karo.",
+       "en": "Agar answer na hai, toh usko as a field class ke andar define karo."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Full UPI Composition Example",
+     "lang": "java",
+     "code": "class Bank {\n    String name = \"HDFC\";\n}\nclass UPI {\n    Bank bank = new Bank();\n    void showBank() {\n        System.out.println(bank.name);\n    }\n}\npublic class Main {\n    public static void main(String[] args) {\n        new UPI().showBank();\n    }\n}",
+     "output": "HDFC",
+     "say": [
+      {
+       "hi": "Is complete code mein UPI class ke andar Bank ka object direct instantiate kiya gaya hai.",
+       "en": "Is complete code mein UPI class ke andar Bank ka object direct instantiate kiya gaya hai."
+      },
+      {
+       "hi": "Jab Main class se UPI ka object banega, toh sath mein Bank ka object bhi ban jayega.",
+       "en": "Jab Main class se UPI ka object banega, toh sath mein Bank ka object bhi ban jayega."
+      },
+      {
+       "hi": "Main method run karne par terminal par HDFC print hoga bina kisi error ke.",
+       "en": "Main method run karne par terminal par HDFC print hoga bina kisi error ke."
+      },
+      {
+       "hi": "Yehi composition ka core concept hai jise hum real backend services mein use karte hain.",
+       "en": "Yehi composition ka core concept hai jise hum real backend services mein use karte hain."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Common Mistake & Interview Tip",
+     "bullets": [
+      "Mistake: Using inheritance just for code reuse",
+      "Tip: Favor composition over inheritance always",
+      "Interview Q: When to use composition?",
+      "Answer: When classes have independent lifecycles"
+     ],
+     "say": [
+      {
+       "hi": "Freshers sabse badi galti ye karte hain ki sirf code reuse ke liye inheritance use karte hain.",
+       "en": "Freshers sabse badi galti ye karte hain ki sirf code reuse ke liye inheritance use karte hain."
+      },
+      {
+       "hi": "Isse code tightly couple ho jata hai aur future changes mein problems aati hain.",
+       "en": "Isse code tightly couple ho jata hai aur future changes mein problems aati hain."
+      },
+      {
+       "hi": "Interview mein ye question zaroor pucha jata hai ki inheritance aur composition mein kya chunna chahiye.",
+       "en": "Interview mein ye question zaroor pucha jata hai ki inheritance aur composition mein kya chunna chahiye."
+      },
+      {
+       "hi": "Hamesha bolo ki hum composition ko prefer karte hain kyunki ye loose coupling deta hai.",
+       "en": "Hamesha bolo ki hum composition ko prefer karte hain kyunki ye loose coupling deta hai."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### Week 2: OOPs Concepts - IS-A vs HAS-A (Composition)\n\nIn Java backend development, choosing between Inheritance (IS-A) and Composition (HAS-A) is crucial for writing maintainable and scalable code.\n\n### 1. IS-A Relationship (Inheritance)\n- Represents a **generalization-specialization** relationship.\n- Implemented using the `extends` keyword.\n- Example: `CurrentAccount` IS-A `BankAccount`.\n\n### 2. HAS-A Relationship (Composition)\n- Represents a **whole-part** or **has-a** relationship.\n- Implemented by holding an instance of another class as a member variable.\n- Example: `UPIPayment` HAS-A `BankAccount`.\n\n### Code Example\n```java\nclass BankAccount {\n    String accountNumber;\n    double balance;\n    \n    BankAccount(String acc, double bal) {\n        this.accountNumber = acc;\n        this.balance = bal;\n    }\n}\n\nclass UPIPayment {\n    BankAccount account; // Composition\n    \n    UPIPayment(BankAccount account) {\n        this.account = account;\n    }\n    \n    void transfer(double amount) {\n        if(account.balance >= amount) {\n            account.balance -= amount;\n            System.out.println(\"Transfer successful\");\n        }\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        BankAccount myAcc = new BankAccount(\"12345\", 5000.0);\n        UPIPayment upi = new UPIPayment(myAcc);\n        upi.transfer(1000.0);\n    }\n}\n```\n\n### Common Galti\nUsing inheritance (`extends`) everywhere just because you want to reuse a few methods from another class. This creates tight coupling and breaks the Liskov Substitution Principle.\n\n### Interview Mein\n**Q:** When should you prefer composition over inheritance?\n**Answer:** We prefer composition when we want to reuse code without forcing an IS-A relationship, as it provides loose coupling, better encapsulation, and prevents deep, unmaintainable inheritance hierarchies."
+  }
+ ],
+ "recap": [],
+ "quiz": [
+  {
+   "q": "Java mein ek class dusri class ko inherit karne ke liye kaunsa keyword use karti hai?",
+   "options": [
+    "implements",
+    "extends",
+    "inherits",
+    "super"
+   ],
+   "answer": 1,
+   "why": "Java mein class-to-class inheritance ke liye 'extends' keyword ka use hota hai."
+  },
+  {
+   "q": "Parent class ke constructor ko child class ke constructor se explicitly call karne ke liye kya use hota hai?",
+   "options": [
+    "this()",
+    "super()",
+    "parent()",
+    "base()"
+   ],
+   "answer": 1,
+   "why": "Parent class ke constructor ko invoke karne ke liye 'super()' ka use kiya jata hai."
+  },
+  {
+   "q": "Method overriding ke liye return type mein kya rule hai?",
+   "options": [
+    "Return type kuch bhi ho sakta hai",
+    "Return type strictly same ya covariant hona chahiye",
+    "Return type hamesha void hona chahiye",
+    "Return type sirf primitive hona chahiye"
+   ],
+   "answer": 1,
+   "why": "Overridden method ka return type same ya covariant type hona zaroori hai."
+  },
+  {
+   "q": "Java ki sabhi classes ki root class kaun si hai?",
+   "options": [
+    "System",
+    "Root",
+    "Object",
+    "Base"
+   ],
+   "answer": 2,
+   "why": "java.lang.Object class Java mein sabhi classes ki default parent class hoti hai."
+  },
+  {
+   "q": "Zomato ke context mein 'Is-A' relationship ka sahi example kya hai?",
+   "options": [
+    "Restaurant has a Menu",
+    "DeliveryPartner is a Person",
+    "Order has a Item",
+    "Payment has a Gateway"
+   ],
+   "answer": 1,
+   "why": "'DeliveryPartner is a Person' inheritance (Is-A) ko represent karta hai."
+  }
+ ],
+ "interview": [
+  {
+   "q": "Java mein multiple inheritance support kyun nahi karti?",
+   "a": "Ambiguity problem (Diamond Problem) se bachne ke liye Java classes mein multiple inheritance support nahi karti. Agar do parent classes mein same method ho, to child confuse ho jayega ki kiska method run kare."
+  },
+  {
+   "q": "Method Overloading aur Method Overriding mein kya difference hai?",
+   "a": "Method Overloading ek hi class ke andar hoti hai jisme methods ke parameters alag hote hain. Method Overriding parent-child classes ke beech hoti hai jisme method signature bilkul same hota hai."
+  },
+  {
+   "q": "Kya hum static methods ko override kar sakte hain?",
+   "a": "Nahi, static methods ko override nahi kiya ja sakta unhe hide kiya jata hai (Method Hiding). Static methods compile-time par resolve hote hain, jabki overriding runtime polymorphism par depend karti hai."
+  }
+ ],
+ "practice": "1. Sabse pehle Employee class banao jisme name, id aur salary fields aur calculateSalary() method ho.\n2. Phir Employee ko extend karke Manager class banao jisme bonus field ho aur calculateSalary() ko override karo.\n3. Phir Manager ko extend karke Director class banao jisme stockOptions field ho aur calculateSalary() method ko fir se override karo.\n4. Main class mein objects banakar inki methods ko test karo.",
+ "summary": "Aaj humne Inheritance aur Method Overriding seekha jisse code reusability aur runtime polymorphism achieve hota hai.",
+ "yt_title": "Inheritance & Method Overriding in Java: Is-A vs Has-A (Hindi)",
+ "yt_hook": "Java mein Inheritance aur Method Overriding kaise kaam karti hai? Seekho extends, super keyword, aur Object class ke concepts.",
+ "yt_learn": [
+  "Inheritance aur extends keyword ka use",
+  "Super keyword ki working aur constructor chaining",
+  "Method Overriding ke rules aur @Override annotation",
+  "Object class aur uske common methods",
+  "Is-A vs Has-A relationship (Composition)"
+ ],
+ "yt_tags": [
+  "inheritance in java",
+  "method overriding in java",
+  "super keyword in java",
+  "extends keyword in java",
+  "is a vs has a relationship",
+  "object class in java",
+  "java inheritance tutorial",
+  "method overriding rules",
+  "java for beginners",
+  "backend developer course",
+  "devdhaaba java",
+  "java interview questions",
+  "constructor chaining java",
+  "java in hindi",
+  "oop concepts in java"
+ ]
+}
