@@ -1,0 +1,89 @@
+{
+ "segments": [
+  {
+   "lines": [
+    1,
+    2
+   ],
+   "say": [
+    {
+     "hi": "पहली line में java.util package import किया है ताकि Scanner, HashMap और Set use कर सकें।",
+     "en": "Pehli line mein java.util package import kiya hai taaki Scanner, HashMap aur Set use kar sakein."
+    }
+   ]
+  },
+  {
+   "lines": [
+    3,
+    4
+   ],
+   "say": [
+    {
+     "hi": "यहाँ Main class और main method बनाया है, जहाँ से Java program का execution शुरू होता है।",
+     "en": "Yahan Main class aur main method banaya hai, jahan se Java program ka execution shuru hota hai."
+    }
+   ]
+  },
+  {
+   "lines": [
+    5,
+    5
+   ],
+   "say": [
+    {
+     "hi": "Scanner class का sc object बनाया है ताकि standard input से data read कर सकें।",
+     "en": "Scanner class ka sc object banaya hai taaki standard input se data read kar sakein."
+    }
+   ]
+  },
+  {
+   "lines": [
+    6,
+    6
+   ],
+   "say": [
+    {
+     "hi": "यह condition check करती है कि input मौजूद है या नहीं, खाली होने पर program तुरंत रुक जाएगा।",
+     "en": "Yeh condition check karti hai ki input maujood hai ya nahi, khaali hone par program turant ruk jayega."
+    }
+   ]
+  },
+  {
+   "lines": [
+    7,
+    8
+   ],
+   "say": [
+    {
+     "hi": "n array का size read करता है और target sum t को बड़े values के लिए long रखा है।",
+     "en": "n array ka size read karta hai aur target sum t ko bade values ke liye long rakha hai."
+    }
+   ]
+  },
+  {
+   "lines": [
+    9,
+    9
+   ],
+   "say": [
+    {
+     "hi": "यहाँ n size का long array allocate किया है, जिसमें input के सभी elements store करेंगे।",
+     "en": "Yahan n size ka long array allocate kiya hai, jismein input ke sabhi elements store karenge."
+    }
+   ]
+  },
+  {
+   "lines": [
+    10,
+    10
+   ],
+   "say": [
+    {
+     "hi": "एक HashMap बनाया है ताकि array के हर number का frequency count हम fast lookup के लिए रख सकें।",
+     "en": "Ek HashMap banaya hai taaki array ke har number ka frequency count hum fast lookup ke liye rakh sakein."
+    }
+   ]
+  }
+ ],
+ "internals": {}
+}

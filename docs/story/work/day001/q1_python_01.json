@@ -1,0 +1,85 @@
+{
+ "segments": [
+  {
+   "lines": [
+    1,
+    3
+   ],
+   "say": [
+    {
+     "hi": "यहाँ sys module fast input-output के लिए और Counter elements की frequency गिनने के लिए import किया है।",
+     "en": "Yahan sys module fast input-output ke liye aur Counter elements ki frequency ginne ke liye import kiya hai."
+    },
+    {
+     "hi": "Counter Python का built-in hash map tool है जो direct frequency map बना देता है।",
+     "en": "Counter Python ka built-in hash map tool hai jo direct frequency map bana deta hai."
+    }
+   ]
+  },
+  {
+   "lines": [
+    4,
+    5
+   ],
+   "say": [
+    {
+     "hi": "solve function के अंदर sys.stdin.read().split() से पूरा input एक ही बार में tokens में divide हो जाता है।",
+     "en": "solve function ke andar sys.stdin.read().split() se poora input ek hi baar mein tokens mein divide ho jata hai."
+    },
+    {
+     "hi": "split method space और newline के आधार पर सारे words की एक string list बना देता है।",
+     "en": "split method space aur newline ke aadhar par saare words ki ek string list bana deta hai."
+    }
+   ]
+  },
+  {
+   "lines": [
+    6,
+    7
+   ],
+   "say": [
+    {
+     "hi": "यह check करता है कि data list खाली तो नहीं है, ताकि empty input पर error ना आए।",
+     "en": "Yeh check karta hai ki data list khaali toh nahi hai, taaki empty input par error na aaye."
+    },
+    {
+     "hi": "अगर list empty मिलती है, तो return statement यहीं से function को cleanly terminate कर देता है।",
+     "en": "Agar list empty milti hai, toh return statement yahin se function ko cleanly terminate kar deta hai."
+    }
+   ]
+  },
+  {
+   "lines": [
+    8,
+    9
+   ],
+   "say": [
+    {
+     "hi": "data[0] को int में convert करके total items की count n में store कर ली गई है।",
+     "en": "data[0] ko int mein convert karke total items ki count n mein store kar li gayi hai."
+    },
+    {
+     "hi": "इसके बाद list comprehension से index 1 से n तक के सभी grocery items को integers में parse किया।",
+     "en": "Iske baad list comprehension se index 1 se n tak ke sabhi grocery items ko integers mein parse kiya."
+    }
+   ]
+  },
+  {
+   "lines": [
+    10,
+    10
+   ],
+   "say": [
+    {
+     "hi": "Counter(items) call करते ही internally एक hash map बन जाता है जहाँ key grocery item और value उसकी frequency है।",
+     "en": "Counter(items) call karte hi internally ek hash map ban jata hai jahan key grocery item aur value uski frequency hai."
+    },
+    {
+     "hi": "यह पूरा काम single pass यानी O(n) time complexity में complete हो जाता है।",
+     "en": "Yeh poora kaam single pass yaani O(n) time complexity mein complete ho jata hai."
+    }
+   ]
+  }
+ ],
+ "internals": {}
+}

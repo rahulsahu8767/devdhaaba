@@ -1,0 +1,194 @@
+{
+ "story_say": [
+  {
+   "hi": "hostel mess mein students ko portion weights ke hisaab se khana mil raha hai jo ek sorted queue mein lage hain。",
+   "en": "Hostel mess mein students ko portion weights ke hisaab se khana mil raha hai jo ek sorted queue mein lage hain."
+  },
+  {
+   "hi": "queue bilkul light se heaviest weight ke order mein sorted hai。",
+   "en": "Queue bilkul light se heaviest weight ke order mein sorted hai."
+  },
+  {
+   "hi": "mess manager yeh pata lagana chahta hai ki kitne aise unique pairs hain jinka total sum ek target value T ke barabar ho。",
+   "en": "Mess manager yeh pata lagana chahta hai ki kitne aise unique pairs hain jinka total sum ek target value T ke barabar ho."
+  },
+  {
+   "hi": "yahan sorting ka matlab hai ki elements chote se bade kram mein arranged hain。",
+   "en": "Yahan sorting ka matlab hai ki elements chote se bade kram mein arranged hain."
+  },
+  {
+   "hi": "kyunki alag-alag students ka weight same bhi ho sakta hai, toh duplicates ko bhi dhyan se count karna hoga。",
+   "en": "Kyunki alag-alag students ka weight same bhi ho sakta hai, toh duplicates ko bhi dhyan se count karna hoga."
+  },
+  {
+   "hi": "humara asli kaam yeh hai ki humein aise index pairs dhundhne hain jahan arr[i] plus arr[j] target T ke barabar ho。",
+   "en": "Humara asli kaam yeh hai ki humein aise index pairs dhundhne hain jahan arr[i] plus arr[j] target T ke barabar ho."
+  }
+ ],
+ "breakdown": {
+  "bullets": [
+   "Input: Line 1 mein N aur T, Line 2 mein N sorted integers",
+   "Output: Valid pairs ki total count jo target sum banayein",
+   "Asli sawaal: Sorted array mein pair sum count karna with duplicates",
+   "Constraint hint: N ki value 10^5 hai, isliye O(n square) solution TLE dega"
+  ],
+  "say": [
+   {
+    "hi": "input mein pehli line mein humein total elements N aur target sum T diya gaya hai。",
+    "en": "Input mein pehli line mein humein total elements N aur target sum T diya gaya hai."
+   },
+   {
+    "hi": "dusri line mein array ke saare elements space-separated milenge jo pehle se sorted hain。",
+    "en": "Dusri line mein array ke saare elements space-separated milenge jo pehle se sorted hain."
+   },
+   {
+    "hi": "output mein humein sirf ek single integer dena hai jo batata hai ki kitne total valid pairs hain。",
+    "en": "Output mein humein sirf ek single integer dena hai jo batata hai ki kitne total valid pairs hain."
+   },
+   {
+    "hi": "constraints ko dekhein toh N 10^5 tak ja sakta hai, iska matlab O(n square) brute force yahan fail ho jayega。",
+    "en": "Constraints ko dekhein toh N 10^5 tak ja sakta hai, iska matlab O(n square) brute force yahan fail ho jayega."
+   },
+   {
+    "hi": "humein koi aisa optimal tareeka chahiye jo linear time ya n log n mein kaam kar sake。",
+    "en": "Humein koi aisa optimal tareeka chahiye jo linear time ya n log n mein kaam kar sake."
+   }
+  ]
+ },
+ "manual_say": [
+  [
+   {
+    "hi": "shuruat mein humne array ke start aur end par pointers rakhe hain, aur dekha ki elements ka sum target 8 kaise ban raha hai。",
+    "en": "Shuruat mein humne array ke start aur end par pointers rakhe hain, aur dekha ki elements ka sum target 8 kaise ban raha hai."
+   }
+  ],
+  [
+   {
+    "hi": "jab sum target match karta hai, toh humne duplicates ko count kiya aur apne pointers ko aage badhaya。",
+    "en": "Jab sum target match karta hai, toh humne duplicates ko count kiya aur apne pointers ko aage badhaya."
+   }
+  ],
+  [
+   {
+    "hi": "aage chalte hue bache hue elements ke liye bhi same process repeat kiya aur total count 4 tak pahunch gaya。",
+    "en": "Aage chalte hue bache hue elements ke liye bhi same process repeat kiya aur total count 4 tak pahunch gaya."
+   }
+  ]
+ ],
+ "brute": {
+  "bullets": [
+   "Nested loops chalakar har ek pair ko check karna",
+   "Time complexity: O(n square)",
+   "Space complexity: O(1)"
+  ],
+  "say": [
+   {
+    "hi": "sabse pehla aur seedha tareeka hota hai ki hum do loops chalayein aur har ek pair ko check karein。",
+    "en": "Sabse pehla aur seedha tareeka hota hai ki hum do loops chalayein aur har ek pair ko check karein."
+   },
+   {
+    "hi": "pehla loop i ke liye aur dusra loop j ke liye i plus one se chalega。",
+    "en": "Pehla loop i ke liye aur dusra loop j ke liye i plus one se chalega."
+   },
+   {
+    "hi": "agar arr[i] plus arr[j] target T ke barabar ho jata hai, toh hum count ko badha dete hain。",
+    "en": "Agar arr[i] plus arr[j] target T ke barabar ho jata hai, toh hum count ko badha dete hain."
+   },
+   {
+    "hi": "yeh samajhne mein bahut aasan hai aur logic bhi seedha hai。",
+    "en": "Yeh samajhne mein bahut aasan hai aur logic bhi seedha hai."
+   },
+   {
+    "hi": "lekin iski problem yeh hai ki yeh bahut slow hai aur N 10^5 hone par Time Limit Exceeded dega。",
+    "en": "Lekin iski problem yeh hai ki yeh bahut slow hai aur N 10^5 hone par Time Limit Exceeded dega."
+   }
+  ]
+ },
+ "idea": {
+  "steps": [
+   "Use frequency map",
+   "Iterate unique elements",
+   "Calculate complement count",
+   "Handle duplicates using math"
+  ],
+  "say": [
+   {
+    "hi": "is sawaal ko fast karne ke liye hum frequency map yani Counter ka use kar sakte hain。",
+    "en": "Is sawaal ko fast karne ke liye hum frequency map yani Counter ka use kar sakte hain."
+   },
+   {
+    "hi": "sabse pehle array ke saare elements ki frequency count karke ek map mein store kar lo。",
+    "en": "Sabse pehle array ke saare elements ki frequency count karke ek map mein store kar lo."
+   },
+   {
+    "hi": "ab array ke har unique element x par iterate karo taaki baar-baar same calculation na ho。",
+    "en": "Ab array ke har unique element x par iterate karo taaki baar-baar same calculation na ho."
+   },
+   {
+    "hi": "uska complement y yaani target minus x nikalo aur check karo ki kya woh map mein present hai。",
+    "en": "Uska complement y yaani target minus x nikalo aur check karo ki kya woh map mein present hai."
+   },
+   {
+    "hi": "agar x aur y same hain, toh nC2 formula yani n into n minus one divide by two use karke combinations nikal lo。",
+    "en": "Agar x aur y same hain, toh nC2 formula yani n into n minus one divide by two use karke combinations nikal lo."
+   },
+   {
+    "hi": "aur agar x chota hai y se, toh dono ki frequencies ko multiply karke ans mein add kar do。",
+    "en": "Aur agar x chota hai y se, toh dono ki frequencies ko multiply karke ans mein add kar do."
+   }
+  ]
+ },
+ "pseudo": {
+  "code": "counts = Counter(arr)\nans = 0\nseen = set()\nfor x in arr:\n    if x in seen: continue\n    seen.add(x)\n    y = target - x\n    if y in counts:\n        if x == y:\n            ans += counts[x] * (counts[x] - 1) // 2\n        elif x < y:\n            ans += counts[x] * counts[y]",
+  "say": [
+   {
+    "hi": "sabse pehle Counter ka use karke sabhi numbers ki count nikal lo.",
+    "en": "Sabse pehle Counter ka use karke sabhi numbers ki count nikal lo."
+   },
+   {
+    "hi": "ek seen set banao taaki hum same element ko dubara process na karein.",
+    "en": "Ek seen set banao taaki hum same element ko dubara process na karein."
+   },
+   {
+    "hi": "har element x ke liye complement y calculate karo.",
+    "en": "Har element x ke liye complement y calculate karo."
+   },
+   {
+    "hi": "agar x aur y barabar hain, toh combination formula lagakar pairs add kar do.",
+    "en": "Agar x aur y barabar hain, toh combination formula lagakar pairs add kar do."
+   },
+   {
+    "hi": "aur agar x chota hai y se, toh dono frequencies ka product ans mein add kar do.",
+    "en": "Aur agar x chota hai y se, toh dono frequencies ka product ans mein add kar do."
+   }
+  ]
+ },
+ "complexity_say": [
+  {
+   "hi": "brute force solution O(n square) time leta hai jo ki bahut zyada hai.",
+   "en": "Brute force solution O(n square) time leta hai jo ki bahut zyada hai."
+  },
+  {
+   "hi": "jabki frequency map wala optimal solution sirf O(n) time leta hai kyunki hum array ko ek hi baar traverse karte hain.",
+   "en": "Jabki frequency map wala optimal solution sirf O(n) time leta hai kyunki hum array ko ek hi baar traverse karte hain."
+  },
+  {
+   "hi": "space complexity yahan O(n) hogi kyunki humne Counter aur set mein elements store kiye hain.",
+   "en": "Space complexity yahan O(n) hogi kyunki humne Counter aur set mein elements store kiye hain."
+  }
+ ],
+ "trick_say": [
+  {
+   "hi": "jab bhi kisi sawaal mein sorted array diya ho aur pair sum ya target sum nikalne ko bole, toh two pointers ya frequency map ka socho.",
+   "en": "Jab bhi kisi sawaal mein sorted array diya ho aur pair sum ya target sum nikalne ko bole, toh two pointers ya frequency map ka socho."
+  },
+  {
+   "hi": "agar array mein duplicate elements ho, toh direct adding fail ho sakti hai, isliye frequencies ko multiply karna ya nC2 formula lagana zaroori hai.",
+   "en": "Agar array mein duplicate elements ho, toh direct adding fail ho sakti hai, isliye frequencies ko multiply karna ya nC2 formula lagana zaroori hai."
+  },
+  {
+   "hi": "yehi signal hai ki aapko nested loop ki jagah hash map ya frequency count approach use karni chahiye.",
+   "en": "Yehi signal hai ki aapko nested loop ki jagah hash map ya frequency count approach use karni chahiye."
+  }
+ ]
+}

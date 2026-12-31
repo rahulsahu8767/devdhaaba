@@ -1,0 +1,61 @@
+{
+ "segments": [
+  {
+   "lines": [
+    21,
+    21
+   ],
+   "say": [
+    {
+     "hi": "containsKey method check karta hai ki required complement y hamare HashMap mein maujood hai ya nahi।",
+     "en": "containsKey method check karta hai ki required complement y hamare HashMap mein maujood hai ya nahi."
+    }
+   ]
+  },
+  {
+   "lines": [
+    22,
+    24
+   ],
+   "say": [
+    {
+     "hi": "Agar x aur y barabar hain, toh hum HashMap se x ki total frequency c nikalte hain।",
+     "en": "Agar x aur y barabar hain, toh hum HashMap se x ki total frequency c nikalte hain."
+    },
+    {
+     "hi": "Same elements ke pairs chunne ke liye combination formula c into c minus 1 divided by 2 lagate hain।",
+     "en": "Same elements ke pairs chunne ke liye combination formula c into c minus 1 divided by 2 lagate hain."
+    }
+   ]
+  },
+  {
+   "lines": [
+    25,
+    29
+   ],
+   "say": [
+    {
+     "hi": "Condition x less than y ensure karti hai ki distinct elements ka pair sirf ek hi baar count ho।",
+     "en": "Condition x less than y ensure karti hai ki distinct elements ka pair sirf ek hi baar count ho."
+    },
+    {
+     "hi": "Dono alag elements ki frequencies ko multiply karke hum total valid pairs ans mein add kar dete hain।",
+     "en": "Dono alag elements ki frequencies ko multiply karke hum total valid pairs ans mein add kar dete hain."
+    }
+   ]
+  },
+  {
+   "lines": [
+    30,
+    30
+   ],
+   "say": [
+    {
+     "hi": "System dot out dot println method target sum banane wale pairs ka final answer screen par print karta hai।",
+     "en": "System dot out dot println method target sum banane wale pairs ka final answer screen par print karta hai."
+    }
+   ]
+  }
+ ],
+ "internals": {}
+}

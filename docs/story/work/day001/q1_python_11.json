@@ -1,0 +1,107 @@
+{
+ "segments": [
+  {
+   "lines": [
+    11,
+    12
+   ],
+   "say": [
+    {
+     "hi": "Line 11 और 12 में हम दो tracking variables बनाते हैं, best_item और max_freq।",
+     "en": "Line 11 aur 12 mein hum do tracking variables banate hain, best_item aur max_freq."
+    },
+    {
+     "hi": "best_item को None और max_freq को -1 रखते हैं ताकि पहला valid element तुरंत select हो जाए।",
+     "en": "best_item ko None aur max_freq ko -1 rakhte hain taaki pehla valid element turant select ho jaaye."
+    }
+   ]
+  },
+  {
+   "lines": [
+    13,
+    13
+   ],
+   "say": [
+    {
+     "hi": "Line 13 का for loop counts.items() की मदद से हर item और उसकी freq पर iterate करता है।",
+     "en": "Line 13 ka for loop counts.items() ki madad se har item aur uski freq par iterate karta hai."
+    },
+    {
+     "hi": "counts.items() हमें key और value की pairs देता है, जिन्हें हम loop variables में unpack करते हैं।",
+     "en": "counts.items() humein key aur value ki pairs deta hai, jinhein hum loop variables mein unpack karte hain."
+    }
+   ]
+  },
+  {
+   "lines": [
+    14,
+    16
+   ],
+   "say": [
+    {
+     "hi": "Line 14 में if condition चेक करती है कि क्या current freq हमारे max_freq से बड़ी है।",
+     "en": "Line 14 mein if condition check karti hai ki kya current freq hamare max_freq se badi hai."
+    },
+    {
+     "hi": "अगर freq बराबर है, तो tie break के लिए हम छोटे item value को prefer करते हैं।",
+     "en": "Agar freq barabar hai, toh tie break ke liye hum chhote item value ko prefer karte hain."
+    },
+    {
+     "hi": "Condition match होने पर line 15 और 16 में max_freq और best_item दोनों update हो जाते हैं।",
+     "en": "Condition match hone par line 15 aur 16 mein max_freq aur best_item dono update ho jaate hain."
+    }
+   ]
+  },
+  {
+   "lines": [
+    17,
+    19
+   ],
+   "say": [
+    {
+     "hi": "Line 17 पर print function हमारे final answer यानी best_item को output console पर display करता है।",
+     "en": "Line 17 par print function hamare final answer yaani best_item ko output console par display karta hai."
+    },
+    {
+     "hi": "Line 19 में solve() function call करके पूरे program के execution को start किया जाता है।",
+     "en": "Line 19 mein solve() function call karke poore program ke execution ko start kiya jaata hai."
+    }
+   ]
+  }
+ ],
+ "internals": {
+  "title": "Python mein Counter aur HashMap andar se",
+  "bullets": [
+   "Python ka Counter internally ek optimized C hash table use karta hai",
+   "Item ka hash value calculate karke direct memory bucket determine hoti hai",
+   "Collision resolve karne ke liye Python open addressing technique use karta hai",
+   "Key lookup aur value update average O(1) time complexity mein operate hote hain"
+  ],
+  "say": [
+   {
+    "hi": "Python में Counter असल में built-in dict class का subclass है जो hash table पर आधारित है।",
+    "en": "Python mein Counter asal mein built-in dict class ka subclass hai jo hash table par aadharit hai."
+   },
+   {
+    "hi": "जब हम किसी item को insert करते हैं, तो Python उसका hash generate करके memory index निकालता है।",
+    "en": "Jab hum kisi item ko insert karte hain, toh Python uska hash generate karke memory index nikalta hai."
+   },
+   {
+    "hi": "इस hashing structure की वजह से किसी भी key की frequency average O(1) time में update होती है।",
+    "en": "Is hashing structure ki wajah se kisi bhi key ki frequency average O(1) time mein update hoti hai."
+   },
+   {
+    "hi": "अगर दो items का hash index टकराता है, तो Python open addressing से collision handle करता है।",
+    "en": "Agar do items ka hash index takrata hai, toh Python open addressing se collision handle karta hai."
+   },
+   {
+    "hi": "Sorting के O(N log N) time के मुकाबले Counter O(N) time में elements count कर लेता है।",
+    "en": "Sorting ke O(N log N) time ke mukable Counter O(N) time mein elements count kar leta hai."
+   },
+   {
+    "hi": "यही कारण है कि frequency counting वाले problems में HashMap approach sabse fast मानी जाती है।",
+    "en": "Yahi kaaran hai ki frequency counting wale problems mein HashMap approach sabse fast maani jaati hai."
+   }
+  ]
+ }
+}

@@ -1,0 +1,67 @@
+{
+ "segments": [
+  {
+   "lines": [
+    21,
+    23
+   ],
+   "say": [
+    {
+     "hi": "अब line 21 par, hum sabse best_item ko screen par print kar dete hain.",
+     "en": "Ab line 21 par, hum sabse best_item ko screen par print kar dete hain."
+    }
+   ]
+  },
+  {
+   "lines": [
+    24,
+    28
+   ],
+   "say": [
+    {
+     "hi": "Line 24 mein main function shuru hota hai jahan se program execution start hota hai.",
+     "en": "Line 24 mein main function shuru hota hai jahan se program execution start hota hai."
+    },
+    {
+     "hi": "Line 25 aur 26 par hum C++ ki I/O speed ko fast kar rahe hain.",
+     "en": "Line 25 aur 26 par hum C++ ki I/O speed ko fast kar rahe hain."
+    },
+    {
+     "hi": "Line 27 mein hum solve function ko call karte hain aur line 28 se program successful end hota hai.",
+     "en": "Line 27 mein hum solve function ko call karte hain aur line 28 se program successful end hota hai."
+    }
+   ]
+  }
+ ],
+ "internals": {
+  "title": "C++ mein map andar se",
+  "bullets": [
+   "std::map internally Balanced Binary Search Tree (Red-Black Tree) se implement hota hai.",
+   "Elements hamesha sorted order mein store hote hain keys ke basis par.",
+   "Insertion, deletion, aur search operations ka time complexity O(log N) hota hai.",
+   "Hash map ki tarah yahan collisions nahi hote kyunki elements ordered tree mein rehte hain."
+  ],
+  "say": [
+   {
+    "hi": "Is code mein humne std::map ka use kiya hai jo elements ko automatically sorted order mein rakhta hai.",
+    "en": "Is code mein humne std::map ka use kiya hai jo elements ko automatically sorted order mein rakhta hai."
+   },
+   {
+    "hi": "Ye internally ek Red-Black Tree hota hai jo ek balanced binary search tree hai.",
+    "en": "Ye internally ek Red-Black Tree hota hai jo ek balanced binary search tree hai."
+   },
+   {
+    "hi": "Iska matlab har element insert ya search karne mein O(log N) ka time lagta hai.",
+    "en": "Iska matlab har element insert ya search karne mein O(log N) ka time lagta hai."
+   },
+   {
+    "hi": "Kyunki humein tie hone par choti value ko pehle choose karna tha, sorted map se humein ye asani se mil gaya.",
+    "en": "Kyunki humein tie hone par choti value ko pehle choose karna tha, sorted map se humein ye asani se mil gaya."
+   },
+   {
+    "hi": "Isliye frequency count aur ordering dono ke liye map ekdum perfect choice hai.",
+    "en": "Isliye frequency count aur ordering dono ke liye map ekdum perfect choice hai."
+   }
+  ]
+ }
+}

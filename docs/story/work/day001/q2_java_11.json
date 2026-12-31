@@ -1,0 +1,89 @@
+{
+ "segments": [
+  {
+   "lines": [
+    11,
+    14
+   ],
+   "say": [
+    {
+     "hi": "यहाँ for loop शून्य से n तक चलकर हर input element को array में store करता है।",
+     "en": "Yahan for loop zero se n tak chalkar har input element ko array mein store karta hai."
+    },
+    {
+     "hi": "counts डॉट put और getOrDefault की मदद से हम हर number की frequency HashMap में update करते हैं।",
+     "en": "counts dot put aur getOrDefault ki madad se hum har number ki frequency HashMap mein update karte hain."
+    }
+   ]
+  },
+  {
+   "lines": [
+    15,
+    15
+   ],
+   "say": [
+    {
+     "hi": "ans variable को शून्य से initialize किया है, जिसमें कुल valid pairs की count store होगी।",
+     "en": "ans variable ko zero se initialize kiya hai, jismein kul valid pairs ki count store hogi."
+    },
+    {
+     "hi": "संख्या बहुत बड़ी हो सकती है, इसलिए overflow से बचने के लिए long data type चुना है।",
+     "en": "Sankhya bahut badi ho sakti hai, isliye overflow se bachne ke liye long data type chuna hai."
+    }
+   ]
+  },
+  {
+   "lines": [
+    16,
+    16
+   ],
+   "say": [
+    {
+     "hi": "हमने HashSet बनाया है ताकि already processed numbers को track करके duplicate calculations रोक सकें।",
+     "en": "Humne HashSet banaya hai taaki already processed numbers ko track karke duplicate calculations rok sakein."
+    }
+   ]
+  },
+  {
+   "lines": [
+    17,
+    17
+   ],
+   "say": [
+    {
+     "hi": "यह for-each loop array के हर element को एक-एक करके variable x में लेकर प्रोसेस करता है।",
+     "en": "Yeh for-each loop array ke har element ko ek-ek karke variable x mein lekar process karta hai."
+    }
+   ]
+  },
+  {
+   "lines": [
+    18,
+    19
+   ],
+   "say": [
+    {
+     "hi": "अगर number पहले देखा जा चुका है तो continue की मदद से loop की अगली iteration पर जाते हैं।",
+     "en": "Agar number pehle dekha ja chuka hai toh continue ki madad se loop ki agli iteration par jaate hain."
+    },
+    {
+     "hi": "वरना seen डॉट add से उस number को set में डाल देते हैं ताकि दोबारा process न हो।",
+     "en": "Warna seen dot add se us number ko set mein daal dete hain taaki dobara process na ho."
+    }
+   ]
+  },
+  {
+   "lines": [
+    20,
+    20
+   ],
+   "say": [
+    {
+     "hi": "यहाँ target में से x घटाकर required partner y निकालते हैं, जिससे दोनों का sum t बन सके।",
+     "en": "Yahan target mein se x ghatakar required partner y nikalte hain, jisse dono ka sum t ban sake."
+    }
+   ]
+  }
+ ],
+ "internals": {}
+}

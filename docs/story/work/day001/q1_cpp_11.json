@@ -1,0 +1,73 @@
+{
+ "segments": [
+  {
+   "lines": [
+    11,
+    12
+   ],
+   "say": [
+    {
+     "hi": "लाइन ग्यारह में `counts[item]++` से उस item की frequency map में एक बढ़ा दी जाती है।",
+     "en": "Line gyarah mein counts[item]++ se us item ki frequency map mein ek badha di jaati hai."
+    },
+    {
+     "hi": "अगर item पहली बार आया है, तो map उसे zero से initialize करके one बना देता है।",
+     "en": "Agar item pehli baar aaya hai, toh map use zero se initialize karke one bana deta hai."
+    }
+   ]
+  },
+  {
+   "lines": [
+    13,
+    14
+   ],
+   "say": [
+    {
+     "hi": "यहाँ `best_item` और `max_freq` को negative one से initialize कर रहे हैं track रखने के लिए।",
+     "en": "Yahan best_item aur max_freq ko negative one se initialize kar rahe hain track rakhne ke liye."
+    },
+    {
+     "hi": "ताकि बाद में सबसे ज़्यादा frequency और सबसे छोटे item को आसानी से update कर सकें।",
+     "en": "Taaki baad mein sabse zyada frequency aur sabse chhote item ko aasaani se update kar sakein."
+    }
+   ]
+  },
+  {
+   "lines": [
+    15,
+    15
+   ],
+   "say": [
+    {
+     "hi": "लाइन पंद्रह में structured binding के साथ range-based loop से map के हर pair को iterate करते हैं।",
+     "en": "Line pandrah mein structured binding ke saath range-based loop se map ke har pair ko iterate karte hain."
+    },
+    {
+     "hi": "`const&` लिखने से data copy नहीं होता, और direct item तथा freq access हो जाते हैं।",
+     "en": "const& likhne se data copy nahi hota, aur direct item tatha freq access ho jaate hain."
+    }
+   ]
+  },
+  {
+   "lines": [
+    16,
+    20
+   ],
+   "say": [
+    {
+     "hi": "लाइन सोलह में check करते हैं कि क्या current frequency ज़्यादा है, या tie होने पर item छोटा है।",
+     "en": "Line solah mein check karte hain ki kya current frequency zyada hai, ya tie hone par item chhota hai."
+    },
+    {
+     "hi": "Condition true होने पर `max_freq` और `best_item` को current values से update कर दिया जाता है।",
+     "en": "Condition true hone par max_freq aur best_item ko current values se update kar diya jaata hai."
+    },
+    {
+     "hi": "लाइन बीस पर loop बंद होता है, जिसके बाद हमें सबसे popular item मिल चुका होता है।",
+     "en": "Line bees par loop band hota hai, jiske baad humein sabse popular item mil chuka hota hai."
+    }
+   ]
+  }
+ ],
+ "internals": {}
+}

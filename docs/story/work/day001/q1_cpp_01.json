@@ -1,0 +1,69 @@
+{
+ "segments": [
+  {
+   "lines": [
+    1,
+    3
+   ],
+   "say": [
+    {
+     "hi": "पहली line में हमने bits/stdc++.h include किया है, जो C++ की सारी standard libraries ले आता है।",
+     "en": "Pehli line mein humne bits/stdc++.h include kiya hai, jo C++ ki saari standard libraries le aata hai."
+    },
+    {
+     "hi": "दूसरी line standard namespace use करती है ताकि बार-बार std prefix न लिखना पड़े।",
+     "en": "Doosri line standard namespace use karti hai taaki baar-baar std prefix na likhna pade."
+    }
+   ]
+  },
+  {
+   "lines": [
+    4,
+    6
+   ],
+   "say": [
+    {
+     "hi": "solve function में int n declare करके cin से total items का count input लेते हैं।",
+     "en": "solve function mein int n declare karke cin se total items ka count input lete hain."
+    },
+    {
+     "hi": "अगर input fail हो जाए या खत्म हो जाए, तो return करके function से बाहर आ जाते हैं।",
+     "en": "Agar input fail ho jaaye ya khatam ho jaaye, toh return karke function se baahar aa jaate hain."
+    }
+   ]
+  },
+  {
+   "lines": [
+    7,
+    7
+   ],
+   "say": [
+    {
+     "hi": "यहाँ हमने map बनाया है, जहाँ key item ID होगी और value उस item की frequency होगी।",
+     "en": "Yahan humne map banaya hai, jahan key item ID hogi aur value us item ki frequency hogi."
+    },
+    {
+     "hi": "बड़े numbers handle करने के लिए key का data type long long रखा गया है।",
+     "en": "Bade numbers handle karne ke liye key ka data type long long rakha gaya hai."
+    }
+   ]
+  },
+  {
+   "lines": [
+    8,
+    10
+   ],
+   "say": [
+    {
+     "hi": "यह for loop 0 से n-1 तक चलेगा ताकि हम हर grocery item को पढ़ सकें।",
+     "en": "Yeh for loop 0 se n-1 tak chalega taaki hum har grocery item ko padh sakein."
+    },
+    {
+     "hi": "loop के अंदर हर iteration में long long item declare करके उसकी value cin से लेते हैं।",
+     "en": "loop ke andar har iteration mein long long item declare karke uski value cin se lete hain."
+    }
+   ]
+  }
+ ],
+ "internals": {}
+}
