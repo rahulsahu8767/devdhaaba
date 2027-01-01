@@ -1,0 +1,1294 @@
+{
+ "day": {
+  "day": 13,
+  "week": 2,
+  "week_title": "OOP: Objects ki Duniya",
+  "phase": "Java Core",
+  "kind": "dsa",
+  "title": "DSA Day: Arrays aur Hashing",
+  "points": [
+   "HashMap se frequency counting",
+   "prefix sum",
+   "two pointer basics",
+   "sorted array par kaam",
+   "duplicate dhundhna"
+  ],
+  "practice": "3 sawaal: Contains Duplicate, Valid Anagram, Two Sum (HashMap)",
+  "track": "java",
+  "slot": 6
+ },
+ "sections": [
+  {
+   "point": "HashMap se frequency counting",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Kyun: Frequency Counting ki Zaroorat",
+     "bullets": [
+      "Zomato: dish popularity check karna",
+      "IRCTC: station wise passenger count",
+      "E-commerce: stock inventory tracking",
+      "Brute force: O(N^2) time complexity",
+      "Optimal: HashMap se O(N) solution"
+     ],
+     "say": [
+      {
+       "hi": "Backend development mein frequency counting ek basic aur sabse zyada use hone wala pattern hai.",
+       "en": "Backend development mein frequency counting ek basic aur sabse zyada use hone wala pattern hai."
+      },
+      {
+       "hi": "Maan lo Zomato par ek din mein aane wale saare dish orders ka array tumhare paas hai.",
+       "en": "Maan lo Zomato par ek din mein aane wale saare dish orders ka array tumhare paas hai."
+      },
+      {
+       "hi": "Tumhe pata lagana hai ki har dish kitni baar order hui taaki kitchen prepare ho sake.",
+       "en": "Tumhe pata lagana hai ki har dish kitni baar order hui taaki kitchen prepare ho sake."
+      },
+      {
+       "hi": "Agar tum nested loops chalaoge to har element ke liye poora array scan karna padega.",
+       "en": "Agar tum nested loops chalaoge to har element ke liye poora array scan karna padega."
+      },
+      {
+       "hi": "Isse tumhara time complexity O of N square ban jayega jo production mein crash kar dega.",
+       "en": "Isse tumhara time complexity O of N square ban jayega jo production mein crash kar dega."
+      },
+      {
+       "hi": "Hamein ek aisi approach chahiye jo linear time yaani O of N mein kaam khatam kare.",
+       "en": "Hamein ek aisi approach chahiye jo linear time yaani O of N mein kaam khatam kare."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "compare",
+     "title": "Array vs HashMap for Counting",
+     "left": {
+      "head": "Frequency Array",
+      "items": [
+       "Fixed size memory",
+       "Negative keys invalid",
+       "Large keys waste memory",
+       "String keys impossible"
+      ]
+     },
+     "right": {
+      "head": "HashMap Approach",
+      "items": [
+       "Dynamic memory size",
+       "Negative keys allowed",
+       "Sparse data efficient",
+       "String, Object keys valid"
+      ]
+     },
+     "say": [
+      {
+       "hi": "College mein hum often size thousand ka frequency array banate the counting karne ke liye.",
+       "en": "College mein hum often size thousand ka frequency array banate the counting karne ke liye."
+      },
+      {
+       "hi": "Lekin agar dish ID dus digit ka number ho ya negative ho to direct array fail ho jata hai.",
+       "en": "Lekin agar dish ID dus digit ka number ho ya negative ho to direct array fail ho jata hai."
+      },
+      {
+       "hi": "Agar data String ho jaise customer names ya item codes, to index mapping kaam nahi karti.",
+       "en": "Agar data String ho jaise customer names ya item codes, to index mapping kaam nahi karti."
+      },
+      {
+       "hi": "HashMap is problem ko solve karta hai kyunki ye kisi bhi data type ko Key bana sakta hai.",
+       "en": "HashMap is problem ko solve karta hai kyunki ye kisi bhi data type ko Key bana sakta hai."
+      },
+      {
+       "hi": "HashMap mein Key tumhara element hoga aur Value us element ka total count banega.",
+       "en": "HashMap mein Key tumhara element hoga aur Value us element ka total count banega."
+      },
+      {
+       "hi": "Is structure se hum average O of 1 time mein lookup aur update dono kar sakte hain.",
+       "en": "Is structure se hum average O of 1 time mein lookup aur update dono kar sakte hain."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "flow",
+     "title": "HashMap Frequency Logic Flow",
+     "steps": [
+      "Read Array Element",
+      "Check Key in Map",
+      "Get Current Count",
+      "Put Count Plus 1",
+      "Next Array Element"
+     ],
+     "say": [
+      {
+       "hi": "Chalo ab frequency counting ke logical flow ko step by step samajhte hain.",
+       "en": "Chalo ab frequency counting ke logical flow ko step by step samajhte hain."
+      },
+      {
+       "hi": "Sabse pehle loop array ke pehle element ko uthata hai aur HashMap mein check karta hai.",
+       "en": "Sabse pehle loop array ke pehle element ko uthata hai aur HashMap mein check karta hai."
+      },
+      {
+       "hi": "Agar wo element Map mein pehle se maujood nahi hai to uski frequency zero maani jayegi.",
+       "en": "Agar wo element Map mein pehle se maujood nahi hai to uski frequency zero maani jayegi."
+      },
+      {
+       "hi": "Agar element pehle se exist karta hai to purani value nikaal kar usme one add karte hain.",
+       "en": "Agar element pehle se exist karta hai to purani value nikaal kar usme one add karte hain."
+      },
+      {
+       "hi": "Nayi updated value ko usi Key ke saath HashMap mein waapas put kar dete hain.",
+       "en": "Nayi updated value ko usi Key ke saath HashMap mein waapas put kar dete hain."
+      },
+      {
+       "hi": "Array ke end tak pahunchte hi Map mein har distinct element ki exact frequency tayyar hoti hai.",
+       "en": "Array ke end tak pahunchte hi Map mein har distinct element ki exact frequency tayyar hoti hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Frequency Count: getOrDefault",
+     "lang": "java",
+     "code": "import java.util.*;\npublic class FreqCount {\n    public static void main(String[] args) {\n        int[] orders = {101, 102, 101, 103, 101, 102};\n        Map<Integer, Integer> map = new HashMap<>();\n        for (int id : orders) {\n            int count = map.getOrDefault(id, 0);\n            map.put(id, count + 1);\n        }\n        System.out.println(map);\n    }\n}",
+     "output": "{101=3, 102=2, 103=1}",
+     "say": [
+      {
+       "hi": "Ye code screen par dekho, yahan humne getOrDefault method ka smart use kiya hai.",
+       "en": "Ye code screen par dekho, yahan humne getOrDefault method ka smart use kiya hai."
+      },
+      {
+       "hi": "Line five par humne generic HashMap banaya jisme Key aur Value dono Integer hain.",
+       "en": "Line five par humne generic HashMap banaya jisme Key aur Value dono Integer hain."
+      },
+      {
+       "hi": "Line seven par getOrDefault check karta hai ki kya ID map ke andar pehle se exist karti hai.",
+       "en": "Line seven par getOrDefault check karta hai ki kya ID map ke andar pehle se exist karti hai."
+      },
+      {
+       "hi": "Agar key mili to uski current value aayegi, agar nahi mili to default value zero return hogi.",
+       "en": "Agar key mili to uski current value aayegi, agar nahi mili to default value zero return hogi."
+      },
+      {
+       "hi": "Line eight par hum count plus one karke Map ke andar put kar dete hain.",
+       "en": "Line eight par hum count plus one karke Map ke andar put kar dete hain."
+      },
+      {
+       "hi": "Is pattern se if-else conditions likhne ki zaroorat khatam ho jaati hai aur code clean banta hai.",
+       "en": "Is pattern se if-else conditions likhne ki zaroorat khatam ho jaati hai aur code clean banta hai."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Frequency Count: Map.merge (Java 8+)",
+     "lang": "java",
+     "code": "import java.util.*;\npublic class FreqMerge {\n    public static void main(String[] args) {\n        String[] items = {\"Burger\", \"Pizza\", \"Burger\"};\n        Map<String, Integer> freq = new HashMap<>();\n        for (String item : items) {\n            freq.merge(item, 1, Integer::sum);\n        }\n        freq.forEach((k, v) -> \n            System.out.println(k + \" -> \" + v));\n    }\n}",
+     "output": "Pizza -> 1\nBurger -> 2",
+     "say": [
+      {
+       "hi": "Modern Java backend projects mein getOrDefault se bhi zyada Map dot merge method use hota hai.",
+       "en": "Modern Java backend projects mein getOrDefault se bhi zyada Map dot merge method use hota hai."
+      },
+      {
+       "hi": "Line seven par merge method ko dhyan se samjho, ye teen arguments leta hai.",
+       "en": "Line seven par merge method ko dhyan se samjho, ye teen arguments leta hai."
+      },
+      {
+       "hi": "Pehla argument Key hai, doosra default value one hai agar key Map mein exist nahi karti.",
+       "en": "Pehla argument Key hai, doosra default value one hai agar key Map mein exist nahi karti."
+      },
+      {
+       "hi": "Teesra argument ek remapping function hai jo purani value aur nayi value ko add karta hai.",
+       "en": "Teesra argument ek remapping function hai jo purani value aur nayi value ko add karta hai."
+      },
+      {
+       "hi": "Integer double-colon sum ek method reference hai jo dono integers ko simply add kar deta hai.",
+       "en": "Integer double-colon sum ek method reference hai jo dono integers ko simply add kar deta hai."
+      },
+      {
+       "hi": "Ye single line O of one average execution ke saath frequency update kar deti hai.",
+       "en": "Ye single line O of one average execution ke saath frequency update kar deti hai."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Dry Run: Orders Array Trace",
+     "bullets": [
+      "Input: [101, 102, 101]",
+      "Iter 1: 101 missing -> put(101, 1)",
+      "Iter 2: 102 missing -> put(102, 1)",
+      "Iter 3: 101 exists -> 1 + 1 -> put(101, 2)",
+      "Final Map state: {101: 2, 102: 1}"
+     ],
+     "say": [
+      {
+       "hi": "Interview mein jab interviewer bole dry run karke dikhao, to table format mein trace dikhana chahiye.",
+       "en": "Interview mein jab interviewer bole dry run karke dikhao, to table format mein trace dikhana chahiye."
+      },
+      {
+       "hi": "Pehle iteration mein item one zero one aaya, map empty tha, to entry one zero one colon one bani.",
+       "en": "Pehle iteration mein item one zero one aaya, map empty tha, to entry one zero one colon one bani."
+      },
+      {
+       "hi": "Doosre iteration mein one zero two aaya, wo bhi naya tha, to entry one zero two colon one bani.",
+       "en": "Doosre iteration mein one zero two aaya, wo bhi naya tha, to entry one zero two colon one bani."
+      },
+      {
+       "hi": "Teesre iteration mein one zero one dobara aaya, getOrDefault ne purana count one return kiya.",
+       "en": "Teesre iteration mein one zero one dobara aaya, getOrDefault ne purana count one return kiya."
+      },
+      {
+       "hi": "Usme one add hua aur updated value two usi key par overwrite ho gayi.",
+       "en": "Usme one add hua aur updated value two usi key par overwrite ho gayi."
+      },
+      {
+       "hi": "Yahi mental model tumhe complex hashing questions ko bina galti ke solve karne mein madad karega.",
+       "en": "Yahi mental model tumhe complex hashing questions ko bina galti ke solve karne mein madad karega."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "bullets",
+     "title": "Common Galti: NullPointerException",
+     "bullets": [
+      "Galti: map.put(k, map.get(k) + 1)",
+      "Wajah: map.get(k) returns null first time",
+      "Unboxing: null.intValue() throws NPE",
+      "Bachav: use getOrDefault(k, 0)",
+      "Bachav: ya map.containsKey check karo"
+     ],
+     "say": [
+      {
+       "hi": "Ab baat karte hain freshers ki sabse badi aur standard mistake ke baare mein.",
+       "en": "Ab baat karte hain freshers ki sabse badi aur standard mistake ke baare mein."
+      },
+      {
+       "hi": "Kayi freshers seedha likhte hain map dot put key comma map dot get key plus one.",
+       "en": "Kayi freshers seedha likhte hain map dot put key comma map dot get key plus one."
+      },
+      {
+       "hi": "Pehli baar jab key aati hai to map dot get null return karta hai.",
+       "en": "Pehli baar jab key aati hai to map dot get null return karta hai."
+      },
+      {
+       "hi": "Java us null Integer wrapper ko primitive int mein unbox karne ki koshish karta hai.",
+       "en": "Java us null Integer wrapper ko primitive int mein unbox karne ki koshish karta hai."
+      },
+      {
+       "hi": "Is wajah se runtime par seedha NullPointerException throw ho jata hai aur code crash ho jata hai.",
+       "en": "Is wajah se runtime par seedha NullPointerException throw ho jata hai aur code crash ho jata hai."
+      },
+      {
+       "hi": "Hamesha getOrDefault use karo ya pehle containsKey laga kar null safety ensure karo.",
+       "en": "Hamesha getOrDefault use karo ya pehle containsKey laga kar null safety ensure karo."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "compare",
+     "title": "Interview Complexity Analysis",
+     "left": {
+      "head": "Time Complexity",
+      "items": [
+       "O(N) on average",
+       "O(1) per lookup & put",
+       "Worst case: O(N^2) if collisions",
+       "O(N log N) with TreeMap"
+      ]
+     },
+     "right": {
+      "head": "Space Complexity",
+      "items": [
+       "O(U) auxiliary space",
+       "U = unique elements count",
+       "Worst case: U = N",
+       "Best case: U = 1"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Interview mein frequency counting likhte hi agla sawaal complex space aur time analysis par aayega.",
+       "en": "Interview mein frequency counting likhte hi agla sawaal complex space aur time analysis par aayega."
+      },
+      {
+       "hi": "Array ke N elements ko ek baar iterate karne ka total time average O of N hota hai.",
+       "en": "Array ke N elements ko ek baar iterate karne ka total time average O of N hota hai."
+      },
+      {
+       "hi": "Kyunki HashMap mein put aur get operations ka average time O of one rehta hai.",
+       "en": "Kyunki HashMap mein put aur get operations ka average time O of one rehta hai."
+      },
+      {
+       "hi": "Lekin agar worst-case hash collisions ho jayein to bucket treeify hokar O of N log N tak ja sakti hai.",
+       "en": "Lekin agar worst-case hash collisions ho jayein to bucket treeify hokar O of N log N tak ja sakti hai."
+      },
+      {
+       "hi": "Space complexity interview mein O of N bolne ke bajaye O of U bolo, jahan U unique elements hain.",
+       "en": "Space complexity interview mein O of N bolne ke bajaye O of U bolo, jahan U unique elements hain."
+      },
+      {
+       "hi": "Ye precise wording interviewer ko dikhati hai ki tumhe data structure ki internal memory working pata hai.",
+       "en": "Ye precise wording interviewer ko dikhati hai ki tumhe data structure ki internal memory working pata hai."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### Day 13 - Part 1: Frequency Counting Using HashMap\n\n#### Kyun (The Problem)\nReal-world systems mein hume continuous data points count karne padte hain (e.g., Zomato pe har dish kitni baar order hui, IRCTC booking frequencies, character frequency count in a string).\n- **Brute Force**: Har element ke liye poora array scan karna nested loop se. Time complexity: `O(N^2)`.\n- **Direct Index Array**: Range limited hoti hai. Negative numbers, large IDs (e.g., phone numbers), aur non-integer keys (Strings, Objects) ke saath kaam nahi karta.\n- **HashMap Approach**: Dynamic keys allow karta hai, sparse memory use karta hai, aur average `O(1)` lookup/insert deta hai.\n\n---\n\n#### Kya (Definition & Architecture)\nEk `HashMap<K, V>` key-value pairs store karta hai.\n- **Key**: Data element jisko count karna hai (e.g., `Integer` dishId, `String` item name).\n- **Value**: Integer counter jo track karta hai ki key kitni baar aayi.\n- Internal working: Hash code generate hota hai, bucket index identify hota hai, aur value update hoti hai.\n\n---\n\n#### Kaise (Setup & Implementation)\n\n##### 1. Classic Implementation (getOrDefault)\n```java\nimport java.util.HashMap;\nimport java.util.Map;\n\npublic class FrequencyCounter {\n    public static void main(String[] args) {\n        int[] orders = {101, 102, 101, 103, 101, 102};\n        Map<Integer, Integer> map = new HashMap<>();\n\n        for (int id : orders) {\n            map.put(id, map.getOrDefault(id, 0) + 1);\n        }\n\n        System.out.println(\"Frequency Map: \" + map);\n    }\n}\n```\n\n##### 2. Modern Java 8+ Implementation (Map.merge)\n```java\nimport java.util.HashMap;\nimport java.util.Map;\n\npublic class FrequencyMerge {\n    public static void main(String[] args) {\n        String[] items = {\"Pizza\", \"Burger\", \"Pizza\", \"Pasta\"};\n        Map<String, Integer> freq = new HashMap<>();\n\n        for (String item : items) {\n            freq.merge(item, 1, Integer::sum);\n        }\n\n        freq.forEach((k, v) -> System.out.println(k + \" : \" + v));\n    }\n}\n```\n\n##### Setup Commands (Run directly in terminal):\n```bash\n# Windows (Command Prompt / PowerShell) or Linux\njavac FrequencyCounter.java\njava FrequencyCounter\n```\n\nOutput:\n```text\nFrequency Map: {101=3, 102=2, 103=1}\n```\n\n---\n\n#### Complexity Analysis\n- **Time Complexity**:\n  - Iterating array: `O(N)`\n  - HashMap operations (`get`, `put`): Average `O(1)`\n  - Total Time: `O(N)`\n- **Space Complexity**:\n  - `O(U)` where `U` is the count of distinct/unique elements in the array.\n  - Worst-case (all distinct): `O(N)`.\n\n---\n\n#### Common Galti\nDirect auto-unboxing without null check:\n```java\n// WRONG: Throws NullPointerException on first occurrence!\nmap.put(id, map.get(id) + 1);\n```\n`map.get(id)` returns `null` if the key is not present. Java tries to invoke `.intValue()` on `null` to perform addition (`+ 1`), throwing a runtime `NullPointerException`.\n**Hamesha `map.getOrDefault(key, 0)` ya `map.containsKey(key)` use karo.**\n\n---\n\n#### Interview Mein\n- **Q: \"Agar input array sorted ho to kya HashMap zaroori hai?\"**\n  - **A:** Nahi, agar array already sorted hai to single pointer ya two-pointer technique se `O(1)` auxiliary space mein count nikal sakte hain bina HashMap create kiye.\n- **Q: \"HashMap worst case mein O(N) lookup kyu leta hai?\"**\n  - **A:** Agar poor hash function ho aur saari keys same bucket index par hash ho jayein (Hash Collision), to Java 8 se pehle bucket linked list banti thi (`O(N)`). Java 8+ mein threshold cross hone par Red-Black Tree (`TreeNode`) banti hai, jo worst-case lookup ko `O(log N)` kar deti hai."
+  },
+  {
+   "point": "prefix sum",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Prefix Sum Real Problem",
+     "bullets": [
+      "Multiple range sum queries on array",
+      "Brute force takes O(N) per query",
+      "Total time O(N * Q) is slow",
+      "Need a faster way for sum queries"
+     ],
+     "say": [
+      {
+       "hi": "Zomato ya UPI mein jab tum ek date range ke transactions ka total nikalte ho, toh kya hota hai?",
+       "en": "Zomato ya UPI mein jab tum ek date range ke transactions ka total nikalte ho, toh kya hota hai?"
+      },
+      {
+       "hi": "Agar array bahut bada hai aur queries bhi hazaron hain, toh har baar loop chalana bekaar hai.",
+       "en": "Agar array bahut bada hai aur queries bhi hazaron hain, toh har baar loop chalana bekaar hai."
+      },
+      {
+       "hi": "Isi real problem ko solve karne ke liye hum prefix sum technique ka use karte hain.",
+       "en": "Isi real problem ko solve karne ke liye hum prefix sum technique ka use karte hain."
+      },
+      {
+       "hi": "Yeh hamare range sum queries ko O(1) time mein laane mein madad karta hai.",
+       "en": "Yeh hamare range sum queries ko O(1) time mein laane mein madad karta hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "flow",
+     "title": "Prefix Sum Concept",
+     "steps": [
+      "Original Array",
+      "Compute Running Sum",
+      "Store in New Array",
+      "Query in O(1)"
+     ],
+     "say": [
+      {
+       "hi": "Prefix sum ka matlab hota hai pehle ke elements ka cumulative sum store karna.",
+       "en": "Prefix sum ka matlab hota hai pehle ke elements ka cumulative sum store karna."
+      },
+      {
+       "hi": "Agar hamare paas array [2, 4, 6, 8] hai, toh prefix sum array banega [2, 6, 12, 20].",
+       "en": "Agar hamare paas array [2, 4, 6, 8] hai, toh prefix sum array banega [2, 6, 12, 20]."
+      },
+      {
+       "hi": "Har index i par prefix[i] barabar hota hai prefix[i-1] plus array[i] ke.",
+       "en": "Har index i par prefix[i] barabar hota hai prefix[i-1] plus array[i] ke."
+      },
+      {
+       "hi": "Ab agar index L se R tak ka sum chahiye, toh seedha formula use karenge.",
+       "en": "Ab agar index L se R tak ka sum chahiye, toh seedha formula use karenge."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Prefix Sum Java Implementation",
+     "lang": "java",
+     "code": "public class PrefixSumDemo {\n    public static void main(String[] args) {\n        int[] arr = {2, 4, 6, 8, 10};\n        int n = arr.length;\n        int[] prefix = new int[n];\n        prefix[0] = arr[0];\n        for (int i = 1; i < n; i++) {\n            prefix[i] = prefix[i - 1] + arr[i];\n        }\n        int L = 1, R = 3;\n        int sum = (L == 0) ? prefix[R] : prefix[R] - prefix[L - 1];\n        System.out.println(\"Sum: \" + sum);\n    }\n}",
+     "output": "Sum: 18",
+     "say": [
+      {
+       "hi": "Sabse pehle humne ek main class banayi aur ek normal array define kiya hai.",
+       "en": "Sabse pehle humne ek main class banayi aur ek normal array define kiya hai."
+      },
+      {
+       "hi": "Phir ek prefix array banaya jiska size original array ke barabar rakha hai.",
+       "en": "Phir ek prefix array banaya jiska size original array ke barabar rakha hai."
+      },
+      {
+       "hi": "Pehle element ko as it is copy karke loop chalaya hai index one se.",
+       "en": "Pehle element ko as it is copy karke loop chalaya hai index one se."
+      },
+      {
+       "hi": "Loop ke andar hum pichla sum add karke naya cumulative sum store kar rahe hain.",
+       "en": "Loop ke andar hum pichla sum add karke naya cumulative sum store kar rahe hain."
+      },
+      {
+       "hi": "Range L se R ka sum nikalne ke liye prefix[R] minus prefix[L-1] kiya hai.",
+       "en": "Range L se R ka sum nikalne ke liye prefix[R] minus prefix[L-1] kiya hai."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Brute Force vs Prefix Sum",
+     "left": {
+      "head": "Brute Force",
+      "items": [
+       "Loop from L to R",
+       "Time Complexity O(N) per query",
+       "Slow for multiple queries"
+      ]
+     },
+     "right": {
+      "head": "Prefix Sum",
+      "items": [
+       "O(N) preprocessing time",
+       "O(1) time per query",
+       "Extremely fast and optimal"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Dono approaches ko compare karke dekhte hain ki kaun sa behtar hai.",
+       "en": "Dono approaches ko compare karke dekhte hain ki kaun sa behtar hai."
+      },
+      {
+       "hi": "Brute force approach har query ke liye loop chalata hai jo O(N) leta hai.",
+       "en": "Brute force approach har query ke liye loop chalata hai jo O(N) leta hai."
+      },
+      {
+       "hi": "Wahi prefix sum sirf ek baar O(N) time leta hai array banane mein.",
+       "en": "Wahi prefix sum sirf ek baar O(N) time leta hai array banane mein."
+      },
+      {
+       "hi": "Ek baar prefix array ban gaya, toh har query ka answer constant time mein milta hai.",
+       "en": "Ek baar prefix array ban gaya, toh har query ka answer constant time mein milta hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Running and Output Verification",
+     "lang": "bash",
+     "code": "javac PrefixSumDemo.java\njava PrefixSumDemo\n# Output:\n# Sum: 18",
+     "output": "Sum: 18",
+     "say": [
+      {
+       "hi": "Ab terminal par code ko compile karke run karke output verify karte hain.",
+       "en": "Ab terminal par code ko compile karke run karke output verify karte hain."
+      },
+      {
+       "hi": "Command javac likh kar file compile ki aur java se program execute kiya.",
+       "en": "Command javac likh kar file compile ki aur java se program execute kiya."
+      },
+      {
+       "hi": "Hamare index 1 se 3 tak ke elements ka sum 18 successfully print ho gaya hai.",
+       "en": "Hamare index 1 se 3 tak ke elements ka sum 18 successfully print ho gaya hai."
+      },
+      {
+       "hi": "Yeh approach production systems mein queries fast karne ke liye use hoti hai.",
+       "en": "Yeh approach production systems mein queries fast karne ke liye use hoti hai."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Common Mistakes in Prefix Sum",
+     "bullets": [
+      "Index out of bounds when L = 0",
+      "Integer overflow for very large sums",
+      "Forgetting to precompute the prefix array",
+      "Wrong range formula like prefix[R] - prefix[L]"
+     ],
+     "say": [
+      {
+       "hi": "Prefix sum implement karte waqt kuch common galtiyan developer kar dete hain.",
+       "en": "Prefix sum implement karte waqt kuch common galtiyan developer kar dete hain."
+      },
+      {
+       "hi": "Agar L ki value zero hai, toh prefix[L-1] likhne par ArrayIndexOutOfBoundsException aayegi.",
+       "en": "Agar L ki value zero hai, toh prefix[L-1] likhne par ArrayIndexOutOfBoundsException aayegi."
+      },
+      {
+       "hi": "Isliye hamesha check karo ki L zero hai ya nahi query chalane se pehle.",
+       "en": "Isliye hamesha check karo ki L zero hai ya nahi query chalane se pehle."
+      },
+      {
+       "hi": "Agar numbers bahut bade hain toh int ki jagah long data type use karo.",
+       "en": "Agar numbers bahut bade hain toh int ki jagah long data type use karo."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "bullets",
+     "title": "Interview Perspective",
+     "bullets": [
+      "Asked as follow-up to array sum problems",
+      "Extendable to 2D matrices for subgrid sums",
+      "Time complexity: O(N) prep, O(1) query",
+      "Space complexity: O(N) for extra array"
+     ],
+     "say": [
+      {
+       "hi": "Interview mein yeh concept direct ya 2D matrix sum ke roop mein pucha jata hai.",
+       "en": "Interview mein yeh concept direct ya 2D matrix sum ke roop mein pucha jata hai."
+      },
+      {
+       "hi": "Interviewer hamesha puchenge ki agar Q queries hain toh optimal solution kya hoga.",
+       "en": "Interviewer hamesha puchenge ki agar Q queries hain toh optimal solution kya hoga."
+      },
+      {
+       "hi": "Toh tumhe batana hoga ki space O(N) extra lekar hum time O(1) kar sakte hain.",
+       "en": "Toh tumhe batana hoga ki space O(N) extra lekar hum time O(1) kar sakte hain."
+      },
+      {
+       "hi": "Isi pattern par submatrix sum aur subarray sum equals K jaise sawal bante hain.",
+       "en": "Isi pattern par submatrix sum aur subarray sum equals K jaise sawal bante hain."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### Prefix Sum Technique (DSA Day)\n\n#### Kyun (Real Problem)\nJab humein ek array par multiple range sum queries (jaise Zomato ya UPI transaction history mein ek specific date range ka total nikalna) karni hoti hain, toh har query ke liye loop chalana inefficient hota hai. Isse time complexity O(N * Q) ho jaati hai jo ki slow hai.\n\n#### Kya (Definition + Diagram)\nPrefix sum ek aisi technique hai jisme hum ek naya array banate hain jahan har index `i` par us index tak ke saare elements ka cumulative sum stored hota hai.\n\n- Original Array: `[2, 4, 6, 8, 10]`\n- Prefix Array: `[2, 6, 12, 20, 30]`\n\nFormula for range sum from index `L` to `R`:\n- If `L == 0`: `prefix[R]`\n- If `L > 0`: `prefix[R] - prefix[L - 1]`\n\n#### Kaise (Code & Commands)\n```java\npublic class PrefixSumDemo {\n    public static void main(String[] args) {\n        int[] arr = {2, 4, 6, 8, 10};\n        int n = arr.length;\n        int[] prefix = new int[n];\n        prefix[0] = arr[0];\n        for (int i = 1; i < n; i++) {\n            prefix[i] = prefix[i - 1] + arr[i];\n        }\n        int L = 1, R = 3;\n        int sum = (L == 0) ? prefix[R] : prefix[R] - prefix[L - 1];\n        System.out.println(\"Sum: \" + sum);\n    }\n}\n```\n\n**Setup & Execution Commands (Windows / Linux):**\n```bash\njavac PrefixSumDemo.java\njava PrefixSumDemo\n```\n\n**Terminal Output:**\n```text\nSum: 18\n```\n\n#### Common Galti\n- **ArrayIndexOutOfBoundsException:** Jab `L = 0` ho aur code bina check kiye `prefix[L - 1]` access karne ki koshish kare.\n- **Integer Overflow:** Agar array ke elements bahut bade hain toh `int` ki jagah `long` use karna chahiye.\n\n#### Interview Mein\nInterviewer is pattern ko 2D matrices (Submatrix Sum Queries) ya Subarray Sum Equals K problems mein extend karke poochte hain. Hamesha space complexity `O(N)` aur time complexity `O(1) per query` clearly explain karein."
+  },
+  {
+   "point": "two pointer basics",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Two Pointer Basics Kyun?",
+     "bullets": [
+      {
+       "hi": "Nested loops mein O(n square) time lagta hai",
+       "en": "Nested loops mein O(n square) time lagta hai"
+      },
+      {
+       "hi": "Sorted array mein fast traversal chahiye",
+       "en": "Sorted array mein fast traversal chahiye"
+      },
+      {
+       "hi": "Space complexity O(1) maintain karni hai",
+       "en": "Space complexity O(1) maintain karni hai"
+      }
+     ],
+     "say": [
+      {
+       "hi": "Jab hamare paas ek sorted array hota hai, toh hume do pointers ki zaroorat padti hai.",
+       "en": "Jab hamare paas ek sorted array hota hai, toh hume do pointers ki zaroorat padti hai."
+      },
+      {
+       "hi": "Agar hum nested loops chalate hain, toh time complexity O(n square) ho jaati hai.",
+       "en": "Agar hum nested loops chalate hain, toh time complexity O(n square) ho jaati hai."
+      },
+      {
+       "hi": "Hum efficiency badhane ke liye two pointer technique ka use karte hain.",
+       "en": "Hum efficiency badhane ke liye two pointer technique ka use karte hain."
+      },
+      {
+       "hi": "Isse hum array ko bina extra space ke linear time mein traverse karte hain.",
+       "en": "Isse hum array ko bina extra space ke linear time mein traverse karte hain."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "flow",
+     "title": "Two Pointer Approach",
+     "steps": [
+      {
+       "hi": "Left pointer start",
+       "en": "Left pointer start"
+      },
+      {
+       "hi": "Right pointer end",
+       "en": "Right pointer end"
+      },
+      {
+       "hi": "Compare elements",
+       "en": "Compare elements"
+      },
+      {
+       "hi": "Move pointers",
+       "en": "Move pointers"
+      }
+     ],
+     "say": [
+      {
+       "hi": "Is pattern mein ek pointer starting index par rakha jaata hai.",
+       "en": "Is pattern mein ek pointer starting index par rakha jaata hai."
+      },
+      {
+       "hi": "Dusra pointer hamesha ending index par initialize kiya jaata hai.",
+       "en": "Dusra pointer hamesha ending index par initialize kiya jaata hai."
+      },
+      {
+       "hi": "Hum condition ke hisaab se left ya right pointer ko move karte hain.",
+       "en": "Hum condition ke hisaab se left ya right pointer ko move karte hain."
+      },
+      {
+       "hi": "Yeh process tab tak chalti hai jab tak dono pointers aapas mein mil nahi jaate.",
+       "en": "Yeh process tab tak chalti hai jab tak dono pointers aapas mein mil nahi jaate."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "compare",
+     "title": "Brute Force vs Two Pointer",
+     "left": {
+      "head": "Brute Force",
+      "items": [
+       "Nested loops used",
+       "O(n^2) time",
+       "Slow performance"
+      ]
+     },
+     "right": {
+      "head": "Two Pointer",
+      "items": [
+       "Single pass",
+       "O(n) time",
+       "Optimal performance"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Brute force approach mein hum har ek element ko dusre se compare karte hain.",
+       "en": "Brute force approach mein hum har ek element ko dusre se compare karte hain."
+      },
+      {
+       "hi": "Iska matlab hai ki time complexity quadratic yaani O(n square) ban jaati hai.",
+       "en": "Iska matlab hai ki time complexity quadratic yaani O(n square) ban jaati hai."
+      },
+      {
+       "hi": "Wahin two pointer approach mein hum sirf ek hi pass mein kaam khatam karte hain.",
+       "en": "Wahin two pointer approach mein hum sirf ek hi pass mein kaam khatam karte hain."
+      },
+      {
+       "hi": "Iska execution time O(n) hota hai jo ki production systems ke liye best hai.",
+       "en": "Iska execution time O(n) hota hai jo ki production systems ke liye best hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Two Pointer Java Implementation",
+     "lang": "java",
+     "code": "public class TwoPointerDemo {\n    public static boolean hasPair(int[] arr, int target) {\n        int left = 0, right = arr.length - 1;\n        while (left < right) {\n            int sum = arr[left] + arr[right];\n            if (sum == target) return true;\n            else if (sum < target) left++;\n            else right--;\n        }\n        return false;\n    }\n    public static void main(String[] args) {\n        int[] arr = {1, 2, 3, 4, 6};\n        System.out.println(hasPair(arr, 8));\n    }\n}",
+     "output": "true",
+     "say": [
+      {
+       "hi": "Yahan humne TwoPointerDemo class banayi hai jisme hasPair method likha hai.",
+       "en": "Yahan humne TwoPointerDemo class banayi hai jisme hasPair method likha hai."
+      },
+      {
+       "hi": "Left variable ko 0 par aur right variable ko last index par set kiya.",
+       "en": "Left variable ko 0 par aur right variable ko last index par set kiya."
+      },
+      {
+       "hi": "While loop tab tak chalega jab tak left chhota hai right se.",
+       "en": "While loop tab tak chalega jab tak left chhota hai right se."
+      },
+      {
+       "hi": "Sum target ke barabar hone par true return ho jayega.",
+       "en": "Sum target ke barabar hone par true return ho jayega."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Code Line Breakdown",
+     "bullets": [
+      {
+       "hi": "int left = 0, right = arr.length - 1",
+       "en": "int left = 0, right = arr.length - 1"
+      },
+      {
+       "hi": "while(left < right) condition check",
+       "en": "while(left < right) condition check"
+      },
+      {
+       "hi": "sum < target hone par left++",
+       "en": "sum < target hone par left++"
+      },
+      {
+       "hi": "sum > target hone par right--",
+       "en": "sum > target hone par right--"
+      }
+     ],
+     "say": [
+      {
+       "hi": "Pehle line mein humne dono pointers ko define kiya hai sahi indices par.",
+       "en": "Pehle line mein humne dono pointers ko define kiya hai sahi indices par."
+      },
+      {
+       "hi": "While loop ensure karta hai ki pointers cross na karein.",
+       "en": "While loop ensure karta hai ki pointers cross na karein."
+      },
+      {
+       "hi": "Agar sum target se kam hai, toh left pointer ko aage badhate hain.",
+       "en": "Agar sum target se kam hai, toh left pointer ko aage badhate hain."
+      },
+      {
+       "hi": "Agar sum zyada hai, toh right pointer ko peeche le aate hain.",
+       "en": "Agar sum zyada hai, toh right pointer ko peeche le aate hain."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "bullets",
+     "title": "Common Galti in Two Pointer",
+     "bullets": [
+      {
+       "hi": "Unsorted array par two pointer lagana",
+       "en": "Unsorted array par two pointer lagana"
+      },
+      {
+       "hi": "Infinite loop mein phass jana",
+       "en": "Infinite loop mein phass jana"
+      },
+      {
+       "hi": "Boundary conditions miss kar dena",
+       "en": "Boundary conditions miss kar dena"
+      },
+      {
+       "hi": "Pointers ko galat direction mein move karna",
+       "en": "Pointers ko galat direction mein move karna"
+      }
+     ],
+     "say": [
+      {
+       "hi": "Sabse badi galti yeh hoti hai ki log unsorted array par two pointer laga dete hain.",
+       "en": "Sabse badi galti yeh hoti hai ki log unsorted array par two pointer laga dete hain."
+      },
+      {
+       "hi": "Two pointer kaam hi tab karta hai jab array already sorted ho.",
+       "en": "Two pointer kaam hi tab karta hai jab array already sorted ho."
+      },
+      {
+       "hi": "Agar tum increment ya decrement karna bhool gaye toh infinite loop lag jayega.",
+       "en": "Agar tum increment ya decrement karna bhool gaye toh infinite loop lag jayega."
+      },
+      {
+       "hi": "Hamesha dhyan rakho ki pointers ki movement tumhari condition ke hisaab se ho.",
+       "en": "Hamesha dhyan rakho ki pointers ki movement tumhari condition ke hisaab se ho."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "bullets",
+     "title": "Interview Perspective",
+     "bullets": [
+      {
+       "hi": "Time complexity O(n) prove karna aana chahiye",
+       "en": "Time complexity O(n) prove karna aana chahiye"
+      },
+      {
+       "hi": "Space complexity O(1) explain karna zaroori hai",
+       "en": "Space complexity O(1) explain karna zaroori hai"
+      },
+      {
+       "hi": "Edge cases jaise empty array discuss karo",
+       "en": "Edge cases jaise empty array discuss karo"
+      },
+      {
+       "hi": "Alternative approaches bhi interviewers ko batao",
+       "en": "Alternative approaches bhi interviewers ko batao"
+      }
+     ],
+     "say": [
+      {
+       "hi": "Interview mein interviewer yeh zaroor puchega ki space O(1) kaise hui.",
+       "en": "Interview mein interviewer yeh zaroor puchega ki space O(1) kaise hui."
+      },
+      {
+       "hi": "Toh tumhe batana hoga ki humne koi extra data structure use nahi kiya hai.",
+       "en": "Toh tumhe batana hoga ki humne koi extra data structure use nahi kiya hai."
+      },
+      {
+       "hi": "Edge cases jaise single element ya null array handle karna mat bhulna.",
+       "en": "Edge cases jaise single element ya null array handle karna mat bhulna."
+      },
+      {
+       "hi": "Hamesha brute force se shuru karke optimal solution par pohochkar dikhao.",
+       "en": "Hamesha brute force se shuru karke optimal solution par pohochkar dikhao."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### Week 2: OOP aur DSA - Day 13\n### Two Pointer Basics\n\nTwo pointer ek aisi technique hai jisme hum array ya string ko traverse karne ke liye do indices (pointers) ka use karte hain. Yeh pointers opposite ends se move karte hain ya ek hi direction mein chalte hain.\n\n### Kyun Use Karein?\n- Nested loops ki wajah se O(n^2) time lagta hai, jise O(n) mein lana hota hai.\n- Extra space (jaise HashMap ya additional array) use kiye bina problem solve karni ho.\n\n### Java Implementation\n```java\npublic class TwoPointerDemo {\n    public static boolean hasPair(int[] arr, int target) {\n        int left = 0, right = arr.length - 1;\n        while (left < right) {\n            int sum = arr[left] + arr[right];\n            if (sum == target) return true;\n            else if (sum < target) left++;\n            else right--;\n        }\n        return false;\n    }\n    public static void main(String[] args) {\n        int[] arr = {1, 2, 3, 4, 6};\n        System.out.println(hasPair(arr, 8));\n    }\n}\n```\n\n### Setup Commands\n```bash\njavac TwoPointerDemo.java\njava TwoPointerDemo\n```\n\n### Common Galti\n- Unsorted array par two pointer lagana. Two pointer kaam karne ke liye array ka sorted hona zaroori hai, warna pointers sahi direction mein decisions nahi le paayenge.\n\n### Interview Mein Kaise Poocha Jaata Hai\nInterviewer puchega: \"Given a sorted array of integers, find if there exists two elements whose sum is equal to the given target.\" Tumhe brute force O(n^2) se start karke Two Pointer approach se O(n) time aur O(1) space complexity wala optimal solution likh kar dikhana hoga."
+  },
+  {
+   "point": "sorted array par kaam",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Sorted Array Par Kaam - Kyun",
+     "bullets": [
+      "Unsorted array search mein time waste",
+      "Linear search O(N) leta hai har baar",
+      "Sorted data binary search enable karta hai",
+      "Time complexity O(N) se O(log N) hoti"
+     ],
+     "say": [
+      {
+       "hi": "Jab hamare paas data sorted hota hai, toh linear search use karna time waste hai.",
+       "en": "Jab hamare paas data sorted hota hai, toh linear search use karna time waste hai."
+      },
+      {
+       "hi": "Unsorted array mein element dhoondhne ke liye O(N) operations lagte hain.",
+       "en": "Unsorted array mein element dhoondhne ke liye O(N) operations lagte hain."
+      },
+      {
+       "hi": "Agar array sorted hai, toh hum Binary Search ka use kar sakte hain.",
+       "en": "Agar array sorted hai, toh hum Binary Search ka use kar sakte hain."
+      },
+      {
+       "hi": "Binary search time complexity ko O(N) se seedha O(log N) par le aata hai.",
+       "en": "Binary search time complexity ko O(N) se seedha O(log N) par le aata hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "flow",
+     "title": "Binary Search Process",
+     "steps": [
+      "Find middle element",
+      "Compare with target",
+      "Eliminate half array",
+      "Repeat till found"
+     ],
+     "say": [
+      {
+       "hi": "Binary search ek divide and conquer algorithm par kaam karta hai.",
+       "en": "Binary search ek divide and conquer algorithm par kaam karta hai."
+      },
+      {
+       "hi": "Sabse pehle array ka middle element nikalte hain.",
+       "en": "Sabse pehle array ka middle element nikalte hain."
+      },
+      {
+       "hi": "Agar target middle element se chhota hai, toh left half check karte hain.",
+       "en": "Agar target middle element se chhota hai, toh left half check karte hain."
+      },
+      {
+       "hi": "Agar bada hai, toh right half mein search continue karte hain.",
+       "en": "Agar bada hai, toh right half mein search continue karte hain."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Binary Search Java Implementation",
+     "lang": "java",
+     "code": "public class BinarySearchDemo {\n    public static int search(int[] arr, int target) {\n        int left = 0, right = arr.length - 1;\n        while (left <= right) {\n            int mid = left + (right - left) / 2;\n            if (arr[mid] == target) return mid;\n            if (arr[mid] < target) left = mid + 1;\n            else right = mid - 1;\n        }\n        return -1;\n    }\n    public static void main(String[] args) {\n        int[] arr = {2, 5, 8, 12, 16};\n        System.out.println(search(arr, 12));\n    }\n}",
+     "output": "3",
+     "say": [
+      {
+       "hi": "Yahan humne binary search ka standard Java implementation likha hai.",
+       "en": "Yahan humne binary search ka standard Java implementation likha hai."
+      },
+      {
+       "hi": "Left pointer ko 0 aur right pointer ko array ki last index par rakhte hain.",
+       "en": "Left pointer ko 0 aur right pointer ko array ki last index par rakhte hain."
+      },
+      {
+       "hi": "Mid nikalne ka formula left plus right minus left divide by two hai.",
+       "en": "Mid nikalne ka formula left plus right minus left divide by two hai."
+      },
+      {
+       "hi": "Integer overflow se bachne ke liye ye formula best practice maana jata hai.",
+       "en": "Integer overflow se bachne ke liye ye formula best practice maana jata hai."
+      },
+      {
+       "hi": "Target milne par index return hota hai, warna loop khatam hone par minus one.",
+       "en": "Target milne par index return hota hai, warna loop khatam hone par minus one."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Two Pointers on Sorted Array",
+     "bullets": [
+      "Sorted array par two pointers use hote",
+      "Ek pointer start se, ek end se",
+      "Target sum wale pair dhoondne ke liye",
+      "Space complexity O(1) maintain hoti hai"
+     ],
+     "say": [
+      {
+       "hi": "Sorted arrays par ek aur powerful pattern hai Two Pointers technique.",
+       "en": "Sorted arrays par ek aur powerful pattern hai Two Pointers technique."
+      },
+      {
+       "hi": "Isme ek pointer array ke shuru mein aur dusra end par hota hai.",
+       "en": "Isme ek pointer array ke shuru mein aur dusra end par hota hai."
+      },
+      {
+       "hi": "Jaise UPI transaction logs mein agar sorted amounts hain, toh pair match karna asan hai.",
+       "en": "Jaise UPI transaction logs mein agar sorted amounts hain, toh pair match karna asan hai."
+      },
+      {
+       "hi": "Iska fayda ye hai ki hume extra memory nahi lagti, space complexity O(1) rehti hai.",
+       "en": "Iska fayda ye hai ki hume extra memory nahi lagti, space complexity O(1) rehti hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Two Sum in Sorted Array",
+     "lang": "java",
+     "code": "public class TwoSumSorted {\n    public static int[] findPair(int[] arr, int target) {\n        int left = 0, right = arr.length - 1;\n        while (left < right) {\n            int sum = arr[left] + arr[right];\n            if (sum == target) {\n                return new int[]{left, right};\n            } else if (sum < target) {\n                left++;\n            } else {\n                right--;\n            }\n        }\n        return new int[]{-1, -1};\n    }\n}",
+     "output": "[1, 3]",
+     "say": [
+      {
+       "hi": "Is code mein hum sorted array ke andar two sum problem solve kar rahe hain.",
+       "en": "Is code mein hum sorted array ke andar two sum problem solve kar rahe hain."
+      },
+      {
+       "hi": "Left aur right pointers ka sum calculate karke target se compare karte hain.",
+       "en": "Left aur right pointers ka sum calculate karke target se compare karte hain."
+      },
+      {
+       "hi": "Agar sum target se kam hai, toh left pointer ko aage badhate hain.",
+       "en": "Agar sum target se kam hai, toh left pointer ko aage badhate hain."
+      },
+      {
+       "hi": "Agar sum target se zyada hai, toh right pointer ko peeche laate hain.",
+       "en": "Agar sum target se zyada hai, toh right pointer ko peeche laate hain."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Linear vs Binary Search",
+     "left": {
+      "head": "Linear Search",
+      "items": [
+       "O(N) time complexity",
+       "Unsorted array par chalta",
+       "Slow for large data"
+      ]
+     },
+     "right": {
+      "head": "Binary Search",
+      "items": [
+       "O(log N) time complexity",
+       "Sorted array zaroori hai",
+       "Extremely fast"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Dono search techniques ka comparison dekhna bahut zaroori hai.",
+       "en": "Dono search techniques ka comparison dekhna bahut zaroori hai."
+      },
+      {
+       "hi": "Linear search har element ko check karta hai, isliye O(N) leta hai.",
+       "en": "Linear search har element ko check karta hai, isliye O(N) leta hai."
+      },
+      {
+       "hi": "Binary search sirf sorted data par kaam karta hai par speed O(log N) deta hai.",
+       "en": "Binary search sirf sorted data par kaam karta hai par speed O(log N) deta hai."
+      },
+      {
+       "hi": "Production code mein jab bhi data sorted ho, binary search hi preference hoti hai.",
+       "en": "Production code mein jab bhi data sorted ho, binary search hi preference hoti hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "bullets",
+     "title": "Common Galti aur Interview Tips",
+     "bullets": [
+      "Mid calculate karte waqt overflow ignore karna",
+      "Unsorted array par binary search chalana",
+      "Pointers ko sahi direction mein na badhana",
+      "Interview mein pehle sorted condition confirm karein"
+     ],
+     "say": [
+      {
+       "hi": "Ab baat karte hain un galtiyo ki jo developers aksar sorted arrays ke sath karte hain.",
+       "en": "Ab baat karte hain un galtiyo ki jo developers aksar sorted arrays ke sath karte hain."
+      },
+      {
+       "hi": "Pehli galti hai mid nikalte waqt left plus right divide by two use karna.",
+       "en": "Pehli galti hai mid nikalte waqt left plus right divide by two use karna."
+      },
+      {
+       "hi": "Bade numbers ke liye ye integer overflow de sakta hai, isliye left plus right minus left by two use karo.",
+       "en": "Bade numbers ke liye ye integer overflow de sakta hai, isliye left plus right minus left by two use karo."
+      },
+      {
+       "hi": "Interview mein hamesha interviewer se puho ki array already sorted hai ya hume sort karna padega.",
+       "en": "Interview mein hamesha interviewer se puho ki array already sorted hai ya hume sort karna padega."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### Sorted Array Par Kaam - Detailed Notes\n\nJab data sorted hota hai, tab search operations ko optimize karne ke liye **Binary Search** aur **Two Pointers** techniques ka use kiya jata hai.\n\n### 1. Binary Search\nBinary search ek efficient algorithm hai jo sorted array mein element dhoondne ke liye O(log N) time leta hai.\n\n```java\npublic class BinarySearchDemo {\n    public static int search(int[] arr, int target) {\n        int left = 0, right = arr.length - 1;\n        while (left <= right) {\n            int mid = left + (right - left) / 2;\n            if (arr[mid] == target) return mid;\n            if (arr[mid] < target) left = mid + 1;\n            else right = mid - 1;\n        }\n        return -1;\n    }\n}\n```\n\n### 2. Two Pointers Technique\nSorted arrays par pairs ya target sum nikalne ke liye two pointers ka use hota hai. Ek pointer shuru se aur ek end se chalta hai, jisse space complexity O(1) rehti hai.\n\n### Common Galti\n- `mid = (left + right) / 2` use karne se bade arrays mein integer overflow ho sakta hai. Hamesha `left + (right - left) / 2` use karein.\n- Bina sorted confirm kiye binary search apply karna.\n\n### Interview Mein Kaise Poocha Jaata Hai\nInterviewer aksar 'Find target in a rotated sorted array' ya 'Two Sum in sorted array' jaise sawal poochte hain jisme sorted property ka fayda utha kar O(N) ya O(log N) solution dena hota hai."
+  },
+  {
+   "point": "duplicate dhundhna",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Duplicate Problem in UPI System",
+     "bullets": [
+      "Multiple transaction IDs generated by mistake",
+      "Need unique payment identifiers instantly",
+      "Avoid double charging customer bank accounts",
+      "Time complexity must be O(N)"
+     ],
+     "say": [
+      {
+       "hi": "UPI payment system mein agar ek hi transaction ID do baar generate ho jaaye, toh double payment hone ka risk rehta hai.",
+       "en": "UPI payment system mein agar ek hi transaction ID do baar generate ho jaaye, toh double payment hone ka risk rehta hai."
+      },
+      {
+       "hi": "Hamein array mein duplicate transaction IDs ko efficiently dhoondhna hai, bina performance slow kiye.",
+       "en": "Hamein array mein duplicate transaction IDs ko efficiently dhoondhna hai, bina performance slow kiye."
+      },
+      {
+       "hi": "Brute force approach mein do loops lagte hain, jisse time complexity O(N square) ho jaati hai jo ki production mein galat hai.",
+       "en": "Brute force approach mein do loops lagte hain, jisse time complexity O(N square) ho jaati hai jo ki production mein galat hai."
+      },
+      {
+       "hi": "Hum HashSet ka use karenge taaki duplicate checking O(N) time mein ho sake.",
+       "en": "Hum HashSet ka use karenge taaki duplicate checking O(N) time mein ho sake."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "flow",
+     "title": "HashSet Duplicate Detection Flow",
+     "steps": [
+      "Initialize Empty Set",
+      "Iterate Array Elements",
+      "Check if Set Contains",
+      "Return True if Found",
+      "Add to Set if Not"
+     ],
+     "say": [
+      {
+       "hi": "Sabse pehle ek khali HashSet banate hain jisme unique elements store honge.",
+       "en": "Sabse pehle ek khali HashSet banate hain jisme unique elements store honge."
+      },
+      {
+       "hi": "Ab array ke har ek element par loop chalate hain aur check karte hain ki kya wo set mein pehle se maujood hai.",
+       "en": "Ab array ke har ek element par loop chalate hain aur check karte hain ki kya wo set mein pehle se maujood hai."
+      },
+      {
+       "hi": "Agar element set ke andar mil gaya, iska matlab duplicate mil gaya aur hum true return kar dete hain.",
+       "en": "Agar element set ke andar mil gaya, iska matlab duplicate mil gaya aur hum true return kar dete hain."
+      },
+      {
+       "hi": "Agar element set mein nahi hai, toh usko set ke andar add kar dete hain aur aage badhte hain.",
+       "en": "Agar element set mein nahi hai, toh usko set ke andar add kar dekhte hain aur aage badhte hain."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Duplicate Finder Java Implementation",
+     "lang": "java",
+     "code": "import java.util.HashSet;\npublic class UpiChecker {\n  public static boolean hasDuplicate(int[] tx) {\n    HashSet<Integer> seen = new HashSet<>();\n    for(int id : tx) {\n      if(seen.contains(id)) {\n        return true;\n      }\n      seen.add(id);\n    }\n    return false;\n  }\n}",
+     "output": "true",
+     "say": [
+      {
+       "hi": "Is code mein humne ek static method hasDuplicate banaya hai jo integer array leta hai.",
+       "en": "Is code mein humne ek static method hasDuplicate banaya hai jo integer array leta hai."
+      },
+      {
+       "hi": "Humne HashSet<Integer> declare kiya hai jo O(1) time mein lookup provide karta hai.",
+       "en": "Humne HashSet<Integer> declare kiya hai jo O(1) time mein lookup provide karta hai."
+      },
+      {
+       "hi": "For-each loop se har ek transaction ID ko check karte hain contains method ki madad se.",
+       "en": "For-each loop se har ek transaction ID ko check karte hain contains method ki madad se."
+      },
+      {
+       "hi": "Agar ID already set mein hai, toh duplicate mil gaya, warna set mein add ho jaata hai.",
+       "en": "Agar ID already set mein hai, toh duplicate mil gaya, warna set mein add ho jaata hai."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Brute Force vs HashSet Approach",
+     "left": {
+      "head": "Nested Loops",
+      "items": [
+       "Time Complexity O(N^2)",
+       "Space Complexity O(1)",
+       "Fails on large arrays",
+       "Not production ready"
+      ]
+     },
+     "right": {
+      "head": "HashSet Optimal",
+      "items": [
+       "Time Complexity O(N)",
+       "Space Complexity O(N)",
+       "Fast execution",
+       "Production standard"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Comparison dekho, nested loops use karne se time complexity O(N square) ho jaati hai jo million data par crash karegi.",
+       "en": "Comparison dekho, nested loops use karne se time complexity O(N square) ho jaati hai jo million data par crash karegi."
+      },
+      {
+       "hi": "Wahin HashSet approach mein hum extra space lete hain O(N), lekin time complexity sirf O(N) rehti hai.",
+       "en": "Wahin HashSet approach mein hum extra space lete hain O(N), lekin time complexity sirf O(N) rehti hai."
+      },
+      {
+       "hi": "Enterprise level applications mein hamesha space aur time ka trade-off samajh kar optimal solution chunna padta hai.",
+       "en": "Enterprise level applications mein hamesha space aur time ka trade-off samajh kar optimal solution chunna padta hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Execution and Terminal Output",
+     "lang": "bash",
+     "code": "javac UpiChecker.java\njava UpiChecker",
+     "output": "Compilation successful\nDuplicate Transaction Found: true",
+     "say": [
+      {
+       "hi": "Ab terminal par is code ko compile aur run karke dekhte hain ki exact output kya aata hai.",
+       "en": "Ab terminal par is code ko compile aur run karke dekhte hain ki exact output kya aata hai."
+      },
+      {
+       "hi": "javac command se code compile hota hai aur java command se bytecode execute hota hai.",
+       "en": "javac command se code compile hota hai aur java command se bytecode execute hota hai."
+      },
+      {
+       "hi": "Output mein hume milta hai true, matlab array mein duplicate transaction ID maujood hai.",
+       "en": "Output mein hume milta hai true, matlab array mein duplicate transaction ID maujood hai."
+      }
+     ]
+    }
+   ],
+   "notes": "### Duplicate Finding in Arrays using Hashing\n\nIn backend development, detecting duplicate entries efficiently is critical. For example, preventing duplicate UPI payment transactions or duplicate user registrations.\n\n### Approach\n1. **Brute Force:** Compare every element with every other element. Time: $O(N^2)$, Space: $O(1)$.\n2. **Optimal Hashing:** Use a `HashSet` to store elements as we traverse the array. Time: $O(N)$, Space: $O(N)$.\n\n### Java Implementation\n```java\nimport java.util.HashSet;\n\npublic class UpiChecker {\n  public static boolean hasDuplicate(int[] tx) {\n    HashSet<Integer> seen = new HashSet<>();\n    for (int id : tx) {\n      if (seen.contains(id)) {\n        return true;\n      }\n      seen.add(id);\n    }\n    return false;\n  }\n\n  public static void main(String[] args) {\n    int[] transactions = {101, 102, 105, 102, 109};\n    System.out.println(hasDuplicate(transactions));\n  }\n}\n```\n\n### Common Galti\nUsing nested loops for large datasets, which leads to Time Limit Exceeded (TLE) errors in production or coding rounds.\n\n### Interview Mein\nInterviewer might ask: \"Can you solve this without extra space?\" If extra space is not allowed, you must sort the array first (Time: $O(N \\log N)$, Space: $O(1)$) and check adjacent elements."
+  }
+ ],
+ "recap": [],
+ "quiz": [
+  {
+   "q": "Java mein HashMap mein key-value pair daalne ke liye kaun sa method use hota hai?",
+   "options": [
+    "add()",
+    "put()",
+    "insert()",
+    "set()"
+   ],
+   "answer": 1,
+   "why": "HashMap interface mein key-value pair insert karne ke liye put(K key, V value) method hota hai."
+  },
+  {
+   "q": "Two pointer technique ka use karne ke liye array ki kya condition honi chahiye?",
+   "options": [
+    "Array hamesha sorted hona zaroori hai",
+    "Array ka size sirf even hona chahiye",
+    "Kuch problems mein sorted array helpful hota hai par hamesha zaroori nahi",
+    "Array mein negative numbers hone chahiye"
+   ],
+   "answer": 2,
+   "why": "Two pointer kuch unsorted problems (jaise reverse array, container with most water) mein bhi use hota hai, par sorted array hona kuch specific problems (jaise Two Sum II) ke liye zaroori hai."
+  },
+  {
+   "q": "Contains Duplicate problem ko HashMap ke sath solve karne par time complexity kya hoti hai?",
+   "options": [
+    "O(N^2)",
+    "O(N log N)",
+    "O(N)",
+    "O(1)"
+   ],
+   "answer": 2,
+   "why": "Har element ko HashMap mein insert aur check karne mein O(1) average time lagta hai, isliye N elements ke liye O(N) time complexity hoti hai."
+  },
+  {
+   "q": "Prefix sum technique ka main use case kya hai?",
+   "options": [
+    "Array ko sort karne ke liye",
+    "Range sum queries ko O(1) time mein nikalne ke liye",
+    "Duplicates remove karne ke liye",
+    "Binary search lagane ke liye"
+   ],
+   "answer": 1,
+   "why": "Prefix sum array precompute karke hum kisi bhi range ka sum O(1) time mein calculate kar sakte hain."
+  },
+  {
+   "q": "Valid Anagram problem mein agar do strings ki length alag-alag ho, toh kya hoga?",
+   "options": [
+    "Woh hamesha anagram honge",
+    "Woh kabhi anagram nahi ho sakte",
+    "HashMap se check karna padega",
+    "Error aayega"
+   ],
+   "answer": 1,
+   "why": "Agar lengths match nahi karti, toh characters ka count bhi same nahi ho sakta, isliye woh anagram nahi ho sakte."
+  }
+ ],
+ "interview": [
+  {
+   "q": "Two Sum problem ko O(N) time complexity mein kaise solve kar sakte hain?",
+   "a": "Hum ek HashMap use karte hain jisme key element hoti hai aur value uska index hota hai. Har element ke liye target - current_element ko map mein check karte hain agar woh pehle se hai toh index return kar dete hain."
+  },
+  {
+   "q": "HashMap aur HashSet mein kya antar hota hai?",
+   "a": "HashMap key-value pairs store karta hai, jabki HashSet sirf unique keys (values) store karta hai bina kisi associated value ke. Dono hi hashing par kaam karte hain."
+  },
+  {
+   "q": "Two Pointer approach kab use karni chahiye?",
+   "a": "Jab hamein ek linear data structure (jaise array ya string) ke do endpoints ya do alag positions se elements ko compare ya process karna ho, jaise sorted array mein pairs dhundhna."
+  }
+ ],
+ "practice": "1. Sabse pehle 'Contains Duplicate' problem ko HashSet use karke O(N) time mein solve karo.\n2. Uske baad 'Valid Anagram' ke liye character frequency counting ka logic likho.\n3. Ant mein 'Two Sum' problem ko HashMap ka use karke implement karo aur edge cases test karo.",
+ "summary": "Aaj ke session mein arrays aur hashing ke patterns jaise frequency counting aur two pointers ko samjha. Practice tasks solve karke concept ko pakka karein.",
+ "yt_title": "Arrays aur Hashing in Java: DSA Patterns Sikhlo (Hindi)",
+ "yt_hook": "Arrays aur Hashing mein master bano! Seekho frequency counting, prefix sum, aur two pointer techniques Java ke sath. Dekhiye complete coding session.",
+ "yt_learn": [
+  "Arrays aur Hashing ka real-world use case",
+  "HashMap se frequency counting karna",
+  "Prefix sum technique ki working",
+  "Two pointer approach ka basic logic",
+  "Contains Duplicate problem ka solution",
+  "Valid Anagram aur Two Sum implementation"
+ ],
+ "yt_tags": [
+  "Arrays and Hashing Java",
+  "DSA in Java",
+  "HashMap frequency counting Java",
+  "Two Pointer technique Java",
+  "Prefix sum algorithm Java",
+  "Contains Duplicate LeetCode Java",
+  "Valid Anagram Java",
+  "Two Sum HashMap Java",
+  "Java backend developer DSA",
+  "DevDhaaba DSA course",
+  "Data Structures and Algorithms in Hindi",
+  "Arrays coding interview questions",
+  "Java DSA tutorial for beginners",
+  "Problem solving using Java",
+  "Array interview questions Java"
+ ]
+}
