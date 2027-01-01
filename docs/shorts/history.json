@@ -22,5 +22,17 @@
   "topic": "Walk me through your project",
   "slot": "pm",
   "n": 2
+ },
+ {
+  "cat": "theory",
+  "topic": "How HashMap Works Internally",
+  "slot": "am",
+  "n": 3
+ },
+ {
+  "cat": "hr",
+  "topic": "HR Question Greatest Weakness",
+  "slot": "pm",
+  "n": 3
  }
 ]
