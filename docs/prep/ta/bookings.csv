@@ -1,0 +1,6 @@
+booking_id,guest,city,room_type,check_in,nights,amount,status,paid
+1,Amit,Nagpur,Standard,2027-01-05,2,4000,CONFIRMED,4000
+2,Priya,Pune,Deluxe,2027-01-06,1,3500,CONFIRMED,3000
+3,Rohan,Nagpur,Suite,2027-01-06,2,12000,CANCELLED,0
+4,Sneha,Mumbai,Deluxe,2027-01-10,3,10500,CONFIRMED,10500
+5,Amit,Nagpur,Standard,2027-01-12,1,2500,CONFIRMED,0
