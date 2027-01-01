@@ -87,12 +87,46 @@ MODE = {
 }
 
 
+def _close(s: str) -> str:
+    """Repairs JSON that was cut off mid-way (small free models stop early): closes the open
+    string, drops a dangling key or comma, then closes every open bracket."""
+    stack, in_str, esc = [], False, False
+    for ch in s:
+        if in_str:
+            esc = (ch == "\\") and not esc
+            if ch == '"' and not esc:
+                in_str = False
+            elif ch != "\\":
+                esc = False
+        elif ch == '"':
+            in_str = True
+        elif ch in "{[":
+            stack.append("}" if ch == "{" else "]")
+        elif ch in "}]" and stack:
+            stack.pop()
+    if in_str:
+        s = (s[:-1] if esc else s) + '"'  # a cut right after a backslash would escape the closing quote
+    s = s.rstrip()
+    while s and s[-1] in ",:":
+        if s[-1] == ":":  # key without a value: drop the key too
+            s = s[: s.rstrip(":").rstrip().rfind('"', 0, len(s.rstrip(":").rstrip()) - 1)].rstrip()
+        else:
+            s = s[:-1].rstrip()
+    return s + "".join(reversed(stack))
+
+
 def _json(text: str) -> dict:
     text = text.strip().strip("`")
-    m = re.search(r"\{.*\}", text, re.S)
-    if not m:
+    i = text.find("{")
+    if i < 0:
         raise ValueError("no json")
-    return json.loads(m.group(0))
+    text = text[i:]
+    try:  # strict=False: raw newlines/tabs inside strings are fine
+        return json.JSONDecoder(strict=False).raw_decode(text)[0]
+    except json.JSONDecodeError:
+        out = json.loads(_close(text), strict=False)
+        log.warning("AI reply was cut off; repaired the JSON")
+        return out
 
 
 def ask(prompt: str, max_tokens: int = 7000) -> dict:
