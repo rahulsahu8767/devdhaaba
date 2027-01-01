@@ -1,0 +1,47 @@
+{
+ "segments": [
+  {
+   "lines": [
+    31,
+    33
+   ],
+   "say": [
+    {
+     "hi": "लाइन 31 में हम cout का इस्तेमाल करके final ans variable ko screen पर print करते हैं और उसके बाद नया line character लगाते हैं।",
+     "en": "Line 31 mein hum cout ka istemal karke final ans variable ko screen par print karte hain aur uske baad naya line character lagate hain."
+    },
+    {
+     "hi": "लाइन 32 और 33 में return 0 likh kar program ko successfully end karte hain jo batata hai ki execution bina error ke complete ho gaya hai।",
+     "en": "Line 32 aur 33 mein return 0 likh kar program ko successfully end karte hain jo batata hai ki execution bina error ke complete ho gaya hai."
+    }
+   ]
+  }
+ ],
+ "internals": {
+  "title": "C++ mein map aur set andar se",
+  "bullets": [
+   "std::map aur std::set C++ mein Self-Balancing Binary Search Tree (Red-Black Tree) ki tarah implement hote hain.",
+   "Inme har insertion, deletion, aur search operation ki time complexity O(log n) hoti hai.",
+   "Elements hamesha sorted order mein store hote hain, isliye range queries aur ordered traversal asan ho jaate hain.",
+   "Hash maps ke mukable ye thode slow hote hain kyunki tree traversal karna padta hai, lekin worst case performance guaranteed O(log n) hoti hai."
+  ],
+  "say": [
+   {
+    "hi": "इस C++ code mein humne elements ki frequency count karne ke liye std::map ka use kiya hai jo andar se Red-Black Tree par based hota hai।",
+    "en": "Is C++ code mein humne elements ki frequency count karne ke liye std::map ka use kiya hai jo andar se Red-Black Tree par based hota hai."
+   },
+   {
+    "hi": "Tree structure hone ki wajah se keys automatically sorted order mein rehti hain aur humein O(log n) time mein data mil jata hai।",
+    "en": "Tree structure hone ki wajah se keys automatically sorted order mein rehti hain aur humein O(log n) time mein data mil jata hai."
+   },
+   {
+    "hi": "seen set bhi BST par based hota hai jo track karta hai ki humne kis element ko process kar liya hai taaki duplicate calculation na ho।",
+    "en": "seen set bhi BST par based hota hai jo track karta hai ki humne kis element ko process kar liya hai taaki duplicate calculation na ho."
+   },
+   {
+    "hi": "Yahi balanced approach hamein large inputs par bhi efficiently answer nikal kar deti hai bina memory limit exceed kiye।",
+    "en": "Yahi balanced approach hamein large inputs par bhi efficiently answer nikal kar deti hai bina memory limit exceed kiye."
+   }
+  ]
+ }
+}

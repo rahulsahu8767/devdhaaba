@@ -1,0 +1,77 @@
+{
+ "segments": [
+  {
+   "lines": [
+    21,
+    21
+   ],
+   "say": [
+    {
+     "hi": "लाइन 21 पर हम y calculate करते hain jo t minus x ke barabar hai.",
+     "en": "Line 21 par hum y calculate karte hain jo t minus x ke barabar hai."
+    },
+    {
+     "hi": "Matlab agar current element x hai, toh uska complement y hoga.",
+     "en": "Matlab agar current element x hai, toh uska complement y hoga."
+    }
+   ]
+  },
+  {
+   "lines": [
+    22,
+    22
+   ],
+   "say": [
+    {
+     "hi": "लाइन 22 par hum check karte hain ki kya ye y element hamare map mein exist karta hai.",
+     "en": "Line 22 par hum check karte hain ki kya ye y element hamare map mein exist karta hai."
+    }
+   ]
+  },
+  {
+   "lines": [
+    23,
+    25
+   ],
+   "say": [
+    {
+     "hi": "लाइन 23 se 25 mein hum case handle karte hain jab x aur y dono barabar hote hain.",
+     "en": "Line 23 se 25 mein hum case handle karte hain jab x aur y dono barabar hote hain."
+    },
+    {
+     "hi": "Yahan hum c into c minus one by two formula se pairs count karte hain.",
+     "en": "Yahan hum c into c minus one by two formula se pairs count karte hain."
+    }
+   ]
+  },
+  {
+   "lines": [
+    26,
+    28
+   ],
+   "say": [
+    {
+     "hi": "लाइन 26 se 28 mein hum dekhte hain ki agar x chota hai y se, toh hum dono ke counts ko multiply karte hain.",
+     "en": "Line 26 se 28 mein hum dekhte hain ki agar x chota hai y se, toh hum dono ke counts ko multiply karte hain."
+    },
+    {
+     "hi": "Aur use ans mein add kar dete hain total pairs nikalne ke liye.",
+     "en": "Aur use ans mein add kar dete hain total pairs nikalne ke liye."
+    }
+   ]
+  },
+  {
+   "lines": [
+    29,
+    30
+   ],
+   "say": [
+    {
+     "hi": "Line 29 aur 30 in brackets ke saath hamara loop safely khatam hota hai.",
+     "en": "Line 29 aur 30 in brackets ke saath hamara loop safely khatam hota hai."
+    }
+   ]
+  }
+ ],
+ "internals": {}
+}
