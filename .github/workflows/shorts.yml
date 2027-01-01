@@ -3,7 +3,7 @@ name: shorts
 # shortpm-dayNNN (19:30 IST) via publishAt; youtube-upload uploads them as scheduled videos.
 on:
   schedule:
-    - cron: "5 8 * * *"    # 13:35 IST, right after the free Gemini quota resets
+    - cron: "40 9 * * *"   # 15:10 IST, after the story video has used the fresh quota
     - cron: "30 11 * * *"  # 17:00 IST retry
     - cron: "30 15 * * *"  # 21:00 IST retry
   workflow_dispatch:

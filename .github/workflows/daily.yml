@@ -7,7 +7,7 @@ on:
   schedule:
     - cron: "0 21 * * *"   # 02:30 IST
     - cron: "0 3 * * *"    # 08:30 IST
-    - cron: "0 9 * * *"    # 14:30 IST
+    - cron: "30 10 * * *"  # 16:00 IST (story video gets the fresh quota first)
     - cron: "0 15 * * *"   # 20:30 IST
   workflow_dispatch:
     inputs:
