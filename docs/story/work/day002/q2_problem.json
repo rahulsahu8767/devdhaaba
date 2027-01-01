@@ -1,0 +1,250 @@
+{
+ "name": "Street Cricket Momentum Spells",
+ "story": "In the annual Gully Premier League, local street rules apply quirky penalties and bonuses: hitting a parked scooter incurs negative penalty runs, while clearing the neighborhood boundary nets positive score points. For each over played, the umpires record the net momentum value, which can be positive, negative, or zero. The tournament committee wants to evaluate strategic momentum spells throughout the innings. A spell is defined as a contiguous sequence of overs. Given a target momentum rating K, determine how many non-empty spells of overs have a total momentum sum exactly equal to K.",
+ "task": "Count the number of contiguous subarrays whose sum equals K.",
+ "input_format": [
+  "Line 1: Two space-separated integers N and K, representing the number of overs and the target momentum sum.",
+  "Line 2: N space-separated integers representing the momentum value of each over."
+ ],
+ "output_format": "Print a single integer denoting the number of contiguous spells with total momentum equal to K.",
+ "constraints": [
+  "1 <= N <= 10^5",
+  "-10^9 <= K <= 10^9",
+  "-10^4 <= over momentum <= 10^4"
+ ],
+ "examples": [
+  {
+   "input": "5 3\n1 2 -1 2 1\n",
+   "output": "3",
+   "why": "Spells with sum 3 are [1, 2], [2, -1, 2], and [-1, 2, 1]."
+  },
+  {
+   "input": "4 0\n1 -1 2 -2\n",
+   "output": "3",
+   "why": "Subarrays with sum 0 are [1, -1], [2, -2], and [1, -1, 2, -2]."
+  }
+ ],
+ "brute_py": "import sys\n\ndef main():\n    input_data = sys.stdin.read().split()\n    if not input_data:\n        return\n    n = int(input_data[0])\n    k = int(input_data[1])\n    arr = [int(x) for x in input_data[2:2 + n]]\n    ans = 0\n    for i in range(n):\n        curr = 0\n        for j in range(i, n):\n            curr += arr[j]\n            if curr == k:\n                ans += 1\n    print(ans)\n\nif __name__ == '__main__':\n    main()",
+ "py": "import sys\nfrom collections import defaultdict\n\ndef solve():\n    lines = sys.stdin.read().split()\n    if not lines:\n        return\n    n, k = int(lines[0]), int(lines[1])\n    arr = [int(x) for x in lines[2:2 + n]]\n    prefix_counts = defaultdict(int)\n    prefix_counts[0] = 1\n    curr_sum = 0\n    total_spells = 0\n    for val in arr:\n        curr_sum += val\n        total_spells += prefix_counts[curr_sum - k]\n        prefix_counts[curr_sum] += 1\n    print(total_spells)\n\nif __name__ == '__main__':\n    solve()",
+ "gen_py": "import random\n\ndef gen(rng):\n    n = rng.randint(1, 8)\n    k = rng.randint(-5, 8)\n    arr = [rng.randint(-4, 5) for _ in range(n)]\n    return f\"{n} {k}\\n\" + \" \".join(map(str, arr)) + \"\\n\"",
+ "trace_py": "def trace(inp):\n    tokens = inp.split()\n    if not tokens:\n        return []\n    n, k = int(tokens[0]), int(tokens[1])\n    arr = [int(x) for x in tokens[2:2 + n]]\n    states = []\n    pref_map = {0: 1}\n    curr_sum = 0\n    ans = 0\n    states.append({\n        \"arr\": arr,\n        \"hl\": [],\n        \"ptr\": {},\n        \"vars\": {\"k\": k, \"curr_sum\": 0, \"ans\": 0},\n        \"aux\": {\"name\": \"map\", \"items\": [\"0: 1\"]},\n        \"note\": \"Init prefix map with 0: 1\"\n    })\n    for i, val in enumerate(arr):\n        curr_sum += val\n        target = curr_sum - k\n        found = pref_map.get(target, 0)\n        ans += found\n        pref_map[curr_sum] = pref_map.get(curr_sum, 0) + 1\n        map_items = [f\"{key}: {val_cnt}\" for key, val_cnt in pref_map.items()]\n        states.append({\n            \"arr\": arr,\n            \"hl\": [i],\n            \"ptr\": {\"i\": i},\n            \"vars\": {\"curr\": curr_sum, \"needed\": target, \"+found\": found, \"ans\": ans},\n            \"aux\": {\"name\": \"map\", \"items\": map_items[:5]},\n            \"note\": f\"i={i}: sum={curr_sum}, need {target}, found {found}\"\n        })\n    states.append({\n        \"arr\": arr,\n        \"hl\": [],\n        \"ptr\": {},\n        \"vars\": {\"final_ans\": ans},\n        \"note\": f\"Done! Total contiguous spells = {ans}\"\n    })\n    return states",
+ "complexity": {
+  "brute": "O(N^2) time, O(1) space",
+  "optimal": "O(N) time, O(N) space"
+ },
+ "trick": {
+  "title": "Running Sum minus Target Lookup",
+  "signal": "Contiguous subarray sum equal to K with negatives",
+  "steps": [
+   "Prefix map initialize karo {0: 1} se.",
+   "Array traverse karte waqt running sum update karo.",
+   "Check karo (running_sum - K) hashmap mein kitni baar aaya hai.",
+   "Count ko answer mein add karo aur current sum hashmap mein daalo."
+  ]
+ },
+ "tags": [
+  "Prefix Sum",
+  "Hash Map",
+  "Subarray Sum",
+  "Sliding Window Alternative"
+ ],
+ "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        solve();\n    }\n\n    static void solve() {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int n = sc.nextInt();\n        long k = sc.nextLong();\n        long[] arr = new long[n];\n        for (int i = 0; i < n; i++) {\n            arr[i] = sc.nextLong();\n        }\n        Map<Long, Integer> prefixCounts = new HashMap<>();\n        prefixCounts.put(0L, 1);\n        long currSum = 0;\n        long totalSpells = 0;\n        for (long val : arr) {\n            currSum += val;\n            totalSpells += prefixCounts.getOrDefault(currSum - k, 0);\n            prefixCounts.put(currSum, prefixCounts.getOrDefault(currSum, 0) + 1);\n        }\n        System.out.println(totalSpells);\n    }\n}",
+ "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nvoid solve() {\n    int n;\n    long long k;\n    if (!(cin >> n >> k)) return;\n    vector<long long> arr(n);\n    for (int i = 0; i < n; i++) {\n        cin >> arr[i];\n    }\n    map<long long, long long> prefix_counts;\n    prefix_counts[0] = 1;\n    long long curr_sum = 0;\n    long long total_spells = 0;\n    for (int i = 0; i < n; i++) {\n        curr_sum += arr[i];\n        total_spells += prefix_counts[curr_sum - k];\n        prefix_counts[curr_sum]++;\n    }\n    cout << total_spells << \"\\n\";\n}\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n    solve();\n    return 0;\n}",
+ "trace": [
+  {
+   "note": "Init prefix map with 0: 1",
+   "arr": [
+    "1",
+    "2",
+    "-1",
+    "2",
+    "1"
+   ],
+   "hl": [],
+   "ptr": {},
+   "vars": {
+    "k": "3",
+    "curr_sum": "0",
+    "ans": "0"
+   },
+   "aux": {
+    "name": "map",
+    "items": [
+     "0: 1"
+    ]
+   }
+  },
+  {
+   "note": "i=0: sum=1, need -2, found 0",
+   "arr": [
+    "1",
+    "2",
+    "-1",
+    "2",
+    "1"
+   ],
+   "hl": [
+    0
+   ],
+   "ptr": {
+    "i": 0
+   },
+   "vars": {
+    "curr": "1",
+    "needed": "-2",
+    "+found": "0",
+    "ans": "0"
+   },
+   "aux": {
+    "name": "map",
+    "items": [
+     "0: 1",
+     "1: 1"
+    ]
+   }
+  },
+  {
+   "note": "i=1: sum=3, need 0, found 1",
+   "arr": [
+    "1",
+    "2",
+    "-1",
+    "2",
+    "1"
+   ],
+   "hl": [
+    1
+   ],
+   "ptr": {
+    "i": 1
+   },
+   "vars": {
+    "curr": "3",
+    "needed": "0",
+    "+found": "1",
+    "ans": "1"
+   },
+   "aux": {
+    "name": "map",
+    "items": [
+     "0: 1",
+     "1: 1",
+     "3: 1"
+    ]
+   }
+  },
+  {
+   "note": "i=2: sum=2, need -1, found 0",
+   "arr": [
+    "1",
+    "2",
+    "-1",
+    "2",
+    "1"
+   ],
+   "hl": [
+    2
+   ],
+   "ptr": {
+    "i": 2
+   },
+   "vars": {
+    "curr": "2",
+    "needed": "-1",
+    "+found": "0",
+    "ans": "1"
+   },
+   "aux": {
+    "name": "map",
+    "items": [
+     "0: 1",
+     "1: 1",
+     "3: 1",
+     "2: 1"
+    ]
+   }
+  },
+  {
+   "note": "i=3: sum=4, need 1, found 1",
+   "arr": [
+    "1",
+    "2",
+    "-1",
+    "2",
+    "1"
+   ],
+   "hl": [
+    3
+   ],
+   "ptr": {
+    "i": 3
+   },
+   "vars": {
+    "curr": "4",
+    "needed": "1",
+    "+found": "1",
+    "ans": "2"
+   },
+   "aux": {
+    "name": "map",
+    "items": [
+     "0: 1",
+     "1: 1",
+     "3: 1",
+     "2: 1",
+     "4: 1"
+    ]
+   }
+  },
+  {
+   "note": "i=4: sum=5, need 2, found 1",
+   "arr": [
+    "1",
+    "2",
+    "-1",
+    "2",
+    "1"
+   ],
+   "hl": [
+    4
+   ],
+   "ptr": {
+    "i": 4
+   },
+   "vars": {
+    "curr": "5",
+    "needed": "2",
+    "+found": "1",
+    "ans": "3"
+   },
+   "aux": {
+    "name": "map",
+    "items": [
+     "0: 1",
+     "1: 1",
+     "3: 1",
+     "2: 1",
+     "4: 1"
+    ]
+   }
+  },
+  {
+   "note": "Done! Total contiguous spells = 3",
+   "arr": [
+    "1",
+    "2",
+    "-1",
+    "2",
+    "1"
+   ],
+   "hl": [],
+   "ptr": {},
+   "vars": {
+    "final_ans": "3"
+   }
+  }
+ ],
+ "level": "M",
+ "pattern": "Prefix sum + HashMap",
+ "idea": "count contiguous subarrays whose sum is exactly K (numbers can be negative)"
+}

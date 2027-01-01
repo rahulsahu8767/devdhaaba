@@ -1,0 +1,51 @@
+{
+ "segments": [
+  {
+   "lines": [
+    21,
+    22
+   ],
+   "say": [
+    {
+     "hi": "अब हम आते हैं सबसे आखिरी lines पर, जो हैं line 21 और 22। यहाँ Python check karta hai ki kya ye script directly run ho rahi hai.",
+     "en": "Ab hum aate hain sabse aakhri lines par, jo hain line 21 aur 22. Yahan Python check karta hai ki kya ye script directly run ho rahi hai."
+    },
+    {
+     "hi": "Yeh condition true hoti hai jab hum program ko khud chalate hain, aur iske andar likha main function call ho jata hai.",
+     "en": "Yeh condition true hoti hai jab hum program ko khud chalate hain, aur iske andar likha main function call ho jata hai."
+    }
+   ]
+  }
+ ],
+ "internals": {
+  "title": "Python mein __name__ == '__main__' andar se",
+  "bullets": [
+   "__name__ ek special built-in variable hai.",
+   "Direct run karne par iski value '__main__' set ho jati hai.",
+   "Agar file module ki tarah import ho, toh module ka naam hota hai.",
+   "Yeh pattern code ko reusable aur clean banata hai."
+  ],
+  "say": [
+   {
+    "hi": "Python mein jab bhi koi file execute hoti hai, interpreter kuch special variables pehle se set kar deta hai.",
+    "en": "Python mein jab bhi koi file execute hoti hai, interpreter kuch special variables pehle se set kar deta hai."
+   },
+   {
+    "hi": "Unhi mein se ek hai __name__.",
+    "en": "Unhi mein se ek hai __name__."
+   },
+   {
+    "hi": "Jab hum file ko terminal se direct chalate hain, toh Python __name__ ki value ko automatically '__main__' assign kar deta hai.",
+    "en": "Jab hum file ko terminal se direct chalate hain, toh Python __name__ ki value ko automatically '__main__' assign kar deta hai."
+   },
+   {
+    "hi": "Lekin agar hum is file ko kisi doosri file mein import karein, toh __name__ ki value file ka naam ban jati hai.",
+    "en": "Lekin agar hum is file ko kisi doosri file mein import karein, toh __name__ ki value file ka naam ban jati hai."
+   },
+   {
+    "hi": "Isi wajah se ye check lagana ek professional standard hai, taaki import karte waqt main function apne aap run na ho.",
+    "en": "Isi wajah se ye check lagana ek professional standard hai, taaki import karte waqt main function apne aap run na ho."
+   }
+  ]
+ }
+}

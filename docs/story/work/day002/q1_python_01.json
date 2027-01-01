@@ -1,0 +1,89 @@
+{
+ "segments": [
+  {
+   "lines": [
+    1,
+    1
+   ],
+   "say": [
+    {
+     "hi": "सबसे पहले line 1 में हम import sys likhte hain ताकि system input functions use kar sakein.",
+     "en": "Sabse pehle line 1 mein hum import sys likhte hain taaki system input functions use kar sakein."
+    }
+   ]
+  },
+  {
+   "lines": [
+    3,
+    3
+   ],
+   "say": [
+    {
+     "hi": "Line 3 par hum solve function define karte hain jo prices list ko argument mein leta hai.",
+     "en": "Line 3 par hum solve function define karte hain jo prices list ko argument mein leta hai."
+    }
+   ]
+  },
+  {
+   "lines": [
+    4,
+    4
+   ],
+   "say": [
+    {
+     "hi": "Line 4 par hum min_price variable banate hain aur uski initial value float 'inf' set karte hain.",
+     "en": "Line 4 par hum min_price variable banate hain aur uski initial value float 'inf' set karte hain."
+    }
+   ]
+  },
+  {
+   "lines": [
+    5,
+    5
+   ],
+   "say": [
+    {
+     "hi": "Line 5 par max_profit variable ko 0 se initialize karte hain kyunki shuru mein koi profit nahi hota.",
+     "en": "Line 5 par max_profit variable ko 0 se initialize karte hain kyunki shuru mein koi profit nahi hota."
+    }
+   ]
+  },
+  {
+   "lines": [
+    6,
+    6
+   ],
+   "say": [
+    {
+     "hi": "Line 6 par for loop lagate hain jo prices array ke har ek element p par iterate karta hai.",
+     "en": "Line 6 par for loop lagate hain jo prices array ke har ek element p par iterate karta hai."
+    }
+   ]
+  },
+  {
+   "lines": [
+    7,
+    8
+   ],
+   "say": [
+    {
+     "hi": "Lines 7 aur 8 check karti hain ki agar current price p min_price se chota hai toh min_price update ho jaye.",
+     "en": "Lines 7 aur 8 check karti hain ki agar current price p min_price se chota hai toh min_price update ho jaye."
+    }
+   ]
+  },
+  {
+   "lines": [
+    9,
+    10
+   ],
+   "say": [
+    {
+     "hi": "Lines 9 aur 10 mein hum check karte hain ki agar p minus min_price current max_profit se zyada hai toh max_profit update kar do.",
+     "en": "Lines 9 aur 10 mein hum check karte hain ki agar p minus min_price current max_profit se zyada hai toh max_profit update kar do."
+    }
+   ]
+  }
+ ],
+ "internals": {}
+}

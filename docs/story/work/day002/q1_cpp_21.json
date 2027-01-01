@@ -1,0 +1,70 @@
+{
+ "segments": [
+  {
+   "lines": [
+    21,
+    23
+   ],
+   "say": [
+    {
+     "hi": "अब lines 21 से 23 mein hum vector के अंदर input ले रहे हैं।",
+     "en": "Ab lines 21 se 23 mein hum vector ke andar input le rahe hain."
+    },
+    {
+     "hi": "एक for loop चलाकर cin से हर price को vector में store करते जाते हैं।",
+     "en": "Ek for loop chalakar cin se har price ko vector mein store karte jaate hain."
+    }
+   ]
+  },
+  {
+   "lines": [
+    24,
+    26
+   ],
+   "say": [
+    {
+     "hi": "Line 24 पर solve function call होता है और answer print कर देते हैं।",
+     "en": "Line 24 par solve function call hota hai aur answer print kar dete hain."
+    },
+    {
+     "hi": "फिर line 25 से 26 पर main function successfully end हो जाता है।",
+     "en": "Phir line 25 se 26 par main function successfully end ho jata hai."
+    }
+   ]
+  }
+ ],
+ "internals": {
+  "title": "C++ mein vector andar se",
+  "bullets": [
+   "Vector dynamically sized array hota hai jo contiguous memory use karta hai.",
+   "Jab capacity full hoti hai toh vector khud size double karke naye memory mein data copy karta hai.",
+   "Random access O(1) time mein milta hai kyunki index se direct memory address calculate hota hai."
+  ],
+  "say": [
+   {
+    "hi": "इस C++ code में हमने vector का इस्तेमाल किया है prices को store करने के लिए।",
+    "en": "Is C++ code mein humne vector ka istemal kiya hai prices ko store karne ke liye."
+   },
+   {
+    "hi": "Vector internally ek dynamic array hota hai jo contiguous memory allocation use karta hai.",
+    "en": "Vector internally ek dynamic array hota hai jo contiguous memory allocation use karta hai."
+   },
+   {
+    "hi": "इसका मतलब है सारे elements memory में एक के बाद एक लाइन से स्टोर होते हैं।",
+    "en": "Iska matlab hai sare elements memory mein ek ke baad ek line se store hote hain."
+   },
+   {
+    "hi": "इसी contiguity की वजह से CPU cache efficiency बढ़ती है और access fast होता है।",
+    "en": "Isi contiguity ki wajah se CPU cache efficiency badhti hai aur access fast hota hai."
+   },
+   {
+    "hi": "जब हम push_back करते हैं और capacity full होती है, तो vector नया बड़ा block बनाकर data move करता है।",
+    "en": "Jab hum push_back karte hain aur capacity full hoti hai, toh vector naya bada block banakar data move karta hai."
+   },
+   {
+    "hi": "यहाँ हमने size पहले ही n दे दिया है, इसलिए reallocation की जरूरत ही नहीं पड़ती।",
+    "en": "Yahan humne size pehle hi n de diya hai, isliye reallocation ki zarurat hi nahi padti."
+   }
+  ]
+ }
+}

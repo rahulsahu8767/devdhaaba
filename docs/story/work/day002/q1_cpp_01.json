@@ -1,0 +1,93 @@
+{
+ "segments": [
+  {
+   "lines": [
+    1,
+    3
+   ],
+   "say": [
+    {
+     "hi": "सबसे पहले line 1 और 2 में हम bits/stdc++.h include कर रहे हैं और standard namespace use कर रहे हैं।",
+     "en": "Sabse pehle line 1 aur 2 mein hum bits/stdc++.h include kar rahe hain aur standard namespace use kar rahe hain."
+    },
+    {
+     "hi": "इससे C++ के सारे basic libraries और cin, cout जैसे functions बिना std:: लिखे use कर सकते हैं।",
+     "en": "Isse C++ ke sare basic libraries aur cin, cout jaise functions bina std:: likhe use kar sakte hain."
+    }
+   ]
+  },
+  {
+   "lines": [
+    4,
+    4
+   ],
+   "say": [
+    {
+     "hi": "Line 4 पर हमारा solve function शुरू होता है जो prices vector को const reference के रूप में लेता है।",
+     "en": "Line 4 par hamara solve function shuru hota hai jo prices vector ko const reference ke rup mein leta hai."
+    },
+    {
+     "hi": "Reference use करने से memory copy बचती है और const से data safe रहता है।",
+     "en": "Reference use karne se memory copy bachti hai aur const se data safe rehta hai."
+    }
+   ]
+  },
+  {
+   "lines": [
+    5,
+    6
+   ],
+   "say": [
+    {
+     "hi": "Line 5 और 6 पर हम min_price को LLONG_MAX से और max_profit को 0 से initialize करते हैं।",
+     "en": "Line 5 aur 6 par hum min_price ko LLONG_MAX se aur max_profit ko 0 se initialize karte hain."
+    },
+    {
+     "hi": "ये running minimum pattern का core है ताकि शुरुआत में हर price से minimum compare हो सके।",
+     "en": "Ye running minimum pattern ka core hai taki shuruat mein har price se minimum compare ho sake."
+    }
+   ]
+  },
+  {
+   "lines": [
+    7,
+    7
+   ],
+   "say": [
+    {
+     "hi": "Line 7 पर for-each loop शुरू होता है जो prices array के हर element p पर एक-एक करके iterate करता है।",
+     "en": "Line 7 par for-each loop shuru hota hai jo prices array ke har element p par ek-ek karke iterate karta hai."
+    }
+   ]
+  },
+  {
+   "lines": [
+    8,
+    9
+   ],
+   "say": [
+    {
+     "hi": "Line 8 और 9 पर हम check करते हैं कि क्या current price p हमारे अभी तक के min_price से छोटा है।",
+     "en": "Line 8 aur 9 par hum check karte hain ki kya current price p hamare abhi tak ke min_price se chhota hai."
+    },
+    {
+     "hi": "अगर p छोटा है, तो हम min_price को update करके p बना देते हैं।",
+     "en": "Agar p chhota hai, toh hum min_price ko update karke p bana dete hain."
+    }
+   ]
+  },
+  {
+   "lines": [
+    10,
+    10
+   ],
+   "say": [
+    {
+     "hi": "Line 10 पर हम else if block में check करते हैं कि क्या current price में से min_price घटाने पर profit बढ़ता है।",
+     "en": "Line 10 par hum else if block mein check karte hain ki kya current price mein se min_price ghatane par profit badhta hai."
+    }
+   ]
+  }
+ ],
+ "internals": {}
+}

@@ -1,0 +1,61 @@
+{
+ "segments": [
+  {
+   "lines": [
+    1,
+    3
+   ],
+   "say": [
+    {
+     "hi": "सबसे पहले line 1 में हम import statement का इस्तेमाल करके Java की standard library से Scanner class को लाते हैं।",
+     "en": "Sabse pehle line 1 mein hum import statement ka istemal karke Java ki standard library se Scanner class ko late hain."
+    },
+    {
+     "hi": "Line 3 में हमने public class Main banayi hai, kyunki Java mein har code ek class ke andar hi likhna padta hai।",
+     "en": "Line 3 mein humne public class Main banayi hai, kyunki Java mein har code ek class ke andar hi likhna padta hai."
+    }
+   ]
+  },
+  {
+   "lines": [
+    4,
+    6
+   ],
+   "say": [
+    {
+     "hi": "Line 4 पर solve method hai jo long array lete hain prices aur ek long value return karte hain maximum profit ke liye।",
+     "en": "Line 4 par solve method hai jo long array lete hain prices aur ek long value return karte hain maximum profit ke liye."
+    },
+    {
+     "hi": "Line 5 mein hum minPrice ko Long.MAX_VALUE se initialize karte hain taaki pehla price aate hi wo minimum ban jaye।",
+     "en": "Line 5 mein hum minPrice ko Long.MAX_VALUE se initialize karte hain taaki pehla price aate hi wo minimum ban jaye."
+    },
+    {
+     "hi": "Line 6 par maxProfit ko zero set kiya hai kyunki shuruwat mein koi profit nahi hota hai।",
+     "en": "Line 6 par maxProfit ko zero set kiya hai kyunki shuruwat mein koi profit nahi hota hai."
+    }
+   ]
+  },
+  {
+   "lines": [
+    7,
+    10
+   ],
+   "say": [
+    {
+     "hi": "Line 7 ka for-each loop prices array ke har ek element p ko ek-ek karke check karta hai।",
+     "en": "Line 7 ka for-each loop prices array ke har ek element p ko ek-ek karke check karta hai."
+    },
+    {
+     "hi": "Line 8 aur 9 check karti hain ki agar current price p chhota hai minPrice se, toh minPrice update ho jata hai।",
+     "en": "Line 8 aur 9 check karti hain ki agar current price p chhota hai minPrice se, toh minPrice update ho jata hai."
+    },
+    {
+     "hi": "Line 10 mein hum dekhte hain ki agar current price aur minPrice ka difference maxProfit se zyada hai।",
+     "en": "Line 10 mein hum dekhte hain ki agar current price aur minPrice ka difference maxProfit se zyada hai."
+    }
+   ]
+  }
+ ],
+ "internals": {}
+}

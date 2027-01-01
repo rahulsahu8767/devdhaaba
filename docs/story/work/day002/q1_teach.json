@@ -1,0 +1,205 @@
+{
+ "story_say": [
+  {
+   "hi": "मान लीजिए एक online marketplace पर किसी gadget का price रोज़ बदल रहा है।",
+   "en": "Maan lijiye ek online marketplace par kisi gadget ka price roz badal raha hai."
+  },
+  {
+   "hi": "एक merchant यानी व्यापारी इस price fluctuation का फायदा उठाना चाहता है।",
+   "en": "Ek merchant yaani vyapari is price fluctuation ka fayda uthana chahta hai."
+  },
+  {
+   "hi": "उसे किसी एक दिन gadget खरीदना है और उसके बाद वाले किसी दिन उसे बेचना है।",
+   "en": "Use kisi ek din gadget kharidna hai aur uske baad wale kisi din use bechna hai."
+  },
+  {
+   "hi": "English statement kehti hai ki strict future day par sell karna hai. 즉 बाद वाले दिन।",
+   "en": "English statement kehti hai ki strict future day par sell karna hai. Yaani baad wale din."
+  },
+  {
+   "hi": "अगर कोई profit नहीं हो सकता, तो व्यापारी कोई purchase नहीं करेगा और zero profit ले लेगा।",
+   "en": "Agar koi profit nahi ho sakta, toh vyapari koi purchase nahi karega aur zero profit le lega."
+  },
+  {
+   "hi": "तो असल में हमें prices array में ऐसा pair ढूंढना है जहाँ sell minus buy maximum हो।",
+   "en": "Toh asal mein humein prices array mein aisa pair dhoondna hai jahan sell minus buy maximum ho."
+  }
+ ],
+ "breakdown": {
+  "bullets": [
+   "Input: N days and N space-separated daily prices",
+   "Output: Single integer representing maximum achievable profit",
+   "Asli sawaal: Find prices[j] - prices[i] where j > i and max profit",
+   "Constraint hint: N up to 10^5 means O(n^2) will TLE"
+  ],
+  "say": [
+   {
+    "hi": "Input mein pehle dinon ki sankhya N di gayi hai, aur phir N prices milte hain.",
+    "en": "Input mein pehle dinon ki sankhya N di gayi hai, aur phir N prices milte hain."
+   },
+   {
+    "hi": "Output mein humein ek single integer dena hai jo ki maximum profit bataye.",
+    "en": "Output mein humein ek single integer dena hai jo ki maximum profit bataye."
+   },
+   {
+    "hi": "Constraints dekhein toh N ki value 10^5 tak ja sakti hai.",
+    "en": "Constraints dekhein toh N ki value 10^5 tak ja sakti hai."
+   },
+   {
+    "hi": "Iska matlab hai ki hum nested loops yaani O(n^2) solution use nahi kar sakte.",
+    "en": "Iska matlab hai ki hum nested loops yaani O(n^2) solution use nahi kar sakte."
+   },
+   {
+    "hi": "Humein linear time yaani O(n) mein hi is problem ko solve karna hoga.",
+    "en": "Humein linear time yaani O(n) mein hi is problem ko solve karna hoga."
+   }
+  ]
+ },
+ "manual_say": [
+  [
+   {
+    "hi": "Shuruat mein min_price ko infinity aur profit ko zero set karte hain.",
+    "en": "Shuruat mein min_price ko infinity aur profit ko zero set karte hain."
+   }
+  ],
+  [
+   {
+    "hi": "Phela element 7 hai, jo infinity se chhota hai, toh min_price 7 ban jata hai.",
+    "en": "Phela element 7 hai, jo infinity se chhota hai, toh min_price 7 ban jata hai."
+   }
+  ],
+  [
+   {
+    "hi": "Agla element 1 hai, jo 7 se chhota hai, toh naya minimum 1 update ho jata hai.",
+    "en": "Agla element 1 hai, jo 7 se chhota hai, toh naya minimum 1 update ho jata hai."
+   }
+  ],
+  [
+   {
+    "hi": "Ab 5 par aaye, 5 minus 1 karke profit 4 milta hai jo ki zero se bada hai.",
+    "en": "Ab 5 par aaye, 5 minus 1 karke profit 4 milta hai jo ki zero se bada hai."
+   }
+  ],
+  [
+   {
+    "hi": "Agla price 3 hai, current profit 2 hai jo 4 se chhota hai, isliye update nahi hota.",
+    "en": "Agla price 3 hai, current profit 2 hai jo 4 se chhota hai, isliye update nahi hota."
+   }
+  ],
+  [
+   {
+    "hi": "Price 6 par profit 6 minus 1 yaani 5 hota hai, jo purane 4 se zyada hai.",
+    "en": "Price 6 par profit 6 minus 1 yaani 5 hota hai, jo purane 4 se zyada hai."
+   }
+  ],
+  [
+   {
+    "hi": "Aakhri price 4 hai, jisse profit 3 milta hai, jo max profit 5 se kam hai.",
+    "en": "Aakhri price 4 hai, jisse profit 3 milta hai, jo max profit 5 se kam hai."
+   }
+  ],
+  [
+   {
+    "hi": "Loop khatam hone par humein final maximum profit 5 mil chuka hai.",
+    "en": "Loop khatam hone par humein final maximum profit 5 mil chuka hai."
+   }
+  ]
+ ],
+ "brute": {
+  "bullets": [
+   "Check every possible buy and sell pair",
+   "Nested loops with time complexity O(n^2)",
+   "Will cause Time Limit Exceeded for large N"
+  ],
+  "say": [
+   {
+    "hi": "Agar hum sabse simple sochein, toh har ek din ke liye aage ke sabhi din check kar sakte hain.",
+    "en": "Agar hum sabse simple sochein, toh har ek din ke liye aage ke sabhi din check kar sakte hain."
+   },
+   {
+    "hi": "Har pair ke liye profit calculate karo aur maximum profit save kar lo.",
+    "en": "Har pair ke liye profit calculate karo aur maximum profit save kar lo."
+   },
+   {
+    "hi": "Lekin isme do loops lagenge, jisse time complexity O(n^2) ho jayegi.",
+    "en": "Lekin isme do loops lagenge, jisse time complexity O(n^2) ho jayegi."
+   },
+   {
+    "hi": "Bade inputs ke liye ye approach bahut slow ho jayegi aur TLE de degافي.",
+    "en": "Bade inputs ke liye ye approach bahut slow ho jayegi aur TLE de degi."
+   }
+  ]
+ },
+ "idea": {
+  "steps": [
+   "Initialize min price",
+   "Iterate through array",
+   "Update minimum so far",
+   "Calculate current profit",
+   "Keep maximum profit"
+  ],
+  "say": [
+   {
+    "hi": "Kya hum ek hi loop mein sab kuch kar sakte hain?",
+    "en": "Kya hum ek hi loop mein sab kuch kar sakte hain?"
+   },
+   {
+    "hi": "Sochiye agar hum left to right chal rahe hain, toh humein bas abhi tak ka sabse chhota price yaad rakhna hai.",
+    "en": "Sochiye agar hum left to right chal rahe hain, toh humein bas abhi tak ka sabse chhota price yaad rakhna hai."
+   },
+   {
+    "hi": "Har naye element ko agar hum sell price maane, toh profit maximize karne ke liye buy price sabse kam honi chahiye.",
+    "en": "Har naye element ko agar hum sell price maane, toh profit maximize karne ke liye buy price sabse kam honi chahiye."
+   },
+   {
+    "hi": "Isliye hum minimum price ko track karte chalenge aur sath hi max profit update karte rahenge.",
+    "en": "Isliye hum minimum price ko track karte chalenge aur sath hi max profit update karte rahenge."
+   }
+  ]
+ },
+ "pseudo": {
+  "code": "min_price = infinity\nmax_profit = 0\nfor p in prices:\n    if p < min_price:\n        min_price = p\n    elif p - min_price > max_profit:\n        max_profit = p - min_price\nreturn max_profit",
+  "say": [
+   {
+    "hi": "Pseudocode bilkul seedha hai. Humne min_price ko infinity aur max_profit ko zero rakha.",
+    "en": "Pseudocode bilkul seedha hai. Humne min_price ko infinity aur max_profit ko zero rakha."
+   },
+   {
+    "hi": "Loop ke andar agar current price min_price se kam hai, toh min_price update kar do.",
+    "en": "Loop ke andar agar current price min_price se kam hai, toh min_price update kar do."
+   },
+   {
+    "hi": "Nahi toh current price aur min_price ka difference nikal kar max_profit se compare karo.",
+    "en": "Nahi toh current price aur min_price ka difference nikal kar max_profit se compare karo."
+   }
+  ]
+ },
+ "complexity_say": [
+  {
+   "hi": "Brute force solution O(n^2) time leta hai jo ki badhe inputs ke liye slow hai.",
+   "en": "Brute force solution O(n^2) time leta hai jo ki badhe inputs ke liye slow hai."
+  },
+  {
+   "hi": "Hamara optimal solution array ko sirf ek baar traverse karta hai, isliye time complexity O(n) hai.",
+   "en": "Hamara optimal solution array ko sirf ek baar traverse karta hai, isliye time complexity O(n) hai."
+  },
+  {
+   "hi": "Space complexity O(1) hai kyunki humne sirf do variables use kiye hain.",
+   "en": "Space complexity O(1) hai kyunki humne sirf do variables use kiye hain."
+  }
+ ],
+ "trick_say": [
+  {
+   "hi": "Jab bhi kisi problem mein past ke minimum ya maximum value ke saath future difference nikalna ho...",
+   "en": "Jab bhi kisi problem mein past ke minimum ya maximum value ke saath future difference nikalna ho..."
+  },
+  {
+   "hi": "...toh 'Running Minimum' ya 'Running Maximum' ka pattern turant dimaag mein aana chahiye.",
+   "en": "...toh 'Running Minimum' ya 'Running Maximum' ka pattern turant dimaag mein aana chahiye."
+  },
+  {
+   "hi": "Ye single pass mein O(n) time complexity ke sath problem solve kar deta hai.",
+   "en": "Ye single pass mein O(n) time complexity ke sath problem solve kar deta hai."
+  }
+ ]
+}

@@ -1,0 +1,83 @@
+{
+ "segments": [
+  {
+   "lines": [
+    21,
+    21
+   ],
+   "say": [
+    {
+     "hi": "Line 21 mein hum ek nayi long array banate hain jiska size n hai, jo saare prices ko store karegi.",
+     "en": "Line 21 mein hum ek nayi long array banate hain jiska size n hai, jo saare prices ko store karegi."
+    }
+   ]
+  },
+  {
+   "lines": [
+    22,
+    24
+   ],
+   "say": [
+    {
+     "hi": "Lines 22 se 24 tak ek for loop chalta hai jo user se ek-ek करके saare prices input leta hai aur array mein dalta hai.",
+     "en": "Lines 22 se 24 tak ek for loop chalta hai jo user se ek-ek karke saare prices input leta hai aur array mein dalta hai."
+    }
+   ]
+  },
+  {
+   "lines": [
+    25,
+    25
+   ],
+   "say": [
+    {
+     "hi": "Line 25 mein hum solve method ko call karte hain aur jo maximum profit return hota hai use console par print kar dete hain.",
+     "en": "Line 25 mein hum solve method ko call karte hain aur jo maximum profit return hota hai use console par print kar dete hain."
+    }
+   ]
+  },
+  {
+   "lines": [
+    26,
+    27
+   ],
+   "say": [
+    {
+     "hi": "Lines 26 aur 27 mein main method aur class ke brackets band hote hain, jisse hamara program successfully complete ho jata hai.",
+     "en": "Lines 26 aur 27 mein main method aur class ke brackets band hote hain, jisse hamara program successfully complete ho jata hai."
+    }
+   ]
+  }
+ ],
+ "internals": {
+  "title": "Java mein Array aur Scanner andar se",
+  "bullets": [
+   "Array contiguous memory allocation use karta hai jisse elements continuous blocks mein store hote hain.",
+   "Scanner class under the hood regular expressions aur InputStream ko parse karke tokens read karti hai.",
+   "Primitive long data type 8 bytes memory leta hai jo bade numbers ko easily handle kar sakta hai.",
+   "Index-based access O(1) time complexity deta hai kyunki memory address direct calculate hota hai."
+  ],
+  "say": [
+   {
+    "hi": "Is code mein humne primitive array aur Scanner class ka use kiya hai jo memory aur input handling ke liye standard tareeqa hai.",
+    "en": "Is code mein humne primitive array aur Scanner class ka use kiya hai jo memory aur input handling ke liye standard tareeqa hai."
+   },
+   {
+    "hi": "Array backend mein memory ke andar ek continuous block mein values rakhti hai, jisse kisi bhi index par jump karna extremely fast hota hai.",
+    "en": "Array backend mein memory ke andar ek continuous block mein values rakhti hai, jisse kisi bhi index par jump karna extremely fast hota hai."
+   },
+   {
+    "hi": "Scanner class byte stream ko read karke use meaningful primitive data types mein convert karti hai.",
+    "en": "Scanner class byte stream ko read karke use meaningful primitive data types mein convert karti hai."
+   },
+   {
+    "hi": "Humne array isliye chuna kyunki hamare paas fixed size n tha aur hume sequential access ki zaroorat thi.",
+    "en": "Humne array isliye chuna kyunki hamare paas fixed size n tha aur hume sequential access ki zaroorat thi."
+   },
+   {
+    "hi": "Is approach se memory overhead bhi nahi hota aur code ka execution time minimal rehta hai.",
+    "en": "Is approach se memory overhead bhi nahi hota aur code ka execution time minimal rehta hai."
+   }
+  ]
+ }
+}

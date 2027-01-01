@@ -1,0 +1,17 @@
+[
+ [
+  "E",
+  "Running minimum",
+  "best profit from one buy then one later sell, given prices of each day (0 if no profit)"
+ ],
+ [
+  "M",
+  "Prefix sum + HashMap",
+  "count contiguous subarrays whose sum is exactly K (numbers can be negative)"
+ ],
+ [
+  "H",
+  "Monotonic stack",
+  "largest rectangle area in a histogram of bar heights"
+ ]
+]

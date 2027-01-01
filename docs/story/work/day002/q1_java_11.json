@@ -1,0 +1,58 @@
+{
+ "segments": [
+  {
+   "lines": [
+    11,
+    12
+   ],
+   "say": [
+    {
+     "hi": "यहाँ line eleven aur twelve par hum current price mein se minPrice ko subtract karke profit calculate karte hain.",
+     "en": "Yahan line eleven aur twelve par hum current price mein se minPrice ko subtract karke profit calculate karte hain."
+    },
+    {
+     "hi": "Agar ye profit hamare maxProfit se zyada hai, toh hum maxProfit ko update kar dete hain.",
+     "en": "Agar ye profit hamare maxProfit se zyada hai, toh hum maxProfit ko update kar dete hain."
+    }
+   ]
+  },
+  {
+   "lines": [
+    13,
+    14,
+    15
+   ],
+   "say": [
+    {
+     "hi": "Line thirteen par loop khatam hota hai, aur line fifteen par hum calculated maxProfit return kar dete hain.",
+     "en": "Line thirteen par loop khatam hota hai, aur line fifteen par hum calculated maxProfit return kar dete hain."
+    }
+   ]
+  },
+  {
+   "lines": [
+    17,
+    18
+   ],
+   "say": [
+    {
+     "hi": "Line seventeen aur eighteen par main method shuru hota hai jahan Scanner object banaya jata hai input lene ke liye.",
+     "en": "Line seventeen aur eighteen par main method shuru hota hai jahan Scanner object banaya jata hai input lene ke liye."
+    }
+   ]
+  },
+  {
+   "lines": [
+    19,
+    20
+   ],
+   "say": [
+    {
+     "hi": "Line nineteen par check hota hai ki input available hai ya nahi, aur line twenty par total elements n read karte hain.",
+     "en": "Line nineteen par check hota hai ki input available hai ya nahi, aur line twenty par total elements n read karte hain."
+    }
+   ]
+  }
+ ],
+ "internals": {}
+}

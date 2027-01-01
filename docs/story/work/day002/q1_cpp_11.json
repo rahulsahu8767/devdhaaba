@@ -1,0 +1,12 @@
+{
+ "lines": [
+  11,
+  12
+ ],
+ "say": [
+  {
+   "hi": "लाइन 11 और 12 पर, अगर current price में से min_price घटाने पर profit ज़्यादा आता है, तो हम max_profit को update कर देते हैं।",
+   "en": "Line 11 aur 12 par, agar current price me se min_price ghatane par profit zyada aata hai, toh hum max_profit ko update kar dete hain."
+  }
+ ]
+}

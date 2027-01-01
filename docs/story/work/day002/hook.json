@@ -1,0 +1,77 @@
+{
+ "hook_say": [
+  {
+   "hi": "Coding round mein story wale sawaal padh ke dimaag kabhi blank ho jaata hai?",
+   "en": "Coding round mein story wale sawaal padh ke dimaag kabhi blank ho jaata hai?"
+  },
+  {
+   "hi": "Aaj DevDhaaba Story Coding Day 2 mein hum teen alag-alag level ke sawaal todne wale hain.",
+   "en": "Aaj DevDhaaba Story Coding Day 2 mein hum teen alag-alag level ke sawaal todne wale hain."
+  },
+  {
+   "hi": "Phela easy sawaal hai Flash Sale Reseller, jisme hum running minimum price track karke maximum difference nikalenge.",
+   "en": "Phela easy sawaal hai Flash Sale Reseller, jisme hum running minimum price track karke maximum difference nikalenge."
+  },
+  {
+   "hi": "Dusra medium sawaal hai Street Cricket Momentum Spells, jisme prefix sum aur HashMap ki trick lagegi.",
+   "en": "Dusra medium sawaal hai Street Cricket Momentum Spells, jisme prefix sum aur HashMap ki trick lagegi."
+  },
+  {
+   "hi": "Aur teesra hard sawaal hai Stage Lighting Puzzle, jisme monotonic stack use karke rectangle area nikala jata hai.",
+   "en": "Aur teesra hard sawaal hai Stage Lighting Puzzle, jisme monotonic stack use karke rectangle area nikala jata hai."
+  },
+  {
+   "hi": "Agar aapne yeh teeno tricks samajh li, toh kisi bhi complex story wale question ko minute mein solve kar loge.",
+   "en": "Agar aapne yeh teeno tricks samajh li, toh kisi bhi complex story wale question ko minute mein solve kar loge."
+  },
+  {
+   "hi": "Toh video ko bina skip kiye end tak zaroor dekhna.",
+   "en": "Toh video ko bina skip kiye end tak zaroor dekhna."
+  }
+ ],
+ "outro_say": [
+  {
+   "hi": "Toh aaj humne teen alag-alag story questions ko asaan tricks se solve karna seekh liya.",
+   "en": "Toh aaj humne teen alag-alag story questions ko asaan tricks se solve karna seekh liya."
+  },
+  {
+   "hi": "Phele mein running minimum track kiya, dusre mein prefix sum ke sath HashMap lagaya, aur teesre mein monotonic stack ka use kiya.",
+   "en": "Phele mein running minimum track kiya, dusre mein prefix sum ke sath HashMap lagaya, aur teesre mein monotonic stack ka use kiya."
+  },
+  {
+   "hi": "Kal hum phir milenge teen naye story coding questions aur unke behind-the-scenes logic ke sath.",
+   "en": "Kal hum phir milenge teen naye story coding questions aur unke behind-the-scenes logic ke sath."
+  },
+  {
+   "hi": "Ab aap in teeno sawaalon ka code khud bina solution dekhe likhne ki koshish karo.",
+   "en": "Ab aap in teeno sawaalon ka code khud bina solution dekhe likhne ki koshish karo."
+  }
+ ],
+ "yt_title": "Story Coding Interview Questions: Prefix Sum, Stack & Tricks (Hindi)",
+ "yt_hook": "Master coding interview story questions easily! Learn Running Minimum, Prefix Sum with HashMap, and Monotonic Stack tricks in Hindi.",
+ "yt_learn": [
+  "How to solve Flash Sale Reseller using Running Minimum",
+  "Street Cricket Momentum Spells logic with Prefix Sum and HashMap",
+  "Stage Lighting Puzzle breakdown using Monotonic Stack",
+  "Converting confusing story problems into clean code algorithms",
+  "Optimizing time and space complexity for interview rounds"
+ ],
+ "yt_tags": [
+  "story coding questions",
+  "coding interview prep",
+  "running minimum array",
+  "prefix sum hashmap",
+  "monotonic stack histogram",
+  "devdhaaba",
+  "coding in hindi",
+  "dsa interview questions",
+  "flash sale reseller",
+  "street cricket momentum",
+  "stage lighting puzzle",
+  "algorithmic patterns",
+  "problem solving tricks",
+  "faang interview prep",
+  "data structures hindi"
+ ],
+ "thumb_title": "Story Questions Tod Do"
+}
