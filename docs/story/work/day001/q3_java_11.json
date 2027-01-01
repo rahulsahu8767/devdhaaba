@@ -1,0 +1,105 @@
+{
+ "segments": [
+  {
+   "lines": [
+    11,
+    11
+   ],
+   "say": [
+    {
+     "hi": "यहाँ हमने long type का array बनाया है, ताकि बड़े numbers भी बिना overflow के store हो सकें।",
+     "en": "Yahan humne long type ka array banaya hai, taaki bade numbers bhi bina overflow ke store ho sakein."
+    }
+   ]
+  },
+  {
+   "lines": [
+    12,
+    14
+   ],
+   "say": [
+    {
+     "hi": "इस for loop की मदद से हम index 0 से लेकर n - 1 तक एक-एक करके आगे बढ़ते हैं।",
+     "en": "Is for loop ki madad se hum index 0 se lekar n - 1 tak ek-ek karke aage badhte hain."
+    },
+    {
+     "hi": "sc.nextLong() हर input value को पढ़कर array की current position arr[i] में save करता जाता है।",
+     "en": "sc.nextLong() har input value ko padhkar array ki current position arr[i] mein save karta jaata hai."
+    }
+   ]
+  },
+  {
+   "lines": [
+    15,
+    15
+   ],
+   "say": [
+    {
+     "hi": "left variable हमारी sliding window की शुरुआत यानी left boundary को track करने के लिए 0 से शुरू होता है।",
+     "en": "left variable hamari sliding window ki shuruat yaani left boundary ko track karne ke liye 0 se shuru hota hai."
+    }
+   ]
+  },
+  {
+   "lines": [
+    16,
+    16
+   ],
+   "say": [
+    {
+     "hi": "currSum current window के सभी elements का total sum store करेगा, इसलिए इसे initially 0 रखा गया है।",
+     "en": "currSum current window ke sabhi elements ka total sum store karega, isliye ise initially 0 rakha gaya hai."
+    }
+   ]
+  },
+  {
+   "lines": [
+    17,
+    17
+   ],
+   "say": [
+    {
+     "hi": "maxLen valid window की maximum length track करेगा, जिसे हम शुरुआत में 0 set करते हैं।",
+     "en": "maxLen valid window ki maximum length track karega, jise hum shuruat mein 0 set karte hain."
+    }
+   ]
+  },
+  {
+   "lines": [
+    18,
+    18
+   ],
+   "say": [
+    {
+     "hi": "यह for loop right pointer को 0 से n - 1 तक ले जाकर window को right side से expand करता है।",
+     "en": "Yeh for loop right pointer ko 0 se n - 1 tak le jaakar window ko right side se expand karta hai."
+    }
+   ]
+  },
+  {
+   "lines": [
+    19,
+    19
+   ],
+   "say": [
+    {
+     "hi": "जैसे ही window expand होती है, नए element arr[right] को हम currSum में जोड़ देते हैं।",
+     "en": "Jaise hi window expand hoti hai, naye element arr[right] ko hum currSum mein jod dete hain."
+    }
+   ]
+  },
+  {
+   "lines": [
+    20,
+    20
+   ],
+   "say": [
+    {
+     "hi": "यह while loop check करता है कि क्या window का sum limit k से बड़ा हो गया है।",
+     "en": "Yeh while loop check karta hai ki kya window ka sum limit k se bada ho gaya hai."
+    }
+   ]
+  }
+ ],
+ "internals": {}
+}

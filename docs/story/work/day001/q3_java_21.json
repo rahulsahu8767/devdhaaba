@@ -1,0 +1,95 @@
+{
+ "segments": [
+  {
+   "lines": [
+    21,
+    23
+   ],
+   "say": [
+    {
+     "hi": "जब window का sum k से बड़ा हो, तो हम left element को currSum से घटाते हैं।",
+     "en": "Jab window ka sum k se bada ho, toh hum left element ko currSum se ghatate hain."
+    },
+    {
+     "hi": "इसके बाद left pointer को आगे बढ़ाकर window का size left side से छोटा करते हैं।",
+     "en": "Iske baad left pointer ko aage badhakar window ka size left side se chhota karte hain."
+    },
+    {
+     "hi": "यह while loop तब तक चलेगा जब तक currSum घट कर k के बराबर या छोटा ना हो जाए।",
+     "en": "Yeh while loop tab tak chalega jab tak currSum ghat kar k ke barabar ya chhota na ho jaye."
+    }
+   ]
+  },
+  {
+   "lines": [
+    24,
+    25
+   ],
+   "say": [
+    {
+     "hi": "Window valid होते ही right minus left plus one formula से current window की length निकालते हैं।",
+     "en": "Window valid hote hi right minus left plus one formula se current window ki length nikaalte hain."
+    },
+    {
+     "hi": "Math max function purane maxLen aur naye window size mein se bada answer चुन लेता है।",
+     "en": "Math max function purane maxLen aur naye window size mein se bada answer chun leta hai."
+    },
+    {
+     "hi": "Bracket close hone par for loop agle turn par jata hai aur right pointer aage badhta hai.",
+     "en": "Bracket close hone par for loop agle turn par jata hai aur right pointer aage badhta hai."
+    }
+   ]
+  },
+  {
+   "lines": [
+    26,
+    28
+   ],
+   "say": [
+    {
+     "hi": "For loop complete hone ke baad System out println sabse longest window ki length console par print karta hai.",
+     "en": "For loop complete hone ke baad System out println sabse longest window ki length console par print karta hai."
+    },
+    {
+     "hi": "Aakhiri do closing brackets solve method aur Main class ke execution block ko officially finish karte hain.",
+     "en": "Aakhiri do closing brackets solve method aur Main class ke execution block ko officially finish karte hain."
+    }
+   ]
+  }
+ ],
+ "internals": {
+  "title": "Java mein Array aur Sliding Window andar se",
+  "bullets": [
+   "Array elements heap memory mein continuous blocks mein store hote hain.",
+   "Contiguous layout ke kaaran CPU cache fast access aur O(1) indexing deta hai.",
+   "Left aur right pointers sirf do primitive integer variables hain jo stack par rehte hain.",
+   "Dono pointers sirf aage travel karte hain, isliye total runtime strictly linear O(N) rehta hai."
+  ],
+  "say": [
+   {
+    "hi": "Java mein long array heap memory ke andar ek continuous memory block occupy karta hai.",
+    "en": "Java mein long array heap memory ke andar ek continuous memory block occupy karta hai."
+   },
+   {
+    "hi": "Continuous hone ki wajah se array index read karna O(1) constant time mein direct address jump karta hai.",
+    "en": "Continuous hone ki wajah se array index read karna O(1) constant time mein direct address jump karta hai."
+   },
+   {
+    "hi": "Sliding window technique mein hum array data ko mutate ya copy bilkul nahi karte.",
+    "en": "Sliding window technique mein hum array data ko mutate ya copy bilkul nahi karte."
+   },
+   {
+    "hi": "Left aur right pointers lightweight variables hain jo thread ke stack frame ke andar store hote hain.",
+    "en": "Left aur right pointers lightweight variables hain jo thread ke stack frame ke andar store hote hain."
+   },
+   {
+    "hi": "Har index par right pointer ek baar aata hai aur left pointer bhi maximum ek baar badhta hai.",
+    "en": "Har index par right pointer ek baar aata hai aur left pointer bhi maximum ek baar badhta hai."
+   },
+   {
+    "hi": "Is internal pointer arithmetic ki wajah se nested loop dikhne ke baad bhi overall time O(N) rehta hai.",
+    "en": "Is internal pointer arithmetic ki wajah se nested loop dikhne ke baad bhi overall time O(N) rehta hai."
+   }
+  ]
+ }
+}

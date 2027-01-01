@@ -1,0 +1,247 @@
+{
+ "story_say": [
+  {
+   "hi": "स्क्रीन पर प्रॉब्लम का नाम Maximum Flash Sale Window लिखा हुआ है।",
+   "en": "Screen par problem ka naam Maximum Flash Sale Window likha hua hai."
+  },
+  {
+   "hi": "सवाल में एक e-commerce सेल का scenario दिया गया है जहाँ लगातार discounts की list है।",
+   "en": "Sawaal mein ek e-commerce sale ka scenario diya gaya hai jahan lagataar discounts ki list hai."
+  },
+  {
+   "hi": "Sequential list of discounts का मतलब है कि items एक array की तरह line में रखे हैं।",
+   "en": "Sequential list of discounts ka matlab hai ki items ek array ki tarah line mein rakhe hain."
+  },
+  {
+   "hi": "एक customer को continuous sequence यानी लगातार आने वाले items खरीदने हैं।",
+   "en": "Ek customer ko continuous sequence yaani lagataar aane waale items khareedne hain."
+  },
+  {
+   "hi": "शर्त यह है कि चुने गए items के discounts का total sum budget K से ज़्यादा नहीं होना चाहिए।",
+   "en": "Shart yeh hai ki chune gaye items ke discounts ka total sum budget K se zyada nahi hona chahiye."
+  },
+  {
+   "hi": "Customer बीच में से कोई item skip नहीं कर सकता, पूरा continuous block ही लेना होगा।",
+   "en": "Customer beech mein se koi item skip nahi kar sakta, poora continuous block hi lena hoga."
+  },
+  {
+   "hi": "Asal mein humein array ka sabse lamba contiguous subarray dhoondhna hai jiska sum K ya usse kam ho.",
+   "en": "Asal mein humein array ka sabse lamba contiguous subarray dhoondhna hai jiska sum K ya usse kam ho."
+  },
+  {
+   "hi": "Humein aise maximum length wale subarray ki length return karni hai.",
+   "en": "Humein aise maximum length wale subarray ki length return karni hai."
+  }
+ ],
+ "breakdown": {
+  "bullets": [
+   "Input: Line 1 mein N aur K, Line 2 mein N positive integers",
+   "Output: Sabse lambe valid contiguous subarray ki length",
+   "Asli sawaal: Longest subarray length with sum <= K",
+   "Constraint hint: N up to 10^5, matlab O(n^2) TLE dega, O(n) chahiye"
+  ],
+  "say": [
+   {
+    "hi": "Input ki pehli line mein do integers N aur budget K milenge।",
+    "en": "Input ki pehli line mein do integers N aur budget K milenge."
+   },
+   {
+    "hi": "Dusri line mein N positive integers diye gaye hain jo har item ka discount represent karte hain।",
+    "en": "Dusri line mein N positive integers diye gaye hain jo har item ka discount represent karte hain."
+   },
+   {
+    "hi": "Output mein sirf ek integer print karna hai jo maximum items ki count hogi।",
+    "en": "Output mein sirf ek integer print karna hai jo maximum items ki count hogi."
+   },
+   {
+    "hi": "Constraints dekhein toh N ki value 10 ki power 5 tak ja sakti hai।",
+    "en": "Constraints dekhein toh N ki value 10 ki power 5 tak ja sakti hai."
+   },
+   {
+    "hi": "Iska saaf matlab hai ki O of N square wala approach Time Limit Exceed kar dega।",
+    "en": "Iska saaf matlab hai ki O of N square wala approach Time Limit Exceed kar dega."
+   },
+   {
+    "hi": "Humein linear time yani O of N time complexity mein solution nikalna hoga।",
+    "en": "Humein linear time yani O of N time complexity mein solution nikalna hoga."
+   }
+  ]
+ },
+ "manual_say": [
+  [
+   {
+    "hi": "Pehle step mein right pointer index 0 par hai aur sum 2 banta hai jo K se chhota hai।",
+    "en": "Pehle step mein right pointer index 0 par hai aur sum 2 banta hai jo K se chhota hai."
+   },
+   {
+    "hi": "Valid window milne par humari maximum length update hokar 1 ho jati hai।",
+    "en": "Valid window milne par humari maximum length update hokar 1 ho jati hai."
+   }
+  ],
+  [
+   {
+    "hi": "Dusre step mein right 1 par gaya aur 5 add hone se current sum 7 ban gaya।",
+    "en": "Dusre step mein right 1 par gaya aur 5 add hone se current sum 7 ban gaya."
+   },
+   {
+    "hi": "Sum abhi bhi 10 se kam hai toh max length badhkar 2 ho gayi।",
+    "en": "Sum abhi bhi 10 se kam hai toh max length badhkar 2 ho gayi."
+   }
+  ],
+  [
+   {
+    "hi": "Teesre step mein right pointer 2 par aaya aur 1 judne se sum 8 ho gaya।",
+    "en": "Teesre step mein right pointer 2 par aaya aur 1 judne se sum 8 ho gaya."
+   },
+   {
+    "hi": "Yeh window bhi valid hai isliye max length ab update hokar 3 ban chuki hai।",
+    "en": "Yeh window bhi valid hai isliye max length ab update hokar 3 ban chuki hai."
+   }
+  ],
+  [
+   {
+    "hi": "Chouthe step mein right 3 par aaya aur 3 judne se sum 11 hua jo limit se bada hai।",
+    "en": "Chouthe step mein right 3 par aaya aur 3 judne se sum 11 hua jo limit se bada hai."
+   },
+   {
+    "hi": "Left pointer ko aage badha kar 2 hataya toh sum 9 hua aur max length 3 hi rahi।",
+    "en": "Left pointer ko aage badha kar 2 hataya toh sum 9 hua aur max length 3 hi rahi."
+   }
+  ],
+  [
+   {
+    "hi": "Paanchve step mein right 4 par aaya aur 4 judne par sum 13 ho gaya।",
+    "en": "Paanchve step mein right 4 par aaya aur 4 judne par sum 13 ho gaya."
+   },
+   {
+    "hi": "Left pointer ko ek aur aage badha kar 5 hataya toh sum 8 bacha aur final answer 3 mila।",
+    "en": "Left pointer ko ek aur aage badha kar 5 hataya toh sum 8 bacha aur final answer 3 mila."
+   }
+  ]
+ ],
+ "brute": {
+  "bullets": [
+   "Saare possible subarrays generate karo nested loops se",
+   "Har subarray ka sum check karo",
+   "Agar sum <= K ho toh max length update karo",
+   "Time complexity O(N^2), N = 10^5 par TLE aayega"
+  ],
+  "say": [
+   {
+    "hi": "Brute force tareeka yeh hoga ki hum do nested loops use karein।",
+    "en": "Brute force tareeka yeh hoga ki hum do nested loops use karein."
+   },
+   {
+    "hi": "Outer loop har possible starting index par chalega aur inner loop ending index tak।",
+    "en": "Outer loop har possible starting index par chalega aur inner loop ending index tak."
+   },
+   {
+    "hi": "Har subarray ka total sum calculate karke dekhenge ki kya woh K se chhota hai।",
+    "en": "Har subarray ka total sum calculate karke dekhenge ki kya woh K se chhota hai."
+   },
+   {
+    "hi": "Yeh approach bilkul sahi answer dega par iski time complexity O of N square hogi।",
+    "en": "Yeh approach bilkul sahi answer dega par iski time complexity O of N square hogi."
+   },
+   {
+    "hi": "Given constraints mein N 10 ki power 5 hai toh yeh approach time out ho jayega।",
+    "en": "Given constraints mein N 10 ki power 5 hai toh yeh approach time out ho jayega."
+   }
+  ]
+ },
+ "idea": {
+  "steps": [
+   "Initialize two pointers",
+   "Expand right pointer",
+   "Shrink left if sum exceeds",
+   "Track max window"
+  ],
+  "say": [
+   {
+    "hi": "Kyunki array ke saare numbers positive hain, right pointer badhane se sum hamesha badhega।",
+    "en": "Kyunki array ke saare numbers positive hain, right pointer badhane se sum hamesha badhega."
+   },
+   {
+    "hi": "Isi monotonicity ki wajah se hum variable size sliding window pattern use kar sakte hain।",
+    "en": "Isi monotonicity ki wajah se hum variable size sliding window pattern use kar sakte hain."
+   },
+   {
+    "hi": "Hum do pointers rakhenge, left aur right, dono ko zero index se shuru karenge।",
+    "en": "Hum do pointers rakhenge, left aur right, dono ko zero index se shuru karenge."
+   },
+   {
+    "hi": "Right pointer se window ko expand karte hue har naye element ko sum mein add karenge।",
+    "en": "Right pointer se window ko expand karte hue har naye element ko sum mein add karenge."
+   },
+   {
+    "hi": "Jab bhi current sum K se bada ho jaye, left pointer se elements subtract karke window choti karenge।",
+    "en": "Jab bhi current sum K se bada ho jaye, left pointer se elements subtract karke window choti karenge."
+   },
+   {
+    "hi": "Jaise hi sum wapas K ke barabar ya chhota ho, window ki length se answer update kar lenge।",
+    "en": "Jaise hi sum wapas K ke barabar ya chhota ho, window ki length se answer update kar lenge."
+   },
+   {
+    "hi": "Is tarah har element zyada se zyada do baar process hoga aur time linear rahega।",
+    "en": "Is tarah har element zyada se zyada do baar process hoga aur time linear rahega."
+   }
+  ]
+ },
+ "pseudo": {
+  "code": "left = 0, curr_sum = 0, max_len = 0\nfor right from 0 to N - 1:\n    curr_sum += arr[right]\n    while curr_sum > K:\n        curr_sum -= arr[left]\n        left += 1\n    max_len = max(max_len, right - left + 1)\nreturn max_len",
+  "say": [
+   {
+    "hi": "Pehle left pointer, current sum aur max length ko zero se initialize karte hain।",
+    "en": "Pehle left pointer, current sum aur max length ko zero se initialize karte hain."
+   },
+   {
+    "hi": "Phir right pointer ko 0 se N minus 1 tak loop mein chalate hain।",
+    "en": "Phir right pointer ko 0 se N minus 1 tak loop mein chalate hain."
+   },
+   {
+    "hi": "Har step par arr of right ko current sum mein jodte jayenge।",
+    "en": "Har step par arr of right ko current sum mein jodte jayenge."
+   },
+   {
+    "hi": "While loop lagakar check karte hain agar sum K se bada hai toh left element ghatao aur left aage badhao।",
+    "en": "While loop lagakar check karte hain agar sum K se bada hai toh left element ghatao aur left aage badhao."
+   },
+   {
+    "hi": "Aakhri mein max length ko right minus left plus one ke saath update karte hain।",
+    "en": "Aakhri mein max length ko right minus left plus one ke saath update karte hain."
+   }
+  ]
+ },
+ "complexity_say": [
+  {
+   "hi": "Brute force mein O of N square time lagta hai jabki optimal sliding window O of N mein kaam karta hai।",
+   "en": "Brute force mein O of N square time lagta hai jabki optimal sliding window O of N mein kaam karta hai."
+  },
+  {
+   "hi": "Left aur right pointers dono array par sirf aage badhte hain isliye linear time guarantee hai।",
+   "en": "Left aur right pointers dono array par sirf aage badhte hain isliye linear time guarantee hai."
+  },
+  {
+   "hi": "Space complexity dono approaches mein O of 1 hai kyunki hum koi extra data structure use nahi kar rahe।",
+   "en": "Space complexity dono approaches mein O of 1 hai kyunki hum koi extra data structure use nahi kar rahe."
+  }
+ ],
+ "trick_say": [
+  {
+   "hi": "Jab bhi sawaal mein positive numbers hon aur longest continuous subarray with sum condition poocha ho, sliding window socho।",
+   "en": "Jab bhi sawaal mein positive numbers hon aur longest continuous subarray with sum condition poocha ho, sliding window socho."
+  },
+  {
+   "hi": "Positive numbers ka matlab hai right badhane se sum hamesha badhega aur left badhane se hamesha ghatega।",
+   "en": "Positive numbers ka matlab hai right badhane se sum hamesha badhega aur left badhane se hamesha ghatega."
+  },
+  {
+   "hi": "Bas right ko loop mein aage badhao aur while condition se invalid hote hi shrink karo।",
+   "en": "Bas right ko loop mein aage badhao aur while condition se invalid hote hi shrink karo."
+  },
+  {
+   "hi": "Yeh standard template yaad rakhne se coding test mein aise sawaal do minute mein solve ho jate hain।",
+   "en": "Yeh standard template yaad rakhne se coding test mein aise sawaal do minute mein solve ho jate hain."
+  }
+ ]
+}

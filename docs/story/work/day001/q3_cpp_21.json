@@ -1,0 +1,99 @@
+{
+ "segments": [
+  {
+   "lines": [
+    21,
+    23
+   ],
+   "say": [
+    {
+     "hi": "यह closing bracket loop को repeat करता है जब तक right pointer array के end तक न पहुँच जाए।",
+     "en": "Yeh closing bracket loop ko repeat karta hai jab tak right pointer array ke end tak na pahunch jaye."
+    },
+    {
+     "hi": "cout standard output stream है जो final max_len को console screen पर print करती है।",
+     "en": "cout standard output stream hai jo final max_len ko console screen par print karti hai."
+    },
+    {
+     "hi": "और यह bracket solve function के execution scope को complete करके memory clean करता है।",
+     "en": "Aur yeh bracket solve function ke execution scope ko complete karke memory clean karta hai."
+    }
+   ]
+  },
+  {
+   "lines": [
+    24,
+    26
+   ],
+   "say": [
+    {
+     "hi": "main function program का entry point है जहाँ से C++ runtime code को execute करना शुरू करता है।",
+     "en": "main function program ka entry point hai jahan se C++ runtime code ko execute karna shuru karta hai."
+    },
+    {
+     "hi": "ios_base::sync_with_stdio(false) C streams के साथ synchronization बंद करके input output fast बनाता है।",
+     "en": "ios_base::sync_with_stdio(false) C streams ke saath synchronization band karke input output fast banata hai."
+    },
+    {
+     "hi": "cin.tie(NULL) input और output streams को unlink करता है जिससे competitive programming में speed मिलती है।",
+     "en": "cin.tie(NULL) input aur output streams ko unlink karta hai jisse competitive programming mein speed milti hai."
+    }
+   ]
+  },
+  {
+   "lines": [
+    27,
+    29
+   ],
+   "say": [
+    {
+     "hi": "solve function call होने पर sliding window logic run होता है और core computation execute होती है।",
+     "en": "solve function call hone par sliding window logic run hota hai aur core computation execute hoti hai."
+    },
+    {
+     "hi": "return 0 operating system को signal भेजता है कि program बिना किसी error के successfully terminate हुआ।",
+     "en": "return 0 operating system ko signal bhejta hai ki program bina kisi error ke successfully terminate hua."
+    },
+    {
+     "hi": "यह आखिरी closing bracket main function के scope को close करता है और execution खत्म होती है।",
+     "en": "Yeh aakhiri closing bracket main function ke scope ko close karta hai aur execution khatam hoti hai."
+    }
+   ]
+  }
+ ],
+ "internals": {
+  "title": "C++ mein std::vector andar se",
+  "bullets": [
+   "Contiguous memory allocation RAM mein sequential blocks use karta hai",
+   "Index access arr[i] direct pointer arithmetic se O(1) time leta hai",
+   "Dynamic capacity doubling amortized O(1) push operations deti hai",
+   "Spatial cache locality ki wajah se CPU cache hits maximum hote hain"
+  ],
+  "say": [
+   {
+    "hi": "C++ में vector internally heap memory में contiguous sequential memory blocks allocate करता है।",
+    "en": "C++ mein vector internally heap memory mein contiguous sequential memory blocks allocate karta hai."
+   },
+   {
+    "hi": "Index based access arr[i] pointer arithmetic से direct O(1) constant time में data retrieve करता है।",
+    "en": "Index based access arr[i] pointer arithmetic se direct O(1) constant time mein data retrieve karta hai."
+   },
+   {
+    "hi": "Elements पास-पास होने की वजह से CPU cache lines एक साथ multiple array elements load कर लेती हैं।",
+    "en": "Elements paas-paas hone ki wajah se CPU cache lines ek saath multiple array elements load kar leti hain."
+   },
+   {
+    "hi": "Linked list की तरह यहाँ pointers store करने का memory overhead और pointer chasing latency बिल्कुल नहीं होती।",
+    "en": "Linked list ki tarah yahan pointers store karne ka memory overhead aur pointer chasing latency bilkul nahi hoti."
+   },
+   {
+    "hi": "Sliding window में दोनों pointers आगे बढ़ते हैं, इसलिए vector का sequential cache access execution को fast बनाता है।",
+    "en": "Sliding window mein dono pointers aage badhte hain, isliye vector ka sequential cache access execution ko fast banata hai."
+   },
+   {
+    "hi": "यही reason है कि competitive programming में dynamic sizing और fast access के लिए vector best choice है।",
+    "en": "Yahi reason hai ki competitive programming mein dynamic sizing aur fast access ke liye vector best choice hai."
+   }
+  ]
+ }
+}

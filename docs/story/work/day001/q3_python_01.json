@@ -1,0 +1,117 @@
+{
+ "segments": [
+  {
+   "lines": [
+    1,
+    1
+   ],
+   "say": [
+    {
+     "hi": "सबसे पहले हम Python का `sys` module import करते हैं, ताकि fast input reading कर सकें।",
+     "en": "Sabse pehle hum Python ka sys module import karte hain, taaki fast input reading kar sakein."
+    }
+   ]
+  },
+  {
+   "lines": [
+    2,
+    2
+   ],
+   "say": [
+    {
+     "hi": "`def solve():` line से हम problem का main logic encapsulate करने के लिए एक function define करते हैं।",
+     "en": "def solve(): line se hum problem ka main logic encapsulate karne ke liye ek function define karte hain."
+    }
+   ]
+  },
+  {
+   "lines": [
+    3,
+    3
+   ],
+   "say": [
+    {
+     "hi": "`sys.stdin.read().split()` standard input से सारा data एक साथ पढ़कर whitespace पर split करके tokens की list बनाता है।",
+     "en": "sys.stdin.read().split() standard input se saara data ek saath padhkar whitespace par split karke tokens ki list banata hai."
+    }
+   ]
+  },
+  {
+   "lines": [
+    4,
+    4
+   ],
+   "say": [
+    {
+     "hi": "अगर input खाली मिलता है, तो `if not data` condition check करके execution को यहीं रोक देते हैं।",
+     "en": "Agar input khaali milta hai, toh if not data condition check karke execution ko yahin rok dete hain."
+    }
+   ]
+  },
+  {
+   "lines": [
+    5,
+    5
+   ],
+   "say": [
+    {
+     "hi": "पहले दो tokens को integer में convert करके array size `n` और target sum `k` में store करते हैं।",
+     "en": "Pehle do tokens ko integer mein convert karke array size n aur target sum k mein store karte hain."
+    }
+   ]
+  },
+  {
+   "lines": [
+    6,
+    6
+   ],
+   "say": [
+    {
+     "hi": "List comprehension की मदद से index 2 से आगे के सभी values को integer array `arr` में convert करते हैं।",
+     "en": "List comprehension ki madad se index 2 se aage ke sabhi values ko integer array arr mein convert karte hain."
+    }
+   ]
+  },
+  {
+   "lines": [
+    7,
+    8
+   ],
+   "say": [
+    {
+     "hi": "`left` pointer sliding window की starting boundary track करता है, जिसे हम zero से शुरू करते हैं।",
+     "en": "left pointer sliding window ki starting boundary track karta hai, jise hum zero se shuru karte hain."
+    },
+    {
+     "hi": "`curr_sum` variable current window के elements का total sum maintain करने के लिए initialize किया गया है।",
+     "en": "curr_sum variable current window ke elements ka total sum maintain karne ke liye initialize kiya gaya hai."
+    }
+   ]
+  },
+  {
+   "lines": [
+    9,
+    9
+   ],
+   "say": [
+    {
+     "hi": "`max_len` variable में हम valid window की maximum length track करेंगे, इसलिए इसकी initial value zero रखी है।",
+     "en": "max_len variable mein hum valid window ki maximum length track karenge, isliye iski initial value zero rakhi hai."
+    }
+   ]
+  },
+  {
+   "lines": [
+    10,
+    10
+   ],
+   "say": [
+    {
+     "hi": "अब `for right in range(n)` loop से window की right boundary को index 0 से लेकर end तक expand करते हैं।",
+     "en": "Ab for right in range(n) loop se window ki right boundary ko index 0 se lekar end tak expand karte hain."
+    }
+   ]
+  }
+ ],
+ "internals": {}
+}

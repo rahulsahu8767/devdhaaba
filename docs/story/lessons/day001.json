@@ -1,0 +1,548 @@
+{
+ "day": 1,
+ "problems": [
+  {
+   "name": "Most Popular Grocery Item",
+   "level": "E",
+   "pattern": "Frequency count (HashMap)",
+   "story": "At the FreshKart supermarket, every scanned grocery item during checkout logs its unique product ID into a digital ledger. The inventory manager wants to restock the most popular product from today's morning shift. If two or more products share the highest scan count, store policy dictates restocking the one with the smaller product ID first to clear older inventory lines. Help the store manager determine which product ID to restock.",
+   "task": "Find the element with the highest frequency in an array, picking the smaller value in case of a tie.",
+   "input_format": [
+    "Line 1: An integer N representing the number of scanned items.",
+    "Line 2: N space-separated integers representing the product IDs."
+   ],
+   "output_format": "Print a single integer denoting the product ID to restock.",
+   "constraints": [
+    "1 <= N <= 10^5",
+    "1 <= product ID <= 10^9"
+   ],
+   "examples": [
+    {
+     "input": "6\n102 205 102 301 205 102\n",
+     "output": "102",
+     "why": "Product 102 appears 3 times, 205 appears 2 times, and 301 appears 1 time. 102 has the highest frequency."
+    },
+    {
+     "input": "4\n50 20 50 20\n",
+     "output": "20",
+     "why": "Both 20 and 50 appear 2 times. We choose 20 because it has the smaller ID."
+    }
+   ],
+   "py": "import sys\nfrom collections import Counter\n\ndef solve():\n    data = sys.stdin.read().split()\n    if not data:\n        return\n    n = int(data[0])\n    items = [int(x) for x in data[1:n+1]]\n    counts = Counter(items)\n    best_item = None\n    max_freq = -1\n    for item, freq in counts.items():\n        if freq > max_freq or (freq == max_freq and item < best_item):\n            max_freq = freq\n            best_item = item\n    print(best_item)\n\nsolve()",
+   "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        solve();\n    }\n\n    public static void solve() {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int n = sc.nextInt();\n        Map<Long, Integer> counts = new HashMap<>();\n        for (int i = 0; i < n; i++) {\n            long item = sc.nextLong();\n            counts.put(item, counts.getOrDefault(item, 0) + 1);\n        }\n        long bestItem = -1;\n        int maxFreq = -1;\n        for (Map.Entry<Long, Integer> entry : counts.entrySet()) {\n            long item = entry.getKey();\n            int freq = entry.getValue();\n            if (freq > maxFreq || (freq == maxFreq && (bestItem == -1 || item < bestItem))) {\n                maxFreq = freq;\n                bestItem = item;\n            }\n        }\n        System.out.println(bestItem);\n        sc.close();\n    }\n}",
+   "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nvoid solve() {\n    int n;\n    if (!(cin >> n)) return;\n    map<long long, int> counts;\n    for (int i = 0; i < n; ++i) {\n        long long item;\n        cin >> item;\n        counts[item]++;\n    }\n    long long best_item = -1;\n    int max_freq = -1;\n    for (auto const& [item, freq] : counts) {\n        if (freq > max_freq || (freq == max_freq && item < best_item)) {\n            max_freq = freq;\n            best_item = item;\n        }\n    }\n    cout << best_item << \"\\n\";\n}\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n    solve();\n    return 0;\n}",
+   "complexity": {
+    "brute": "O(N^2) time, O(1) space",
+    "optimal": "O(N) time, O(N) space"
+   },
+   "trick": {
+    "title": "HashMap Count with Min Tie-Break",
+    "signal": "Most frequent item pucha ho aur tie-breaker minimum ya maximum value ho.",
+    "steps": [
+     "1 pass mein har element ka count hashmap / dictionary mein store karo.",
+     "Max count aur best item maintain karke map iterate karo.",
+     "Tie hone par (cnt == max_cnt) smaller ID ko select karo."
+    ]
+   },
+   "trace": [
+    {
+     "note": "Initial state: counting shuru karenge",
+     "arr": [
+      "102",
+      "205",
+      "102",
+      "301",
+      "205",
+      "102"
+     ],
+     "hl": [],
+     "ptr": {},
+     "vars": {
+      "best": "None",
+      "max_freq": "0"
+     },
+     "aux": {
+      "name": "map",
+      "items": []
+     }
+    },
+    {
+     "note": "102 dekha, new best set to 102",
+     "arr": [
+      "102",
+      "205",
+      "102",
+      "301",
+      "205",
+      "102"
+     ],
+     "hl": [
+      0
+     ],
+     "ptr": {
+      "curr": 0
+     },
+     "vars": {
+      "curr_val": "102",
+      "best": "102",
+      "max_freq": "1"
+     },
+     "aux": {
+      "name": "map",
+      "items": [
+       "102:1"
+      ]
+     }
+    },
+    {
+     "note": "205 dekha, current best remains 102",
+     "arr": [
+      "102",
+      "205",
+      "102",
+      "301",
+      "205",
+      "102"
+     ],
+     "hl": [
+      1
+     ],
+     "ptr": {
+      "curr": 1
+     },
+     "vars": {
+      "curr_val": "205",
+      "best": "102",
+      "max_freq": "1"
+     },
+     "aux": {
+      "name": "map",
+      "items": [
+       "102:1",
+       "205:1"
+      ]
+     }
+    },
+    {
+     "note": "102 dekha, new best set to 102",
+     "arr": [
+      "102",
+      "205",
+      "102",
+      "301",
+      "205",
+      "102"
+     ],
+     "hl": [
+      2
+     ],
+     "ptr": {
+      "curr": 2
+     },
+     "vars": {
+      "curr_val": "102",
+      "best": "102",
+      "max_freq": "2"
+     },
+     "aux": {
+      "name": "map",
+      "items": [
+       "102:2",
+       "205:1"
+      ]
+     }
+    },
+    {
+     "note": "301 dekha, current best remains 102",
+     "arr": [
+      "102",
+      "205",
+      "102",
+      "301",
+      "205",
+      "102"
+     ],
+     "hl": [
+      3
+     ],
+     "ptr": {
+      "curr": 3
+     },
+     "vars": {
+      "curr_val": "301",
+      "best": "102",
+      "max_freq": "2"
+     },
+     "aux": {
+      "name": "map",
+      "items": [
+       "102:2",
+       "205:1",
+       "301:1"
+      ]
+     }
+    },
+    {
+     "note": "205 dekha, current best remains 102",
+     "arr": [
+      "102",
+      "205",
+      "102",
+      "301",
+      "205",
+      "102"
+     ],
+     "hl": [
+      4
+     ],
+     "ptr": {
+      "curr": 4
+     },
+     "vars": {
+      "curr_val": "205",
+      "best": "102",
+      "max_freq": "2"
+     },
+     "aux": {
+      "name": "map",
+      "items": [
+       "102:2",
+       "205:2",
+       "301:1"
+      ]
+     }
+    },
+    {
+     "note": "102 dekha, new best set to 102",
+     "arr": [
+      "102",
+      "205",
+      "102",
+      "301",
+      "205",
+      "102"
+     ],
+     "hl": [
+      5
+     ],
+     "ptr": {
+      "curr": 5
+     },
+     "vars": {
+      "curr_val": "102",
+      "best": "102",
+      "max_freq": "3"
+     },
+     "aux": {
+      "name": "map",
+      "items": [
+       "102:3",
+       "205:2",
+       "301:1"
+      ]
+     }
+    },
+    {
+     "note": "Final answer: 102 with frequency 3",
+     "arr": [
+      "102",
+      "205",
+      "102",
+      "301",
+      "205",
+      "102"
+     ],
+     "hl": [],
+     "ptr": {},
+     "vars": {
+      "ans": "102",
+      "max_freq": "3"
+     },
+     "aux": {
+      "name": "map",
+      "items": [
+       "102:3",
+       "205:2",
+       "301:1"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "Hostel Mess Equal Portions",
+   "level": "M",
+   "pattern": "Two pointers on sorted array",
+   "story": "At the hostel mess, students are served food in portions represented by integer weights, lined up in a strictly sorted queue from lightest to heaviest. The mess manager wants to find how many unique pairs of students at distinct queue positions (i < j) have their portion weights sum up to an exact target value T. Since multiple students can have identical portion weights, duplicates must be correctly handled to count all valid pairs. Given the sorted array of portion weights and the target sum, determine the total number of valid pairs.",
+   "task": "Count the number of index pairs (i < j) such that arr[i] + arr[j] equals a given target in a sorted array.",
+   "input_format": [
+    "Line 1: Two integers N and T, separated by a space (number of elements and target sum).",
+    "Line 2: N space-separated integers representing the sorted portion weights."
+   ],
+   "output_format": "A single integer representing the number of valid pairs whose sum equals T.",
+   "constraints": [
+    "1 <= N <= 10^5",
+    "1 <= arr[i], T <= 10^9",
+    "arr is sorted in non-decreasing order"
+   ],
+   "examples": [
+    {
+     "input": "6 8\n2 2 3 5 5 6\n",
+     "output": "4",
+     "why": "Pairs summing to 8 are: (2 at index 0, 6 at index 5), (2 at index 1, 6 at index 5), (3 at index 2, 5 at index 3), (3 at index 2, 5 at index 4). Total 4 pairs."
+    },
+    {
+     "input": "4 8\n4 4 4 4\n",
+     "output": "6",
+     "why": "All 4 elements are equal to 4, and target is 8. All 6 possible pairs sum to 8."
+    }
+   ],
+   "py": "import sys\nfrom collections import Counter\n\ndef solve():\n    data = sys.stdin.read().split()\n    if not data:\n        return\n    n = int(data[0])\n    t = int(data[1])\n    arr = [int(x) for x in data[2:]]\n    counts = Counter(arr)\n    ans = 0\n    seen = set()\n    for x in arr:\n        if x in seen:\n            continue\n        seen.add(x)\n        y = t - x\n        if y in counts:\n            if x == y:\n                ans += counts[x] * (counts[x] - 1) // 2\n            elif x < y:\n                ans += counts[x] * counts[y]\n    print(ans)\n\nsolve()",
+   "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int n = sc.nextInt();\n        long t = sc.nextLong();\n        long[] arr = new long[n];\n        Map<Long, Long> counts = new HashMap<>();\n        for (int i = 0; i < n; i++) {\n            arr[i] = sc.nextLong();\n            counts.put(arr[i], counts.getOrDefault(arr[i], 0L) + 1);\n        }\n        long ans = 0;\n        Set<Long> seen = new HashSet<>();\n        for (long x : arr) {\n            if (seen.contains(x)) continue;\n            seen.add(x);\n            long y = t - x;\n            if (counts.containsKey(y)) {\n                if (x == y) {\n                    long c = counts.get(x);\n                    ans += c * (c - 1) / 2;\n                } else if (x < y) {\n                    ans += counts.get(x) * counts.get(y);\n                }\n            }\n        }\n        System.out.println(ans);\n    }\n}",
+   "cpp": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n    int n;\n    long long t;\n    if (!(cin >> n >> t)) return 0;\n    vector<long long> arr(n);\n    map<long long, long long> counts;\n    for (int i = 0; i < n; i++) {\n        cin >> arr[i];\n        counts[arr[i]]++;\n    }\n    long long ans = 0;\n    set<long long> seen;\n    for (long long x : arr) {\n        if (seen.count(x)) continue;\n        seen.insert(x);\n        long long y = t - x;\n        if (counts.count(y)) {\n            if (x == y) {\n                long long c = counts[x];\n                ans += c * (c - 1) / 2;\n            } else if (x < y) {\n                ans += counts[x] * counts[y];\n            }\n        }\n    }\n    cout << ans << \"\\n\";\n    return 0;\n}",
+   "complexity": {
+    "brute": "O(n^2) time, O(1) space",
+    "optimal": "O(n) time, O(n) space"
+   },
+   "trick": {
+    "title": "Sorted array pair sum with duplicates",
+    "signal": "Sorted array, pair sum, counting combinations with duplicates.",
+    "steps": [
+     "Check if array is sorted.",
+     "Use frequency map or two pointers.",
+     "Handle duplicate frequencies using combinatorics (nC2 or product)."
+    ]
+   },
+   "trace": [
+    {
+     "note": "Initialise left at start and right at end of sorted array.",
+     "arr": [
+      "2",
+      "2",
+      "3",
+      "5",
+      "5",
+      "6"
+     ],
+     "hl": [
+      0,
+      5
+     ],
+     "ptr": {
+      "left": 0,
+      "right": 5
+     },
+     "vars": {
+      "ans": "0",
+      "target": "8"
+     }
+    },
+    {
+     "note": "Sum matches target, counted duplicates and moved pointers.",
+     "arr": [
+      "2",
+      "2",
+      "3",
+      "5",
+      "5",
+      "6"
+     ],
+     "hl": [
+      2,
+      4
+     ],
+     "ptr": {
+      "left": 2,
+      "right": 4
+     },
+     "vars": {
+      "ans": "2",
+      "target": "8"
+     }
+    },
+    {
+     "note": "Sum matches target, counted duplicates and moved pointers.",
+     "arr": [
+      "2",
+      "2",
+      "3",
+      "5",
+      "5",
+      "6"
+     ],
+     "hl": [
+      3,
+      2
+     ],
+     "ptr": {
+      "left": 3,
+      "right": 2
+     },
+     "vars": {
+      "ans": "4",
+      "target": "8"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Maximum Flash Sale Window",
+   "level": "H",
+   "pattern": "Sliding window (variable)",
+   "story": "During a midnight flash sale, an e-commerce platform displays a sequential list of item discounts in dollars. A bargain hunter wants to pick the longest continuous sequence of items to purchase such that the total sum of their discounts does not exceed a strict promotional limit $K$. Since the customer cannot jump over items and must buy a continuous block, they need your help to find the maximum possible number of items they can buy within the budget $K$. Given an array of positive integers representing item discounts and an integer $K$, compute the length of the longest contiguous subarray whose sum is less than or equal to $K$.",
+   "task": "Find the length of the longest contiguous subarray with a sum at most K.",
+   "input_format": [
+    "Line 1: Two integers N and K, separated by a space",
+    "Line 2: N space-separated positive integers representing the array elements"
+   ],
+   "output_format": "A single integer representing the maximum length of the contiguous subarray.",
+   "constraints": [
+    "1 <= N <= 10^5",
+    "1 <= K <= 10^9",
+    "1 <= array[i] <= 10^4"
+   ],
+   "examples": [
+    {
+     "input": "5 10\n2 5 1 3 4\n",
+     "output": "3",
+     "why": "The longest subarray with sum <= 10 is [5, 1, 3] which has sum 9 and length 3."
+    },
+    {
+     "input": "4 6\n7 8 9 10\n",
+     "output": "0",
+     "why": "Every single element is greater than K=6, so no subarray has sum <= 6."
+    }
+   ],
+   "py": "import sys\ndef solve():\n    data = sys.stdin.read().split()\n    if not data: return\n    n, k = int(data[0]), int(data[1])\n    arr = [int(x) for x in data[2:]]\n    left = 0\n    curr_sum = 0\n    max_len = 0\n    for right in range(n):\n        curr_sum += arr[right]\n        while curr_sum > k:\n            curr_sum -= arr[left]\n            left += 1\n        max_len = max(max_len, right - left + 1)\n    print(max_len)\nif __name__ == '__main__':\n    solve()",
+   "java": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        solve();\n    }\n    public static void solve() {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int n = sc.nextInt();\n        long k = sc.nextLong();\n        long[] arr = new long[n];\n        for (int i = 0; i < n; i++) {\n            arr[i] = sc.nextLong();\n        }\n        int left = 0;\n        long currSum = 0;\n        int maxLen = 0;\n        for (int right = 0; right < n; right++) {\n            currSum += arr[right];\n            while (currSum > k) {\n                currSum -= arr[left];\n                left++;\n            }\n            maxLen = Math.max(maxLen, right - left + 1);\n        }\n        System.out.println(maxLen);\n    }\n}",
+   "cpp": "#include <bits/stdc++.h>\nusing namespace std;\nvoid solve() {\n    int n;\n    long long k;\n    if (!(cin >> n >> k)) return;\n    vector<long long> arr(n);\n    for (int i = 0; i < n; i++) {\n        cin >> arr[i];\n    }\n    int left = 0;\n    long long curr_sum = 0;\n    int max_len = 0;\n    for (int right = 0; right < n; right++) {\n        curr_sum += arr[right];\n        while (curr_sum > k) {\n            curr_sum -= arr[left];\n            left++;\n        }\n        max_len = max(max_len, right - left + 1);\n    }\n    cout << max_len << \"\\n\";\n}\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n    solve();\n    return 0;\n}",
+   "complexity": {
+    "brute": "O(n^2) time, O(1) space",
+    "optimal": "O(n) time, O(1) space"
+   },
+   "trick": {
+    "title": "Sliding window for subarray sum constraint",
+    "signal": "Sawaal mein positive numbers aur longest contiguous subarray sum <= K dikhe toh variable sliding window lagao.",
+    "steps": [
+     "Right pointer ko aage badhao aur sum mein element add karo.",
+     "Agar sum K se zyada ho jaye, toh left pointer ko tab tak aage badhao jab tak sum <= K na ho.",
+     "Har valid window ke liye maximum length update karo."
+    ]
+   },
+   "trace": [
+    {
+     "note": "Window expanded to right 0, current sum 2",
+     "arr": [
+      "2",
+      "5",
+      "1",
+      "3",
+      "4"
+     ],
+     "hl": [
+      0
+     ],
+     "ptr": {
+      "left": 0,
+      "right": 0
+     },
+     "vars": {
+      "sum": "2",
+      "max_len": "1"
+     }
+    },
+    {
+     "note": "Window expanded to right 1, current sum 7",
+     "arr": [
+      "2",
+      "5",
+      "1",
+      "3",
+      "4"
+     ],
+     "hl": [
+      0,
+      1
+     ],
+     "ptr": {
+      "left": 0,
+      "right": 1
+     },
+     "vars": {
+      "sum": "7",
+      "max_len": "2"
+     }
+    },
+    {
+     "note": "Window expanded to right 2, current sum 8",
+     "arr": [
+      "2",
+      "5",
+      "1",
+      "3",
+      "4"
+     ],
+     "hl": [
+      0,
+      1,
+      2
+     ],
+     "ptr": {
+      "left": 0,
+      "right": 2
+     },
+     "vars": {
+      "sum": "8",
+      "max_len": "3"
+     }
+    },
+    {
+     "note": "Window expanded to right 3, current sum 9",
+     "arr": [
+      "2",
+      "5",
+      "1",
+      "3",
+      "4"
+     ],
+     "hl": [
+      1,
+      2,
+      3
+     ],
+     "ptr": {
+      "left": 1,
+      "right": 3
+     },
+     "vars": {
+      "sum": "9",
+      "max_len": "3"
+     }
+    },
+    {
+     "note": "Window expanded to right 4, current sum 8",
+     "arr": [
+      "2",
+      "5",
+      "1",
+      "3",
+      "4"
+     ],
+     "hl": [
+      2,
+      3,
+      4
+     ],
+     "ptr": {
+      "left": 2,
+      "right": 4
+     },
+     "vars": {
+      "sum": "8",
+      "max_len": "3"
+     }
+    }
+   ]
+  }
+ ]
+}

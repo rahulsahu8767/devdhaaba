@@ -1,0 +1,93 @@
+{
+ "segments": [
+  {
+   "lines": [
+    1,
+    1
+   ],
+   "say": [
+    {
+     "hi": "पहली line में हम java.util package import कर रहे हैं, ताकि Scanner जैसी built-in utilities use कर सकें।",
+     "en": "Pehli line mein hum java.util package import kar rahe hain, taaki Scanner jaisi built-in utilities use kar sakein."
+    }
+   ]
+  },
+  {
+   "lines": [
+    2,
+    2
+   ],
+   "say": [
+    {
+     "hi": "Java में सारा code किसी class के अंदर होता है, इसलिए हमने Main नाम की public class बनाई है।",
+     "en": "Java mein saara code kisi class ke andar hota hai, isliye humne Main naam ki public class banayi hai."
+    }
+   ]
+  },
+  {
+   "lines": [
+    3,
+    5
+   ],
+   "say": [
+    {
+     "hi": "यह main method program का entry point है, जहाँ से execution start होकर solve method call होता है।",
+     "en": "Yeh main method program ka entry point hai, jahan se execution start hokar solve method call hota hai."
+    }
+   ]
+  },
+  {
+   "lines": [
+    6,
+    6
+   ],
+   "say": [
+    {
+     "hi": "हमने problem का logic रखने के लिए solve method बनाया है, जिससे code clean और organized रहता है।",
+     "en": "Humne problem ka logic rakhne ke liye solve method banaya hai, jisse code clean aur organized rehta hai."
+    }
+   ]
+  },
+  {
+   "lines": [
+    7,
+    7
+   ],
+   "say": [
+    {
+     "hi": "यहाँ Scanner का object बनाया गया है, जो standard input stream यानी System.in से data read करेगा।",
+     "en": "Yahan Scanner ka object banaya gaya hai, jo standard input stream yaani System.in se data read karega."
+    }
+   ]
+  },
+  {
+   "lines": [
+    8,
+    8
+   ],
+   "say": [
+    {
+     "hi": "hasNextInt check करता है कि valid input मौजूद है या नहीं, ताकि empty input पर code crash ना हो।",
+     "en": "hasNextInt check karta hai ki valid input maujood hai ya nahi, taaki empty input par code crash na ho."
+    }
+   ]
+  },
+  {
+   "lines": [
+    9,
+    10
+   ],
+   "say": [
+    {
+     "hi": "यहाँ n array का size read करता है, और k maximum allowed sum store करता है।",
+     "en": "Yahan n array ka size read karta hai, aur k maximum allowed sum store karta hai."
+    },
+    {
+     "hi": "k को long data type दिया है ताकि बड़े numbers आने पर integer overflow ना हो।",
+     "en": "k ko long data type diya hai taaki bade numbers aane par integer overflow na ho."
+    }
+   ]
+  }
+ ],
+ "internals": {}
+}

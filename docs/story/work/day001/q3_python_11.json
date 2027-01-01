@@ -1,0 +1,111 @@
+{
+ "segments": [
+  {
+   "lines": [
+    11,
+    11
+   ],
+   "say": [
+    {
+     "hi": "Line 11 में `+=` operator से `arr[right]` को `curr_sum` में जोड़कर window को expand करते हैं।",
+     "en": "Line 11 mein `+=` operator se `arr[right]` ko `curr_sum` mein jodkar window ko expand karte hain."
+    }
+   ]
+  },
+  {
+   "lines": [
+    12,
+    12
+   ],
+   "say": [
+    {
+     "hi": "Line 12 का while loop तब तक चलेगा जब तक `curr_sum` target limit `k` से बड़ा रहता है।",
+     "en": "Line 12 ka while loop tab tak chalega jab tak `curr_sum` target limit `k` se bada rehta hai."
+    }
+   ]
+  },
+  {
+   "lines": [
+    13,
+    14
+   ],
+   "say": [
+    {
+     "hi": "Line 13 और 14 में हम `arr[left]` को घटाते हैं और `left` pointer आगे बढ़ाकर window shrink करते हैं।",
+     "en": "Line 13 aur 14 mein hum `arr[left]` ko ghatate hain aur `left` pointer aage badhakar window shrink karte hain."
+    }
+   ]
+  },
+  {
+   "lines": [
+    15,
+    15
+   ],
+   "say": [
+    {
+     "hi": "Line 15 में valid window की length `right - left + 1` निकालकर `max_len` को update किया जाता है।",
+     "en": "Line 15 mein valid window ki length `right - left + 1` nikaalkar `max_len` ko update kiya jaata hai."
+    }
+   ]
+  },
+  {
+   "lines": [
+    16,
+    16
+   ],
+   "say": [
+    {
+     "hi": "Line 16 में `print()` function सबसे बड़ी valid subarray की length screen पर output करता है।",
+     "en": "Line 16 mein `print()` function sabse badi valid subarray ki length screen par output karta hai."
+    }
+   ]
+  },
+  {
+   "lines": [
+    17,
+    18
+   ],
+   "say": [
+    {
+     "hi": "Line 17 और 18 Python का standard entry point हैं, जो script run होने पर `solve()` call करते हैं।",
+     "en": "Line 17 aur 18 Python ka standard entry point hain, jo script run hone par `solve()` call karte hain."
+    }
+   ]
+  }
+ ],
+ "internals": {
+  "title": "Python mein list andar se",
+  "bullets": [
+   "Contiguous memory array of references",
+   "O(1) time random index access",
+   "Over-allocation strategy for fast append",
+   "Sliding window avoids slicing overhead"
+  ],
+  "say": [
+   {
+    "hi": "Python की list असल में C language का dynamic array of pointers होती है।",
+    "en": "Python ki list asal mein C language ka dynamic array of pointers hoti hai."
+   },
+   {
+    "hi": "इसमें elements memory में लगातार यानी contiguous blocks के अंदर store होते हैं।",
+    "en": "Isme elements memory mein lagataar yaani contiguous blocks ke andar store hote hain."
+   },
+   {
+    "hi": "Contiguous memory होने की वजह से index access जैसे `arr[right]` हमेशा O(1) time लेता है।",
+    "en": "Contiguous memory hone ki wajah se index access jaise `arr[right]` hamesha O(1) time leta hai."
+   },
+   {
+    "hi": "Sliding window में हम नया sublist slice बनाने के बजाय केवल दो pointers move करते हैं।",
+    "en": "Sliding window mein hum naya sublist slice banane ke bajay keval do pointers move karte hain."
+   },
+   {
+    "hi": "इससे extra space O(1) रहता है और unnecessary memory copy पूरी तरह बच जाती है।",
+    "en": "Isse extra space O(1) rehta hai aur unnecessary memory copy poori tarah bach jaati hai."
+   },
+   {
+    "hi": "दोनों pointers array को सिर्फ एक बार traverse करते हैं, जिससे overall time complexity O(N) रहती है।",
+    "en": "Dono pointers array ko sirf ek baar traverse karte hain, jisse overall time complexity O(N) rehti hai."
+   }
+  ]
+ }
+}

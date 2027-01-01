@@ -1,0 +1,93 @@
+{
+ "segments": [
+  {
+   "lines": [
+    11,
+    11
+   ],
+   "say": [
+    {
+     "hi": "यहाँ variable left विंडो की शुरुआत को ट्रैक करने के लिए 0 से शुरू किया गया है।",
+     "en": "Yahan variable left window ki shuruat ko track karne ke liye 0 se shuru kiya gaya hai."
+    }
+   ]
+  },
+  {
+   "lines": [
+    12,
+    12
+   ],
+   "say": [
+    {
+     "hi": "curr_sum current window का sum रखेगा, और overflow से बचने के लिए इसे long long बनाया है।",
+     "en": "curr_sum current window ka sum rakhega, aur overflow se bachne ke liye ise long long banaya hai."
+    }
+   ]
+  },
+  {
+   "lines": [
+    13,
+    13
+   ],
+   "say": [
+    {
+     "hi": "max_len सबसे लंबी valid window की length स्टोर करेगा, इसलिए इसे initially 0 रखा है।",
+     "en": "max_len sabse lambi valid window ki length store karega, isliye ise initially 0 rakha hai."
+    }
+   ]
+  },
+  {
+   "lines": [
+    14,
+    14
+   ],
+   "say": [
+    {
+     "hi": "यह for loop right pointer को 0 से n minus 1 तक चलाकर विंडो को आगे बढ़ाता है।",
+     "en": "Yeh for loop right pointer ko 0 se n minus 1 tak chalakar window ko aage badhata hai."
+    }
+   ]
+  },
+  {
+   "lines": [
+    15,
+    15
+   ],
+   "say": [
+    {
+     "hi": "हर step पर हम नए element arr right को curr_sum में जोड़कर विंडो को बड़ा करते हैं।",
+     "en": "Har step par hum naye element arr right ko curr_sum mein jodkar window ko bada karte hain."
+    }
+   ]
+  },
+  {
+   "lines": [
+    16,
+    19
+   ],
+   "say": [
+    {
+     "hi": "अगर curr_sum k से बड़ा हो जाए, तो left element को curr_sum से घटाते हैं।",
+     "en": "Agar curr_sum k se bada ho jaye, toh left element ko curr_sum se ghatate hain."
+    },
+    {
+     "hi": "फिर left pointer को आगे बढ़ाकर विंडो का size तब तक छोटा करते हैं जब तक sum valid न हो।",
+     "en": "Phir left pointer ko aage badhakar window ka size tab tak chhota karte hain jab tak sum valid na ho."
+    }
+   ]
+  },
+  {
+   "lines": [
+    20,
+    20
+   ],
+   "say": [
+    {
+     "hi": "विंडो valid होने पर right minus left plus 1 से current length निकालकर max_len को update करते हैं।",
+     "en": "Window valid hone par right minus left plus 1 se current length nikalkar max_len ko update karte hain."
+    }
+   ]
+  }
+ ],
+ "internals": {}
+}

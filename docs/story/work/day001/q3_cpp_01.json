@@ -1,0 +1,89 @@
+{
+ "segments": [
+  {
+   "lines": [
+    1,
+    2
+   ],
+   "say": [
+    {
+     "hi": "पहली line में `#include <bits/stdc++.h>` C++ की सभी standard libraries को एक साथ import करता है।",
+     "en": "Pehli line mein `#include <bits/stdc++.h>` C++ ki sabhi standard libraries ko ek saath import karta hai."
+    },
+    {
+     "hi": "`using namespace std;` लिखने से हमें बार-बार `std::cin` या `std::vector` लिखने की जरूरत नहीं पड़ती।",
+     "en": "`using namespace std;` likhne se humein baar-baar `std::cin` ya `std::vector` likhne ki zaroorat nahi padti."
+    }
+   ]
+  },
+  {
+   "lines": [
+    3,
+    3
+   ],
+   "say": [
+    {
+     "hi": "`void solve()` एक function है जहाँ हम इस problem का main logic लिखेंगे।",
+     "en": "`void solve()` ek function hai jahan hum is problem ka main logic likhenge."
+    }
+   ]
+  },
+  {
+   "lines": [
+    4,
+    5
+   ],
+   "say": [
+    {
+     "hi": "यहाँ `n` array का size store करेगा, जो normal `int` range में fit हो जाता है।",
+     "en": "Yahan `n` array ka size store karega, jo normal `int` range mein fit ho jaata hai."
+    },
+    {
+     "hi": "लेकिन maximum sum `k` बहुत बड़ा हो सकता है, इसलिए हमने `long long` data type चुना है।",
+     "en": "Lekin maximum sum `k` bahut bada ho sakta hai, isliye humne `long long` data type chuna hai."
+    }
+   ]
+  },
+  {
+   "lines": [
+    6,
+    6
+   ],
+   "say": [
+    {
+     "hi": "`cin >> n >> k` user से values read करता है, और input खत्म होने पर function से return कर देता है।",
+     "en": "`cin >> n >> k` user se values read karta hai, aur input khatam hone par function se return kar deta hai."
+    }
+   ]
+  },
+  {
+   "lines": [
+    7,
+    7
+   ],
+   "say": [
+    {
+     "hi": "`vector<long long> arr(n)` size `n` का एक dynamic array बनाता है, ताकि integer overflow ना हो।",
+     "en": "`vector<long long> arr(n)` size `n` ka ek dynamic array banata hai, taaki integer overflow na ho."
+    }
+   ]
+  },
+  {
+   "lines": [
+    8,
+    10
+   ],
+   "say": [
+    {
+     "hi": "यह `for` loop index `0` से लेकर `n - 1` तक एक-एक करके आगे बढ़ता है।",
+     "en": "Yeh `for` loop index `0` se lekar `n - 1` tak ek-ek karke aage badhta hai."
+    },
+    {
+     "hi": "Loop के अंदर `cin >> arr[i]` हर input number को array की current position पर store करता है।",
+     "en": "Loop ke andar `cin >> arr[i]` har input number ko array ki current position par store karta hai."
+    }
+   ]
+  }
+ ],
+ "internals": {}
+}

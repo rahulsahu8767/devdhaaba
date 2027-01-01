@@ -1,0 +1,23 @@
+[
+ {
+  "day": 1,
+  "level": "E",
+  "pattern": "Frequency count (HashMap)",
+  "task": "find the item that appears most times in a list; ties go to the smaller value",
+  "name": "Most Popular Grocery Item"
+ },
+ {
+  "day": 1,
+  "level": "M",
+  "pattern": "Two pointers on sorted array",
+  "task": "count pairs (i<j) whose sum equals a target in a sorted array with duplicates",
+  "name": "Hostel Mess Equal Portions"
+ },
+ {
+  "day": 1,
+  "level": "H",
+  "pattern": "Sliding window (variable)",
+  "task": "longest contiguous part of an array of positive numbers whose sum is at most K",
+  "name": "Maximum Flash Sale Window"
+ }
+]
