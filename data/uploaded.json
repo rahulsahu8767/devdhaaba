@@ -17,16 +17,19 @@
   "shortpm-day001",
   "java-day007",
   "shortam-day002",
-  "shortpm-day002"
+  "shortpm-day002",
+  "story-day001"
  ],
  "playlists": {
   "AI Engineer Roadmap 2027 (Hindi) | Python, LLM, RAG, Agents | DevDhaaba": "PLeZcoi5RbJf4",
-  "Java Full Stack + AI Developer Roadmap (Hindi) | DevDhaaba": "PLdA_eyH7z_Ac"
+  "Java Full Stack + AI Developer Roadmap (Hindi) | DevDhaaba": "PLdA_eyH7z_Ac",
+  "Story Coding Questions (Hindi) | Java, Python, C++ | Interview Logic Building | DevDhaaba": "PLAP-p1Q3yNos"
  },
  "last": {
   "java": "2027-01-01",
   "ai": "2026-12-30",
   "shortam": "2027-01-01",
-  "shortpm": "2027-01-01"
+  "shortpm": "2027-01-01",
+  "story": "2027-01-01"
  }
 }
