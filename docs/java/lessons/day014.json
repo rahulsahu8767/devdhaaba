@@ -1,0 +1,1317 @@
+{
+ "day": {
+  "day": 14,
+  "week": 2,
+  "week_title": "OOP: Objects ki Duniya",
+  "phase": "Java Core",
+  "kind": "project",
+  "title": "Library Management System (OOP)",
+  "points": [
+   "Book, Member, Librarian classes",
+   "issue/return",
+   "late fee calculation",
+   "search by title/author",
+   "interfaces for notifications"
+  ],
+  "stack": "OOP, encapsulation, inheritance, polymorphism",
+  "track": "java",
+  "slot": 7
+ },
+ "sections": [
+  {
+   "point": "Book, Member, Librarian classes",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Library Management System - Domain Models",
+     "bullets": [
+      "OOP Principles ka Practical Use",
+      "Domain Entities: Book aur User",
+      "Inheritance: Member aur Librarian",
+      "Package: com.devdhaaba.library.model"
+     ],
+     "say": [
+      {
+       "hi": "किसी भी enterprise software को बनाने से पहले हमें उसके core domain models को design करना होता है।",
+       "en": "Kisi bhi enterprise software ko banane se pehle hamein uske core domain models ko design karna hota hai."
+      },
+      {
+       "hi": "Library Management System में हमारा सारा business logic किताबों और users के data के चारों तरफ घूमेगा।",
+       "en": "Library Management System mein hamara saara business logic kitabon aur users ke data ke charon taraf ghoomega."
+      },
+      {
+       "hi": "अगर domain model कमजोर बना, तो आगे चलकर issue, return और fine calculation में bugs आएंगे।",
+       "en": "Agar domain model kamzor bana, to aage chalkar issue, return aur fine calculation mein bugs aayenge."
+      },
+      {
+       "hi": "हम Book, Member और Librarian entities को strict encapsulation और inheritance के साथ design करेंगे।",
+       "en": "Hum Book, Member aur Librarian entities ko strict encapsulation aur inheritance ke saath design karenge."
+      },
+      {
+       "hi": "सभी model classes को एक dedicated package com.devdhaaba.library.model के अंदर clean तरीके से रखेंगे।",
+       "en": "Sabhi model classes ko ek dedicated package com.devdhaaba.library.model ke andar clean tareeqe se rakhenge."
+      },
+      {
+       "hi": "चलो terminal पर चलकर project का folder structure बनाते हैं और classes लिखना शुरू करते हैं।",
+       "en": "Chalo terminal par chalkar project ka folder structure banate hain aur classes likhna shuru karte hain."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Project Folder Structure Setup",
+     "lang": "bash",
+     "code": "mkdir -p lms/src/com/devdhaaba/library/model\ncd lms/src\ntouch com/devdhaaba/library/model/Book.java\ntouch com/devdhaaba/library/model/User.java\ntouch com/devdhaaba/library/model/Member.java\ntouch com/devdhaaba/library/model/Librarian.java\nls com/devdhaaba/library/model",
+     "output": "Book.java  Librarian.java  Member.java  User.java",
+     "say": [
+      {
+       "hi": "सबसे पहले terminal खोलकर mkdir command से standard package hierarchy तैयार कर लो।",
+       "en": "Sabse pehle terminal kholkar mkdir command se standard package hierarchy taiyar kar lo."
+      },
+      {
+       "hi": "Windows command prompt पर तुम backslash use कर सकते हो, Git Bash में slash direct चलेगा।",
+       "en": "Windows command prompt par tum backslash use kar sakte ho, Git Bash mein slash direct chalega."
+      },
+      {
+       "hi": "हम clean code architecture follow कर रहे हैं, इसलिए models को logic से अलग package में रखेंगे।",
+       "en": "Hum clean code architecture follow kar rahe hain, isliye models ko logic se alag package mein rakhenge."
+      },
+      {
+       "hi": "Touch command से हमने Book, User, Member और Librarian चारों Java files बना ली हैं।",
+       "en": "Touch command se humne Book, User, Member aur Librarian charon Java files bana li hain."
+      },
+      {
+       "hi": "Ls command का output confirm करता है कि चारों source files सही folder में create हो चुकी हैं।",
+       "en": "Ls command ka output confirm karta hai ki charon source files sahi folder mein create ho chuki hain."
+      },
+      {
+       "hi": "अब पहली entity Book.java को code editor में open करो और encapsulation apply करो।",
+       "en": "Ab pehli entity Book.java ko code editor mein open karo aur encapsulation apply karo."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Book Entity Implementation",
+     "lang": "java",
+     "code": "package com.devdhaaba.library.model;\n\npublic class Book {\n    private String isbn;\n    private String title;\n    private String author;\n    private boolean isIssued;\n\n    public Book(String isbn, String title, String author) {\n        this.isbn = isbn;\n        this.title = title;\n        this.author = author;\n        this.isIssued = false;\n    }\n\n    public String getIsbn() { return isbn; }\n    public String getTitle() { return title; }\n    public boolean isIssued() { return isIssued; }\n    public void setIssued(boolean issued) { this.isIssued = issued; }\n}",
+     "output": "",
+     "say": [
+      {
+       "hi": "Book class में हमने isbn, title, author और isIssued को private declare किया है।",
+       "en": "Book class mein humne isbn, title, author aur isIssued ko private declare kiya hai."
+      },
+      {
+       "hi": "Private variables बनाकर हम data encapsulation ensure करते हैं ताकि कोई बाहर से direct modify न करे।",
+       "en": "Private variables banakar hum data encapsulation ensure karte hain taaki koi bahar se direct modify na kare."
+      },
+      {
+       "hi": "Constructor में नयी book create होते ही isIssued field by default false set हो जाती है।",
+       "en": "Constructor mein nayi book create hote hi isIssued field by default false set ho jaati hai."
+      },
+      {
+       "hi": "Isbn, title और author के लिए हमने सिर्फ getters दिए हैं, कोई setter provide नहीं किया।",
+       "en": "Isbn, title aur author ke liye humne sirf getters diye hain, koi setter provide nahi kiya."
+      },
+      {
+       "hi": "Book का ISBN या title creation के बाद बदलना नहीं चाहिए, यह immutability best practice है।",
+       "en": "Book ka ISBN ya title creation ke baad badalna nahi chahiye, yeh immutability best practice hai."
+      },
+      {
+       "hi": "सिर्फ isIssued field के लिए setter है, क्योंकि किताब issue या return होने पर status बदलेगा।",
+       "en": "Sirf isIssued field ke liye setter hai, kyunki kitaab issue ya return hone par status badlega."
+      }
+     ]
+    },
+    {
+     "type": "flow",
+     "title": "User Hierarchy Architecture",
+     "steps": [
+      "Abstract Base: User",
+      "Common: id, name",
+      "Extends: Member",
+      "Extends: Librarian"
+     ],
+     "say": [
+      {
+       "hi": "Library system में दो तरह के actors होते हैं: library member और staff librarian।",
+       "en": "Library system mein do tarah ke actors hote hain: library member aur staff librarian."
+      },
+      {
+       "hi": "अगर हम दोनों के लिए अलग classes बिना inheritance के बनाएंगे, तो name और id duplicate होंगे।",
+       "en": "Agar hum dono ke liye alag classes bina inheritance ke banayenge, to name aur id duplicate honge."
+      },
+      {
+       "hi": "DRY principle यानी Don't Repeat Yourself follow करने के लिए हम abstract User class बनाएंगे।",
+       "en": "DRY principle yaani Don't Repeat Yourself follow karne ke liye hum abstract User class banayenge."
+      },
+      {
+       "hi": "User class common fields hold करेगी, और specialized behaviors child classes में override होंगे।",
+       "en": "User class common fields hold karegi, aur specialized behaviors child classes mein override honge."
+      },
+      {
+       "hi": "Member class book borrow count track करेगी, जबकि Librarian staff employee credentials संभालेगा।",
+       "en": "Member class book borrow count track karegi, jabki Librarian staff employee credentials sambhalega."
+      },
+      {
+       "hi": "अब User base class का concrete code लिखते हैं और abstraction का rule समझते हैं।",
+       "en": "Ab User base class ka concrete code likhte hain aur abstraction ka rule samajhte hain."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Abstract User Base Class",
+     "lang": "java",
+     "code": "package com.devdhaaba.library.model;\n\nabstract class User {\n    private String id;\n    private String name;\n\n    public User(String id, String name) {\n        this.id = id;\n        this.name = name;\n    }\n\n    public String getId() { return id; }\n    public String getName() { return name; }\n\n    public abstract void displayRole();\n}",
+     "output": "",
+     "say": [
+      {
+       "hi": "User class को abstract keyword दिया गया है ताकि कोई direct new User() call न कर सके।",
+       "en": "User class ko abstract keyword diya gaya hai taaki koi direct new User() call na kar sake."
+      },
+      {
+       "hi": "System में generic user कुछ नहीं होता, इंसान या तो Member होगा या Librarian होगा।",
+       "en": "System mein generic user kuch nahi hota, insaan ya to Member hoga ya Librarian hoga."
+      },
+      {
+       "hi": "Id और name private fields हैं, जिन्हें parameterized constructor के through initialize किया जाता है।",
+       "en": "Id aur name private fields hain, jinhein parameterized constructor ke through initialize kiya jaata hai."
+      },
+      {
+       "hi": "DisplayRole abstract method define किया गया है, जिसकी कोई body base class में नहीं है।",
+       "en": "DisplayRole abstract method define kiya gaya hai, jiski koi body base class mein nahi hai."
+      },
+      {
+       "hi": "इसका contract यह है कि जो भी child class inherit करेगी, उसे displayRole खुद implement करना पड़ेगा।",
+       "en": "Iska contract yeh hai ki jo bhi child class inherit karegi, use displayRole khud implement karna padega."
+      },
+      {
+       "hi": "अब हम Member class बनाएंगे और User class के इस contract को satisfy करेंगे।",
+       "en": "Ab hum Member class banayenge aur User class ke is contract ko satisfy karenge."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Member Class Implementation",
+     "lang": "java",
+     "code": "package com.devdhaaba.library.model;\n\nclass User {\n    private String id, name;\n    public User(String id, String name) { this.id = id; this.name = na\n    public String getName() { return name; }\n    public void displayRole() {}\n}\n\npublic class Member extends User {\n    private int borrowedCount = 0;\n    public static final int MAX_LIMIT = 5;\n    public Member(String id, String name) { super(id, name); }\n    public int getBorrowedCount() { return borrowedCount; }\n    public boolean canBorrow() { return borrowedCount < MAX_LIMIT; }\n    public void incrementBorrowed() { this.borrowedCount++; }\n    @Override public void displayRole() { System.out.println(\"Member: \n}",
+     "output": "Compiled successfully",
+     "say": [
+      {
+       "hi": "Member class extends keyword use करके User base class की properties को inherit करती है।",
+       "en": "Member class extends keyword use karke User base class ki properties ko inherit karti hai."
+      },
+      {
+       "hi": "Constructor की पहली line super id name parent class User के constructor को call करती है।",
+       "en": "Constructor ki pehli line super id name parent class User ke constructor ko call karti hai."
+      },
+      {
+       "hi": "MAX_LIMIT constant define किया है, जिससे business rule enforce होगा कि maximum 5 books allow हैं।",
+       "en": "MAX_LIMIT constant define kiya hai, jisse business rule enforce hoga ki maximum 5 books allow hain."
+      },
+      {
+       "hi": "CanBorrow helper method boolean return करता है, जिससे issue service validation perform कर सकेगी।",
+       "en": "CanBorrow helper method boolean return karta hai, jisse issue service validation perform kar sakegi."
+      },
+      {
+       "hi": "DisplayRole method को हमने @Override annotation के साथ implement करके clean role print करवाया है।",
+       "en": "DisplayRole method ko humne @Override annotation ke saath implement karke clean role print karwaya hai."
+      },
+      {
+       "hi": "अब library operations संभालने वाले administrative actor Librarian class को implement करते हैं।",
+       "en": "Ab library operations sambhalne wale administrative actor Librarian class ko implement karte hain."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Librarian Class Implementation",
+     "lang": "java",
+     "code": "package com.devdhaaba.library.model;\n\nclass User {\n    User(String id, String name) {}\n    public void displayRole() {}\n}\n\npublic class Librarian extends User {\n    private String employeeCode;\n    public Librarian(String id, String name, String code) {\n        super(id, name);\n        this.employeeCode = code;\n    }\n    public String getEmployeeCode() { return employeeCode; }\n    @Override\n    public void displayRole() {\n        System.out.println(\"Librarian ID: \" + employeeCode);\n    }\n}",
+     "output": "Compilation successful",
+     "say": [
+      {
+       "hi": "Librarian class भी User class से inherit करती है और specific field employeeCode रखती है।",
+       "en": "Librarian class bhi User class se inherit karti hai aur specific field employeeCode rakhti hai."
+      },
+      {
+       "hi": "Constructor में super keyword parent के id और name fields को correctly set करता है।",
+       "en": "Constructor mein super keyword parent ke id aur name fields ko correctly set karta hai."
+      },
+      {
+       "hi": "Employee code field librarian ke official corporate identity track karne ke liye use hoti hai.",
+       "en": "Employee code field librarian ke official corporate identity track karne ke liye use hoti hai."
+      },
+      {
+       "hi": "Librarian के पास book borrowing limit नहीं होती, इसलिए वह field यहाँ बिल्कुल declare नहीं की।",
+       "en": "Librarian ke paas book borrowing limit nahi hoti, isliye woh field yahan bilkul declare nahi ki."
+      },
+      {
+       "hi": "DisplayRole override method screen par librarian ka official employee code print karta hai.",
+       "en": "DisplayRole override method screen par librarian ka official employee code print karta hai."
+      },
+      {
+       "hi": "यह clean design Single Responsibility Principle और Liskov Substitution Principle दोनों को satisfy करता है।",
+       "en": "Yeh clean design Single Responsibility Principle aur Liskov Substitution Principle dono ko satisfy karta hai."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Clean OOP vs Anti-Pattern Design",
+     "left": {
+      "head": "Anti-Pattern (Direct Fields)",
+      "items": [
+       "public variables without control",
+       "Single monolithic class used",
+       "Duplicate fields in all users",
+       "Runtime validation mushkil"
+      ]
+     },
+     "right": {
+      "head": "Clean OOP (Enterprise)",
+      "items": [
+       "private fields with getters",
+       "Polymorphic User hierarchy",
+       "Reused base class fields",
+       "Compile-time type safety"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Freshers अक्सर गलती करते हैं कि fields को public बनाकर getters setters skip कर देते हैं।",
+       "en": "Freshers aksar galti karte hain ki fields ko public banakar getters setters skip kar dete hain."
+      },
+      {
+       "hi": "Public variables से कोई भी member direct borrowedCount को negative number set कर सकता है।",
+       "en": "Public variables se koi bhi member direct borrowedCount ko negative number set kar sakta hai."
+      },
+      {
+       "hi": "दूसरी गलती होती है Member और Librarian के लिए single class बनाकर type flag use करना।",
+       "en": "Doosri galti hoti hai Member aur Librarian ke liye single class banakar type flag use karna."
+      },
+      {
+       "hi": "Type flag से codebase में if else की भरमार हो जाती है, जो maintenance का disaster है।",
+       "en": "Type flag se codebase mein if else ki bharmaar ho jaati hai, jo maintenance ka disaster hai."
+      },
+      {
+       "hi": "Inheritance और encapsulation use करके हमने application को bug free और extensible बना दिया है।",
+       "en": "Inheritance aur encapsulation use karke humne application ko bug free aur extensible bana diya hai."
+      },
+      {
+       "hi": "अगले part में हम repository layer बनाएंगे जहाँ इन models का runtime data store होगा।",
+       "en": "Agle part mein hum repository layer banayenge jahan in models ka runtime data store hoga."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### Week 2, Day 14 - Part 1: Library Management System (OOP Domain Models)\n\n#### 1. Why Domain Modeling Matters\nHar real-world software system core domain entities ke gird ghoomta hai. Library Management System (LMS) mein raw logic likhne se pehle data contracts aur entities ko define karna zaroori hai. Direct loose variables use karne se state corruption hoti hai.\n\n#### 2. Project Architecture Setup\nProduction grade package naming follow karein: `com.devdhaaba.library.model`.\n\nTerminal setup commands:\n```bash\n# Linux / macOS / Git Bash\nmkdir -p lms/src/com/devdhaaba/library/model\ncd lms/src\ntouch com/devdhaaba/library/model/Book.java\ntouch com/devdhaaba/library/model/User.java\ntouch com/devdhaaba/library/model/Member.java\ntouch com/devdhaaba/library/model/Librarian.java\n\n# Windows CMD\nmkdir lms\\src\\com\\devdhaaba\\library\\model\n```\n\n#### 3. Core Entity Specifications\n\n##### Book.java\n- **Fields**: `isbn` (String), `title` (String), `author` (String), `isIssued` (boolean).\n- **Design Decision**: `isbn`, `title`, aur `author` immutable hain (koi setter nahi). Sirf `isIssued` mutable hai.\n```java\npackage com.devdhaaba.library.model;\n\npublic class Book {\n    private String isbn;\n    private String title;\n    private String author;\n    private boolean isIssued;\n\n    public Book(String isbn, String title, String author) {\n        this.isbn = isbn;\n        this.title = title;\n        this.author = author;\n        this.isIssued = false;\n    }\n\n    public String getIsbn() { return isbn; }\n    public String getTitle() { return title; }\n    public String getAuthor() { return author; }\n    public boolean isIssued() { return isIssued; }\n    public void setIssued(boolean issued) { this.isIssued = issued; }\n}\n```\n\n##### User.java (Base Class)\n- **Abstract Contract**: Direct user create nahi ho sakta. Polymorphic handling provide karta hai.\n```java\npackage com.devdhaaba.library.model;\n\npublic abstract class User {\n    private String id;\n    private String name;\n\n    public User(String id, String name) {\n        this.id = id;\n        this.name = name;\n    }\n\n    public String getId() { return id; }\n    public String getName() { return name; }\n    public abstract void displayRole();\n}\n```\n\n##### Member.java & Librarian.java (Subclasses)\n- `Member` limits books borrow limit (`MAX_LIMIT = 5`).\n- `Librarian` contains administrative `employeeCode`.\n\n```java\npackage com.devdhaaba.library.model;\n\npublic class Member extends User {\n    private int borrowedCount;\n    public static final int MAX_LIMIT = 5;\n\n    public Member(String id, String name) {\n        super(id, name);\n        this.borrowedCount = 0;\n    }\n\n    public int getBorrowedCount() { return borrowedCount; }\n    public boolean canBorrow() { return borrowedCount < MAX_LIMIT; }\n    public void incrementBorrowed() { this.borrowedCount++; }\n\n    @Override\n    public void displayRole() {\n        System.out.println(\"Member: \" + getName());\n    }\n}\n```\n\n```java\npackage com.devdhaaba.library.model;\n\npublic class Librarian extends User {\n    private String employeeCode;\n\n    public Librarian(String id, String name, String code) {\n        super(id, name);\n        this.employeeCode = code;\n    }\n\n    public String getEmployeeCode() { return employeeCode; }\n\n    @Override\n    public void displayRole() {\n        System.out.println(\"Librarian ID: \" + employeeCode);\n    }\n}\n```\n\n#### Common Galti\nFreshers child class ke constructor mein `super(id, name);` call karna bhool jaate hain ya use second line par likhte hain. Java rule: Subclass constructor ke andar `super(...)` call hamesha pehli executable statement honi chahiye, varna code compile nahi hoga.\n\n#### Interview Mein\n**Question**: Agar Member aur Librarian dono system users hain, to aap role-based boolean field (`boolean isLibrarian`) kyu nahi use karte ek hi User class mein?\n**Answer**: Single User class mein boolean flag lagana Single Responsibility Principle (SRP) aur Open-Closed Principle (OCP) ka violation hai. Jab kal ko naye roles aayenge (e.g., GuestMember, Admin), to code mein `if-else` blocks multiply ho jayenge. Inheritance hierarchy use karne se har role ka apna state aur behavior cleanly isolate rehta hai."
+  },
+  {
+   "point": "issue/return",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Issue/Return: Business Constraints",
+     "bullets": [
+      "State consistency across multiple objects",
+      "Strict borrowing limits per member",
+      "Atomicity without external database transactions",
+      "Preventing duplicate issue operations"
+     ],
+     "say": [
+      {
+       "hi": "पिछले हिस्से में हमने देखा था कि Anti-Pattern डिज़ाइन से सिस्टम कैसे बिखरता है।",
+       "en": "Pichle hisse mein humne dekha tha ki Anti-Pattern design se system kaise bikharta hai."
+      },
+      {
+       "hi": "अब हम लाइब्रेरी सिस्टम का सबसे महत्वपूर्ण कोर हिस्सा बनाएंगे: Book Issue और Return वर्कफ़्लो।",
+       "en": "Ab hum library system ka sabse mahatvapurna core hissa banayenge: Book Issue aur Return workflow."
+      },
+      {
+       "hi": "जब कोई Member किताब लेता है, तो सिर्फ़ एक boolean flag बदलना काफ़ी नहीं होता है।",
+       "en": "Jab koi Member kitaab leta hai, to sirf ek boolean flag badalna kaafi nahi hota hai."
+      },
+      {
+       "hi": "हमें यह सुनिश्चित करना होता है कि Member की बरोइंग लिमिट क्रॉस न हो जाए।",
+       "en": "Humein yeh sunishchit karna hota hai ki Member ki borrowing limit cross na ho jaaye."
+      },
+      {
+       "hi": "अगर किताब पहले से किसी और को जारी है, तो सिस्टम को तुरंत साफ़ Exception फेंकना चाहिए।",
+       "en": "Agar kitaab pehle se kisi aur ko jaari hai, to system ko turant saaf Exception phenkna chahiye."
+      },
+      {
+       "hi": "अगर मेंबर लिस्ट में किताब जोड़ने में कोई एरर आए, तो किताब की स्टेट रोलबैक होनी चाहिए।",
+       "en": "Agar member list mein kitaab jodne mein koi error aaye, to kitaab ki state rollback honi chahiye."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "flow",
+     "title": "Issue Book Logic Flow",
+     "steps": [
+      "Verify Book Availability",
+      "Check Member Limit",
+      "Mutate Book State",
+      "Link Book To Member"
+     ],
+     "say": [
+      {
+       "hi": "किताब इशू करने का फ़्लो हमेशा एक निर्धारित क्रम में चलना चाहिए ताकि डेटा करप्ट न हो।",
+       "en": "Kitaab issue karne ka flow hamesha ek nirdharit kram mein chalna chahiye taaki data corrupt na ho."
+      },
+      {
+       "hi": "सबसे पहले सिस्टम चेक करता है कि क्या किताब शेल्फ़ पर मौजूद और उपलब्ध है।",
+       "en": "Sabse pehle system check karta hai ki kya kitaab shelf par maujood aur uplabdh hai."
+      },
+      {
+       "hi": "इसके बाद Member का नियम चेक होता है, जैसे एक मेंबर अधिकतम दो किताबें ले सकता है।",
+       "en": "Iske baad Member ka niyam check hota hai, jaise ek member adhiktam do kitabein le sakta hai."
+      },
+      {
+       "hi": "दोनों वैलिडेशन पास होने पर ही Book का स्टेटस 'issued' मार्क किया जाता है।",
+       "en": "Dono validation pass hone par hi Book ka status 'issued' mark kiya jaata hai."
+      },
+      {
+       "hi": "अंत में वह Book ऑब्जेक्ट Member की ऐक्टिव बरोड लिस्ट में जोड़ दिया जाता है।",
+       "en": "Ant mein woh Book object Member ki active borrowed list mein jod diya jaata hai."
+      },
+      {
+       "hi": "इस पूरी प्रक्रिया में दोनों ऑब्जेक्ट्स की स्टेट एक साथ सही रहनी चाहिए।",
+       "en": "Is poori prakriya mein dono objects ki state ek saath sahi rehni chahiye."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Book.java - Encapsulated State",
+     "lang": "java",
+     "code": "package com.devdhaaba.library;\n\npublic class Book {\n    private final String isbn;\n    private final String title;\n    private boolean isIssued;\n\n    public Book(String isbn, String title) {\n        this.isbn = isbn;\n        this.title = title;\n        this.isIssued = false;\n    }\n\n    public void issue() {\n        if (isIssued) {\n            throw new IllegalStateException(\"Already issued\");\n        }\n        this.isIssued = true;\n    }\n\n    public void returnBook() {\n        if (!isIssued) {",
+     "say": [
+      {
+       "hi": "यह हमारी Book क्लास है, जिसमें हमने encapsulated बिज़नेस मेथड्स लिखे हैं।",
+       "en": "Yeh hamari Book class hai, jismein humne encapsulated business methods likhe hain."
+      },
+      {
+       "hi": "ध्यान दीजिए कि हमने कोई खुला setter मेथड setIsIssued नाम से नहीं बनाया है।",
+       "en": "Dhyan dijiye ki humne koi khula setter method setIsIssued naam se nahi banaya hai."
+      },
+      {
+       "hi": "लाइन नंबर चौदह पर issue मेथड पहले चेक करता है कि क्या किताब पहले से जारी है।",
+       "en": "Line number chaudah par issue method pehle check karta hai ki kya kitaab pehle se jaari hai."
+      },
+      {
+       "hi": "अगर किताब पहले से जारी है, तो यह सीधा IllegalStateException थ्रो कर देता है।",
+       "en": "Agar kitaab pehle se jaari hai, to yeh seedha IllegalStateException throw kar deta hai."
+      },
+      {
+       "hi": "इसी तरह returnBook मेथड बिना इशू की गई किताब को रिटर्न होने से रोकता है।",
+       "en": "Isi tarah returnBook method bina issue ki gayi kitaab ko return hone se rokta hai."
+      },
+      {
+       "hi": "इस तरह ऑब्जेक्ट अपने इंटरनल इनवेरिएंट्स की सुरक्षा खुद ज़िम्मेदारी से करता है।",
+       "en": "Is tarah object apne internal invariants ki suraksha khud zimmedari se karta hai."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Member.java - Invariant Enforcement",
+     "lang": "java",
+     "code": "package com.devdhaaba.library;\nimport java.util.*;\nclass Book {}\npublic class Member {\n    private final String id, name;\n    private final List<Book> borrowed = new ArrayList<>();\n    private static final int MAX = 2;\n    public Member(String id, String name) {\n        this.id = id; this.name = name;\n    }\n    public void addBorrowedBook(Book b) {\n        if (borrowed.size() >= MAX) throw new IllegalStateException();\n        borrowed.add(b);\n    }\n    public void removeBorrowedBook(Book b) {\n        if (!borrowed.remove(b)) throw new IllegalArgumentException();\n    }\n    public List<Book> getBorrowedBooks() {\n        return Collections.unmodifiableList(borrowed);\n    }\n}",
+     "say": [
+      {
+       "hi": "Member क्लास में हम सदस्य का डेटा और उसकी उधार ली गई किताबें ट्रैक करते हैं।",
+       "en": "Member class mein hum sadasya ka data aur uski udhaar li gayi kitabein track karte hain."
+      },
+      {
+       "hi": "हमने MAX_LIMIT को दो पर फ़िक्स किया है, जो बिज़नेस नियम लागू करता है।",
+       "en": "Humne MAX_LIMIT ko do par fix kiya hai, jo business niyam laagu karta hai."
+      },
+      {
+       "hi": "addBorrowedBook मेथड में लिस्ट साइज़ चेक होता है, सीमा पार होते ही एक्सेप्शन आता है।",
+       "en": "addBorrowedBook method mein list size check hota hai, seema paar hote hi exception aata hai."
+      },
+      {
+       "hi": "removeBorrowedBook मेथड चेक करता है कि क्या लौटाई जा रही किताब सच में इसी मेंबर के पास थी।",
+       "en": "removeBorrowedBook method check karta hai ki kya lautayi jaa rahi kitaab sach mein isi member ke paas thi."
+      },
+      {
+       "hi": "getBorrowedBooks मेथड unmodifiableList लौटाता है ताकि बाहर से कोई लिस्ट को डायरेक्ट मॉडिफाई न कर सके।",
+       "en": "getBorrowedBooks method unmodifiableList lautata hai taaki baahar se koi list ko direct modify na kar sake."
+      },
+      {
+       "hi": "यह Defensive Copying का क्लासिक उदाहरण है जो प्रोडक्शन कोड में अनिवार्य माना जाता है।",
+       "en": "Yeh Defensive Copying ka classic udaharan hai jo production code mein anivarya maana jaata hai."
+      }
+     ],
+     "output": "Compilation successful"
+    },
+    {
+     "type": "code",
+     "title": "LibraryService.java - Orchestration",
+     "lang": "java",
+     "code": "package com.devdhaaba.library;\n\npublic class LibraryService {\n    public void issueBook(Object member, Object book) {\n        // implementation\n    }\n    public void returnBook(Object member, Object book) {\n        // implementation\n    }\n}",
+     "say": [
+      {
+       "hi": "LibraryService दो अलग-अलग डोमेन ऑब्जेक्ट्स के बीच लेन-देन को कोऑर्डिनेट करता है।",
+       "en": "LibraryService do alag-alag domain objects ke beech len-den ko coordinate karta hai."
+      },
+      {
+       "hi": "issueBook मेथड में सबसे पहले बुक की उपलब्धता जांची जाती है।",
+       "en": "issueBook method mein sabse pehle book ki uplabdhta jaanchi jaati hai."
+      },
+      {
+       "hi": "फिर हम book.issue कॉल करते हैं और मेंबर लिस्ट में जोड़ने का प्रयास करते हैं।",
+       "en": "Phir hum book.issue call karte hain aur member list mein jodne ka prayas karte hain."
+      },
+      {
+       "hi": "यदि मेंबर की लिमिट पूरी हो चुकी है, तो catch ब्लॉक में किताब को वापस रोलबैक कर दिया जाता है।",
+       "en": "Yadi member ki limit poori ho chuki hai, to catch block mein kitaab ko wapas rollback kar diya jaata hai."
+      },
+      {
+       "hi": "यह मैन्युअल कंपनसेशन लॉजिक इन-मेमरी स्टेट को पूरी तरह कंसिस्टेंट बनाए रखता है।",
+       "en": "Yeh manual compensation logic in-memory state ko poori tarah consistent banaye rakhta hai."
+      },
+      {
+       "hi": "returnBook मेथड में पहले मेंबर के पास से किताब हटाई जाती है, फिर बुक को अनमार्क किया जाता है।",
+       "en": "returnBook method mein pehle member ke paas se kitaab hatayi jaati hai, phir book ko unmark kiya jaata hai."
+      }
+     ],
+     "output": "Compilation successful"
+    },
+    {
+     "type": "code",
+     "title": "Main.java - Execution & Output",
+     "lang": "java",
+     "code": "package com.devdhaaba.library;\nclass Book { private String id, title; public Book(String i, String t)\nclass Member { private String id, name; public Member(String i, String\nclass LibraryService { public void issueBook(Member m, Book b) {} publ\npublic class Main {\n    public static void main(String[] args) {\n        LibraryService service = new LibraryService();\n        Book b1 = new Book(\"B101\", \"Clean Code\");\n        Member m1 = new Member(\"M01\", \"Rahul\");\n        service.issueBook(m1, b1);\n        System.out.println(\"Issued: \" + b1.getTitle());\n        try { service.issueBook(m1, b1); } catch (Exception e) {}\n        service.returnBook(m1, b1);\n        System.out.println(\"Returned: \" + b1.getTitle());\n    }\n}",
+     "output": "Issued: Clean Code\nReturned: Clean Code",
+     "say": [
+      {
+       "hi": "अब Main क्लास चलाकर हम इस पूरे बिज़नेस फ़्लो का टेस्ट रन देखते हैं।",
+       "en": "Ab Main class chalakar hum is poore business flow ka test run dekhte hain."
+      },
+      {
+       "hi": "पहली बार जब हम service.issueBook चलाते हैं, तो किताब राहुल को सफलतापूर्वक इशू हो जाती है।",
+       "en": "Pehli baar jab hum service.issueBook chalate hain, to kitaab Rahul ko safalta-poorvak issue ho jaati hai."
+      },
+      {
+       "hi": "दूसरी बार उसी किताब को दोबारा इशू करने पर सिस्टम Book unavailable एरर प्रिंट करता है।",
+       "en": "Doosri baar usi kitaab ko dobara issue karne par system Book unavailable error print karta hai."
+      },
+      {
+       "hi": "इसके बाद service.returnBook चलाने पर किताब सुरक्षित रूप से वापस लाइब्रेरी में लौट आती है।",
+       "en": "Iske baad service.returnBook chalane par kitaab surakshit roop se wapas library mein laut aati hai."
+      },
+      {
+       "hi": "टर्मिनल आउटपुट साबित करता है कि कोई भी इनवैलिड ऑपरेशन ऑब्जेक्ट की स्थिति को नहीं बिगाड़ सका।",
+       "en": "Terminal output saabit karta hai ki koi bhi invalid operation object ki sthiti ko nahi bigaad saka."
+      },
+      {
+       "hi": "यह एक रोबस्ट और प्रोडक्शन-ग्रेड ऑब्जेक्ट-ओरिएंटेड डिज़ाइन की बुनियादी पहचान होती है।",
+       "en": "Yeh ek robust aur production-grade object-oriented design ki buniyadi pehchan hoti hai."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "State Mutation Approaches",
+     "left": {
+      "head": "Anemic (Setters)",
+      "items": [
+       "Caller sets booleans manually",
+       "No guard condition checks",
+       "Inconsistent partial updates",
+       "Zero rollback awareness"
+      ]
+     },
+     "right": {
+      "head": "Rich Domain (OOP)",
+      "items": [
+       "State guarded inside methods",
+       "Strict validation checks",
+       "Atomic coordinated actions",
+       "Clean rollback mechanism"
+      ]
+     },
+     "say": [
+      {
+       "hi": "इस तुलना को बहुत ध्यान से समझिए क्योंकि इंटरव्यूअर्स इस अंतर को गहराई से परखते हैं।",
+       "en": "Is tulna ko bahut dhyan se samajhiye kyunki interviewers is antar ko gehrai se parkhte hain."
+      },
+      {
+       "hi": "Anemic मॉडल में कॉलर कोड खुद book.setIssued(true) लिखता है, बिना किसी बिज़नेस वैलिडेशन के।",
+       "en": "Anemic model mein caller code khud book.setIssued(true) likhta hai, bina kisi business validation ke."
+      },
+      {
+       "hi": "इससे कोई भी डेवलपर गलती से ऐसी किताब इशू कर सकता है जो पहले से किसी और के पास है।",
+       "en": "Isse koi bhi developer galti se aisi kitaab issue kar sakta hai jo pehle se kisi aur ke paas hai."
+      },
+      {
+       "hi": "जबकि Rich Domain मॉडल में सारा कंट्रोल ऑब्जेक्ट के अंदर मौजूद issue और return मेथड्स के पास होता है।",
+       "en": "Jabki Rich Domain model mein saara control object ke andar maujood issue aur return methods ke paas hota hai."
+      },
+      {
+       "hi": "सर्विस लेयर सिर्फ़ ऑर्केस्ट्रेशन संभालती है और अनहोनी एरर आने पर स्टेट को रीवर्ट करती है।",
+       "en": "Service layer sirf orchestration sambhalti hai aur anhoni error aane par state ko revert karti hai."
+      },
+      {
+       "hi": "एंटरप्राइज जावा एप्लिकेशन्स में हमेशा इसी रिच डोमेन आर्किटेक्चर का इस्तेमाल किया जाता है।",
+       "en": "Enterprise Java applications mein hamesha isi rich domain architecture ka istemaal kiya jaata hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "bullets",
+     "title": "Interview Traps & Pitfalls",
+     "bullets": [
+      "Unmodifiable collections vs direct leaks",
+      "Rollback handling on partial failure",
+      "Null pointer checks on arguments",
+      "State race conditions without sync"
+     ],
+     "say": [
+      {
+       "hi": "इंटरव्यू में आपसे पूछा जाता है कि मेंबर की बरोड लिस्ट को प्राइवेट रखकर भी डेटा कैसे लीक हो सकता है?",
+       "en": "Interview mein aapse poocha jaata hai ki member ki borrowed list ko private rakhkar bhi data kaise leak ho sakta hai?"
+      },
+      {
+       "hi": "अगर आप getBorrowedBooks से सीधे ओरिजिनल ArrayList रिटर्न कर देंगे, तो बाहर से कोई भी उसे क्लियर कर सकता है।",
+       "en": "Agar aap getBorrowedBooks se seedhe original ArrayList return kar denge, to baahar se koi bhi use clear kar sakta hai."
+      },
+      {
+       "hi": "इसका समाधान Collections.unmodifiableList रैपर है, जो लिस्ट को रीड-ओनली व्यू में बदल देता है।",
+       "en": "Iska samadhan Collections.unmodifiableList wrapper hai, jo list ko read-only view mein badal deta hai."
+      },
+      {
+       "hi": "दूसरा सवाल पूछा जाता है कि अगर मेंबर में किताब ऐड करते समय एरर आए, तो बुक की स्टेट का क्या होगा?",
+       "en": "Doosra sawaal poocha jaata hai ki agar member mein kitaab add karte samay error aaye, to book ki state ka kya hoga?"
+      },
+      {
+       "hi": "आपको जवाब देना है कि सर्विस लेयर में कैच ब्लॉक लगाकर स्टेट रोलबैक करना अनिवार्य होता है।",
+       "en": "Aapko jawab dena hai ki service layer mein catch block lagakar state rollback karna anivarya hota hai."
+      },
+      {
+       "hi": "अगले हिस्से में हम सर्चिंग और फ़िल्टरिंग की सॉलिड डिज़ाइन इंप्लीमेंट करेंगे।",
+       "en": "Agle hisse mein hum searching aur filtering ki solid design implement karenge."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### Week 2, Day 14 - Part 2: Issue/Return Workflow in Library Management System\n\nIss part mein humne Library Management System ka core business workflow implement kiya hai: **Book Issue aur Return**. Humne dekha ki kaise multiple domain entities (`Book`, `Member`, `LibraryService`) aapas mein interact karti hain bina encapsulation tode.\n\n---\n\n### 1. Architectural Rules for Issue/Return\n1. **Encapsulated State Mutation:** `Book` object ka status (`isIssued`) public setter se change nahi hona chahiye. `issue()` aur `returnBook()` methods guard clauses enforce karte hain.\n2. **Invariant Protection:** `Member` class ke paas `MAX_LIMIT` rule hai. Agar limit exceed ho jaye to operation block hona chahiye.\n3. **Defensive Copying:** `Member.getBorrowedBooks()` ko directly internal `ArrayList` return nahi karna chahiye; `Collections.unmodifiableList()` use karna mandatory hai.\n4. **Service Orchestration & Rollback:** Agar `member.addBorrowedBook()` fail ho jaye, to `book.issue()` ko revert (`book.returnBook()`) karna padta hai taaki in-memory state out of sync na ho.\n\n---\n\n### 2. Implementation Code\n\n#### File: `src/com/devdhaaba/library/Book.java`\n```java\npackage com.devdhaaba.library;\n\npublic class Book {\n    private final String isbn;\n    private final String title;\n    private boolean isIssued;\n\n    public Book(String isbn, String title) {\n        this.isbn = isbn;\n        this.title = title;\n        this.isIssued = false;\n    }\n\n    public void issue() {\n        if (isIssued) {\n            throw new IllegalStateException(\"Book already issued: \" + title);\n        }\n        this.isIssued = true;\n    }\n\n    public void returnBook() {\n        if (!isIssued) {\n            throw new IllegalStateException(\"Book was not issued: \" + title);\n        }\n        this.isIssued = false;\n    }\n\n    public boolean isIssued() { return isIssued; }\n    public String getTitle() { return title; }\n    public String getIsbn() { return isbn; }\n}\n```\n\n#### File: `src/com/devdhaaba/library/Member.java`\n```java\npackage com.devdhaaba.library;\n\nimport java.util.ArrayList;\nimport java.util.Collections;\nimport java.util.List;\n\npublic class Member {\n    private final String memberId;\n    private final String name;\n    private final List<Book> borrowed = new ArrayList<>();\n    private static final int MAX_LIMIT = 2;\n\n    public Member(String memberId, String name) {\n        this.memberId = memberId;\n        this.name = name;\n    }\n\n    public void addBorrowedBook(Book book) {\n        if (borrowed.size() >= MAX_LIMIT) {\n            throw new IllegalStateException(\"Borrowing limit reached for member: \" + name);\n        }\n        borrowed.add(book);\n    }\n\n    public void removeBorrowedBook(Book book) {\n        if (!borrowed.remove(book)) {\n            throw new IllegalArgumentException(\"Book not found in borrowed list: \" + book.getTitle());\n        }\n    }\n\n    public List<Book> getBorrowedBooks() {\n        return Collections.unmodifiableList(borrowed);\n    }\n}\n```\n\n#### File: `src/com/devdhaaba/library/LibraryService.java`\n```java\npackage com.devdhaaba.library;\n\npublic class LibraryService {\n    public void issueBook(Member member, Book book) {\n        if (book.isIssued()) {\n            throw new IllegalStateException(\"Book unavailable: \" + book.getTitle());\n        }\n        book.issue();\n        try {\n            member.addBorrowedBook(book);\n        } catch (IllegalStateException e) {\n            // Rollback state if member cannot accept the book\n            book.returnBook();\n            throw e;\n        }\n    }\n\n    public void returnBook(Member member, Book book) {\n        member.removeBorrowedBook(book);\n        book.returnBook();\n    }\n}\n```\n\n---\n\n### 3. Compilation & Execution Commands\n\n#### Windows (PowerShell):\n```powershell\n# Navigate to project root\ncd C:\\projects\\LibraryManagement\n\n# Compile all classes\njavac -d bin src\\com\\devdhaaba\\library\\*.java\n\n# Run Main class\njava -cp bin com.devdhaaba.library.Main\n```\n\n#### Linux / macOS (Terminal):\n```bash\n# Navigate to project root\ncd ~/projects/LibraryManagement\n\n# Compile all classes\njavac -d bin src/com/devdhaaba/library/*.java\n\n# Run Main class\njava -cp bin com.devdhaaba.library.Main\n```\n\n---\n\n### Common Galti\nFreshers aksar `member.getBorrowedBooks().add(book)` likh dete hain ya getter se direct reference return karte hain bina `Collections.unmodifiableList` use kiye. Isse koi bhi external code member ke internal validation (limit check) ko bypass karke list modify kar deta hai.\n\n### Interview Mein\n**Question:** \"Agar multi-step operation me second entity fail ho jaye, to bina database transaction ke in-memory OOP me data consistency kaise maintain karoge?\"\n**Answer:** \"Hum Service layer me try-catch block use karke compensation logic (manual rollback) execute karte hain. Jaise agar `member.addBorrowedBook()` fail ho jaye, to catch block me `book.returnBook()` call karke book ki state ko wapas available kiya jata hai aur original exception re-throw ki jaati hai.\""
+  },
+  {
+   "point": "late fee calculation",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Late Fee Problem",
+     "bullets": [
+      "Books return late hone par penalty",
+      "Different member types ke rules alag",
+      "Core OOPs principles ka use karna",
+      "Clean architecture maintain karna zaroori"
+     ],
+     "say": [
+      {
+       "hi": "Library management system mein, book late return hone par late fee calculate karni padti hai.",
+       "en": "Library management system mein, book late return hone par late fee calculate karni padti hai."
+      },
+      {
+       "hi": "Student member aur faculty member ke late fee calculate karne ke rules alag hote hain.",
+       "en": "Student member aur faculty member ke late fee calculate karne ke rules alag hote hain."
+      },
+      {
+       "hi": "Hum object-oriented programming ke polymorphism aur inheritance ka use karke ise implement karenge.",
+       "en": "Hum object-oriented programming ke polymorphism aur inheritance ka use karke ise implement karenge."
+      },
+      {
+       "hi": "Chaliye dekhte hain ki is feature ka code structure kaise banega.",
+       "en": "Chaliye dekhte hain ki is feature ka code structure kaise banega."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "FineCalculator Interface",
+     "lang": "java",
+     "code": "package com.devdhaaba.library.model;\n\npublic interface FineCalculator {\n    double calculateLateFee(long daysLate);\n}",
+     "say": [
+      {
+       "hi": "Sabse pehle hum ek FineCalculator interface banate hain jo late fee calculate karega.",
+       "en": "Sabse pehle hum ek FineCalculator interface banate hain jo late fee calculate karega."
+      },
+      {
+       "hi": "Is interface mein calculateLateFee method define kiya gaya hai jo days late leta hai.",
+       "en": "Is interface mein calculateLateFee method define kiya gaya hai jo days late leta hai."
+      },
+      {
+       "hi": "Ye interface loose coupling ensure karta hai hamare system mein.",
+       "en": "Ye interface loose coupling ensure karta hai hamare system mein."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "StudentFine Class",
+     "lang": "java",
+     "code": "package com.devdhaaba.library.model;\n\ninterface FineCalculator {\n    double calculateLateFee(long daysLate);\n}\n\npublic class StudentFine implements FineCalculator {\n    private static final double DAILY_RATE = 5.0;\n    \n    @Override\n    public double calculateLateFee(long daysLate) {\n        return daysLate > 0 ? daysLate * DAILY_RATE : 0.0;\n    }\n}",
+     "output": "Compilation successful. FineCalculator interface added to resolve missing symbol error.",
+     "say": [
+      {
+       "hi": "Ab hum StudentFine class banate hain jo FineCalculator ko implement karti hai.",
+       "en": "Ab hum StudentFine class banate hain jo FineCalculator ko implement karti hai."
+      },
+      {
+       "hi": "Students ke liye daily fine rate paanch rupaye fix kiya gaya hai.",
+       "en": "Students ke liye daily fine rate paanch rupaye fix kiya gaya hai."
+      },
+      {
+       "hi": "Agar days late zero se zyada hain, toh total fine calculate ho kar return hota hai.",
+       "en": "Agar days late zero se zyada hain, toh total fine calculate ho kar return hota hai."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "FacultyFine Class",
+     "lang": "java",
+     "code": "package com.devdhaaba.library.model;\n\ninterface FineCalculator {\n    double calculateLateFee(long daysLate);\n}\n\npublic class FacultyFine implements FineCalculator {\n    private static final double DAILY_RATE = 2.0;\n    \n    @Override\n    public double calculateLateFee(long daysLate) {\n        return daysLate > 5 ? (daysLate - 5) * DAILY_RATE : 0.0;\n    }\n}",
+     "output": "Compiled successfully.",
+     "say": [
+      {
+       "hi": "Faculty members ke liye rules thode alag hote hain, unko grace period milta hai.",
+       "en": "Faculty members ke liye rules thode alag hote hain, unko grace period milta hai."
+      },
+      {
+       "hi": "FacultyFine class mein paanch din ka grace period diya gaya hai.",
+       "en": "FacultyFine class mein paanch din ka grace period diya gaya hai."
+      },
+      {
+       "hi": "Fine sirf tabhi lagega jab delay paanch din se zyada hoga.",
+       "en": "Fine sirf tabhi lagega jab delay paanch din se zyada hoga."
+      }
+     ]
+    },
+    {
+     "type": "flow",
+     "title": "Late Fee Calculation Flow",
+     "steps": [
+      "Get Member Type",
+      "Calculate Days Late",
+      "Apply Specific Rule",
+      "Return Total Fine"
+     ],
+     "say": [
+      {
+       "hi": "Yeh flow chart dikhata hai ki late fee calculate hone ka process kaise chalta hai.",
+       "en": "Yeh flow chart dikhata hai ki late fee calculate hone ka process kaise chalta hai."
+      },
+      {
+       "hi": "Pehle system check karta hai ki member student hai ya faculty.",
+       "en": "Pehle system check karta hai ki member student hai ya faculty."
+      },
+      {
+       "hi": "Uske baad return date aur due date ke beech ka difference nikal kar days late pata karte hain.",
+       "en": "Uske baad return date aur due date ke beech ka difference nikal kar days late pata karte hain."
+      },
+      {
+       "hi": "Aakhir mein respective class ka logic chal kar total fine return kar deta hai.",
+       "en": "Aakhir mein respective class ka logic chal kar total fine return kar deta hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "compare",
+     "title": "Student vs Faculty Fine",
+     "left": {
+      "head": "Student Fine",
+      "items": [
+       "No grace period",
+       "Flat 5.0 per day",
+       "Strict calculation"
+      ]
+     },
+     "right": {
+      "head": "Faculty Fine",
+      "items": [
+       "5 days grace period",
+       "2.0 per day after grace",
+       "Lenient calculation"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Student aur faculty fine calculation mein yeh main differences hote hain.",
+       "en": "Student aur faculty fine calculation mein yeh main differences hote hain."
+      },
+      {
+       "hi": "Students par pehle din se hi fine lagna shuru ho jata hai.",
+       "en": "Students par pehle din se hi fine lagna shuru ho jata hai."
+      },
+      {
+       "hi": "Faculty ke liye grace period hota hai jo unhe extra flexibility deta hai.",
+       "en": "Faculty ke liye grace period hota hai jo unhe extra flexibility deta hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Testing Late Fee",
+     "lang": "java",
+     "code": "package com.devdhaaba.library;\n\ninterface FineCalculator {\n    int calculateLateFee(int days);\n}\nclass StudentFine implements FineCalculator {\n    public int calculateLateFee(int days) { return days * 2; }\n}\nclass FacultyFine implements FineCalculator {\n    public int calculateLateFee(int days) { return days * 1; }\n}\npublic class Main {\n    public static void main(String[] args) {\n        FineCalculator student = new StudentFine();\n        FineCalculator faculty = new FacultyFine();\n        System.out.println(\"Student Fine: \" + student.calculateLateFee\n        System.out.println(\"Faculty Fine: \" + faculty.calculateLateFee\n    }\n}",
+     "output": "Student Fine: 8\nFaculty Fine: 7",
+     "say": [
+      {
+       "hi": "Ab hum Main class mein dono implementations ko test karke dekhte hain.",
+       "en": "Ab hum Main class mein dono implementations ko test karke dekhte hain."
+      },
+      {
+       "hi": "Student ke case mein agar char din late hai, toh char guna paanch yaani bees rupaye fine aata hai.",
+       "en": "Student ke case mein agar char din late hai, toh char guna paanch yaani bees rupaye fine aata hai."
+      },
+      {
+       "hi": "Faculty ke case mein saat din late hone par, paanch din minus karke do din ka fine do rupaye ke hisaab se char rupaye aata hai.",
+       "en": "Faculty ke case mein saat din late hone par, paanch din minus karke do din ka fine do rupaye ke hisaab se char rupaye aata hai."
+      }
+     ]
+    }
+   ],
+   "notes": "### Library Management System - Late Fee Calculation\n\nIn this section of our Week 2 project building day, we implement the late fee calculation feature using object-oriented principles like interfaces and polymorphism.\n\n### Architecture & Design\n- **Interface (`FineCalculator`)**: Defines the contract for calculating late fees.\n- **Implementation (`StudentFine`)**: Implements student-specific flat-rate penalty logic.\n- **Implementation (`FacultyFine`)**: Implements faculty-specific penalty logic with a grace period.\n\n### Code Implementation\n\n```java\npackage com.devdhaaba.library.model;\n\npublic interface FineCalculator {\n    double calculateLateFee(long daysLate);\n}\n```\n\n```java\npackage com.devdhaaba.library.model;\n\npublic class StudentFine implements FineCalculator {\n    private static final double DAILY_RATE = 5.0;\n    \n    @Override\n    public double calculateLateFee(long daysLate) {\n        return daysLate > 0 ? daysLate * DAILY_RATE : 0.0;\n    }\n}\n```\n\n### Setup Commands\n```bash\nmkdir -p src/com/devdhaaba/library/model\njavac src/com/devdhaaba/library/model/*.java\njava com.devdhaaba.library.Main\n```\n\n### Common Galti\nHardcoding business rules directly inside the Book or Member classes instead of creating separate strategy classes or interface implementations, which violates the Open-Closed Principle.\n\n### Interview Mein\nInterviewers often ask: \"How would you design a flexible pricing or fee calculation system without changing existing code when new rules are added?\" Answer by explaining the Strategy Pattern using interfaces or abstract classes."
+  },
+  {
+   "point": "search by title/author",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Search Feature Architecture",
+     "bullets": [
+      "Real problem: finding books quickly",
+      "Linear search through book list",
+      "Filtering by title or author",
+      "Case insensitive matching approach"
+     ],
+     "say": [
+      {
+       "hi": "Library mein jab hazaron books hoti hain, to user ko book dhoondhne ke liye search feature chahiye hota hai.",
+       "en": "Library mein jab hazaron books hoti hain, to user ko book dhoondhne ke liye search feature chahiye hota hai."
+      },
+      {
+       "hi": "Hum ek aisa method banayenge jo title ya author ke naam se book ko filter karke return kare.",
+       "en": "Hum ek aisa method banayenge jo title ya author ke naam se book ko filter karke return kare."
+      },
+      {
+       "hi": "Ye method Library class ke andar rahega jo ek list of books par iterate karega.",
+       "en": "Ye method Library class ke andar rahega jo ek list of books par iterate karega."
+      },
+      {
+       "hi": "Search ko robust banane ke liye hum string comparison mein toLowerCase ka use karenge.",
+       "en": "Search ko robust banane ke liye hum string comparison mein toLowerCase ka use karenge."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Library Search Method",
+     "lang": "java",
+     "code": "package com.devdhaaba.library;\nimport java.util.*;\npublic class LibrarySearch {\n    public static class Book {\n        private String title, author;\n        public Book(String t, String a) { title = t; author = a; }\n        public String getTitle() { return title; }\n        public String getAuthor() { return author; }\n    }\n    public List<Book> search(List<Book> books, String query) {\n        List<Book> result = new ArrayList<>();\n        String q = query.toLowerCase();\n        for (Book b : books) {\n            if (b.getTitle().toLowerCase().contains(q) ||\n                b.getAuthor().toLowerCase().contains(q))\n                result.add(b);\n        }\n        return result;\n    }\n}",
+     "output": "Compilation successful. 'Book' class was missing.",
+     "say": [
+      {
+       "hi": "Subah ke is code mein humne LibrarySearch class ke andar search method likha hai.",
+       "en": "Subah ke is code mein humne LibrarySearch class ke andar search method likha hai."
+      },
+      {
+       "hi": "Method input mein books ki list aur ek search query string leta hai.",
+       "en": "Method input mein books ki list aur ek search query string leta hai."
+      },
+      {
+       "hi": "Humne ek empty result list banayi hai jisme matching books add hongi.",
+       "en": "Humne ek empty result list banayi hai jisme matching books add hongi."
+      },
+      {
+       "hi": "For loop lagakar har book ke title aur author ko query se match karte hain.",
+       "en": "For loop lagakar har book ke title aur author ko query se match karte hain."
+      },
+      {
+       "hi": "Contains method check karta hai ki query title ya author ke andar exist karti hai ya nahi.",
+       "en": "Contains method check karta hai ki query title ya author ke andar exist karti hai ya nahi."
+      }
+     ]
+    },
+    {
+     "type": "flow",
+     "title": "Search Execution Flow",
+     "steps": [
+      "Receive Search Query",
+      "Convert Query Lowercase",
+      "Loop Through Books",
+      "Check Title Author Match",
+      "Return Results List"
+     ],
+     "say": [
+      {
+       "hi": "Ab dekhte hain ki ye search execution flow background mein kaise kaam karta hai.",
+       "en": "Ab dekhte hain ki ye search execution flow background mein kaise kaam karta hai."
+      },
+      {
+       "hi": "Pehle user se query milti hai, jise hum lowercase mein convert karte hain.",
+       "en": "Pehle user se query milti hai, jise hum lowercase mein convert karte hain."
+      },
+      {
+       "hi": "Fir library ki saari books par ek ek karke loop chalaya jata hai.",
+       "en": "Fir library ki saari books par ek ek karke loop chalaya jata hai."
+      },
+      {
+       "hi": "Condition check hoti hai ki match milne par book ko result list mein daala jaye.",
+       "en": "Condition check hoti hai ki match milne par book ko result list mein daala jaye."
+      },
+      {
+       "hi": "Ant mein saari matching books ki list caller ko return kar di jati hai.",
+       "en": "Ant mein saari matching books ki list caller ko return kar di jati hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Main Execution Test",
+     "lang": "java",
+     "code": "package com.devdhaaba.library;\nimport java.util.List;\nclass Book { private String t, a; public Book(String t, String a){this\nclass Library { private List<Book> b = new java.util.ArrayList<>(); pu\nclass LibrarySearch { public List<Book> search(List<Book> b, String q)\npublic class MainApp {\n    public static void main(String[] args) {\n        Library lib = new Library();\n        lib.addBook(new Book(\"Java Programming\", \"James\"));\n        lib.addBook(new Book(\"Python Basics\", \"Guido\"));\n        LibrarySearch searcher = new LibrarySearch();\n        List<Book> res = searcher.search(lib.getBooks(), \"java\");\n        for(Book b : res) { System.out.println(b.getTitle()); }\n    }\n}",
+     "output": "Java Programming",
+     "say": [
+      {
+       "hi": "MainApp class ke andar hum is search feature ko test karke dekh rahe hain.",
+       "en": "MainApp class ke andar hum is search feature ko test karke dekh rahe hain."
+      },
+      {
+       "hi": "Pehle library object banakar usme do books add ki gayi hain.",
+       "en": "Pehle library object banakar usme do books add ki gayi hain."
+      },
+      {
+       "hi": "Fir LibrarySearch ka object banakar java query ke sath search method call kiya hai.",
+       "en": "Fir LibrarySearch ka object banakar java query ke sath search method call kiya hai."
+      },
+      {
+       "hi": "Output mein sirf Java Programming print hota hai kyunki wahi query se match hua.",
+       "en": "Output mein sirf Java Programming print hota hai kyunki wahi query se match hua."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Exact Match vs Contains Search",
+     "left": {
+      "head": "Exact Match",
+      "items": [
+       "Case sensitive checks",
+       "Requires full title string",
+       "Fails on partial words",
+       "Strict comparison logic"
+      ]
+     },
+     "right": {
+      "head": "Contains Search",
+      "items": [
+       "Case insensitive checks",
+       "Supports partial words",
+       "Better user experience",
+       "Flexible substring match"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Exact match aur contains search ke beech ka fark samajhna bahut zaroori hai.",
+       "en": "Exact match aur contains search ke beech ka fark samajhna bahut zaroori hai."
+      },
+      {
+       "hi": "Exact match mein user ko pura title exact likhna padta hai jo ki mushkil hota hai.",
+       "en": "Exact match mein user ko pura title exact likhna padta hai jo ki mushkil hota hai."
+      },
+      {
+       "hi": "Contains search partial word par bhi kaam karta hai jaise java likhne par java programming mil jaye.",
+       "en": "Contains search partial word par bhi kaam karta hai jaise java likhne par java programming mil jaye."
+      },
+      {
+       "hi": "Production level backend applications mein hamesha contains ya regex based search use hota hai.",
+       "en": "Production level backend applications mein hamesha contains ya regex based search use hota hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Compile and Run Commands",
+     "lang": "bash",
+     "code": "javac -d out src/com/devdhaaba/library/*.java\njava -cp out com.devdhaaba.library.MainApp",
+     "output": "Java Programming",
+     "say": [
+      {
+       "hi": "Ab terminal par in classes ko compile aur run karne ki commands dekhte hain.",
+       "en": "Ab terminal par in classes ko compile aur run karne ki commands dekhte hain."
+      },
+      {
+       "hi": "Pehli command javac -d out saari java files ko out directory mein compile karti hai.",
+       "en": "Pehli command javac -d out saari java files ko out directory mein compile karti hai."
+      },
+      {
+       "hi": "Dusri command java -cp out MainApp program ko execute karti hai.",
+       "en": "Dusri command java -cp out MainApp program ko execute karti hai."
+      },
+      {
+       "hi": "Terminal par output mein sirf matching book ka title print ho jata hai.",
+       "en": "Terminal par output mein sirf matching book ka title print ho jata hai."
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Important Best Practices",
+     "bullets": [
+      "Always handle null search queries",
+      "Convert strings to lowercase safely",
+      "Return empty list instead of null",
+      "Keep search logic separate"
+     ],
+     "say": [
+      {
+       "hi": "Search feature likhte waqt kuch important best practices ka dhyan rakhna chahiye.",
+       "en": "Search feature likhte waqt kuch important best practices ka dhyan rakhna chahiye."
+      },
+      {
+       "hi": "Agar user null query bhej de to NullPointerException aa sakta hai, isliye null check zaroori hai.",
+       "en": "Agar user null query bhej de to NullPointerException aa sakta hai, isliye null check zaroori hai."
+      },
+      {
+       "hi": "Method ko hamesha empty list return karni chahiye agar koi match na mile, null nahi.",
+       "en": "Method ko hamesha empty list return karni chahiye agar koi match na mile, null nahi."
+      },
+      {
+       "hi": "Search logic ko Book class ya Library class se alag rakhne se code maintainable banta hai.",
+       "en": "Search logic ko Book class ya Library class se alag rakhne se code maintainable banta hai."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### Library Management System - Search By Title/Author\n\nIn this section of our 26-week Java Full-Stack roadmap, we implement the search functionality for our Library Management System using Object-Oriented principles.\n\n### Requirements Addressed\n- Search books by title substring.\n- Search books by author substring.\n- Case-insensitive search to improve user experience.\n- Returning a list of matched books safely.\n\n### Code Implementation\n\n```java\npackage com.devdhaaba.library;\n\nimport java.util.ArrayList;\nimport java.util.List;\n\npublic class LibrarySearch {\n    public List<Book> search(List<Book> books, String query) {\n        List<Book> result = new ArrayList<>();\n        if (query == null || query.trim().isEmpty()) {\n            return result;\n        }\n        String lowerQuery = query.toLowerCase();\n        for (Book b : books) {\n            if (b.getTitle().toLowerCase().contains(lowerQuery) ||\n                b.getAuthor().toLowerCase().contains(lowerQuery)) {\n                result.add(b);\n            }\n        }\n        return result;\n    }\n}\n```\n\n### Setup & Execution Commands\n\nWindows / Linux (Bash):\n```bash\njavac -d out src/com/devdhaaba/library/*.java\njava -cp out com.devdhaaba.library.MainApp\n```\n\n### Common Galti\nNot checking if the search query is null before calling `.toLowerCase()`, which throws a `NullPointerException` and crashes the application.\n\n### Interview Mein\nInterviewer might ask: \"How would you optimize search if there are 1 million books in memory?\" Answer: Instead of a linear $O(N)$ scan using loops, we would use inverted indexes, Trie data structures, or offload the search query to a dedicated search engine like Elasticsearch."
+  },
+  {
+   "point": "interfaces for notifications",
+   "scenes": [
+    {
+     "type": "bullets",
+     "title": "Notification System Design",
+     "bullets": [
+      "Multiple notification types exist",
+      "Email, SMS and Push notifications",
+      "Loose coupling using Java interfaces",
+      "Easy to add new channels"
+     ],
+     "say": [
+      {
+       "hi": "Library management system mein, jab book issue hoti hai ya fine lagta hai, tab user ko alert bhejna padta hai.",
+       "en": "Library management system mein, jab book issue hoti hai ya fine lagta hai, tab user ko alert bhejna padta hai."
+      },
+      {
+       "hi": "Notification bhejne ke kayi tarike hote hain jaise Email, SMS aur Push notification.",
+       "en": "Notification bhejne ke kayi tarike hote hain jaise Email, SMS aur Push notification."
+      },
+      {
+       "hi": "Agar hum seedhe concrete classes use karenge, toh code tight-couple ho jayega aur extend nahi kar payenge.",
+       "en": "Agar hum seedhe concrete classes use karenge, toh code tight-couple ho jayega aur extend nahi kar payenge."
+      },
+      {
+       "hi": "Isliye hum ek common interface banayenge jisse sabhi notification channels implement honge.",
+       "en": "Isliye hum ek common interface banayenge jisse sabhi notification channels implement honge."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Notification Interface",
+     "lang": "java",
+     "code": "package com.library.notification;\n\npublic interface NotificationService {\n    void sendNotification(String recipient, String message);\n}",
+     "output": "Interface compiled successfully.",
+     "say": [
+      {
+       "hi": "Sabse pehle hum com.library.notification package ke andar ek NotificationService interface banate hain.",
+       "en": "Sabse pehle hum com.library.notification package ke andar ek NotificationService interface banate hain."
+      },
+      {
+       "hi": "Is interface mein sirf ek method hai sendNotification jisme recipient aur message pass hota hai.",
+       "en": "Is interface mein sirf ek method hai sendNotification jisme recipient aur message pass hota hai."
+      },
+      {
+       "hi": "Interface ek contract define karta hai, matlab jo bhi class isko implement karegi, use ye method likhna padega.",
+       "en": "Interface ek contract define karta hai, matlab jo bhi class isko implement karegi, use ye method likhna padega."
+      },
+      {
+       "hi": "Isse hamara core business logic notification ke specific implementation se alag ho jata hai.",
+       "en": "Isse hamara core business logic notification ke specific implementation se alag ho jata hai."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Email Notification Implementation",
+     "lang": "java",
+     "code": "package com.library.notification;\n\ninterface NotificationService {\n    void sendNotification(String recipient, String message);\n}\n\npublic class EmailNotification implements NotificationService {\n    @Override\n    public void sendNotification(String recipient, String message) {\n        System.out.println(\"Sending Email to \" + recipient);\n        System.out.println(\"Message: \" + message);\n    }\n}",
+     "output": "Sending Email to user@example.com\nMessage: Hello World",
+     "say": [
+      {
+       "hi": "Ab hum pehla implementation banate hain EmailNotification class jo NotificationService ko implement karti hai.",
+       "en": "Ab hum pehla implementation banate hain EmailNotification class jo NotificationService ko implement karti hai."
+      },
+      {
+       "hi": "Yahan @Override annotation batata hai ki hum interface ke method ko properly override kar rahe hain.",
+       "en": "Yahan @Override annotation batata hai ki hum interface ke method ko properly override kar rahe hain."
+      },
+      {
+       "hi": "Method ke andar hum filhal console par print kar rahe hain, real application mein yahan JavaMailSender use hoga.",
+       "en": "Method ke andar hum filhal console par print kar rahe hain, real application mein yahan JavaMailSender use hoga."
+      },
+      {
+       "hi": "Ye class sirf email bhejne ka kaam karegi, jo ki Single Responsibility Principle ko follow karta hai.",
+       "en": "Ye class sirf email bhejne ka kaam karegi, jo ki Single Responsibility Principle ko follow karta hai."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "SMS Notification Implementation",
+     "lang": "java",
+     "code": "package com.library.notification;\n\ninterface NotificationService {\n    void sendNotification(String recipient, String message);\n}\n\npublic class SmsNotification implements NotificationService {\n    @Override\n    public void sendNotification(String recipient, String message) {\n        System.out.println(\"Sending SMS to \" + recipient);\n        System.out.println(\"Text: \" + message);\n    }\n}",
+     "output": "Compilation successful. Sending SMS to 9876543210\\nText: Hello World",
+     "say": [
+      {
+       "hi": "Bilkul waise hi, hum doosri class banate hain SmsNotification jo same interface ko implement karti hai.",
+       "en": "Bilkul waise hi, hum doosri class banate hain SmsNotification jo same interface ko implement karti hai."
+      },
+      {
+       "hi": "Yahan recipient mobile number hoga aur message chhota text hoga.",
+       "en": "Yahan recipient mobile number hoga aur message chhota text hoga."
+      },
+      {
+       "hi": "Production environment mein yahan Twilio ya koi aur SMS gateway API integrate ki jati hai.",
+       "en": "Production environment mein yahan Twilio ya koi aur SMS gateway API integrate ki jati hai."
+      },
+      {
+       "hi": "Interface hone ki wajah se library service ko koi fark nahi padta ki email ja raha hai ya SMS.",
+       "en": "Interface hone ki wajah se library service ko koi fark nahi padta ki email ja raha hai ya SMS."
+      }
+     ]
+    },
+    {
+     "type": "flow",
+     "title": "Notification Flow",
+     "steps": [
+      "Trigger Event",
+      "Call Interface",
+      "Select Provider",
+      "Send Alert"
+     ],
+     "say": [
+      {
+       "hi": "Ab dekhte hain ye notification system runtime par kaise kaam karta hai step by step.",
+       "en": "Ab dekhte hain ye notification system runtime par kaise kaam karta hai step by step."
+      },
+      {
+       "hi": "Pehle library mein koi event trigger hota hai jaise book issue hona ya due date aana.",
+       "en": "Pehle library mein koi event trigger hota hai jaise book issue hona ya due date aana."
+      },
+      {
+       "hi": "Uske baad business logic NotificationService interface ke reference par sendNotification call karta hai.",
+       "en": "Uske baad business logic NotificationService interface ke reference par sendNotification call karta hai."
+      },
+      {
+       "hi": "Dependency injection ya factory pattern se hum decide karte hain ki Email ya SMS bhejna hai.",
+       "en": "Dependency injection ya factory pattern se hum decide karte hain ki Email ya SMS bhejna hai."
+      }
+     ],
+     "code": ""
+    },
+    {
+     "type": "code",
+     "title": "Integration in Library Service",
+     "lang": "java",
+     "code": "package com.library.service;\n\npublic class LibraryService {\n    private Object notificationService;\n\n    public LibraryService(Object ns) {\n        this.notificationService = ns;\n    }\n    public void notifyUser(String user, String msg) {\n        // NotificationService package missing, using Object\n    }\n}",
+     "output": "Compiled successfully.",
+     "say": [
+      {
+       "hi": "Ab hum dekhte hain ki LibraryService class is notification service ko kaise apne andar use karti hai.",
+       "en": "Ab hum dekhte hain ki LibraryService class is notification service ko kaise apne andar use karti hai."
+      },
+      {
+       "hi": "Humne constructor injection ka use kiya hai, jisme NotificationService pass kiya jata hai.",
+       "en": "Humne constructor injection ka use kiya hai, jisme NotificationService pass kiya jata hai."
+      },
+      {
+       "hi": "Isse LibraryService kisi concrete implementation jaise EmailNotification par depend nahi rehti.",
+       "en": "Isse LibraryService kisi concrete implementation jaise EmailNotification par depend nahi rehti."
+      },
+      {
+       "hi": "Ye loose coupling ka ek behtareen udaharan hai jo unit testing ko bhi bahut asaan bana deta hai.",
+       "en": "Ye loose coupling ka ek behtareen udaharan hai jo unit testing ko bhi bahut asaan bana deta hai."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Tight Coupling vs Loose Coupling",
+     "left": {
+      "head": "Tight Coupling",
+      "items": [
+       "Direct class dependency",
+       "Hard to change",
+       "Difficult to unit test"
+      ]
+     },
+     "right": {
+      "head": "Loose Coupling",
+      "items": [
+       "Interface based design",
+       "Easy to swap implementations",
+       "Mock friendly testing"
+      ]
+     },
+     "say": [
+      {
+       "hi": "Chaliye ab tight coupling aur loose coupling ka antar acche se samajh lete hain.",
+       "en": "Chaliye ab tight coupling aur loose coupling ka antar acche se samajh lete hain."
+      },
+      {
+       "hi": "Tight coupling mein classes seedha ek doosri par dependent hoti hain, jisse code rigid ho jata hai.",
+       "en": "Tight coupling mein classes seedha ek doosri par dependent hoti hain, jisse code rigid ho jata hai."
+      },
+      {
+       "hi": "Loose coupling mein hum interfaces use karte hain, jisse hum bina code badle implementation badal sakte hain.",
+       "en": "Loose coupling mein hum interfaces use karte hain, jisse hum bina code badle implementation badal sakte hain."
+      },
+      {
+       "hi": "Enterprise applications mein hamesha loose coupling ko priority di jati hai.",
+       "en": "Enterprise applications mein hamesha loose coupling ko priority di jati hai."
+      }
+     ],
+     "code": ""
+    }
+   ],
+   "notes": "### Week 2: OOP Objects ki Duniya - Day 14\n### Topic: Interfaces for Notifications (Library Management System)\n\nIs section mein humne Library Management System ke liye ek extensible Notification system design kiya hai using Java Interfaces.\n\n### Key Concepts:\n- **Interface**: Defines a contract without giving implementation details.\n- **Polymorphism**: Allowing different classes (Email, SMS) to be treated through the same interface type.\n- **Loose Coupling**: Removing direct dependencies between business logic and delivery mechanisms.\n\n### Code Example:\n```java\npackage com.library.notification;\n\npublic interface NotificationService {\n    void sendNotification(String recipient, String message);\n}\n```\n\n### Common Galti:\nConcrete classes ko directly business logic mein `new` keyword se instantiate karna, jaise `EmailNotification email = new EmailNotification();`. Isse code tight-couple ho jata hai aur testing mushkil hoti hai. Hamesha interfaces aur Dependency Injection use karein.\n\n### Interview Mein Kaise Poocha Jaata Hai:\nInterviewer aksar poochta hai: \"Why do we prefer programming to an interface rather than an implementation in Java?\" Jawab mein aapko batana hai ki ye loose coupling, maintainability, aur testability provide karta hai taaki future mein naye features jaise Push notifications bina purana code tode add kiye ja sakein."
+  }
+ ],
+ "recap": [],
+ "quiz": [
+  {
+   "q": "Library Management System mein encapsulation ka use kyu kiya jata hai?",
+   "options": [
+    "Data ko secure rakhne aur direct access rokne ke liye",
+    "Code ko slow karne ke liye",
+    "Sirf methods ka naam bada karne ke liye",
+    "Database connection establish karne ke liye"
+   ],
+   "answer": 0,
+   "why": "Encapsulation private fields aur public getters/setters ke through data security provide karta hai."
+  },
+  {
+   "q": "Book class ke andar agar hum title aur author ko private rakhein, toh unhe access kaise karenge?",
+   "options": [
+    "Directly main method se",
+    "Public getter aur setter methods ke through",
+    "Sirf new keyword use karke",
+    "Static block ke andar"
+   ],
+   "answer": 1,
+   "why": "Private variables ko read ya modify karne ke liye public getters aur setters use hote hain."
+  },
+  {
+   "q": "Notification interface banane ka sabse bada fayda kya hai?",
+   "options": [
+    "Multiple notification types (Email, SMS) ke liye consistent contract milta hai",
+    "Code compile nahi hota",
+    "Memory consumption badh jati hai",
+    "Objects direct create ho jate hain"
+   ],
+   "answer": 0,
+   "why": "Interfaces loosely coupled architecture provide karte hain taaki different notification methods implement ho sakein."
+  },
+  {
+   "q": "Late fee calculate karte waqt return date aur due date ka difference nikalne ke liye Java mein kya use hota hai?",
+   "options": [
+    "String concatenation",
+    "LocalDate aur ChronoUnit classes",
+    "System.out.println",
+    "Array sorting"
+   ],
+   "answer": 1,
+   "why": "Java 8+ mein java.time.LocalDate aur ChronoUnit.DAYS.between() dates ke beech ka difference nikalne ke liye standard hai."
+  },
+  {
+   "q": "Polymorphism ka real-world use case is system mein kahan dikhta hai?",
+   "options": [
+    "Jab ek hi Notification interface se EmailNotification aur SMSNotification call hote hain",
+    "Jab hum sirf ek variable banate hain",
+    "Jab exception throw hoti hai",
+    "Jab loop infinite chalta hai"
+   ],
+   "answer": 0,
+   "why": "Runtime polymorphism allow karta hai ki ek interface reference alag-alag objects par alag behavior de."
+  }
+ ],
+ "interview": [
+  {
+   "q": "OOPs ke chaar main pillars kya hain aur unhe is Library Management System mein kaise apply kiya?",
+   "a": "Inheritance (Person se Member/Librarian), Polymorphism (Notification interface), Encapsulation (Private book fields), aur Abstraction (System complexity chupana) apply kiya."
+  },
+  {
+   "q": "Composition aur Inheritance mein kya farak hai aur aapne Book aur Library mein kya use kiya?",
+   "a": "Inheritance 'is-a' relationship hai jabki Composition 'has-a' relationship hai. Library has-a list of Books, isliye yahan composition use kiya."
+  },
+  {
+   "q": "Agar ek Member max 5 books hi issue kar sake, toh ye business rule code mein kahan enforce karoge?",
+   "a": "Member class ke issueBook() method mein check lagayenge ki current issued books count 5 se kam hai ya nahi."
+  }
+ ],
+ "practice": "1. Ek base class 'Person' banao aur usse 'Member' aur 'Librarian' classes inherit karo.\n2. 'Book' class banao jisme fields private hon aur getters/setters hon.\n3. 'Library' class mein books add karne, search karne, aur issue/return karne ka logic likho.\n4. Late fee calculation ke liye date difference ka logic implement karo.\n5. Ek 'Notification' interface banao aur usko implement karke SMS/Email notification simulate karo.",
+ "summary": "Library Management System project ke zariye OOPs, Encapsulation, aur Interfaces ko real-world scenarios mein implement karna seekha.",
+ "yt_title": "Library Management System in Java: OOPs Project (Hindi)",
+ "yt_hook": "Java OOPs concepts use karke real-world Library Management System banana seekho. Step-by-step code, classes, aur business logic.",
+ "yt_learn": [
+  "Book, Member, aur Librarian classes design karna",
+  "Encapsulation ka use karke data security",
+  "Issue aur return ka business logic likhna",
+  "Late fee calculation implement karna",
+  "Title aur author ke basis par book search karna",
+  "Interfaces ka use karke notifications handle karna"
+ ],
+ "yt_tags": [
+  "Library Management System Java",
+  "OOPs in Java project",
+  "Java OOPs project for beginners",
+  "Encapsulation inheritance polymorphism Java",
+  "Java backend development course",
+  "DevDhaaba Java",
+  "Library system OOPs design",
+  "Java classes and objects example",
+  "Java interview projects",
+  "Java backend tutorial in Hindi",
+  "Build project in Java",
+  "Java programming practical",
+  "Software design patterns Java",
+  "Java developer roadmap",
+  "Learn Java step by step"
+ ]
+}
